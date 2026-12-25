@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 9</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 9: Vaughan's identity, bilinear forms with characters, the mean value theorem for psi(x, chi), the Bombieri-Vinogradov theorem, level of distribution and the Elliott-Halberstam conjecture, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md on"><a href="module-09.html#start"><b>9</b>Bombieri–Vinogradov and beyond</a><ol id="toc"></ol></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 9</p>
+<h1>The Bombieri–Vinogradov Theorem</h1>
+
+</div>
+<p class="lede">The Siegel–Walfisz theorem counts primes in progressions only to moduli $q$ smaller than a power of $\log x$. The generalised Riemann hypothesis would give an error term $O(\sqrt x\log^2x)$ for every $q$, and hence an asymptotic formula for all $q\le x^{1/2-\varepsilon}$. The Bombieri–Vinogradov theorem of 1965 proves that this is true <i>on average over $q$</i>, unconditionally, and for almost the same range of moduli.</p>
+<p>The proof combines three ingredients from the earlier chapters with one new one. Siegel–Walfisz handles the small moduli. The large sieve for characters, <a href="module-08.html#t-mls">Theorem 8.4</a>, handles the large ones, provided the sum over primes is first rewritten as a combination of bilinear forms. That rewriting is done by Vaughan's identity, which is the new ingredient. The result is often described by saying that the primes have <i>level of distribution</i> $\frac12$, and it is the input that sieve methods need in Part IV, including the work of Zhang and Maynard on bounded gaps between primes.</p>
+<p><i>Prerequisites.</i> Chapters 5, 7 and 8.</p>
+</section>
+
+<!-- 9.1 VAUGHAN'S IDENTITY -->
+<section class="sec" id="vaughan" data-t="Vaughan's identity">
+<h2><span class="num">9.1</span>Vaughan's identity</h2>
+
+<p>For an arithmetic function $f$ and $z\ge1$ we write $f_{\le z}(n)=f(n)$ if $n\le z$ and $f_{\le z}(n)=0$ otherwise, and $f_{>z}=f-f_{\le z}$. We write $\mathbf 1$ for the constant function $1$, $L$ for the function $n\mapsto\log n$, and $*$ for Dirichlet convolution, as in Chapter 1.</p>
+
+<div class="box thm" id="t-vaughan"><div class="bar"><span class="hd"><b>Theorem 9.1</b> (Vaughan's identity, 1977)</span><span class="src"><a class="cite" href="#b-vau77">[Vau77]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 24]</a><a class="cite" href="#b-ik04">[IK04, Ch. 13]</a></span></div><div class="bd">
+<p>For all $U,V\ge1$,
+$$\Lambda=\Lambda_{\le U}+\mu_{\le V}*L-\mu_{\le V}*\Lambda_{\le U}*\mathbf 1+\mu_{>V}*\Lambda_{>U}*\mathbf 1.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="module-01.html#c-ids">Corollary 1.8</a>(b), $L=\Lambda*\mathbf 1$. Hence the second and third terms on the right combine to
+$$\mu_{\le V}*\Lambda*\mathbf 1-\mu_{\le V}*\Lambda_{\le U}*\mathbf 1=\mu_{\le V}*\Lambda_{>U}*\mathbf 1.$$
+Adding the fourth term, and using $\mu_{\le V}+\mu_{>V}=\mu$, we get $\mu*\mathbf 1*\Lambda_{>U}$. By <a href="module-01.html#l-mu1">Lemma 1.6</a>, $\mu*\mathbf 1$ is the identity for convolution, so this equals $\Lambda_{>U}$. Adding the first term gives $\Lambda_{\le U}+\Lambda_{>U}=\Lambda$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The point of the identity is the shape of the four terms. The first is supported on small $n$. The second and third are <b>Type I</b> sums, in which $n$ is factored as $n=bm$ with $b$ small and with a smooth weight, $\log m$ or $1$, attached to the long variable $m$. The fourth is a <b>Type II</b> sum, in which $n=mk$ with both $m>V$ and $k>U$, so neither variable is short, and nothing is known about the coefficients except their size. Type I sums are controlled by bounds for sums of a character over an interval. Type II sums are controlled by the large sieve. The flexibility in $U$ and $V$ lets us balance the two.</p>
+
+<div class="box rem" id="ex-9-1-1"><div class="bar"><span class="hd"><b>Example</b> (Vaughan's identity at $n=9$)</span></div><div class="bd"><p>Take $U=V=2$. At $n=9$ the first and third terms vanish, because $\Lambda_{\le2}$ is supported on $\{2\}$ and $2\nmid9$. The second term is $\sum_{d\mid9,\,d\le2}\mu(d)\log\frac9d=\log9$. The fourth term is $\sum_{d\mid 9,\,d\gt2}\mu(d)(\Lambda_{\gt2}*\mathbf1)(9/d)=\mu(3)\log3=-\log3$. The total is $\log9-\log3=\log3=\Lambda(9)$.</p></div></div>
+<div class="box rem" id="ex-9-1-2"><div class="bar"><span class="hd"><b>Example</b> (Vaughan's identity at $n=12$)</span></div><div class="bd"><p>With $U=V=2$, the first term is $0$ and the second is $\log12-\log6=\log2$. The third is $\sum_{d\le2}\mu(d)(\Lambda_{\le2}*\mathbf1)(12/d)=\log2-\log2=0$. The fourth has only $d=3$, giving $\mu(3)(\Lambda_{\gt2}*\mathbf1)(4)=-\log2$. The sum is $0=\Lambda(12)$.</p></div></div>
+<div class="box exr" id="sx-9-1-1"><div class="bar"><span class="hd"><b>Exercise 9.1.1</b></span></div><div class="bd"><p>Show that the fourth term of <a href="#t-vaughan">Theorem 9.1</a> vanishes for $n\le UV$.</p></div>
+<details><summary>Solution</summary><div><p>A non-zero contribution needs $d\mid n$ with $d\gt V$ and $m\mid n/d$ with $m\gt U$, hence $n\ge dm\gt UV$.</p></div></details></div>
+<div class="box exr" id="sx-9-1-2"><div class="bar"><span class="hd"><b>Exercise 9.1.2</b></span></div><div class="bd"><p>Verify <a href="#t-vaughan">Theorem 9.1</a> at $n=6$ with $U=V=2$.</p></div>
+<details><summary>Solution</summary><div><p>The terms are $0$, then $\log6-\log3=\log2$, then $(\Lambda_{\le2}*\mathbf1)(6)-(\Lambda_{\le2}*\mathbf1)(3)=\log2-0=\log2$, and $0$ for the fourth term, since its only candidates $d=3,6$ meet $(\Lambda_{\gt2}*\mathbf 1)(2)=(\Lambda_{\gt2}*\mathbf 1)(1)=0$. The total is $\log2-\log2=0=\Lambda(6)$.</p></div></details></div>
+<div class="box exr" id="sx-9-1-3"><div class="bar"><span class="hd"><b>Exercise 9.1.3</b></span></div><div class="bd"><p>Which terms in <a href="#t-vaughan">Theorem 9.1</a> are of type I, and which of type II?</p></div>
+<details><summary>Solution</summary><div><p>$\mu_{\le V}*L$ and $\mu_{\le V}*\Lambda_{\le U}*\mathbf1$ are type I, a short coefficient sequence of length at most $V$ or $UV$ convolved with a smooth function. The last term is type II, a bilinear form with both variables longer than $V$ and $U$.</p></div></details></div>
+</section>
+
+<!-- 9.2 BILINEAR FORMS -->
+<section class="sec" id="bilinear" data-t="Bilinear forms with characters">
+<h2><span class="num">9.2</span>Bilinear forms with characters</h2>
+
+<p>The large sieve controls the complete product $\sum_m a_m\chi(m)\cdot\sum_n b_n\chi(n)$, but Vaughan's identity produces sums over the hyperbolic region $mn\le y$. The next lemma removes this condition, at the cost of a logarithm, and uniformly in $y$.</p>
+
+<div class="box lem" id="l-dirint"><div class="bar"><span class="hd"><b>Lemma 9.2</b> (A truncated discontinuous integral)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 28]</a></span></div><div class="bd">
+<p>There is an absolute constant $C$ such that, for $\gamma>0$, $T>0$ and real $\beta$ with $|\beta|\ne\gamma$,
+$$\Bigl|\frac1\pi\int_{-T}^{T}e^{i\beta t}\,\frac{\sin\gamma t}{t}\,dt-\mathbf 1\bigl[|\beta|\lt \gamma\bigr]\Bigr|\le\frac{C}{T\,\bigl||\beta|-\gamma\bigr|}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Reduction to sines.</i> The imaginary part of the integrand, $\sin(\beta t)\sin(\gamma t)/t$, is an odd function of $t$, so it integrates to $0$. For the real part we use $\cos\beta t\,\sin\gamma t=\frac12\bigl(\sin(\gamma+\beta)t+\sin(\gamma-\beta)t\bigr)$.</p>
+<p><i>Step 2. The sine integral.</i> For real $\lambda\ne0$, substituting $v=|\lambda|t$,
+$$\frac1\pi\int_{-T}^{T}\frac{\sin\lambda t}{t}\,dt=\frac{2\operatorname{sgn}\lambda}{\pi}\int_0^{|\lambda|T}\frac{\sin v}{v}\,dv=\operatorname{sgn}\lambda\Bigl(1-\frac2\pi\int_{|\lambda|T}^{\infty}\frac{\sin v}{v}\,dv\Bigr),$$
+where we have used Dirichlet's integral $\int_0^\infty\frac{\sin v}{v}dv=\frac\pi2$. Integrating by parts, for $u>0$,
+$$\int_u^\infty\frac{\sin v}{v}\,dv=\frac{\cos u}{u}-\int_u^\infty\frac{\cos v}{v^2}\,dv,$$
+which is at most $\frac2u$ in absolute value. Hence the integral equals $\operatorname{sgn}\lambda+O\bigl(\frac1{|\lambda|T}\bigr)$.</p>
+<p><i>Step 3. Conclusion.</i> By Steps 1 and 2, the integral in the lemma equals
+$$\frac12\bigl(\operatorname{sgn}(\gamma+\beta)+\operatorname{sgn}(\gamma-\beta)\bigr)+O\Bigl(\frac1{T|\gamma+\beta|}+\frac1{T|\gamma-\beta|}\Bigr).$$
+The first term is $1$ if $|\beta|\lt \gamma$ and $0$ if $|\beta|>\gamma$, and both $|\gamma+\beta|$ and $|\gamma-\beta|$ are at least $\bigl||\beta|-\gamma\bigr|$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-bilin"><div class="bar"><span class="hd"><b>Lemma 9.3</b> (Bilinear forms over a hyperbola)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 28]</a><a class="cite" href="#b-ik04">[IK04, Ch. 17]</a></span></div><div class="bd">
+<p>Let $a_m$ ($1\le m\le M$) and $b_n$ ($1\le n\le N$) be complex numbers, and let $Q\ge1$. Then
+$$\sum_{q\le Q}\frac{q}{\varphi(q)}\mathop{\sum\nolimits^{*}}_{\chi\bmod q}\ \max_{y\ge1}\Bigl|\sum_{\substack{m,n\\ mn\le y}}a_mb_n\chi(mn)\Bigr|\ll\bigl(M+Q^2\bigr)^{1/2}\bigl(N+Q^2\bigr)^{1/2}\|a\|\,\|b\|\,\log(2MNQ),$$
+with an absolute implied constant.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Removing the condition $mn\le y$.</i> Put $X=MN+1$. We may assume $y\le X$, since for larger $y$ the condition is vacuous and the sum is the same as for $y=X$. Put $y'=\lfloor y\rfloor+\frac12$ and $\gamma=\log y'$, so that $mn\le y$ exactly when $\log(mn)\lt \gamma$. Since $mn$ is an integer and $y'$ is a half-integer, both at most $X$,
+$$\bigl|\log(mn)-\gamma\bigr|=\Bigl|\log\frac{mn}{y'}\Bigr|\ge\frac{|mn-y'|}{\max(mn,y')}\ge\frac{1}{2X}.$$
+Apply <a href="#l-dirint">Lemma 9.2</a> with $\beta=\log(mn)\ge0$ to each pair $(m,n)$, multiply by $a_mb_n\chi(mn)$, and sum. Writing
+$$A(t,\chi)=\sum_ma_m\chi(m)m^{it},\qquad B(t,\chi)=\sum_nb_n\chi(n)n^{it},$$
+we obtain
+$$\sum_{mn\le y}a_mb_n\chi(mn)=\frac1\pi\int_{-T}^{T}A(t,\chi)B(t,\chi)\,\frac{\sin\gamma t}{t}\,dt+O\Bigl(\frac{CX}{T}\sum_{m,n}|a_m||b_n|\Bigr).$$</p>
+<p><i>Step 2. A bound independent of $y$.</i> Since $|\sin\gamma t|\le\min(1,\gamma|t|)$ and $\gamma\le\log(2X)$, we have $\bigl|\frac{\sin\gamma t}{t}\bigr|\le k(t)$, where $k(t)=\min\bigl(\log 2X,\frac1{|t|}\bigr)$. By the Cauchy–Schwarz inequality, $\sum|a_m||b_n|\le\sqrt{MN}\,\|a\|\|b\|$. Hence
+$$\max_{y\ge1}\Bigl|\sum_{mn\le y}a_mb_n\chi(mn)\Bigr|\le\frac1\pi\int_{-T}^{T}|A(t,\chi)B(t,\chi)|\,k(t)\,dt+\frac{CX\sqrt{MN}}{T}\|a\|\|b\|.$$</p>
+<p><i>Step 3. Summing over characters.</i> For each fixed $t$, the Cauchy–Schwarz inequality over the pairs $(q,\chi)$, followed by <a href="module-08.html#t-mls">Theorem 8.4</a> applied to the sequences $a_mm^{it}$ and $b_nn^{it}$, which have the same norms as $a$ and $b$, gives
+$$\sum_{q\le Q}\frac q{\varphi(q)}\mathop{\sum\nolimits^{*}}_{\chi}|A(t,\chi)B(t,\chi)|\le\bigl(\pi M+Q^2\bigr)^{1/2}\bigl(\pi N+Q^2\bigr)^{1/2}\|a\|\|b\|.$$
+Integrating against $k(t)$, and using
+$$\int_{-T}^{T}k(t)\,dt\le2+2\log(T\log2X),$$
+we obtain the main term, with the factor $\log(T\log2X)$. The error terms contribute at most $\frac{CX\sqrt{MN}}T\|a\|\|b\|\sum_{q\le Q}\frac{q}{\varphi(q)}\varphi(q)\le\frac{CX\sqrt{MN}\,Q^2}{T}\|a\|\|b\|$.</p>
+<p><i>Step 4. The choice of $T$.</i> Take $T=X^2Q^2$. Then the error term is $O(\|a\|\|b\|)$, and $\log(T\log 2X)\ll\log(2MNQ)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-9-2-1"><div class="bar"><span class="hd"><b>Example</b> (The truncated integral at $T=10$)</span></div><div class="bd"><p>For $\gamma=1$ and $\beta=0$, $\frac1\pi\int_{-T}^T\frac{\sin t}t\,dt=\frac2\pi\operatorname{Si}(T)$, which equals $1.0557$ at $T=10$ and $0.9945$ at $T=100$. The errors $0.056$ and $0.0055$ fall like $1/T$, in line with <a href="#l-dirint">Lemma 9.2</a> when $|\beta|$ stays away from $\gamma$.</p></div></div>
+<div class="box rem" id="ex-9-2-2"><div class="bar"><span class="hd"><b>Example</b> (The bilinear bound in a balanced case)</span></div><div class="bd"><p>Take $M=N=Q^2$ in <a href="#l-bilin">Lemma 9.3</a>. The bound is $\ll Q^2\|a\|\|b\|\log(2Q^5)$. By Cauchy–Schwarz each single sum is at most $\sqrt{MN}\|a\|\|b\|=Q^2\|a\|\|b\|$, and there are about $Q^2$ characters, so the lemma saves a factor of about $Q^2$ against summing trivial bounds.</p></div></div>
+<div class="box exr" id="sx-9-2-1"><div class="bar"><span class="hd"><b>Exercise 9.2.1</b></span></div><div class="bd"><p>Why does <a href="#l-bilin">Lemma 9.3</a> need the $\max_y$ inside the sum, and how does <a href="#l-dirint">Lemma 9.2</a> remove the condition $mn\le y$?</p></div>
+<details><summary>Solution</summary><div><p>Bombieri–Vinogradov requires the error uniformly in $y\le x$. <a href="#l-dirint">Lemma 9.2</a> with $\beta=\log(mn)$ and $\gamma=\log y$ writes $\mathbf1[mn\le y]$ as an integral of $(mn)^{it}$ against $\sin(\gamma t)/t$, so the form factors as $\int A(t)B(t)\,\frac{\sin\gamma t}t\,dt$ with $y$ only in the kernel.</p></div></details></div>
+<div class="box exr" id="sx-9-2-2"><div class="bar"><span class="hd"><b>Exercise 9.2.2</b></span></div><div class="bd"><p>Show that $\int_{-T}^T|\sin(\gamma t)/t|\,dt\ll\log(2+\gamma T)$, which explains the logarithm in <a href="#l-bilin">Lemma 9.3</a>.</p></div>
+<details><summary>Solution</summary><div><p>For $|t|\le1/\gamma$ the integrand is at most $\gamma$, contributing at most $2$. For $1/\gamma\lt|t|\le T$ it is at most $1/|t|$, contributing $2\log(\gamma T)$ when $\gamma T\gt1$.</p></div></details></div>
+<div class="box exr" id="sx-9-2-3"><div class="bar"><span class="hd"><b>Exercise 9.2.3</b></span></div><div class="bd"><p>Explain why <a href="#l-bilin">Lemma 9.3</a> is trivial when $Q=1$.</p></div>
+<details><summary>Solution</summary><div><p>Then only the trivial character occurs and the bound is $\ll\sqrt{MN}\|a\|\|b\|\log(2MN)$, which follows from Cauchy–Schwarz up to the logarithm.</p></div></details></div>
+</section>
+
+<!-- 9.3 MEAN VALUE THEOREM -->
+<section class="sec" id="mvt" data-t="The mean value theorem">
+<h2><span class="num">9.3</span>The mean value theorem</h2>
+
+<p>For a character $\chi$ we put $\psi(y,\chi)=\sum_{n\le y}\chi(n)\Lambda(n)$, as in Chapter 7. We need two elementary estimates.</p>
+
+<div class="box lem" id="l-elem9"><div class="bar"><span class="hd"><b>Lemma 9.4</b> (Two elementary sums)</span><span class="src"><a class="cite" href="#b-mv07">[MV07, Ch. 2]</a></span></div><div class="bd">
+<p>For $X\ge1$,
+$$\text{(a)}\ \ \sum_{m\le X}d(m)^2\le X(1+\log X)^3,\qquad\text{(b)}\ \ \sum_{k\le X}\frac1{\varphi(k)}\ll1+\log X.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Part (a).</i> Let $d_4(m)$ be the number of ways of writing $m$ as an ordered product of four positive integers. Both $d^2$ and $d_4$ are multiplicative, with $d(p^k)^2=(k+1)^2$ and $d_4(p^k)=\binom{k+3}3=\frac{(k+1)(k+2)(k+3)}{6}$. Since $6(k+1)\le(k+2)(k+3)$ for all $k\ge0$, we have $d(m)^2\le d_4(m)$. Now we show by induction on $j$ that $\sum_{m\le X}d_j(m)\le X(1+\log X)^{j-1}$, where $d_j=\mathbf 1*\cdots*\mathbf 1$ ($j$ factors). For $j=1$ this is clear. For the inductive step, writing $m=ab$,
+$$\sum_{m\le X}d_j(m)=\sum_{b\le X}\ \sum_{a\le X/b}d_{j-1}(a)\le\sum_{b\le X}\frac Xb(1+\log X)^{j-2}\le X(1+\log X)^{j-1}.$$</p>
+<p><i>Part (b).</i> Both sides of $\frac{k}{\varphi(k)}=\sum_{d\mid k}\frac{\mu^2(d)}{\varphi(d)}$ are multiplicative, and at $k=p^j$ both equal $\frac p{p-1}$. Hence
+$$\sum_{k\le X}\frac1{\varphi(k)}=\sum_{k\le X}\frac1k\sum_{d\mid k}\frac{\mu^2(d)}{\varphi(d)}=\sum_{d\le X}\frac{\mu^2(d)}{d\,\varphi(d)}\sum_{m\le X/d}\frac1m\le(1+\log X)\prod_p\Bigl(1+\frac1{p(p-1)}\Bigr),$$
+and the product converges. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-mvt"><div class="bar"><span class="hd"><b>Theorem 9.5</b> (The mean value theorem for ψ(x, χ))</span><span class="src"><a class="cite" href="#b-vau75">[Vau75]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 28]</a><a class="cite" href="#b-ik04">[IK04, Ch. 17]</a></span></div><div class="bd">
+<p>For $x\ge2$ and $Q\ge1$,
+$$\sum_{1\lt q\le Q}\frac{q}{\varphi(q)}\mathop{\sum\nolimits^{*}}_{\chi\bmod q}\ \max_{y\le x}|\psi(y,\chi)|\ll\Bigl(x+Q^{5/2}x^{1/5}+Qx^{9/10}+Q^2x^{1/2}\Bigr)\log^4(Qx).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The decomposition.</i> Take $U=V=x^{1/5}$ in <a href="#t-vaughan">Theorem 9.1</a>, multiply by $\chi(n)$, and sum over $n\le y$, with $y\le x$. This gives $\psi(y,\chi)=S_1-S_2+S_3+S_4$, where, after collecting terms,
+$$\begin{aligned}S_1&=\sum_{n\le U}\Lambda(n)\chi(n),\qquad S_2=\sum_{k\le U^2}a_k\chi(k)\sum_{m\le y/k}\chi(m),\\ S_3&=\sum_{b\le U}\mu(b)\chi(b)\sum_{m\le y/b}\chi(m)\log m,\qquad S_4=\sum_{\substack{mk\le y\\ m>U,\ k>U}}c_m\Lambda(k)\chi(mk).\end{aligned}$$
+Here $a_k=\sum_{bc=k,\ b\le U,\ c\le U}\mu(b)\Lambda(c)$, so that $|a_k|\le\sum_{c\mid k}\Lambda(c)=\log k$, and $c_m=\sum_{b\mid m,\ b>U}\mu(b)$, so that $|c_m|\le d(m)$ and $c_m=0$ for $m\le U$. Throughout, $\chi$ is primitive modulo $q$ with $1\lt q\le Q$. We write $\Sigma$ for the weighted sum over $q$ and $\chi$ on the left-hand side of the theorem, and use that there are at most $\varphi(q)$ primitive characters modulo $q$, so that $\Sigma\,1\le\sum_{q\le Q}q\le Q^2$.</p>
+<p><i>Step 2. The term $S_1$.</i> Trivially $|S_1|\le\psi(U)\ll U$, so $\Sigma\max_y|S_1|\ll Q^2x^{1/5}$.</p>
+<p><i>Step 3. Type I terms.</i> By the Pólya–Vinogradov inequality, <a href="module-05.html#t-pv">Theorem 5.14</a>, $\bigl|\sum_{m\le z}\chi(m)\bigr|\le\sqrt q(1+\log q)$ for all $z$. By partial summation, $\bigl|\sum_{m\le z}\chi(m)\log m\bigr|\le2\sqrt q(1+\log q)\log z$. Split $S_2$ at $k=U$. The part with $k\le U$, together with $S_3$, is at most
+$$\sum_{k\le U}\log k\cdot\sqrt q(1+\log q)+\sum_{b\le U}2\sqrt q(1+\log q)\log x\ll U\sqrt q\log^2(Qx).$$
+Summing over the at most $\varphi(q)$ primitive characters with weight $\frac q{\varphi(q)}$, and then over $q\le Q$, gives $\ll UQ^{5/2}\log^2(Qx)=Q^{5/2}x^{1/5}\log^2(Qx)$.</p>
+<p><i>Step 4. The Type II part of $S_2$.</i> The part of $S_2$ with $U\lt k\le U^2$ is a bilinear form in $k$ and $m$ over the region $km\le y$. Split the range of $k$ into $O(\log x)$ dyadic intervals $K\lt k\le2K$, with $U\le K\le U^2$. For each, apply <a href="#l-bilin">Lemma 9.3</a> with coefficients $a_k$ on $(K,2K]$ and $b_m=1$ for $m\le x/K$. Here $\|a\|^2\le2K\log^2x$ and $\|b\|^2\le x/K$, so the contribution is
+$$\ll(2K+Q^2)^{1/2}\Bigl(\frac xK+Q^2\Bigr)^{1/2}\sqrt{x}\,\log^2(Qx)\ll\Bigl(x+Q\sqrt{Kx}+\frac{Qx}{\sqrt K}+Q^2\sqrt x\Bigr)\log^2(Qx),$$
+by expanding the product and using $\sqrt{u+v}\le\sqrt u+\sqrt v$. Since $U\le K\le U^2$, we have $Q\sqrt{Kx}\le QUx^{1/2}=Qx^{7/10}$ and $\frac{Qx}{\sqrt K}\le\frac{Qx}{\sqrt U}=Qx^{9/10}$. Summing over the dyadic intervals gives $\ll\bigl(x+Qx^{9/10}+Q^2x^{1/2}\bigr)\log^3(Qx)$.</p>
+<p><i>Step 5. The term $S_4$.</i> Here $U\lt m\le x/U$. Split the range of $m$ into $O(\log x)$ dyadic intervals $M\lt m\le2M$, and apply <a href="#l-bilin">Lemma 9.3</a> with coefficients $c_m$ on $(M,2M]$ and $b_k=\Lambda(k)$ for $U\lt k\le x/M$. By <a href="#l-elem9">Lemma 9.4</a>(a), $\|c\|^2\le2M(1+\log2M)^3$, and by <a href="module-01.html#t-cheb">Theorem 1.15</a>, $\|b\|^2\le\log x\cdot\psi(x/M)\ll\frac xM\log x$. So the contribution is
+$$\ll(2M+Q^2)^{1/2}\Bigl(\frac xM+Q^2\Bigr)^{1/2}\sqrt x\,\log^3(Qx)\ll\Bigl(x+Q\sqrt{Mx}+\frac{Qx}{\sqrt M}+Q^2\sqrt x\Bigr)\log^3(Qx).$$
+Since $U\le M\le x/U$, both $Q\sqrt{Mx}$ and $\frac{Qx}{\sqrt M}$ are at most $\frac{Qx}{\sqrt U}=Qx^{9/10}$. Summing over the dyadic intervals gives $\ll\bigl(x+Qx^{9/10}+Q^2x^{1/2}\bigr)\log^4(Qx)$.</p>
+<p><i>Step 6. Conclusion.</i> Each estimate in Steps 2 to 5 is uniform in $y\le x$, so it bounds the sum of the maxima. Adding them proves the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-9-3-1"><div class="bar"><span class="hd"><b>Example</b> (Lemma 9.4 at $X=100$)</span></div><div class="bd"><p>$\sum_{m\le100}d(m)^2=3046$, far below $100(1+\log100)^3=17610$, while $\sum_{k\le100}1/\varphi(k)=8.908$, about $1.6$ times $1+\log100=5.605$. Both are as <a href="#l-elem9">Lemma 9.4</a> states, and the second sum is in fact asymptotic to $\frac{\zeta(2)\zeta(3)}{\zeta(6)}\log X$.</p></div></div>
+<div class="box rem" id="ex-9-3-2"><div class="bar"><span class="hd"><b>Example</b> (Balancing the terms in Theorem 9.5)</span></div><div class="bd"><p>When the moduli near $Q$ carry the weight $1/Q$, as in the proof of <a href="#t-bv">Theorem 9.6</a>, the four terms of <a href="#t-mvt">Theorem 9.5</a> become $x/Q$, $Q^{3/2}x^{1/5}$, $x^{9/10}$ and $Qx^{1/2}$. At $Q=x^{1/2}(\log x)^{-B}$ the last is $x(\log x)^{-B}$ and the others are at most $x^{19/20}$, which is why the level stops at $x^{1/2}$.</p></div></div>
+<div class="box exr" id="sx-9-3-1"><div class="bar"><span class="hd"><b>Exercise 9.3.1</b></span></div><div class="bd"><p>For which $Q$ is $Qx^{9/10}\le x$ and $Q^2x^{1/2}\le x$, and which term then dominates in <a href="#t-mvt">Theorem 9.5</a>?</p></div>
+<details><summary>Solution</summary><div><p>The first needs $Q\le x^{1/10}$, the second $Q\le x^{1/4}$, and $Q^{5/2}x^{1/5}\le x$ needs $Q\le x^{8/25}$. For $Q\le x^{1/10}$ the bound is $\ll x\log^4(Qx)$.</p></div></details></div>
+<div class="box exr" id="sx-9-3-2"><div class="bar"><span class="hd"><b>Exercise 9.3.2</b></span></div><div class="bd"><p>Why does <a href="#t-mvt">Theorem 9.5</a> sum only over primitive characters with $q\gt1$?</p></div>
+<details><summary>Solution</summary><div><p>For $q=1$ the trivial character gives $\psi(y)\approx y$, which has no cancellation. Imprimitive characters differ from the inducing primitive ones only at primes dividing $q$, a change of $O(\log^2(qx))$, and are handled when <a href="#t-mvt">Theorem 9.5</a> is applied.</p></div></details></div>
+<div class="box exr" id="sx-9-3-3"><div class="bar"><span class="hd"><b>Exercise 9.3.3</b></span></div><div class="bd"><p>Prove part (b) of <a href="#l-elem9">Lemma 9.4</a> at least up to a constant, using $\frac1{\varphi(k)}=\frac1k\sum_{d\mid k}\frac{\mu^2(d)}{\varphi(d)}$.</p></div>
+<details><summary>Solution</summary><div><p>Then $\sum_{k\le X}\frac1{\varphi(k)}=\sum_d\frac{\mu^2(d)}{d\varphi(d)}\sum_{m\le X/d}\frac1m\le(1+\log X)\sum_d\frac{\mu^2(d)}{d\varphi(d)}$, and the last series converges.</p></div></details></div>
+</section>
+
+<!-- 9.4 BOMBIERI-VINOGRADOV -->
+<section class="sec" id="bv" data-t="The Bombieri–Vinogradov theorem">
+<h2><span class="num">9.4</span>The Bombieri–Vinogradov theorem</h2>
+
+<p>For $(a,q)=1$ we write
+$$E(y;q,a)=\psi(y;q,a)-\frac{y}{\varphi(q)},\qquad E^*(x,q)=\max_{y\le x}\ \max_{(a,q)=1}|E(y;q,a)|.$$</p>
+
+<div class="box thm" id="t-bv"><div class="bar"><span class="hd"><b>Theorem 9.6</b> (The Bombieri–Vinogradov theorem, 1965)</span><span class="src"><a class="cite" href="#b-bom65">[Bom65]</a><a class="cite" href="#b-vin65">[Vin65]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 28]</a><a class="cite" href="#b-ik04">[IK04, Ch. 17]</a></span></div><div class="bd">
+<p>Let $A>0$ and $B=A+6$. Then, for $x\ge2$ and $Q=x^{1/2}(\log x)^{-B}$,
+$$\sum_{q\le Q}E^*(x,q)\ll_A\frac{x}{(\log x)^{A}}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $\mathcal L=\log x$, and for a character $\chi$ put $\psi'(y,\chi)=\psi(y,\chi)-y$ if $\chi$ is principal and $\psi'(y,\chi)=\psi(y,\chi)$ otherwise.</p>
+<p><i>Step 1. Characters.</i> By <a href="module-05.html#c-dorth">Corollary 5.5</a>, $E(y;q,a)=\frac1{\varphi(q)}\sum_{\chi\bmod q}\bar\chi(a)\psi'(y,\chi)$, so
+$$E^*(x,q)\le\frac1{\varphi(q)}\sum_{\chi\bmod q}\max_{y\le x}|\psi'(y,\chi)|.$$
+The right-hand side no longer depends on $a$.</p>
+<p><i>Step 2. Primitive characters.</i> If $\chi$ modulo $q$ is induced by $\chi^*$, then $\psi'(y,\chi)-\psi'(y,\chi^*)$ involves only prime powers $p^k\le y$ with $p\mid q$, so it is $O(\log q\log x)=O(\mathcal L^2)$, as in Step 2 of the proof of <a href="module-07.html#t-sw">Theorem 7.10</a>. These errors contribute $O(Q\mathcal L^2)$ in total. Each primitive character $\chi_1$ modulo $q_1$ induces exactly one character modulo each multiple $q=kq_1$, so
+$$\sum_{q\le Q}E^*(x,q)\le\sum_{q_1\le Q}\ \mathop{\sum\nolimits^{*}}_{\chi_1\bmod q_1}\max_{y\le x}|\psi'(y,\chi_1)|\sum_{k\le Q/q_1}\frac1{\varphi(kq_1)}+O(Q\mathcal L^2).$$
+Since $\varphi(kq_1)\ge\varphi(k)\varphi(q_1)$, <a href="#l-elem9">Lemma 9.4</a>(b) bounds the inner sum by $O(\mathcal L/\varphi(q_1))$. Hence
+$$\sum_{q\le Q}E^*(x,q)\ll\mathcal L\sum_{q_1\le Q}\frac1{\varphi(q_1)}\mathop{\sum\nolimits^{*}}_{\chi_1\bmod q_1}\max_{y\le x}|\psi'(y,\chi_1)|+Q\mathcal L^2.\tag{1}$$</p>
+<p><i>Step 3. Small moduli.</i> Let $Q_1=\mathcal L^{A+6}$. The term $q_1=1$ is $\max_{y\le x}|\psi(y)-y|\ll xe^{-c\sqrt{\mathcal L}}$, by <a href="module-04.html#t-pnterr">Theorem 4.17</a>. For $1\lt q_1\le Q_1$ and $\chi_1$ primitive, we bound $|\psi(y,\chi_1)|\le\psi(y)\ll\sqrt x$ for $y\le\sqrt x$. For $\sqrt x\lt y\le x$ we have $q_1\le(2\log y)^{A+6}\le(\log y)^{A+7}$ when $x$ is large, and Steps 3 to 7 of the proof of <a href="module-07.html#t-sw">Theorem 7.10</a>, with $A+7$ in place of $A$, give $\psi(y,\chi_1)\ll_Aye^{-c\sqrt{\log y}}\le xe^{-c\sqrt{\mathcal L/2}}$. Since there are at most $\varphi(q_1)$ primitive characters modulo $q_1$, the moduli $q_1\le Q_1$ contribute to (1) at most
+$$\ll_A\mathcal L\cdot Q_1\cdot xe^{-c\sqrt{\mathcal L/2}}\ll_A\frac{x}{\mathcal L^{A}}.$$</p>
+<p><i>Step 4. Large moduli.</i> Split $Q_1\lt q_1\le Q$ into $O(\mathcal L)$ dyadic intervals $R\lt q_1\le2R$. In each, $\frac1{\varphi(q_1)}\le\frac1R\cdot\frac{q_1}{\varphi(q_1)}$, so <a href="#t-mvt">Theorem 9.5</a> with $2R$ in place of $Q$ bounds the contribution of the interval to the sum in (1) by
+$$\ll\frac1R\Bigl(x+R^{5/2}x^{1/5}+Rx^{9/10}+R^2x^{1/2}\Bigr)\mathcal L^4=\Bigl(\frac xR+R^{3/2}x^{1/5}+x^{9/10}+Rx^{1/2}\Bigr)\mathcal L^4.$$
+Since $Q_1\le R\le Q\le x^{1/2}$, this is $\ll\bigl(\frac{x}{Q_1}+x^{19/20}+Qx^{1/2}\bigr)\mathcal L^4$. Summing over the $O(\mathcal L)$ intervals and multiplying by the factor $\mathcal L$ in (1), the large moduli contribute
+$$\ll\Bigl(\frac{x}{\mathcal L^{A+6}}+x^{19/20}+\frac{x}{\mathcal L^{A+6}}\Bigr)\mathcal L^6\ll\frac x{\mathcal L^{A}},$$
+since $Q_1=\mathcal L^{A+6}$ and $Qx^{1/2}=x\mathcal L^{-A-6}$.</p>
+<p><i>Step 5. Conclusion.</i> Combining Steps 2 to 4, and noting that $Q\mathcal L^2\le x$, we get $\sum_{q\le Q}E^*(x,q)\ll_A x\mathcal L^{-A}$. The value of $B$ can be reduced by a more careful count of logarithms, but it is of no importance in applications. <span class="qed">∎</span></p></div></details></div>
+
+<p>For a single modulus $q$, the trivial bound is $E^*(x,q)\ll\frac{x\log x}{q}$, which is of size $x^{1/2}$ when $q\approx x^{1/2}$. Summed over $q\le Q$, the trivial bound is about $x\log^2x$. <a href="#t-bv">Theorem 9.6</a> saves an arbitrary power of $\log x$ over this, which is what the generalised Riemann hypothesis would give, except that GRH would even give a power saving for $Q\le x^{1/2-\varepsilon}$.</p>
+
+<figure class="viz" data-title="Errors in the prime number theorem for progressions">
+<canvas id="bvCv" height="300" aria-label="Maximal errors for primes in progressions to each modulus q"></canvas>
+<div class="ctl">$Q=$ <select id="bvQ"><option>200</option><option selected>500</option><option>1000</option></select><button class="pri" id="bvPlay">Animate</button><span class="out" id="bvOut"></span></div>
+<figcaption><b>Figure 1.</b> For $x=10^6$ and each modulus $q\le Q$, the dot shows the largest error $\max_{(a,q)=1}|\psi(x;q,a)-x/\varphi(q)|$, divided by $\sqrt x$. (For speed we take $y=x$ rather than the maximum over $y\le x$.) The dashed curve is $x/(q\sqrt x)$, which is at most the size $x/(\varphi(q)\sqrt x)$ of the main term itself. Under the generalised Riemann hypothesis the dots would stay below a constant times $\log^2x$. The readout compares the total error $\sum_{q\le Q}$ with $x$, as in <a href="#t-bv">Theorem 9.6</a>.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-9-4-1"><div class="bar"><span class="hd"><b>Example</b> (Errors for small moduli at $x=10^5$)</span></div><div class="bd"><p>Here $\psi(10^5)=100051.6$. The errors $E(x;q,a)$ are $84.6$ and $-44.0$ for $q=3$, and $71.5$ and $-31.0$ for $q=4$. For $q=30$ the eight values range from $-52.4$ to $97.3$. Summing $\max_a|E(x;q,a)|$ over $q\le30$ gives $3143$, about $3\%$ of $x$.</p></div></div>
+<div class="box rem" id="ex-9-4-2"><div class="bar"><span class="hd"><b>Example</b> (The size of the level)</span></div><div class="bd"><p>For $x=10^{10}$, $\log x=23.03$, and with $A=1$ and $B=7$ the level $Q=x^{1/2}(\log x)^{-7}$ is $2.9\cdot10^{-5}$, smaller than $1$. <a href="#t-bv">Theorem 9.6</a> is an asymptotic statement, and the numerical value of $B$ matters only for very large $x$.</p></div></div>
+<div class="box exr" id="sx-9-4-1"><div class="bar"><span class="hd"><b>Exercise 9.4.1</b></span></div><div class="bd"><p>Deduce from <a href="#t-bv">Theorem 9.6</a> that for almost all $q\le Q$ one has $E^*(x,q)\le\frac{x}{\varphi(q)(\log x)^{A/2}}$.</p></div>
+<details><summary>Solution</summary><div><p>If the inequality fails for $q$ in a set $\mathcal S$, then $\sum_{q\in\mathcal S}\frac{x}{\varphi(q)(\log x)^{A/2}}\ll\frac x{(\log x)^A}$, so $\sum_{q\in\mathcal S}1/\varphi(q)\ll(\log x)^{-A/2}$. Since $\sum_{q\le Q}1/\varphi(q)\asymp\log Q$, the exceptional moduli carry a negligible share.</p></div></details></div>
+<div class="box exr" id="sx-9-4-2"><div class="bar"><span class="hd"><b>Exercise 9.4.2</b></span></div><div class="bd"><p>Compare <a href="#t-bv">Theorem 9.6</a> with what GRH gives for each single modulus.</p></div>
+<details><summary>Solution</summary><div><p>GRH gives $E^*(x,q)\ll x^{1/2}\log^2x$ for every $q$, so $\sum_{q\le Q}E^*(x,q)\ll Qx^{1/2}\log^2x$, which is $\ll x/(\log x)^A$ for $Q=x^{1/2}(\log x)^{-A-2}$. Bombieri–Vinogradov gives the same level on average without any hypothesis.</p></div></details></div>
+<div class="box exr" id="sx-9-4-3"><div class="bar"><span class="hd"><b>Exercise 9.4.3</b></span></div><div class="bd"><p>Why does the trivial bound $E^*(x,q)\ll\frac{x\log x}{q}$ fail to prove <a href="#t-bv">Theorem 9.6</a>?</p></div>
+<details><summary>Solution</summary><div><p>Summing it over $q\le Q$ gives $x\log x\log Q$, larger than $x$, so cancellation must come from the characters. <a href="#t-mvt">Theorem 9.5</a> provides it, apart from the moduli $q\le(\log x)^{B}$, which <a href="module-07.html#t-sw">Theorem 7.10</a> handles.</p></div></details></div>
+</section>
+
+<!-- 9.5 BEYOND -->
+<section class="sec" id="beyond" data-t="Beyond the square-root barrier">
+<h2><span class="num">9.5</span>Beyond the square-root barrier</h2>
+
+<p>A sequence is said to have <b>level of distribution</b> $\vartheta$ if the conclusion of <a href="#t-bv">Theorem 9.6</a>, with $\max_y$ omitted, holds for $Q=x^{\vartheta-\varepsilon}$ for every $\varepsilon>0$ and every $A$. <a href="#t-bv">Theorem 9.6</a> says that the primes have level $\frac12$. The exponent $\frac12$ is the natural limit of the large sieve, because the term $Q^2$ in <a href="module-08.html#t-mls">Theorem 8.4</a> dominates the term $N$ once $Q>\sqrt N$.</p>
+
+<p>The variance of the errors is understood much better than their maximum, and for the variance the large sieve alone, with <a href="module-07.html#t-sw">Theorem 7.10</a> for the small moduli, gives the optimal order of magnitude in the whole range $Q\le x$.</p>
+
+<div class="box thm" id="t-bdh"><div class="bar"><span class="hd"><b>Theorem 9.7</b> (The Barban–Davenport–Halberstam theorem, 1964, 1966)</span><span class="src"><a class="cite" href="#b-dh66">[DH66]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 29]</a><a class="cite" href="#b-ik04">[IK04, Ch. 17]</a></span></div><div class="bd">
+<p>Let $A\gt0$. For $x\ge2$ and $1\le Q\le x$,
+$$\sum_{q\le Q}\ \sum_{\substack{a\bmod q\\(a,q)=1}}E(x;q,a)^2\ll_A xQ\log x+\frac{x^2}{(\log x)^A},$$
+where $E(x;q,a)=\psi(x;q,a)-\frac x{\varphi(q)}$. In particular the left side is $\ll xQ\log x$ for $x(\log x)^{-A-1}\le Q\le x$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Separating the principal character.</i> Write $\mathcal L=\log x$. By <a href="module-05.html#c-dorth">Corollary 5.5</a>,
+$$E(x;q,a)=\frac1{\varphi(q)}\sum_{\chi\ne\chi_0}\bar\chi(a)\psi(x,\chi)+\frac{\psi(x,\chi_0)-x}{\varphi(q)}.$$
+Using $|u+v|^2\le2|u|^2+2|v|^2$, and the orthogonality relation $\sum_{(a,q)=1}\bigl|\sum_\chi c_\chi\bar\chi(a)\bigr|^2=\varphi(q)\sum_\chi|c_\chi|^2$ of <a href="module-05.html#t-orth">Theorem 5.3</a>, we get
+$$\sum_{(a,q)=1}E(x;q,a)^2\le\frac2{\varphi(q)}\sum_{\chi\ne\chi_0}|\psi(x,\chi)|^2+\frac{2\,(\psi(x,\chi_0)-x)^2}{\varphi(q)}.$$</p>
+<p><i>Step 2. The principal character.</i> The function $\psi(x,\chi_0)$ differs from $\psi(x)$ only by the prime powers dividing $q$, which contribute at most $\mathcal L\log q\le\mathcal L^2$. By <a href="module-04.html#t-pnterr">Theorem 4.17</a>, $\psi(x,\chi_0)-x\ll x\mathcal L^{-A}$. Summing over $q\le Q$, with $\sum_{q\le Q}\frac1{\varphi(q)}\ll\mathcal L$ by <a href="#l-elem9">Lemma 9.4</a>(b), the last term contributes $\ll x^2\mathcal L^{1-2A}$, which is acceptable.</p>
+<p><i>Step 3. Primitive characters.</i> Each $\chi\ne\chi_0$ modulo $q$ is induced by a primitive character $\chi^*$ modulo some $q^*\mid q$ with $q^*\gt1$, and $\psi(x,\chi)$ and $\psi(x,\chi^*)$ differ only at prime powers dividing $q$, so $|\psi(x,\chi)|^2\le2|\psi(x,\chi^*)|^2+O(\mathcal L^4)$. The error terms contribute $\ll\sum_{q\le Q}\mathcal L^4\ll Q\mathcal L^4$ in total, which is $\ll xQ\mathcal L$. Writing $q=kq^*$ and using $\varphi(kq^*)\ge\varphi(k)\varphi(q^*)$ and <a href="#l-elem9">Lemma 9.4</a>(b) again, we find
+$$\begin{aligned}\sum_{q\le Q}\frac1{\varphi(q)}\sum_{\chi\ne\chi_0}|\psi(x,\chi^*)|^2&\le\sum_{1\lt q^*\le Q}\frac{1}{\varphi(q^*)}\Bigl(\sum_{k\le Q/q^*}\frac1{\varphi(k)}\Bigr)\mathop{\sum\nolimits^*}_{\chi\bmod q^*}|\psi(x,\chi)|^2\\&\ll\sum_{1\lt q\le Q}\frac{\log(2Q/q)}{\varphi(q)}\mathop{\sum\nolimits^*}_{\chi\bmod q}|\psi(x,\chi)|^2.\end{aligned}$$</p>
+<p><i>Step 4. Small moduli.</i> Let $Q_1=\mathcal L^{A+3}$. For a non-principal $\chi$ modulo $q\le Q_1$, orthogonality gives $\psi(x,\chi)=\sum_{(a,q)=1}\chi(a)E(x;q,a)$, because $\sum_a\chi(a)=0$, and <a href="module-07.html#t-sw">Theorem 7.10</a> bounds each $E(x;q,a)$ by $O_A(xe^{-c\sqrt{\mathcal L}})$. Hence $\psi(x,\chi)\ll_A qxe^{-c\sqrt{\mathcal L}}$, and the moduli $q\le Q_1$ contribute
+$$\ll\sum_{q\le Q_1}\frac{\mathcal L}{\varphi(q)}\,\varphi(q)\,q^2x^2e^{-2c\sqrt{\mathcal L}}\ll Q_1^3\mathcal L\,x^2e^{-2c\sqrt{\mathcal L}}\ll_A x^2\mathcal L^{-A}.$$</p>
+<p><i>Step 5. Large moduli, by the large sieve.</i> Split $Q_1\lt q\le Q$ into dyadic blocks $U\lt q\le2U$. On a block, $\frac1{\varphi(q)}\le\frac1U\cdot\frac q{\varphi(q)}$, and <a href="module-08.html#t-mls">Theorem 8.4</a> with $a_n=\Lambda(n)$ for $n\le x$, for which $\|a\|^2\le x\mathcal L$, gives
+$$\sum_{U\lt q\le2U}\frac1{\varphi(q)}\mathop{\sum\nolimits^*}_{\chi\bmod q}|\psi(x,\chi)|^2\le\frac{(\pi x+4U^2)\,x\mathcal L}U\ll\Bigl(\frac xU+U\Bigr)x\mathcal L.$$
+Multiplying by $\log(2Q/U)$ and summing over $U=Q/2^j$ with $U\gt Q_1/2$, the terms $\frac xU\log\frac{2Q}U\le\frac{x\mathcal L}U$ add up to $\ll\frac{x\mathcal L}{Q_1}$, and the terms $U\log\frac{2Q}U=Q2^{-j}(j+1)\log2$ add up to $\ll Q$. The large moduli therefore contribute
+$$\ll\Bigl(\frac{x\mathcal L}{Q_1}+Q\Bigr)x\mathcal L=\frac{x^2}{\mathcal L^{A+1}}+xQ\mathcal L.$$
+Collecting Steps 1 to 5 proves the theorem.<span class="qed">∎</span></p>
+</div></details></div>
+
+<p>Montgomery (1970) and Hooley (1975) sharpened <a href="#t-bdh">Theorem 9.7</a> to an asymptotic formula, $\sim Qx\log Q$, in the range $x(\log x)^{-A}\le Q\le x$. Figure 2 shows the distribution of the individual normalised errors.</p>
+
+<figure class="viz" data-title="The distribution of the errors">
+<canvas id="hgCv" height="280" aria-label="Histogram of normalised errors for primes in progressions"></canvas>
+<div class="ctl">moduli $q\le$ <select id="hgQ"><option>50</option><option selected>150</option><option>300</option></select><button class="pri" id="hgPlay">Animate</button><span class="out" id="hgOut"></span></div>
+<figcaption><b>Figure 2.</b> A histogram of the normalised errors $E(x;q,a)\big/\sqrt{x\log q/\varphi(q)}$ for $x=10^6$, over all moduli $3\le q\le Q$ and all $a$ coprime to $q$. The normalisation is suggested by the Montgomery–Hooley asymptotic formula, which says that the mean square of $E(x;q,a)$ over $a$ is about $\frac{x\log q}{\varphi(q)}$. The curve is the Gaussian density with the same mean and variance as the data. The readout shows that the variance is well below $1$. This is because the Montgomery–Hooley formula has a secondary term $DQx$ with a negative constant $D$, which is still large compared with $Qx\log Q$ at this small value of $x$.</figcaption>
+</figure>
+
+
+<div class="box thm" id="t-bfi"><div class="bar"><span class="hd"><b>Theorem 9.8</b> (Primes in progressions to large moduli, Bombieri, Friedlander, Iwaniec, 1986)</span><span class="src"><a class="cite" href="#b-bfi86">[BFI86]</a><a class="cite" href="#b-ik04">[IK04, Ch. 17]</a></span></div><div class="bd">
+<p>Let $a\ne0$ be a fixed integer and $A\gt0$. For $x\ge3$ and $Q=x^{1/2}(\log x)^{A}$,
+$$\sum_{\substack{q\le Q\\(q,a)=1}}\Bigl(\psi(x;q,a)-\frac x{\varphi(q)}\Bigr)\ll_{a,A}x\,\frac{(\log\log x)^B}{\log x}$$
+for some absolute $B$. With well-factorable weights $\lambda(q)$ in place of absolute values the level reaches $x^{4/7-\varepsilon}$.</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Write $\Lambda$ as bilinear sums, open the square in the congruence condition, and the problem becomes cancellation in sums of Kloosterman sums, which the spectral theory of automorphic forms supplies.</p><div class="flow"><span>$\Lambda$</span><span>bilinear sums $\alpha*\beta$</span><span>dispersion</span><span>Kloosterman fractions</span><span>spectral bounds</span><span class=goal>level beyond $x^{1/2}$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$\Lambda$ is a short combination of type I and type II convolutions</td><td>Vaughan's identity, <a href="#t-vaughan">Theorem 9.1</a></td></tr><tr><td>2</td><td>Cauchy–Schwarz in $m$ and $q$ leaves a dispersion with three sums, two of which are evaluated directly</td><td>Linnik's dispersion method</td></tr><tr><td>3</td><td>Poisson summation in the smooth variable creates incomplete Kloosterman sums</td><td><a href="module-02.html#t-poisson">Theorem 2.10</a></td></tr><tr><td>4</td><td>Averaging over the moduli gives extra cancellation, beyond the Weil bound</td><td>Deshouillers–Iwaniec, through Kuznetsov, Chapter 30</td></tr><tr><td>5</td><td>For smooth moduli, factoring $q=rs$ lets the Weil and Deligne bounds suffice</td><td>Zhang's variant, Chapter 33</td></tr></table><p class="idea"><b>Full proof.</b> The original is [BFI86]. [IK04, Ch. 17] gives the framework, and [FI10, Ch. 22] a readable account of the dispersion method.</p></div>
+<p><i>Step 1. Bilinear decomposition.</i> By Vaughan's identity, <a href="#t-vaughan">Theorem 9.1</a>, or Heath-Brown's identity, $\Lambda$ is a sum of convolutions $\alpha*\beta$ with $\alpha$ supported on $m\sim M$ and $\beta$ on $n\sim N$, where $MN\asymp x$ and either one factor is smooth (type I) or both lengths lie in a middle range (type II).</p>
+<p><i>Step 2. Linnik's dispersion.</i> For a type II sum one must show that $\sum_{q\sim Q}c_q\sum_{mn\equiv a\,(q)}\alpha_m\beta_n$ is close to its expected value. Cauchy–Schwarz in $m$ and $q$ removes $\alpha$ and leaves the dispersion
+$$\sum_{m}\Bigl|\sum_{q}c_q\Bigl(\sum_{n:\,mn\equiv a\,(q)}\beta_n-\frac1{\varphi(q)}\sum_{(n,q)=1}\beta_n\Bigr)\Bigr|^2,$$
+which is expanded into three sums. Two of them have main terms that can be computed by <a href="module-07.html#t-sw">Theorem 7.10</a>, and the third counts solutions of $n_1q_2\equiv n_2q_1$ type congruences, in which the sum over $m$ is now complete and smooth.</p>
+<p><i>Step 3. Kloosterman sums.</i> Poisson summation in $m$, <a href="module-02.html#t-poisson">Theorem 2.10</a>, turns the congruence condition into incomplete Kloosterman sums, and the critical saving comes from bounds on sums of Kloosterman sums averaged over the moduli. Weil's bound, Theorem 30.4, is not enough. Bombieri, Friedlander and Iwaniec used the Deshouillers–Iwaniec estimates, which come from the spectral theory of automorphic forms through the Kuznetsov formula of Chapter 30, and this is what allows the level to pass $\frac12$ for a fixed residue class.</p>
+<p><i>Step 4. Smooth moduli.</i> Zhang (2013) used the same dispersion framework with $q$ restricted to smooth numbers, which can be factored as $q=rs$ with $r$ of any convenient size. This gives a freedom in the Cauchy–Schwarz step that replaces the spectral input by Weil and Deligne bounds for complete sums, as in Chapter 33. The Polymath project pushed Zhang's level to $\frac12+\frac7{300}$ for smooth moduli.</p>
+</div></details></div>
+
+<div class="box fr" id="fr-eh"><div class="bar"><span class="hd"><b>Open problem</b> (The Elliott–Halberstam conjecture)</span><span class="tag2">Open problem</span></div><div class="bd">
+<p>Elliott and Halberstam (1968) conjectured that the primes have level of distribution $1$, that is, <a href="#t-bv">Theorem 9.6</a> holds with $Q=x^{1-\varepsilon}$. Friedlander, Granville, Hildebrand and Maier (1991) showed that $Q=x(\log x)^{-B}$ is not admissible for every $B$, so this would be best possible. Going beyond $\frac12$ for well-factorable weights and a fixed residue class was achieved by Fouvry, Iwaniec, Bombieri, Friedlander and Iwaniec in the 1980s. In 2013 Yitang Zhang proved a variant with level $\frac12+\frac1{584}$ for smooth moduli, which was enough to prove that there are infinitely many pairs of primes differing by at most $7\cdot10^7$. Maynard's method, also of 2013, gives bounded gaps from level $\frac12$ alone, and under the Elliott–Halberstam conjecture it gives gaps of at most $12$ (Chapter 18).</p></div></div>
+
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Bombieri, Vinogradov and Vaughan)</span></div><div class="bd"><p>Rényi (1948) proved the first result of this type, with a small positive level, and used it to show that every large even number is a sum of a prime and an almost-prime. Barban and Pan Chengdong improved the level in the early 1960s. In 1965 Enrico Bombieri and A. I. Vinogradov independently reached level $\frac12$, Vinogradov with a slightly weaker form. Bombieri's proof used the large sieve together with zero-density estimates for $L$-functions. Gallagher (1968) gave a simpler proof, and Vaughan's identity (1977) made the proof elementary apart from the large sieve and Siegel's theorem, and gave the explicit form presented here. Bombieri received the Fields Medal in 1974, with this theorem cited among his main achievements.</p></div></div>
+
+<div class="box rem" id="ex-9-5-1"><div class="bar"><span class="hd"><b>Example</b> (A variance at $x=10^5$)</span></div><div class="bd"><p>Summing $E(x;q,a)^2$ over $q\le30$ and $(a,q)=1$ at $x=10^5$ gives $1.08\cdot10^6$, while $xQ\log x=3.45\cdot10^7$. The size is well within <a href="#t-bdh">Theorem 9.7</a>. For $Q$ close to $x$ the Montgomery–Hooley asymptotic gives the sharper value $\sim xQ\log Q$.</p></div></div>
+<div class="box rem" id="ex-9-5-2"><div class="bar"><span class="hd"><b>Example</b> (Beyond the barrier with fixed residue)</span></div><div class="bd"><p><a href="#t-bfi">Theorem 9.8</a> fixes $a$ and drops the absolute values. For $a=1$ and $x=10^5$, the signed errors $E(x;q,1)$ at $q=3,4,10,30$ are $84.6$, $71.5$, $-21.0$, $29.2$. Without absolute values such errors can cancel, which is why the level $x^{1/2}(\log x)^A$ becomes reachable.</p></div></div>
+<div class="box exr" id="sx-9-5-1"><div class="bar"><span class="hd"><b>Exercise 9.5.1</b></span></div><div class="bd"><p>Show that <a href="#t-bdh">Theorem 9.7</a> for $Q=x$ gives an average square error of $O(\log x)$ per pair $(q,a)$.</p></div>
+<details><summary>Solution</summary><div><p>The number of pairs with $q\le x$ is $\sum_{q\le x}\varphi(q)\sim\frac3{\pi^2}x^2$. The bound $x^2\log x$ divided by this is $O(\log x)$.</p></div></details></div>
+<div class="box exr" id="sx-9-5-2"><div class="bar"><span class="hd"><b>Exercise 9.5.2</b></span></div><div class="bd"><p>Use Cauchy–Schwarz and <a href="#t-bdh">Theorem 9.7</a> to bound $\sum_{q\le Q}\sum_{(a,q)=1}|E(x;q,a)|$.</p></div>
+<details><summary>Solution</summary><div><p>It is at most $\bigl(\sum_{q\le Q}\varphi(q)\bigr)^{1/2}(xQ\log x)^{1/2}\ll Q\,(xQ\log x)^{1/2}$ for $x(\log x)^{-A-1}\le Q\le x$.</p></div></details></div>
+<div class="box exr" id="sx-9-5-3"><div class="bar"><span class="hd"><b>Exercise 9.5.3</b></span></div><div class="bd"><p>Why can't <a href="#t-bfi">Theorem 9.8</a> hold with absolute values at level $x^{1/2}(\log x)^A$ by present methods?</p></div>
+<details><summary>Solution</summary><div><p>With absolute values one needs <a href="#t-mvt">Theorem 9.5</a>, whose term $Q^2x^{1/2}$, after the weight $1/Q$, becomes $Qx^{1/2}$ and exceeds $x$ once $Q\gt x^{1/2}$. The dispersion method behind <a href="#t-bfi">Theorem 9.8</a> uses the fixed $a$ and Kloosterman-sum estimates, which need the signed sum.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2><span class="num">9.6</span>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that <a href="#t-bv">Theorem 9.6</a> implies the following form for primes. For every $A>0$ there is $B$ such that
+$$\sum_{q\le x^{1/2}(\log x)^{-B}}\ \max_{(a,q)=1}\Bigl|\pi(x;q,a)-\frac{\operatorname{li}(x)}{\varphi(q)}\Bigr|\ll_A\frac{x}{(\log x)^A}.$$</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $\theta(y;q,a)=\sum_{p\le y,\ p\equiv a}\log p$ and $R(y)=\theta(y;q,a)-\frac{y}{\varphi(q)}$. Prime powers with exponent at least $2$ contribute $O(\sqrt y\log^2y)$ to $\psi(y;q,a)$, uniformly in $q$, so $|R(y)|\le E^*(x,q)+C\sqrt x\log^2x$ for $2\le y\le x$. By Abel summation, <a href="module-01.html#t-abel">Theorem 1.9</a>, applied to $\theta(\cdot\,;q,a)$ and to the function $y/\varphi(q)$ with the weight $1/\log y$,
+$$\pi(x;q,a)-\frac{\operatorname{li}(x)}{\varphi(q)}=\frac{R(x)}{\log x}+\int_2^x\frac{R(t)}{t\log^2t}\,dt+O(1).$$
+Since $\int_2^\infty\frac{dt}{t\log^2t}=\frac1{\log2}$, the right-hand side is $\ll E^*(x,q)+\sqrt x\log^2x$. Summing over $q\le Q=x^{1/2}(\log x)^{-B}$, the terms $\sqrt x\log^2x$ contribute $\ll x(\log x)^{2-B}$. Take $B\ge A+6$ and apply <a href="#t-bv">Theorem 9.6</a>.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $\varphi(kq)\ge\varphi(k)\varphi(q)$ for all positive integers $k$ and $q$, with equality if and only if $(k,q)=1$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $\varphi(n)=n\prod_{p\mid n}(1-\frac1p)$. Then
+$$\frac{\varphi(kq)}{\varphi(k)\varphi(q)}=\frac{\prod_{p\mid kq}(1-\frac1p)}{\prod_{p\mid k}(1-\frac1p)\prod_{p\mid q}(1-\frac1p)}=\prod_{p\mid(k,q)}\Bigl(1-\frac1p\Bigr)^{-1}\ge1,$$
+since a prime dividing both $k$ and $q$ appears once in the numerator and twice in the denominator. Equality holds exactly when no prime divides $(k,q)$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Use <a href="#t-bv">Theorem 9.6</a> to show that, for each fixed $A$, all but $O(Q(\log x)^{-A})$ moduli $q\le Q=x^{1/2}(\log x)^{-2A-6}$ satisfy $E^*(x,q)\le\frac{x}{\varphi(q)(\log x)^{A}}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $\mathcal E$ be the set of exceptional moduli. For $q\in\mathcal E$ we have $E^*(x,q)>\frac{x}{q(\log x)^{A}}\ge\frac{x}{Q(\log x)^{A}}$. <a href="#t-bv">Theorem 9.6</a> with $2A$ in place of $A$ (so $B=2A+6$) gives $|\mathcal E|\cdot\frac{x}{Q(\log x)^A}\ll\frac{x}{(\log x)^{2A}}$, that is, $|\mathcal E|\ll Q(\log x)^{-A}$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Prove <a href="#t-vaughan">Theorem 9.1</a> from the identities $\mu*\mathbf 1=\delta$ and $\Lambda*\mathbf 1=L$, where $\delta$ is the identity for Dirichlet convolution and $L(n)=\log n$. Show also that the last term vanishes at every $n\le UV$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $\Lambda=\Lambda_{\le U}+\Lambda_{\gt U}$ and $\mu=\mu_{\le V}+\mu_{\gt V}$. Then
+$$\begin{aligned}\Lambda_{\gt U}&=\Lambda_{\gt U}*\mu*\mathbf 1=\mu_{\le V}*\Lambda_{\gt U}*\mathbf 1+\mu_{\gt V}*\Lambda_{\gt U}*\mathbf 1,\\ \mu_{\le V}*\Lambda_{\gt U}*\mathbf 1&=\mu_{\le V}*(\Lambda-\Lambda_{\le U})*\mathbf 1=\mu_{\le V}*L-\mu_{\le V}*\Lambda_{\le U}*\mathbf 1.\end{aligned}$$
+Adding $\Lambda_{\le U}$ gives <a href="#t-vaughan">Theorem 9.1</a>. The last term at $n$ is a sum over factorisations $n=dmk$ with $d\gt V$ and $m\gt U$, so it vanishes unless $n\gt UV$. The point of the identity is that the first three terms are Type I sums, with one smooth variable, and the last is a Type II sum, bilinear in $\mu_{\gt V}$ and $\Lambda_{\gt U}*\mathbf 1$ with both variables in ranges bounded away from $1$. <a href="#l-bilin">Lemma 9.3</a> is designed for exactly such sums.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Show that the Generalised Riemann Hypothesis, applied modulus by modulus, would give the bound of <a href="#t-bv">Theorem 9.6</a> with $Q=x^{1/2}(\log x)^{-A-2}$, and explain in what sense <a href="#t-bv">Theorem 9.6</a> is an averaged form of it. Why is the range $q\le(\log x)^C$ already covered by <a href="module-07.html#t-sw">Theorem 7.10</a>?</p></div>
+<details><summary>Solution</summary><div>
+<p>Under the Generalised Riemann Hypothesis, $E^*(x,q)\ll\sqrt x\log^2x$ for every $q\le x$, by the explicit formula as in <a href="module-04.html#t-vonkoch">Corollary 4.19</a>. Summing over $q\le Q$ gives
+$$\sum_{q\le Q}E^*(x,q)\ll Q\sqrt x\log^2x=\frac{x}{(\log x)^A}$$
+for $Q=x^{1/2}(\log x)^{-A-2}$. <a href="#t-bv">Theorem 9.6</a> reaches the same conclusion with $B=A+6$ in place of $A+2$, without any hypothesis, because it bounds the average over $q$ and not each term. Individual moduli may be bad, but there are few of them.</p><p>For $q\le(\log x)^C$, <a href="module-07.html#t-sw">Theorem 7.10</a> gives $E^*(x,q)\ll_C xe^{-c\sqrt{\log x}}$ for each $q$, so these $q$ contribute $\ll(\log x)^Cxe^{-c\sqrt{\log x}}\ll x(\log x)^{-A}$. In the proof of <a href="#t-bv">Theorem 9.6</a> this disposes of the small conductors, where <a href="#t-mvt">Theorem 9.5</a> would be too weak. Only the large range uses the large sieve.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that <a href="#t-bv">Theorem 9.6</a> cannot hold with $Q=x$, by proving that $\sum_{x/2\lt q\le x}E^*(x,q)\gg x$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $x/2\lt q\le x$. The class $a\bmod q$, with $1\le a\le q$, contains at most the two integers $a$ and $a+q$ up to $x$. Among the $\varphi(q)\gg q/\log\log q$ admissible classes, at most $2\pi(x)+O(\sqrt x)=o(q)$ contain a prime power up to $x$. So there is an admissible $a$ with $\psi(x;q,a)=0$, and for it
+$$|E(x;q,a)|=\frac{x}{\varphi(q)}\ge\frac xq\ge1.$$
+Hence $E^*(x,q)\ge1$, and summing over $x/2\lt q\le x$ gives $\sum E^*(x,q)\ge\frac x2-1$, which is not $O\bigl(x(\log x)^{-A}\bigr)$. The same argument works for $q\gt x(\log x)^{-1/2}$, say. So the level of distribution is at most $1$, and the conjecture of Elliott and Halberstam asks for every level $\theta\lt1$. Friedlander and Granville showed that even $Q=x(\log x)^{-B}$ fails for every $B$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Numerically, for $x=10^6$, $S(Q)=\sum_{q\le Q}\sum_{(a,q)=1}E(x;q,a)^2$ is about $1.028\cdot10^8$, $5.512\cdot10^8$ and $2.871\cdot10^9$ for $Q=100$, $300$ and $1000$. Compare with <a href="#t-bdh">Theorem 9.7</a>, and compute $\frac{S(Q)-Qx\log Q}{Qx}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The ratios $S(Q)/(xQ\log x)$ are $0.074$, $0.133$ and $0.208$, bounded as <a href="#t-bdh">Theorem 9.7</a> asserts. The quantity $\frac{S(Q)-Qx\log Q}{Qx}$ equals $-3.58$, $-3.87$ and $-4.04$. This agrees with the asymptotic formula of Montgomery and Hooley, $S(Q)=Qx\log Q+cQx+o(Qx)$ for $x(\log x)^{-A}\le Q\le x$, with a negative constant $c$ near $-4$. Since $\log Q$ is only $4.6$ to $6.9$ here, the secondary term is of the same size as the main term, which explains the small ratios. Each term $E(x;q,a)^2$ is on average about $\frac{x\log Q}{\varphi(q)}$, of the size of the variance of a sum of $\frac{x}{\varphi(q)\log x}$ independent terms of size $\log x$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Use <a href="#t-bdh">Theorem 9.7</a> to show that for every $C\gt0$, all but a proportion $O\bigl((\log x)^{-1}\bigr)$ of the pairs $(q,a)$ with $Q\lt q\le2Q$ and $(a,q)=1$ satisfy $|E(x;q,a)|\le\frac{x}{\varphi(q)(\log x)^C}$, provided $Q\le x(\log x)^{-2C-2}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $N$ be the number of exceptional pairs. For each of them $E(x;q,a)^2\gt\frac{x^2}{\varphi(q)^2(\log x)^{2C}}\ge\frac{x^2}{4Q^2(\log x)^{2C}}$. By <a href="#t-bdh">Theorem 9.7</a> with $A=2C+3$, the sum of $E^2$ over all pairs with $q\le2Q$ is $\ll xQ\log x+x^2(\log x)^{-2C-3}$. Hence
+$$N\ll\frac{Q^2(\log x)^{2C}}{x^2}\Bigl(xQ\log x+\frac{x^2}{(\log x)^{2C+3}}\Bigr)=\frac{Q^3(\log x)^{2C+1}}{x}+\frac{Q^2}{(\log x)^3}.$$
+The number of pairs is $\gg Q^2$, so the exceptional proportion is $\ll\frac{Q(\log x)^{2C+1}}{x}+(\log x)^{-3}\ll(\log x)^{-1}$ under the stated condition on $Q$. So almost all progressions with moduli up to nearly $x$ contain the expected number of primes, although Exercise 6 shows that a few must fail.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>The Titchmarsh divisor problem. Show that <a href="#t-bv">Theorem 9.6</a>, together with the Brun–Titchmarsh inequality $\pi(x;q,a)\le\frac{2x}{\varphi(q)\log(x/q)}$, gives
+$$\sum_{p\le x}d(p-1)\sim Cx,\qquad C=\frac{\zeta(2)\zeta(3)}{\zeta(6)}\approx1.9436.$$
+Numerically the sum is $1926814$ at $x=10^6$. Compare.</p></div>
+<details><summary>Solution</summary><div>
+<p>Each divisor $q$ of $p-1$ pairs with $\frac{p-1}q$, and exactly one of them is $\le\sqrt{p-1}$ unless they are equal. Hence
+$$\sum_{p\le x}d(p-1)=2\sum_{q\lt\sqrt x}\pi(x;q,1)+O\Bigl(\frac{x}{\log x}\Bigr),$$
+where the error accounts for the pairs with $q\ge\sqrt{p-1}$, that is, $p\le q^2+1$. By Brun–Titchmarsh there are $\ll\frac{q^2}{\varphi(q)\log q}$ such primes for each $q$, and summing over $q\lt\sqrt x$ gives $O\bigl(\frac{x}{\log x}\bigr)$. Split the $q$-sum at $Q=x^{1/2}(\log x)^{-B}$. For $q\le Q$, <a href="#t-bv">Theorem 9.6</a> in the form of Exercise 1 replaces $\pi(x;q,1)$ by $\frac{\operatorname{li}(x)}{\varphi(q)}$ with total error $O(x(\log x)^{-A})$. For $Q\lt q\lt\sqrt x$, Brun–Titchmarsh gives $\pi(x;q,1)\ll\frac{x}{\varphi(q)\log x}$, and $\sum_{Q\lt q\le\sqrt x}\frac1{\varphi(q)}\ll B\log\log x$, so this range contributes $O\bigl(\frac{x\log\log x}{\log x}\bigr)$. Finally $\sum_{q\le y}\frac1{\varphi(q)}=C\log y+O(1)$, so the main term is $2\operatorname{li}(x)\cdot C\cdot\frac12\log x\sim Cx$.</p><p>Since $C\cdot10^6\approx1943596$, the ratio of the true sum to $Cx$ is $0.9914$, consistent with a relative error of order $\frac{\log\log x}{\log x}$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Explain where the choice $B=A+6$ in <a href="#t-bv">Theorem 9.6</a> comes from. Divide <a href="#t-mvt">Theorem 9.5</a> by $Q$ on a dyadic block $Q\lt q\le2Q$, and check which term limits the size of $Q$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Reducing to primitive characters, as in the proof of <a href="#t-bv">Theorem 9.6</a>, the block $Q\lt q\le2Q$ contributes at most $\log x$ times
+$$\frac1Q\sum_{Q\lt q\le2Q}\frac q{\varphi(q)}\mathop{\sum\nolimits^{*}}_{\chi}\max_{y\le x}|\psi(y,\chi)|\ll\Bigl(\frac xQ+Q^{3/2}x^{1/5}+x^{9/10}+Qx^{1/2}\Bigr)\log^4x.$$
+For $Q\ge(\log x)^{A+6}$, the first term is $\ll x(\log x)^{-A-2}$. The middle terms are at most $x^{19/20}\log^4x$ for $Q\le\sqrt x$, which is negligible. The last term is $x(\log x)^{4-B}$ for $Q=x^{1/2}(\log x)^{-B}$. Summing over $O(\log x)$ dyadic blocks and multiplying by the factor $\log x$ from the reduction, the total is $x(\log x)^{6-B}=x(\log x)^{-A}$ exactly when $B=A+6$. The term $Qx^{1/2}$ comes from the $Q^2$ in <a href="#l-bilin">Lemma 9.3</a>, which is the large sieve, and it is why the method stops at $x^{1/2}$. Going past this barrier, as in <a href="#t-bfi">Theorem 9.8</a>, requires fixing the residue $a$ and using the dispersion method with bounds for Kloosterman sums in place of the large sieve.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bfi86">[BFI86] E. Bombieri, J. B. Friedlander, H. Iwaniec, Primes in arithmetic progressions to large moduli, <i>Acta Math.</i> 156 (1986), 203–251.</li>
+<li id="b-bom65">[Bom65] E. Bombieri, On the large sieve, <i>Mathematika</i> 12 (1965), 201–225.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Springer GTM 74, 2000. <a href="https://doi.org/10.1007/978-1-4757-5927-3">doi:10.1007/978-1-4757-5927-3</a>.</li>
+<li id="b-dh66">[DH66] H. Davenport, H. Halberstam, Primes in arithmetic progressions, <i>Michigan Math. J.</i> 13 (1966), 485–489.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge University Press, 2007. <a href="https://doi.org/10.1017/CBO9780511618314">doi:10.1017/CBO9780511618314</a>.</li>
+<li id="b-vau75">[Vau75] R. C. Vaughan, Mean value theorems in prime number theory, <i>J. London Math. Soc.</i> (2) 10 (1975), 153–162.</li>
+<li id="b-vau77">[Vau77] R. C. Vaughan, Sommes trigonométriques sur les nombres premiers, <i>C. R. Acad. Sci. Paris Sér. A</i> 285 (1977), 981–983.</li>
+<li id="b-vin65">[Vin65] A. I. Vinogradov, The density hypothesis for Dirichlet L-series, <i>Izv. Akad. Nauk SSSR Ser. Mat.</i> 29 (1965), 903–934.</li>
+<li id="b-zha14">[Zha14] Y. Zhang, Bounded gaps between primes, <i>Ann. of Math.</i> 179 (2014), 1121–1174. <a href="https://doi.org/10.4007/annals.2014.179.3.7">doi:10.4007/annals.2014.179.3.7</a>.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const XX=1000000;const SV=new Uint8Array(XX+1);SV[0]=SV[1]=1;for(let i=2;i*i<=XX;i++)if(!SV[i])for(let j=i*i;j<=XX;j+=i)SV[j]=1;
+const PPn=[],PPl=[];for(let p=2;p<=XX;p++)if(!SV[p]){const l=Math.log(p);for(let m=p;m<=XX;m*=p){PPn.push(m);PPl.push(l)}}
+const PPN=Int32Array.from(PPn),PPL=Float64Array.from(PPl);
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+const phi=n=>{let r=n,m=n;for(let p=2;p*p<=m;p++)if(m%p===0){while(m%p===0)m/=p;r-=r/p}if(m>1)r-=r/m;return r};
+const BK={};const buckets=q=>{if(BK[q])return BK[q];const b=new Float64Array(q);for(let i=0;i<PPN.length;i++)b[PPN[i]%q]+=PPL[i];return BK[q]=b};
+/* ---------- 1. maximal errors ---------- */
+{
+  const get=canvas('bvCv');const EQ=[0];let busy=false;const step=()=>{const Q=+$('bvQ').value;const end=Math.min(Q,EQ.length+15);for(let q=EQ.length;q<=end;q++){const b=buckets(q),ph=phi(q),m=XX/ph;let e=0;for(let a=0;a<q;a++)if(gcd(a,q)===1)e=Math.max(e,Math.abs(b[a]-m));EQ.push(e);delete BK[q]}w.draw(w.t);if(EQ.length<=Q)setTimeout(step,0);else busy=false};const ensure=Q=>{if(EQ.length<=Q&&!busy){busy=true;setTimeout(step,0)}};
+  const w=widget('bvCv',t=>{const Q=+$('bvQ').value;ensure(Q);const [x,W,H]=get();const L=50,R=W-12,T=12,B=H-26;const sx=Math.sqrt(XX);
+    const lo=-2,hi=3.2;const PX=xmap(L,R,0,Q),PY=xmap(B,T,lo,hi);
+    axes(x,L,R,T,B,[0,Q/2,Q].map(v=>[PX(v),String(v)]),[-2,-1,0,1,2,3].map(v=>[PY(v),v>=0?String(10**v):(10**v).toFixed(-v)]));
+    const tp=[];for(let q=1;q<=Q;q++)tp.push([PX(q),PY(Math.log10(XX/q/sx))]);line(x,tp,C.ink,1.2,[6,5]);
+    const K=Math.min(EQ.length-1,Math.max(1,Math.round(t*Q)));let tot=0;x.fillStyle=C.thm;for(let q=1;q<=K;q++){const v=EQ[q]/sx;tot+=EQ[q];x.beginPath();x.arc(PX(q),PY(Math.log10(Math.max(v,0.011))),2,0,7);x.fill()}
+    $('bvOut').textContent=(EQ.length<=Q?'computing… ':'')+`x = 10⁶; Σ over q ≤ ${K} of the maximal error = ${Math.round(tot).toLocaleString('en-US')}, which is ${(tot/XX).toFixed(3)}·x; log² x = ${(Math.log(XX)**2).toFixed(0)}`;
+  });
+  const play=()=>anim('bv',5000,t=>{w.t=t;w.draw(t)});$('bvPlay').onclick=play;$('bvQ').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. histogram ---------- */
+{
+  const get=canvas('hgCv');const PQ=[[],[],[]];let busy=false;
+  const step=()=>{const Q=+$('hgQ').value;const end=Math.min(Q,PQ.length+9);for(let q=PQ.length;q<=end;q++){const b=buckets(q),ph=phi(q),m=XX/ph,s=Math.sqrt(XX*Math.log(q)/ph);const r=[];for(let a=1;a<q;a++)if(gcd(a,q)===1)r.push((b[a]-m)/s);PQ.push(r);delete BK[q]}w.draw(w.t);if(PQ.length<=Q)setTimeout(step,0);else busy=false};
+  const vals=Q=>{if(PQ.length<=Q&&!busy){busy=true;setTimeout(step,0)}const v=[];for(let q=3;q<Math.min(PQ.length,Q+1);q++)for(const e of PQ[q])v.push(e);return v};
+  const w=widget('hgCv',t=>{const Q=+$('hgQ').value;const v=vals(Q);if(v.length<2){$('hgOut').textContent='computing…';return}const [x,W,H]=get();const L=50,R=W-12,T=12,B=H-26;
+    const NB=40,lo=-4,hi=4,bw=(hi-lo)/NB;const hist=new Array(NB).fill(0);for(const e of v){const k=Math.floor((e-lo)/bw);if(k>=0&&k<NB)hist[k]++}
+    const mu0=v.reduce((s,e)=>s+e,0)/v.length,sd0=Math.sqrt(v.reduce((s,e)=>s+(e-mu0)**2,0)/v.length);const g=u=>v.length*bw*Math.exp(-(((u-mu0)/sd0)**2)/2)/(sd0*Math.sqrt(2*Math.PI));const top=Math.max(...hist,g(0))*1.1;const PX=xmap(L,R,lo,hi),PY=xmap(B,T,0,top);
+    axes(x,L,R,T,B,[-4,-2,0,2,4].map(u=>[PX(u),String(u)]),[0,Math.round(top/2),Math.round(top)].map(u=>[PY(u),String(u)]));
+    x.fillStyle=C.thm;hist.forEach((h,k)=>{const hh=h*Math.min(1,t*1.2);x.fillRect(PX(lo+k*bw)+1,PY(hh),PX(lo+(k+1)*bw)-PX(lo+k*bw)-2,B-PY(hh))});
+    const gp=[];for(let u=lo;u<=hi;u+=0.05)gp.push([PX(u),PY(g(u))]);line(x,gp,C.def,2);
+    const mu=v.reduce((s,e)=>s+e,0)/v.length,va=v.reduce((s,e)=>s+(e-mu)**2,0)/v.length;
+    $('hgOut').textContent=`${v.length} residue classes; mean ${mu.toFixed(3)}, variance ${va.toFixed(3)}`;
+  });
+  const play=()=>anim('hg',3000,t=>{w.t=t;w.draw(t)});$('hgPlay').onclick=play;$('hgQ').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

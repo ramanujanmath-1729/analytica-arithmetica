@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 11</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 11: mean values of Dirichlet polynomials, the Hardy-Littlewood approximation for zeta, mean squares of zeta, Littlewood's lemma and the Bohr-Landau zero-density theorem, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md on"><a href="module-11.html#start"><b>11</b>Mean values and zero density</a><ol id="toc"></ol></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 11</p>
+<h1>Mean Values and Zero Density</h1>
+
+</div>
+<p class="lede">Pointwise bounds for $\zeta(s)$ in the critical strip, such as <a href="module-10.html#t-weylzeta">Theorem 10.8</a>, are hard to improve. Averages are much easier. The mean square of a Dirichlet polynomial $\sum_{n\le N}a_nn^{-it}$ over an interval of length $T$ is essentially $T\sum|a_n|^2$ once $T$ is at least comparable to $N$, because the functions $n^{-it}$ are nearly orthogonal. Combined with an approximation of $\zeta(s)$ by a short Dirichlet polynomial, this controls the mean square of $\zeta$.</p>
+<p>Mean values in turn control zeros. Through a two-dimensional version of the argument principle, due to Littlewood, a bound for $\int|\zeta(\sigma+it)|^2dt$ becomes a bound for the number of zeros to the right of $\sigma$. The outcome of this chapter is the theorem of Bohr and Landau (1914) that almost all zeros of $\zeta$ lie arbitrarily close to the critical line. Sharper <i>zero-density estimates</i> of this kind are the main substitute for the Riemann hypothesis in the theory of primes.</p>
+<p><i>Prerequisites.</i> Chapters 2 to 4 and 10.</p>
+</section>
+
+<!-- 11.1 MEAN VALUES -->
+<section class="sec" id="mvdp" data-t="Mean values of Dirichlet polynomials">
+<h2><span class="num">11.1</span>Mean values of Dirichlet polynomials</h2>
+
+<p>A <b>Dirichlet polynomial</b> is a finite sum $D(t)=\sum_{n\le N}a_nn^{-it}$ with complex coefficients $a_n$. Expanding $|D(t)|^2$ and integrating term by term gives, for any $T_0$ and $T>0$,
+$$\int_{T_0}^{T_0+T}|D(t)|^2\,dt=T\sum_{n\le N}|a_n|^2+\sum_{m\ne n}a_m\bar a_n\int_{T_0}^{T_0+T}\Bigl(\frac nm\Bigr)^{it}dt.$$
+Each off-diagonal integral is at most $2/|\log(n/m)|$, and $|\log(n/m)|\ge\frac1N$ for $m\ne n\le N$, but summing these bounds trivially loses a factor $\log N$. The following smoothing argument avoids this loss.</p>
+
+<div class="box lem" id="l-fejer"><div class="bar"><span class="hd"><b>Lemma 11.1</b> (The Fejér kernel)</span><span class="src"><a class="cite" href="#b-ss03a">[SS03a, Ch. 5]</a><a class="cite" href="#b-mon94">[Mon94, Ch. 1]</a></span></div><div class="bd">
+<p>For $\Delta>0$ let $F_\Delta(t)=\Delta\bigl(\frac{\sin\pi\Delta t}{\pi\Delta t}\bigr)^2$, with $F_\Delta(0)=\Delta$. Then $F_\Delta\ge0$, $\int_{\mathbb R}F_\Delta=1$, $F_\Delta(t)\le\frac{1}{\pi^2\Delta t^2}$, and
+$$\int_{\mathbb R}F_\Delta(t)\,e(\xi t)\,dt=\max\Bigl(0,1-\frac{|\xi|}\Delta\Bigr)\qquad(\xi\in\mathbb R).$$
+In particular, this integral vanishes for $|\xi|\ge\Delta$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $\Lambda(\xi)=\max(0,1-|\xi|/\Delta)$. A direct computation, integrating by parts twice on $[0,\Delta]$, gives
+$$\int_{-\Delta}^{\Delta}\Lambda(\xi)\,e(\xi t)\,d\xi=2\int_0^\Delta\Bigl(1-\frac\xi\Delta\Bigr)\cos(2\pi\xi t)\,d\xi=\frac{1-\cos2\pi\Delta t}{2\pi^2\Delta t^2}=F_\Delta(t).$$
+So $F_\Delta$ is the inverse Fourier transform of the continuous, integrable function $\Lambda$, and $F_\Delta$ is itself integrable. By the Fourier inversion theorem for such functions, the Fourier transform of $F_\Delta$ is $\Lambda$, which is the displayed formula, since $\Lambda$ is even. Taking $\xi=0$ gives $\int F_\Delta=1$. The bound $F_\Delta(t)\le\frac1{\pi^2\Delta t^2}$ follows from $\sin^2\le1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-mvt11"><div class="bar"><span class="hd"><b>Theorem 11.2</b> (The mean value theorem for Dirichlet polynomials)</span><span class="src"><a class="cite" href="#b-mon94">[Mon94, Ch. 1]</a><a class="cite" href="#b-ik04">[IK04, Ch. 9]</a></span></div><div class="bd">
+<p>There is an absolute constant $C$ such that, for all complex $a_n$, all real $T_0$, all $T>0$ and $N\ge1$,
+$$\int_{T_0}^{T_0+T}\Bigl|\sum_{n\le N}a_nn^{-it}\Bigr|^2dt\le\Bigl(T+C\bigl(N+\sqrt{TN}\bigr)\Bigr)\sum_{n\le N}|a_n|^2.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A smooth majorant.</i> Let $\Delta=\frac1{4\pi N}$, let $L>0$, and put $w=\mathbf 1_{[T_0-L,\,T_0+T+L]}*F_\Delta$, the convolution of an indicator function with the Fejér kernel. Then $w\ge0$ and $\int w=T+2L$. For $t\in[T_0,T_0+T]$, the indicator equals $1$ on $[t-L,t+L]$, so by <a href="#l-fejer">Lemma 11.1</a>
+$$1-w(t)\le\int_{|u|>L}F_\Delta(u)\,du\le2\int_L^\infty\frac{du}{\pi^2\Delta u^2}=\frac{2}{\pi^2\Delta L}=\frac{8N}{\pi L}=:\varepsilon.$$
+We choose $L\ge\frac{16N}\pi$, so that $\varepsilon\le\frac12$ and $\frac1{1-\varepsilon}\le1+2\varepsilon$. Then $\mathbf 1_{[T_0,T_0+T]}\le(1+2\varepsilon)w$.</p>
+<p><i>Step 2. Orthogonality.</i> Let $D(t)=\sum_na_nn^{-it}$. Expanding the square,
+$$\int_{\mathbb R}|D(t)|^2w(t)\,dt=\sum_{m,n}a_m\bar a_n\int_{\mathbb R}w(t)\,e(\xi_{mn}t)\,dt,\qquad\xi_{mn}=\frac{1}{2\pi}\log\frac nm.$$
+The Fourier transform of a convolution is the product of the transforms, so the inner integral is the transform of the indicator at $\xi_{mn}$ multiplied by the expression of <a href="#l-fejer">Lemma 11.1</a> at $\xi_{mn}$. For $m\ne n$ we have $|\xi_{mn}|\ge\frac{1}{2\pi N}>\Delta$, so the second factor vanishes. For $m=n$ the integral is $\int w=T+2L$. Hence $\int|D|^2w=(T+2L)\sum|a_n|^2$.</p>
+<p><i>Step 3. The choice of $L$.</i> By Steps 1 and 2,
+$$\int_{T_0}^{T_0+T}|D|^2\le(1+2\varepsilon)(T+2L)\sum|a_n|^2=\Bigl(T+2L+\frac{16NT}{\pi L}+\frac{32N}{\pi}\Bigr)\sum|a_n|^2.$$
+Take $L=\frac{16N}{\pi}+\sqrt{TN}$. Then $2L\le\frac{32N}\pi+2\sqrt{TN}$ and $\frac{16NT}{\pi L}\le\frac{16}\pi\sqrt{TN}$, which gives the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="rem-mv"><div class="bar"><span class="hd"><b>Remark</b> (The Montgomery–Vaughan theorem)</span><span class="src"><a class="cite" href="#b-mv74">[MV74]</a></span></div><div class="bd">
+<p>Montgomery and Vaughan (1974) proved the exact form
+$$\int_{0}^{T}\Bigl|\sum_{n\le N}a_nn^{-it}\Bigr|^2dt=\sum_{n\le N}|a_n|^2\bigl(T+O(n)\bigr),$$
+using a weighted form of Hilbert's inequality. It gives an asymptotic formula as soon as $T$ is large compared with $N$, and in particular the Hardy–Littlewood formula $\int_0^T|\zeta(\frac12+it)|^2dt\sim T\log T$. <a href="#t-mvt11">Theorem 11.2</a> is weaker by a constant when $N\asymp T$, but it is all that we need here.</p></div></div>
+
+<figure class="viz" data-title="Near-orthogonality of n^{-it}">
+<canvas id="mvCv" height="300" aria-label="Running mean square of a Dirichlet polynomial"></canvas>
+<div class="ctl">coefficients <select id="mvA"><option value="r">random signs, N = 50</option><option value="p">primes, N = 100</option><option value="h">a_n = n^{-1/2}, N = 200</option></select><button class="pri" id="mvPlay">Animate</button><span class="out" id="mvOut"></span></div>
+<figcaption><b>Figure 1.</b> The running mean $\frac1T\int_0^T|D(t)|^2dt$ of a Dirichlet polynomial $D(t)=\sum_{n\le N}a_nn^{-it}$, as $T$ grows to $3000$, together with its limit $\sum|a_n|^2$ (dashed line). The fluctuating curve is $|D(t)|^2$ itself, scaled to fit. The mean settles once $T$ exceeds a multiple of $N$, as <a href="#t-mvt11">Theorem 11.2</a> predicts, although $|D(t)|^2$ continues to oscillate wildly.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-11-1-1"><div class="bar"><span class="hd"><b>Example</b> (Values of the Fejér kernel)</span></div><div class="bd"><p>For $\Delta=1$, $F_1(0)=1$, $F_1(\frac12)=\bigl(\frac{\sin(\pi/2)}{\pi/2}\bigr)^2=\frac4{\pi^2}=0.405$ and $F_1(1)=0$. Its Fourier transform at $\xi=\frac12$ is $1-\frac12=\frac12$, and it vanishes for $|\xi|\ge1$, as <a href="#l-fejer">Lemma 11.1</a> states.</p></div></div>
+<div class="box rem" id="ex-11-1-2"><div class="bar"><span class="hd"><b>Example</b> (A two-term Dirichlet polynomial)</span></div><div class="bd"><p>For $a_1=a_2=1$ and $N=2$, $|1+2^{-it}|^2=2+2\cos(t\log2)$, so $\int_0^T|1+2^{-it}|^2dt=2T+\frac{2\sin(T\log2)}{\log2}$. At $T=10$ this is $21.74$. The main term $T\sum|a_n|^2=20$ appears in <a href="#t-mvt11">Theorem 11.2</a>, and the oscillating part is bounded by $2/\log2=2.885$, of order $N$.</p></div></div>
+<div class="box exr" id="sx-11-1-1"><div class="bar"><span class="hd"><b>Exercise 11.1.1</b></span></div><div class="bd"><p>Use <a href="#t-mvt11">Theorem 11.2</a> to show that $\int_0^T|\sum_{n\le N}n^{-1/2-it}|^2dt\sim T\log N$ when $N=o(T)$.</p></div>
+<details><summary>Solution</summary><div><p>Here $\sum|a_n|^2=\sum_{n\le N}\frac1n=\log N+O(1)$. <a href="#t-mvt11">Theorem 11.2</a> gives an upper bound $(T+O(N+\sqrt{TN}))(\log N+O(1))$, and the Montgomery–Vaughan form gives $T\log N+O(T+N)$, which is $\sim T\log N$ when $N=o(T)$ and $N\to\infty$.</p></div></details></div>
+<div class="box exr" id="sx-11-1-2"><div class="bar"><span class="hd"><b>Exercise 11.1.2</b></span></div><div class="bd"><p>Show that the off-diagonal terms in $\int_{0}^T|\sum a_nn^{-it}|^2dt$ involve $\int_0^T(m/n)^{it}dt$, and bound this quantity.</p></div>
+<details><summary>Solution</summary><div><p>Expanding gives $\sum_{m,n}a_m\bar a_n\int_0^T(n/m)^{it}dt$. For $m\ne n$ the integral equals $\frac{(n/m)^{iT}-1}{i\log(n/m)}$, of absolute value at most $\frac2{|\log(n/m)|}$, independent of $T$.</p></div></details></div>
+<div class="box exr" id="sx-11-1-3"><div class="bar"><span class="hd"><b>Exercise 11.1.3</b></span></div><div class="bd"><p>Check $\int_{\mathbb R}F_\Delta=1$ for $\Delta=2$ using the Fourier transform formula of <a href="#l-fejer">Lemma 11.1</a>.</p></div>
+<details><summary>Solution</summary><div><p>Setting $\xi=0$ gives $\int F_\Delta=\max(0,1-0)=1$ for every $\Delta$, in particular for $\Delta=2$.</p></div></details></div>
+</section>
+
+<!-- 11.2 APPROXIMATE FORMULA -->
+<section class="sec" id="approx" data-t="An approximate formula for ζ">
+<h2><span class="num">11.2</span>An approximate formula for $\zeta$</h2>
+
+<div class="box lem" id="l-sumint"><div class="bar"><span class="hd"><b>Lemma 11.3</b> (Sums and integrals of e(f))</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. IV]</a></span></div><div class="bd">
+<p>There is an absolute constant $C$ with the following property. Let $f$ be real, with $f'$ continuous and monotonic on $[a,b]$, and $|f'(x)|\le\frac12$ there. Then
+$$\Bigl|\sum_{a\lt n\le b}e\bigl(f(n)\bigr)-\int_a^be\bigl(f(x)\bigr)\,dx\Bigr|\le C.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Euler's summation formula.</i> Changing $a$ and $b$ to integers alters both the sum and the integral by at most $2$, so we may assume that $a$ and $b$ are integers. <a href="module-02.html#t-em">Theorem 2.2</a> with $K=1$, applied to $g(x)=e(f(x))$, gives
+$$\sum_{a\lt n\le b}g(n)-\int_a^bg=\frac{g(b)-g(a)}2+\int_a^b\psi_1(x)\,g'(x)\,dx,$$
+where $\psi_1(x)=\{x\}-\frac12$. The first term is at most $1$.</p>
+<p><i>Step 2. Expanding the sawtooth.</i> The Fourier series $\psi_1(x)=-\sum_{\nu\ge1}\frac{\sin2\pi\nu x}{\pi\nu}$ converges at every non-integer $x$, with partial sums bounded uniformly in $x$. Since $g'=2\pi if'e(f)$ is bounded, we may integrate term by term, by dominated convergence, and writing $\sin2\pi\nu x=\frac1{2i}\bigl(e(\nu x)-e(-\nu x)\bigr)$ we obtain
+$$\int_a^b\psi_1g'=-\sum_{\nu\ge1}\frac{1}{\nu}\int_a^bf'(x)\Bigl(e\bigl(f(x)+\nu x\bigr)-e\bigl(f(x)-\nu x\bigr)\Bigr)dx.$$</p>
+<p><i>Step 3. One integral.</i> Fix $\nu\ge1$ and a sign, and put $F(x)=f(x)\pm\nu x$. Then $|F'|\ge\nu-\frac12\ge\frac\nu2$, and the ratio $h=f'/F'=1\mp\nu/(f'\pm\nu)$ is a monotonic function of $f'$, hence of $x$, with $|h|\le\frac{1/2}{\nu/2}=\frac1\nu$. Integrating by parts,
+$$\int_a^bf'e(F)\,dx=\int_a^b\frac{h}{2\pi i}\,d\bigl(e(F)\bigr)=\Bigl[\frac{h\,e(F)}{2\pi i}\Bigr]_a^b-\frac1{2\pi i}\int_a^be(F)\,dh,$$
+whose absolute value is at most $\frac1{2\pi}\bigl(|h(a)|+|h(b)|+|h(b)-h(a)|\bigr)\le\frac{2}{\pi\nu}$, by monotonicity of $h$.</p>
+<p><i>Step 4. Conclusion.</i> By Steps 2 and 3, $\bigl|\int_a^b\psi_1g'\bigr|\le\sum_{\nu\ge1}\frac1\nu\cdot\frac{4}{\pi\nu}=\frac{4}{\pi}\cdot\frac{\pi^2}6$. Together with Step 1 this proves the lemma. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-hlapprox"><div class="bar"><span class="hd"><b>Theorem 11.4</b> (The Hardy–Littlewood approximation, 1921)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. IV]</a></span></div><div class="bd">
+<p>Let $0\lt \sigma\le2$, $t\ge1$ and $x\ge t/\pi$. Then, with $s=\sigma+it$,
+$$\zeta(s)=\sum_{n\le x}\frac1{n^{s}}-\frac{x^{1-s}}{1-s}+O\bigl(x^{-\sigma}\bigr),$$
+with an absolute implied constant.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A limit formula.</i> By <a href="module-03.html#t-zapprox">Theorem 3.9</a>, for $y\ge1$, $\zeta(s)=\sum_{n\le y}n^{-s}-\frac{y^{1-s}}{1-s}+R(y)$ with $|R(y)|\le(1+|s|/\sigma)y^{-\sigma}$. Letting $y\to\infty$ with $s$ fixed, $\zeta(s)=\lim_{y\to\infty}\bigl(\sum_{n\le y}n^{-s}-\frac{y^{1-s}}{1-s}\bigr)$.</p>
+<p><i>Step 2. The tail.</i> Let $y>x$. Put $f(u)=-\frac{t}{2\pi}\log u$, so that $n^{-s}=n^{-\sigma}e(f(n))$, and $f'(u)=-\frac{t}{2\pi u}\in[-\frac12,0)$ for $u\ge x$, which is monotonic. Let $E(u)=\sum_{x\lt n\le u}e(f(n))-\int_x^ue(f(v))\,dv$, so that $|E(u)|\le C$ for $u\ge x$, by <a href="#l-sumint">Lemma 11.3</a>. By partial summation against the decreasing weight $u^{-\sigma}$,
+$$\begin{aligned}\sum_{x\lt n\le y}n^{-s}&=\int_x^yu^{-\sigma}e(f(u))\,du+\int_x^yu^{-\sigma}\,dE(u)\\&=\int_x^yu^{-s}\,du+\Bigl[u^{-\sigma}E(u)\Bigr]_x^y+\sigma\int_x^yE(u)u^{-\sigma-1}du.\end{aligned}$$
+The integral is $\frac{y^{1-s}-x^{1-s}}{1-s}$, and the other terms are at most $3Cx^{-\sigma}$ in absolute value.</p>
+<p><i>Step 3. Conclusion.</i> By Step 2,
+$$\sum_{n\le y}n^{-s}-\frac{y^{1-s}}{1-s}=\sum_{n\le x}n^{-s}-\frac{x^{1-s}}{1-s}+O(x^{-\sigma}),$$
+uniformly in $y>x$. Letting $y\to\infty$ and using Step 1 proves the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<p>Compared with <a href="module-03.html#t-zapprox">Theorem 3.9</a>, which needs $x$ of size $t^2$ to give a bounded error on the critical line, <a href="#t-hlapprox">Theorem 11.4</a> allows a partial sum of length only $t/\pi$. The approximate functional equation of Hardy and Littlewood (1921) shortens this further, to two sums of length about $\sqrt{t/2\pi}$, and the Riemann–Siegel formula of Section 10.5 is its refined form.</p>
+
+<div class="box rem" id="ex-11-2-1"><div class="bar"><span class="hd"><b>Example</b> (The approximation at $t=10$)</span></div><div class="bd"><p>For $s=\frac12+10i$ and $x=4\ge10/\pi$, $\sum_{n\le4}n^{-s}-\frac{x^{1-s}}{1-s}=1.4988-0.3754i$, while $\zeta(s)=1.5449-0.1153i$. The error $0.264$ is below $x^{-1/2}=0.5$. With $x=20$ the error drops to $0.112$, against $20^{-1/2}=0.224$.</p></div></div>
+<div class="box rem" id="ex-11-2-2"><div class="bar"><span class="hd"><b>Example</b> (Comparison of sum and integral)</span></div><div class="bd"><p>Let $f(x)=x/3$ on $[0,30]$, so $f'=\frac13$ and $|f'|\le\frac12$. Then $\sum_{0\lt n\le30}e(n/3)=0$ and $\int_0^{30}e(x/3)\,dx=0$, as <a href="#l-sumint">Lemma 11.3</a> allows. With $f(x)=x/4$ on $[0,30]$, the sum is $e(\frac{29}4)+e(\frac{30}4)=-1+i$ and the integral is $\frac{4}{2\pi i}(e(\frac{30}4)-1)=\frac{4i}\pi$, a difference of absolute value $1.037$, bounded as <a href="#l-sumint">Lemma 11.3</a> states.</p></div></div>
+<div class="box exr" id="sx-11-2-1"><div class="bar"><span class="hd"><b>Exercise 11.2.1</b></span></div><div class="bd"><p>Why does <a href="#t-hlapprox">Theorem 11.4</a> need $x\ge t/\pi$?</p></div>
+<details><summary>Solution</summary><div><p>The derivative of the phase $-\frac t{2\pi}\log u$ of $u^{-it}$ is $-\frac t{2\pi u}$, of absolute value at most $\frac12$ for $u\ge t/\pi$. <a href="#l-sumint">Lemma 11.3</a> then replaces the tail sum over $n\gt x$ by an integral, which produces $-\frac{x^{1-s}}{1-s}$.</p></div></details></div>
+<div class="box exr" id="sx-11-2-2"><div class="bar"><span class="hd"><b>Exercise 11.2.2</b></span></div><div class="bd"><p>Derive from <a href="#t-hlapprox">Theorem 11.4</a> that $\zeta(\sigma+it)\ll t^{1-\sigma}$ for $\frac12\le\sigma\le1$ and $t\ge2$, up to a logarithm at $\sigma=1$.</p></div>
+<details><summary>Solution</summary><div><p>Take $x=t$. The sum $\sum_{n\le t}n^{-\sigma}$ is $\ll t^{1-\sigma}/(1-\sigma)$, or $\ll\log t$ at $\sigma=1$, and $\frac{x^{1-\sigma}}{|1-s|}\le t^{-\sigma}$. The error is $O(t^{-\sigma})$.</p></div></details></div>
+<div class="box exr" id="sx-11-2-3"><div class="bar"><span class="hd"><b>Exercise 11.2.3</b></span></div><div class="bd"><p>Evaluate the main terms of <a href="#t-hlapprox">Theorem 11.4</a> at $s=2+i$ with $x=3$, and compare with $\zeta(2+i)$.</p></div>
+<details><summary>Solution</summary><div><p>Here $t=1$ and $x\ge1/\pi$. The sum $1+2^{-s}+3^{-s}$ minus $\frac{3^{-1-i}}{-1-i}$ equals $1.1702-0.4829i$, while $\zeta(2+i)=1.1504-0.4375i$. The difference $0.050$ is within $x^{-2}=0.111$.</p></div></details></div>
+</section>
+
+<!-- 11.3 MEAN SQUARE -->
+<section class="sec" id="msq" data-t="Mean squares of ζ">
+<h2><span class="num">11.3</span>Mean squares of $\zeta$</h2>
+
+<div class="box thm" id="t-msq"><div class="bar"><span class="hd"><b>Theorem 11.5</b> (Mean squares to the right of the critical line)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. VII]</a><a class="cite" href="#b-ivi85">[Ivi85, Ch. 1]</a></span></div><div class="bd">
+<p>Let $\frac12\lt \sigma\le2$. Then, for $T\ge1$,
+$$\int_T^{2T}|\zeta(\sigma+it)|^2\,dt\ll\Bigl(1+\frac{1}{2\sigma-1}\Bigr)T,$$
+with an absolute implied constant. On the critical line, $\int_T^{2T}|\zeta(\frac12+it)|^2dt\ll T\log T$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Approximation.</i> For $T\le t\le2T$, apply <a href="#t-hlapprox">Theorem 11.4</a> with $x=T$, which is admissible because $t\le2T\le\pi T$. Since $|1-s|\ge t\ge T$, the term $\frac{x^{1-s}}{1-s}$ is at most $T^{1-\sigma}/T=T^{-\sigma}$ in absolute value. Hence $\zeta(\sigma+it)=D(t)+O(T^{-\sigma})$, where $D(t)=\sum_{n\le T}n^{-\sigma-it}$.</p>
+<p><i>Step 2. Mean value.</i> By $|u+v|^2\le2|u|^2+2|v|^2$ and <a href="#t-mvt11">Theorem 11.2</a> with $N=T$,
+$$\int_T^{2T}|\zeta(\sigma+it)|^2dt\le2\bigl(T+C(T+T)\bigr)\sum_{n\le T}n^{-2\sigma}+O\bigl(T^{1-2\sigma}\bigr).$$</p>
+<p><i>Step 3. Conclusion.</i> For $\sigma>\frac12$, $\sum_{n\le T}n^{-2\sigma}\le\zeta(2\sigma)\le1+\frac1{2\sigma-1}$, by comparison with an integral. For $\sigma=\frac12$ the sum is at most $1+\log T$. <span class="qed">∎</span></p></div></details></div>
+
+<p>For fixed $\sigma>\frac12$ the asymptotic formula $\int_0^T|\zeta(\sigma+it)|^2dt\sim\zeta(2\sigma)T$ holds, and on the critical line Hardy and Littlewood (1918) proved $\int_0^T|\zeta(\frac12+it)|^2dt\sim T\log T$. Ingham (1926) found the fourth moment, $\int_0^T|\zeta(\frac12+it)|^4dt\sim\frac1{2\pi^2}T\log^4T$. No higher moment is known asymptotically, and Chapter 12 explains the conjectures that predict them.</p>
+
+<figure class="viz" data-title="Mean squares of ζ">
+<canvas id="msCv" height="300" aria-label="Running mean square of the zeta function on vertical lines"></canvas>
+<div class="ctl">$\sigma=$ <select id="msS"><option value="0.5">0.5</option><option value="0.6">0.6</option><option value="0.75" selected>0.75</option><option value="1">1</option><option value="1.5">1.5</option></select><button class="pri" id="msPlay">Animate</button><span class="out" id="msOut"></span></div>
+<figcaption><b>Figure 2.</b> The running mean $\frac1T\int_1^T|\zeta(\sigma+it)|^2dt$ for $T\le300$, computed by Euler–Maclaurin summation. For $\sigma>\frac12$ the dashed line is $\zeta(2\sigma)$, the limit predicted by the asymptotic formula. For $\sigma=\frac12$ it is the main term $\log\frac T{2\pi}+2\gamma-1$ of the refined formula of Ingham and Atkinson, which grows without bound. As $\sigma$ decreases towards $\frac12$ the limit $\zeta(2\sigma)$ grows and the convergence slows.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-11-3-1"><div class="bar"><span class="hd"><b>Example</b> (Mean squares at $\sigma=1$ and $\sigma=\frac34$)</span></div><div class="bd"><p>Numerically $\int_{100}^{200}|\zeta(1+it)|^2dt=164.47$, against $\zeta(2)\cdot100=164.49$. At $\sigma=\frac34$ the integral is $235.4$, while $\zeta(\frac32)\cdot100=261.2$, and the asymptotic $\zeta(2\sigma)T$ is approached more slowly. Both are $\ll(1+\frac1{2\sigma-1})T$, as <a href="#t-msq">Theorem 11.5</a> states.</p></div></div>
+<div class="box rem" id="ex-11-3-2"><div class="bar"><span class="hd"><b>Example</b> (The critical line)</span></div><div class="bd"><p>$\int_{100}^{200}|\zeta(\frac12+it)|^2dt=441.2$. The Hardy–Littlewood formula with the next term, $\int_0^T|\zeta(\frac12+it)|^2dt=T\log\frac T{2\pi}+(2\gamma-1)T+O(T^{1/2+\varepsilon})$, predicts $430.8$ for this range, and both are of size $T\log T$.</p></div></div>
+<div class="box exr" id="sx-11-3-1"><div class="bar"><span class="hd"><b>Exercise 11.3.1</b></span></div><div class="bd"><p>Show that $\int_T^{2T}|\zeta(\sigma+it)|^2dt\sim\zeta(2\sigma)T$ for fixed $\sigma\gt1$.</p></div>
+<details><summary>Solution</summary><div><p>For $\sigma\gt1$ apply <a href="#t-mvt11">Theorem 11.2</a> with $a_n=n^{-\sigma}$ and $N\to\infty$, the tail being uniformly small. The diagonal is $T\sum n^{-2\sigma}=\zeta(2\sigma)T$, and the off-diagonal terms are $O(\sum_nn^{1-2\sigma})=O(1)$ for $\sigma\gt1$.</p></div></details></div>
+<div class="box exr" id="sx-11-3-2"><div class="bar"><span class="hd"><b>Exercise 11.3.2</b></span></div><div class="bd"><p>Why does the bound in <a href="#t-msq">Theorem 11.5</a> blow up as $\sigma\to\frac12^+$?</p></div>
+<details><summary>Solution</summary><div><p>The diagonal sum $\sum_{n\le x}n^{-2\sigma}$ converges to $\zeta(2\sigma)\sim\frac1{2\sigma-1}$ as $\sigma\to\frac12^+$, and at $\sigma=\frac12$ it becomes $\log x$, which produces the $T\log T$ on the critical line.</p></div></details></div>
+<div class="box exr" id="sx-11-3-3"><div class="bar"><span class="hd"><b>Exercise 11.3.3</b></span></div><div class="bd"><p>Use Cauchy–Schwarz and <a href="#t-msq">Theorem 11.5</a> to bound $\int_T^{2T}|\zeta(\frac12+it)|\,dt$.</p></div>
+<details><summary>Solution</summary><div><p>$\int_T^{2T}|\zeta|\,dt\le T^{1/2}\bigl(\int_T^{2T}|\zeta|^2dt\bigr)^{1/2}\ll T^{1/2}(T\log T)^{1/2}=T\sqrt{\log T}$.</p></div></details></div>
+</section>
+
+<!-- 11.4 ZERO DENSITY -->
+<section class="sec" id="density" data-t="Zero density">
+<h2><span class="num">11.4</span>Zero density</h2>
+
+<p>For $\sigma\ge\frac12$ and $T\ge2$ let
+$$N(\sigma,T)=\#\{\rho=\beta+i\gamma:\ \zeta(\rho)=0,\ \beta\ge\sigma,\ 0\lt \gamma\le T\},$$
+counted with multiplicity. The Riemann hypothesis asserts $N(\sigma,T)=0$ for $\sigma>\frac12$. We shall prove that $N(\sigma,T)=O_\sigma(T)$, which is small compared with the total number $N(T)\sim\frac{T}{2\pi}\log T$ of zeros up to height $T$.</p>
+
+<div class="box lem" id="l-littlewood"><div class="bar"><span class="hd"><b>Lemma 11.6</b> (Littlewood's lemma, 1924)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. IX]</a></span></div><div class="bd">
+<p>Let $\sigma_0\lt \sigma_1$ and $T_1\lt T_2$, and let $f$ be holomorphic on a neighbourhood of the rectangle $R=[\sigma_0,\sigma_1]\times[T_1,T_2]$, with no zeros on its boundary. For $\sigma_0\le\sigma\le\sigma_1$ let $\nu(\sigma)$ be the number of zeros $\beta+i\gamma$ of $f$ in $R$ with $\beta>\sigma$. Define $\log f$ in $R$ by continuous variation from the right-hand side along horizontal lines, starting from a fixed branch on the right edge. Then
+$$\begin{aligned}2\pi\int_{\sigma_0}^{\sigma_1}\nu(\sigma)\,d\sigma&=\int_{T_1}^{T_2}\log|f(\sigma_0+it)|\,dt-\int_{T_1}^{T_2}\log|f(\sigma_1+it)|\,dt\\&\qquad+\int_{\sigma_0}^{\sigma_1}\arg f(\sigma+iT_2)\,d\sigma-\int_{\sigma_0}^{\sigma_1}\arg f(\sigma+iT_1)\,d\sigma.\end{aligned}$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A slit domain.</i> From each zero $\rho=\beta+i\gamma$ in $R$ draw a horizontal cut to the left edge, along $\{\sigma+i\gamma:\sigma_0\le\sigma\le\beta\}$. In $R$ minus these cuts, the function $\log f$ defined in the statement is holomorphic, since there it is obtained by continuous variation of $\arg f$ along segments that meet no zeros. By Cauchy's theorem, the integral of $\log f(s)\,ds$ around the boundary of the slit domain is $0$.</p>
+<p><i>Step 2. The cuts.</i> On the two sides of the cut from $\rho$, the values of $\log f$ differ by $2\pi i$ times the multiplicity of $\rho$, because going around $\rho$ once changes $\arg f$ by $2\pi$ times the multiplicity, by the argument principle. The cut is traversed once in each direction, so its contribution to the boundary integral is $\pm2\pi i(\beta-\sigma_0)$ times the multiplicity, with the minus sign for the counterclockwise orientation. Hence
+$$\oint_{\partial R}\log f(s)\,ds=-2\pi i\sum_{\rho\in R}(\beta-\sigma_0)=-2\pi i\int_{\sigma_0}^{\sigma_1}\nu(\sigma)\,d\sigma,$$
+where the last step writes $\beta-\sigma_0=\int_{\sigma_0}^{\sigma_1}\mathbf 1[\beta>\sigma]\,d\sigma$ and interchanges sum and integral.</p>
+<p><i>Step 3. Imaginary parts.</i> On the four sides, $ds$ equals $d\sigma$, $i\,dt$, $-d\sigma$ and $-i\,dt$ for the bottom, right, top and left sides, traversed counterclockwise. Taking imaginary parts of the boundary integral therefore gives
+$$\begin{aligned}&\int_{\sigma_0}^{\sigma_1}\arg f(\sigma+iT_1)\,d\sigma+\int_{T_1}^{T_2}\log|f(\sigma_1+it)|\,dt\\&\qquad-\int_{\sigma_0}^{\sigma_1}\arg f(\sigma+iT_2)\,d\sigma-\int_{T_1}^{T_2}\log|f(\sigma_0+it)|\,dt,\end{aligned}$$
+and equating it with $-2\pi\int\nu$ gives the lemma. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-argbound"><div class="bar"><span class="hd"><b>Lemma 11.7</b> (The argument of ζ on horizontal segments)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. IX]</a></span></div><div class="bd">
+<p>Let $0\lt \sigma_0\lt 1$. For $T\ge3$ not the ordinate of a zero, and $\sigma_0\le\sigma\le3$, define $\arg\zeta(\sigma+iT)$ by continuous variation from $3+iT$, starting from the value of $\operatorname{Im}\log\zeta(3+iT)$ given by the Dirichlet series. Then $\arg\zeta(\sigma+iT)\ll_{\sigma_0}\log T$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The starting point.</i> Since $|\log\zeta(3+iT)|\le\log\zeta(3)$, the initial value is bounded.</p>
+<p><i>Step 2. Counting sign changes.</i> If $\operatorname{Re}\zeta(u+iT)$ has $k$ zeros for $u\in[\sigma,3]$, then the segment from $3+iT$ to $\sigma+iT$ splits into at most $k+1$ pieces on each of which $\operatorname{Re}\zeta$ has constant sign, and on each piece $\arg\zeta$ varies by at most $\pi$. So $|\arg\zeta(\sigma+iT)|\le\log\zeta(3)+(k+1)\pi$.</p>
+<p><i>Step 3. Jensen's formula.</i> Let $g(z)=\frac12\bigl(\zeta(z+iT)+\zeta(z-iT)\bigr)$. For real $z=u$ this is $\operatorname{Re}\zeta(u+iT)$, because $\zeta(u-iT)=\overline{\zeta(u+iT)}$. Apply <a href="module-04.html#l-jensen">Lemma 4.5</a> to $g$ on the disc centred at $3$ of radius $R=3-\frac{\sigma_0}2$, which contains the interval $[\sigma_0,3]$ in a smaller concentric disc of radius $r=3-\sigma_0$. The disc stays in $\operatorname{Re}z\ge\frac{\sigma_0}2$ and at distance at least $T-3\ge0$ from the pole of $\zeta(z\pm iT)$, so by <a href="module-03.html#c-zbound">Corollary 3.10</a>(a), $|g|\ll_{\sigma_0}T$ on it, for $T$ large. At the centre, $|g(3)|=|\operatorname{Re}\zeta(3+iT)|\ge1-\sum_{n\ge2}n^{-3}>\frac12$. Hence the number of zeros of $g$ in the smaller disc is at most $\log(CT/\frac12)/\log(R/r)\ll_{\sigma_0}\log T$, and in particular $k\ll_{\sigma_0}\log T$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-bohrlandau"><div class="bar"><span class="hd"><b>Theorem 11.8</b> (The Bohr–Landau theorem, 1914)</span><span class="src"><a class="cite" href="#b-bl14">[BL14]</a><a class="cite" href="#b-tit86">[Tit86, Ch. IX]</a></span></div><div class="bd">
+<p>For every fixed $\sigma>\frac12$, we have $N(\sigma,T)\ll_\sigma T$ for $T\ge2$. Consequently, for every $\varepsilon>0$, all but $O_\varepsilon(T)$ of the $N(T)\sim\frac T{2\pi}\log T$ zeros with $0\lt \gamma\le T$ satisfy $|\beta-\frac12|\lt \varepsilon$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Setting up.</i> Fix $\sigma>\frac12$, put $\sigma_0=\frac12(\frac12+\sigma)$, so that $\frac12\lt \sigma_0\lt \sigma$, and let $T\ge3$ be large. Choose $T_1\in[T,T+1]$ and $T_2\in[2T,2T+1]$ that are not ordinates of zeros. Apply <a href="#l-littlewood">Lemma 11.6</a> to $f=\zeta$ on the rectangle $[\sigma_0,3]\times[T_1,T_2]$, on whose boundary $\zeta$ has no zeros, since it has none with real part at least $1$. Then $\nu(u)$ counts the zeros with $\beta>u$ and $T_1\lt \gamma\lt T_2$.</p>
+<p><i>Step 2. The four terms.</i> The term with $\log|\zeta(3+it)|$ is $O(T)$, since $|\log\zeta(3+it)|\le\log\zeta(3)$. The two terms with $\arg\zeta$ are $O_{\sigma_0}(\log T)$ by <a href="#l-argbound">Lemma 11.7</a>, since the arguments defined there and in <a href="#l-littlewood">Lemma 11.6</a> agree. For the remaining term we use the concavity of the logarithm, in the form of Jensen's inequality for averages, and <a href="#t-msq">Theorem 11.5</a> applied to the intervals $[T,2T]$ and $[2T,4T]$, which together contain $[T_1,T_2]$. With $L=T_2-T_1\asymp T$,
+$$\int_{T_1}^{T_2}\log|\zeta(\sigma_0+it)|\,dt=\frac12\int_{T_1}^{T_2}\log|\zeta(\sigma_0+it)|^2dt\le\frac L2\log\Bigl(\frac1L\int_{T_1}^{T_2}|\zeta(\sigma_0+it)|^2dt\Bigr)\ll_{\sigma_0}T.$$</p>
+<p><i>Step 3. From the integral to the count.</i> Steps 1 and 2 give $\int_{\sigma_0}^{3}\nu(u)\,du\ll_\sigma T$. Since $\nu$ is non-increasing and non-negative,
+$$(\sigma-\sigma_0)\,\nu(\sigma)\le\int_{\sigma_0}^{\sigma}\nu(u)\,du\le\int_{\sigma_0}^{3}\nu(u)\,du\ll_\sigma T.$$
+So the number of zeros with $\beta>\sigma$ and $T_1\lt \gamma\lt T_2$ is $O_\sigma(T)$, and the same bound for $\beta\ge\sigma$ follows by applying this with a slightly smaller $\sigma$. The zeros with $T\le\gamma\le T_1$ or $T_2\le\gamma\le2T+1$ number $O(\log T)$, by <a href="module-04.html#l-local">Lemma 4.13</a>. Hence $N(\sigma,2T)-N(\sigma,T)\ll_\sigma T$.</p>
+<p><i>Step 4. Conclusion.</i> Summing over the dyadic intervals $(T/2^{j+1},T/2^j]$ gives $N(\sigma,T)\ll_\sigma T$. The zeros are symmetric about the critical line, by <a href="module-03.html#c-strip">Corollary 3.15</a>, so the zeros with $\beta\le\frac12-\varepsilon$ are also $O_\varepsilon(T)$ in number. Compared with <a href="module-04.html#t-rvm">Theorem 4.14</a> this is a proportion tending to $0$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box fr" id="fr-density"><div class="bar"><span class="hd"><b>Open problem</b> (The density hypothesis)</span><span class="tag2">Open problem</span></div><div class="bd">
+<p>Zero-density estimates of the form $N(\sigma,T)\ll T^{A(1-\sigma)+\varepsilon}$ interpolate between the trivial bound at $\sigma=\frac12$ and the zero-free region at $\sigma=1$. The <b>density hypothesis</b> is the case $A=2$, which would have most of the consequences of the Riemann hypothesis for primes in short intervals, including $\pi(x+x^\theta)-\pi(x)\sim x^\theta/\log x$ for every $\theta>\frac12$. Ingham (1940) proved $A=3$, using the fourth moment, and Huxley (1972) proved $A=\frac{12}5$, which gives primes in intervals of length $x^{7/12+\varepsilon}$. In 2024 Guth and Maynard improved the large value estimates for Dirichlet polynomials and obtained $A=\frac{30}{13}$, the first improvement on Huxley's exponent in more than fifty years, giving the asymptotic for primes in intervals of length $x^{17/30+\varepsilon}$.</p></div></div>
+
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Bohr, Landau, Littlewood and Carlson)</span></div><div class="bd"><p>Harald Bohr and Edmund Landau proved <a href="#t-bohrlandau">Theorem 11.8</a> in 1914, the first indication that the zeros cluster around the critical line. Littlewood introduced his lemma in 1924 and with it the systematic use of mean values to count zeros. Carlson (1920) proved the first power saving, $N(\sigma,T)\ll T^{4\sigma(1-\sigma)+\varepsilon}$. Selberg (1942) showed that $N(\sigma,T)\ll T^{1-\frac14(\sigma-\frac12)}\log T$, which, with his proof that a positive proportion of zeros lie on the critical line, gave the first sharp information about the distribution of the real parts.</p></div></div>
+
+<div class="box rem" id="ex-11-4-1"><div class="bar"><span class="hd"><b>Example</b> (Zero counts and the critical line)</span></div><div class="bd"><p>There are $N(100)=29$ zeros with $0\lt\gamma\le100$ and $N(1000)=649$ with $0\lt\gamma\le1000$, all on the critical line. So $N(\sigma,T)=0$ for every $\sigma\gt\frac12$ and these $T$, well within <a href="#t-bohrlandau">Theorem 11.8</a>.</p></div></div>
+<div class="box rem" id="ex-11-4-2"><div class="bar"><span class="hd"><b>Example</b> (Littlewood's lemma for a single zero)</span></div><div class="bd"><p>Let $f(s)=s-\rho_0$ with $\rho_0=\beta_0+i\gamma_0$ inside $R$. Then $\nu(\sigma)=1$ for $\sigma\lt\beta_0$ and $0$ for $\sigma\gt\beta_0$, so $2\pi\int_{\sigma_0}^{\sigma_1}\nu(\sigma)d\sigma=2\pi(\beta_0-\sigma_0)$. <a href="#l-littlewood">Lemma 11.6</a> recovers this from the boundary integrals of $\log|f|$ and $\arg f$.</p></div></div>
+<div class="box exr" id="sx-11-4-1"><div class="bar"><span class="hd"><b>Exercise 11.4.1</b></span></div><div class="bd"><p>Show that <a href="#t-bohrlandau">Theorem 11.8</a> implies that, for every $\varepsilon\gt0$, almost all zeros lie in $|\beta-\frac12|\lt\varepsilon$.</p></div>
+<details><summary>Solution</summary><div><p>By symmetry the zeros with $\beta\le\frac12-\varepsilon$ number $N(\frac12+\varepsilon,T)\ll_\varepsilon T$ as well. Together $O_\varepsilon(T)$ zeros lie outside the strip, which is $o(N(T))$ since $N(T)\sim\frac T{2\pi}\log T$.</p></div></details></div>
+<div class="box exr" id="sx-11-4-2"><div class="bar"><span class="hd"><b>Exercise 11.4.2</b></span></div><div class="bd"><p>Use <a href="#l-littlewood">Lemma 11.6</a> to explain why $\int_{\sigma}^{1}N(u,T)\,du$ can be bounded by integrals of $\log|\zeta|$.</p></div>
+<details><summary>Solution</summary><div><p>Apply <a href="#l-littlewood">Lemma 11.6</a> to $\zeta$ on $[\sigma,\sigma_1]\times[T_1,T_2]$. The left side counts zeros weighted by their distance to the left edge. The horizontal argument terms are $O(\log T)$ by <a href="#l-argbound">Lemma 11.7</a>, and the vertical integrals are of $\log|\zeta|$, which Jensen's inequality and <a href="#t-msq">Theorem 11.5</a> bound.</p></div></details></div>
+<div class="box exr" id="sx-11-4-3"><div class="bar"><span class="hd"><b>Exercise 11.4.3</b></span></div><div class="bd"><p>At $T=1000$, compare $N(T)$ with the main term $\frac T{2\pi}\log\frac T{2\pi}-\frac T{2\pi}$.</p></div>
+<details><summary>Solution</summary><div><p>The main term is $159.15\cdot\log159.15-159.15=159.15\cdot5.0698-159.15=647.7$, while $N(1000)=649$. The difference $1.3$ includes the constant $\frac78$ and the oscillating term $S(T)$.</p></div></details></div>
+</section>
+
+<!-- 11.5 INGHAM -->
+<section class="sec" id="ingham" data-t="Ingham's zero-density theorem">
+<h2><span class="num">11.5</span>Ingham's zero-density theorem</h2>
+<p><a href="#t-bohrlandau">Theorem 11.8</a> shows that almost all zeros lie close to the critical line, but it gives no power saving. In this section we prove a bound of the form $N(\sigma,T)\ll T^{A(1-\sigma)}(\log T)^B$, which tends to zero in relative terms as $\sigma$ moves away from $\frac12$, and which is strong enough, by Theorem 23.6, to put primes in every interval $(x,x+x^\theta]$ with $\theta\gt\frac58$. Throughout, $N(\sigma,T)$ is the number of zeros $\rho=\beta+i\gamma$ of $\zeta$ with $\beta\ge\sigma$ and $0\lt\gamma\le T$, counted with multiplicity. The method, which is due to Montgomery in this form, detects each zero by a short Dirichlet polynomial that must be large at that zero, and then counts the points where a Dirichlet polynomial can be large.</p>
+
+<div class="box lem" id="l-discmv"><div class="bar"><span class="hd"><b>Lemma 11.9</b> (The discrete mean value theorem)</span><span class="src"><a class="cite" href="#b-mon71">[Mon71, Ch. 7]</a><a class="cite" href="#b-ik04">[IK04, Ch. 9]</a></span></div><div class="bd">
+<p>Let $N\ge1$, let $a_1,\dots,a_N$ be complex numbers, and let $D(t)=\sum_{n\le N}a_nn^{-it}$. Let $t_1,\dots,t_R$ be real numbers in an interval $[T_0,T_0+T]$ with $T\ge1$, such that $|t_r-t_s|\ge1$ whenever $r\ne s$. Then
+$$\sum_{r=1}^R|D(t_r)|^2\ll(T+N)\log(2N)\sum_{n\le N}|a_n|^2,$$
+with an absolute implied constant.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. One point at a time.</i> Apply <a href="module-08.html#l-gallagher">Lemma 8.1</a>, with $h=1$, to the function $f=D^2$ on the interval $I_r=[t_r-\frac12,t_r+\frac12]$. Since $|f|=|D|^2$ and $|f'|=2|D|\,|D'|$, this gives
+$$|D(t_r)|^2\le\int_{I_r}|D(t)|^2\,dt+\int_{I_r}|D(t)|\,|D'(t)|\,dt.$$</p>
+<p><i>Step 2. Summing over the points.</i> Because the points are at least $1$ apart, the intervals $I_r$ overlap only at their endpoints, and they all lie in $J=[T_0-\frac12,T_0+T+\frac12]$, an interval of length $T+1$. Summing, and applying the Cauchy–Schwarz inequality to the second integral, we get
+$$\sum_r|D(t_r)|^2\le\int_J|D|^2\,dt+\Bigl(\int_J|D|^2\,dt\Bigr)^{1/2}\Bigl(\int_J|D'|^2\,dt\Bigr)^{1/2}.$$</p>
+<p><i>Step 3. The two mean values.</i> The derivative is $D'(t)=-i\sum_{n\le N}a_n(\log n)\,n^{-it}$, which is again a Dirichlet polynomial of length $N$, with coefficients $a_n\log n$. <a href="#t-mvt11">Theorem 11.2</a>, applied to $D$ and to $D'$ on $J$, gives
+$$\int_J|D|^2\,dt\le K\sum_n|a_n|^2,\qquad\int_J|D'|^2\,dt\le K(\log N)^2\sum_n|a_n|^2,$$
+where $K=T+1+C(N+\sqrt{(T+1)N})$. Since $\sqrt{(T+1)N}\le\frac12(T+1+N)$, we have $K\ll T+N$.</p>
+<p><i>Step 4. Conclusion.</i> Inserting these bounds into Step 2, we find
+$$\sum_r|D(t_r)|^2\le K(1+\log N)\sum_n|a_n|^2\ll(T+N)\log(2N)\sum_n|a_n|^2.$$<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="t-ingham"><div class="bar"><span class="hd"><b>Theorem 11.10</b> (Ingham's zero-density theorem, 1937)</span><span class="src"><a class="cite" href="#b-ing37">[Ing37]</a><a class="cite" href="#b-mon71">[Mon71, Ch. 12]</a><a class="cite" href="#b-ik04">[IK04, Ch. 10]</a><a class="cite" href="#b-tit86">[Tit86, Ch. IX]</a></span></div><div class="bd">
+<p>Uniformly for $\frac12\le\sigma\le1$ and $T\ge3$,
+$$N(\sigma,T)\ll T^{\frac83(1-\sigma)}(\log T)^{13}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 0. Reductions.</i> If $\sigma\lt\frac12+\frac1{\log T}$, then $T^{\frac83(1-\sigma)}\ge T^{\frac43-\frac{8}{3\log T}}=e^{-8/3}\,T^{4/3}$, and the trivial bound $N(\sigma,T)\le N(T)\ll T\log T$ of <a href="module-04.html#t-localzeros">Theorem 4.7</a> is already stronger than what we claim. So we assume that $\sigma\ge\frac12+\frac1{\log T}$. It is enough to show that the number of zeros with $\beta\ge\sigma$ and $T\lt\gamma\le2T$ is $\ll T^{\frac83(1-\sigma)}(\log T)^{12}$ for large $T$, because summing this over the dyadic ranges $(T/2^{j+1},T/2^j]$, of which there are $O(\log T)$, gives the theorem. We write $\mathcal L=\log T$, and we fix the parameters
+$$X=T,\qquad Y=T^{4/3},\qquad Z=Y\mathcal L^2,\qquad L=\mathcal L^2.$$</p>
+
+<p><i>Step 1. The mollified coefficients.</i> Let $M(s)=\sum_{m\le X}\mu(m)m^{-s}$. For $\operatorname{Re}s\gt1$, multiplying the series for $\zeta(s)$ and $M(s)$ gives
+$$\zeta(s)M(s)=\sum_{n\ge1}a_nn^{-s},\qquad a_n=\sum_{\substack{m\mid n\\ m\le X}}\mu(m).$$
+By <a href="module-01.html#l-mu1">Lemma 1.6</a>, the sum of $\mu(m)$ over all divisors $m$ of $n$ is $0$ for $n\ge2$, and when $n\le X$ every divisor of $n$ is at most $X$. So $a_1=1$, $a_n=0$ for $2\le n\le X$, and $|a_n|\le d(n)$ for every $n$. The polynomial $M$ is chosen to cancel the small terms of $\zeta$, so that $\zeta M$ starts with $1$ followed by a long gap.</p>
+
+<p><i>Step 2. An identity at each zero.</i> By Mellin inversion, <a href="module-02.html#t-mellin">Theorem 2.14</a>, applied to the Gamma integral, we have $e^{-y}=\frac1{2\pi i}\int_{(2)}\Gamma(w)y^{-w}\,dw$ for $y\gt0$. Let $\rho=\beta+i\gamma$ be a zero with $\beta\ge\sigma$ and $T\lt\gamma\le2T$. Taking $y=n/Y$, multiplying by $a_nn^{-\rho}$, and summing over $n$, which is legitimate because the series converges absolutely on $\operatorname{Re}w=2$, we get
+$$\sum_{n\ge1}a_nn^{-\rho}e^{-n/Y}=\frac1{2\pi i}\int_{(2)}\zeta(\rho+w)M(\rho+w)\Gamma(w)Y^w\,dw.$$
+We move the line of integration to $\operatorname{Re}w=\frac12-\beta$, where $\operatorname{Re}(\rho+w)=\frac12$. This is allowed because $\zeta M$ grows at most polynomially in vertical strips, by Chapter 3, while $\Gamma$ decays exponentially, by <a href="module-02.html#t-stir">Theorem 2.8</a>. We cross two poles. At $w=0$ the residue is $\zeta(\rho)M(\rho)=0$. At $w=1-\rho$ the residue is $M(1)\Gamma(1-\rho)Y^{1-\rho}$, and since $|M(1)|\le1+\log X$, $|Y^{1-\rho}|\le Y^{1/2}$ and $|\Gamma(1-\rho)|\ll e^{-\pi T/2}T^{1/2}$ by <a href="module-02.html#t-stir">Theorem 2.8</a>, this residue is $O(e^{-T})$. Since $a_1=1$ and $a_n=0$ for $2\le n\le X$, the left side equals $e^{-1/Y}$ plus a sum over $n\gt X$. Therefore
+$$\begin{aligned}e^{-1/Y}&+\sum_{X\lt n\le Z}a_nn^{-\rho}e^{-n/Y}+\sum_{n\gt Z}a_nn^{-\rho}e^{-n/Y}\\&=\frac1{2\pi}\int_{-\infty}^{\infty}\zeta\bigl(\tfrac12+i(\gamma+v)\bigr)M\bigl(\tfrac12+i(\gamma+v)\bigr)\,\Gamma\bigl(\tfrac12-\beta+iv\bigr)\,Y^{\frac12-\beta+iv}\,dv+O(e^{-T}).\end{aligned}$$</p>
+
+<p><i>Step 3. The small terms.</i> For large $T$ we have $e^{-1/Y}\ge\frac9{10}$. The tail over $n\gt Z$ is at most $\sum_{n\gt Z}d(n)e^{-n/Y}\le\sum_{n\gt Z}n\,e^{-n/Y}$, and since $Z/Y=\mathcal L^2$, this is $\ll YZ\,e^{-\mathcal L^2}$, which tends to $0$. On the line of integration, write $w=u+iv$ with $u=\frac12-\beta$, so that $-\frac12\le u\le-\frac1{\mathcal L}$. From $\Gamma(w)=\Gamma(w+1)/w$, from $|w|\ge|u|\ge\frac1{\mathcal L}$, and from <a href="module-02.html#t-stir">Theorem 2.8</a> applied to $\Gamma(w+1)$, whose real part lies in $[\frac12,1]$, we get
+$$|\Gamma(u+iv)|\ll\mathcal L\,e^{-|v|}.$$
+The part of the integral with $|v|\gt L$ is therefore $\ll\int_{|v|\gt L}(T+|v|)^{O(1)}\mathcal L\,e^{-|v|}\,dv\ll e^{-\mathcal L^2/2}$, which also tends to $0$. Removing all these small pieces, we conclude that for large $T$ at least one of the following holds.
+<ul>
+<li>(I) $\displaystyle\Bigl|\sum_{X\lt n\le Z}a_nn^{-\rho}e^{-n/Y}\Bigr|\ge\frac14$.</li>
+<li>(II) $\displaystyle\Bigl|\frac1{2\pi}\int_{-L}^{L}\zeta\bigl(\tfrac12+i(\gamma+v)\bigr)M\bigl(\tfrac12+i(\gamma+v)\bigr)\Gamma\bigl(\tfrac12-\beta+iv\bigr)Y^{\frac12-\beta+iv}\,dv\Bigr|\ge\frac14$.</li>
+</ul>
+We call $\rho$ a zero of type I or of type II accordingly.</p>
+
+<p><i>Step 4. Spacing out the zeros.</i> We shall count well-spaced zeros of each type, and then pay for the spacing. Suppose that $\mathcal S$ is a set of zeros with ordinates in $(T,2T]$, and that $\mathcal S'\subseteq\mathcal S$ is chosen greedily, in increasing order of $\gamma$, so that any two ordinates in $\mathcal S'$ differ by at least $2L$ and every zero of $\mathcal S$ has its ordinate within $2L$ of an ordinate in $\mathcal S'$. A window of length $4L$ is covered by $O(L)$ unit windows, each containing $O(\mathcal L)$ zeros by <a href="module-04.html#t-localzeros">Theorem 4.7</a>. Hence
+$$|\mathcal S|\ll L\mathcal L\,|\mathcal S'|=\mathcal L^3|\mathcal S'|.$$</p>
+
+<p><i>Step 5. Zeros of type II.</i> Let $\rho$ be of type II. Using <a href="module-10.html#t-weylzeta">Theorem 10.8</a>, which gives $|\zeta(\frac12+it)|\ll T^{1/6}\mathcal L$ for $\frac T2\le t\le3T$, the bound on $\Gamma$ from Step 3, and $|Y^{\frac12-\beta+iv}|=Y^{\frac12-\beta}\le Y^{\frac12-\sigma}$, condition (II) gives
+$$1\ll Y^{\frac12-\sigma}\,T^{1/6}\mathcal L^2\int_{-L}^{L}\bigl|M\bigl(\tfrac12+i(\gamma+v)\bigr)\bigr|\,e^{-|v|}\,dv.$$
+By the Cauchy–Schwarz inequality, with $\int e^{-|v|}dv=2$, the square of the integral is at most $2\int_{\gamma-L}^{\gamma+L}|M(\frac12+it)|^2\,dt$. Hence every zero of type II satisfies
+$$1\ll Y^{1-2\sigma}\,T^{1/3}\mathcal L^4\int_{\gamma-L}^{\gamma+L}\bigl|M\bigl(\tfrac12+it\bigr)\bigr|^2\,dt.$$
+Now let $\mathcal S'_{\rm II}$ be a $2L$-spaced set of zeros of type II, as in Step 4. Their intervals $[\gamma-L,\gamma+L]$ are disjoint and lie in $[T-L,2T+L]$. Summing the last inequality over $\mathcal S'_{\rm II}$, and applying <a href="#t-mvt11">Theorem 11.2</a> to $M$, whose coefficients satisfy $\sum_{m\le X}\mu(m)^2/m\le1+\log X$, we get
+$$|\mathcal S'_{\rm II}|\ll Y^{1-2\sigma}\,T^{1/3}\mathcal L^4\,(T+X)\,\mathcal L\ll Y^{1-2\sigma}\,T^{4/3}\mathcal L^5.$$</p>
+
+<p><i>Step 6. Zeros of type I, reduction to one dyadic block.</i> Split $(X,Z]$ into the $K\ll\mathcal L$ blocks $(U,2U]\cap(X,Z]$ with $U=2^kX$. If $\rho$ is of type I, then for at least one block
+$$\Bigl|\sum_{U\lt n\le2U}b_nn^{-\rho}\Bigr|\ge\frac1{4K},\qquad b_n=a_ne^{-n/Y}\mathbf 1_{n\le Z}.$$
+The exponent $\beta$ varies from zero to zero, and we remove it by partial summation. Put $S_\gamma(u)=\sum_{U\lt n\le u}b_nn^{-\sigma-i\gamma}$. Since $n^{-\rho}=n^{-\sigma-i\gamma}n^{\sigma-\beta}$, and $u\mapsto u^{\sigma-\beta}$ is decreasing with values at most $1$,
+$$\begin{aligned}\Bigl|\sum_{U\lt n\le2U}b_nn^{-\rho}\Bigr|&=\Bigl|(2U)^{\sigma-\beta}S_\gamma(2U)+(\beta-\sigma)\int_U^{2U}S_\gamma(u)\,u^{\sigma-\beta-1}\,du\Bigr|\\&\le|S_\gamma(2U)|+\frac12\int_U^{2U}|S_\gamma(u)|\,\frac{du}u,\end{aligned}$$
+because $0\le\beta-\sigma\le\frac12$. So either $|S_\gamma(2U)|\ge\frac1{8K}$, or the integral is at least $\frac1{4K}$, and in the second case the Cauchy–Schwarz inequality, with $\int_U^{2U}\frac{du}u=\log2$, shows that $\int_U^{2U}|S_\gamma(u)|^2\frac{du}u\ge\frac1{16K^2\log2}$. In both cases
+$$\frac1{64K^2}\le|S_\gamma(2U)|^2+\int_U^{2U}|S_\gamma(u)|^2\,\frac{du}u.$$</p>
+
+<p><i>Step 7. Zeros of type I, counting.</i> Fix $U$, and let $\mathcal S'_U$ be a $1$-spaced set of zeros of type I attached to the block $U$. Summing the last inequality over $\mathcal S'_U$, and exchanging the sum with the integral, we get
+$$\frac{|\mathcal S'_U|}{64K^2}\le(1+\log2)\max_{U\le u\le2U}\sum_{\rho\in\mathcal S'_U}|S_\gamma(u)|^2.$$
+For each fixed $u$, the function $\gamma\mapsto S_\gamma(u)$ is a Dirichlet polynomial of length $2U$ with coefficients $b_nn^{-\sigma}\mathbf 1_{U\lt n\le u}$, evaluated at $1$-spaced points of $(T,2T]$. <a href="#l-discmv">Lemma 11.9</a> and <a href="module-09.html#l-elem9">Lemma 9.4</a>(a) give
+$$\sum_{\rho\in\mathcal S'_U}|S_\gamma(u)|^2\ll(T+U)\,\mathcal L\sum_{U\lt n\le2U}\frac{d(n)^2}{n^{2\sigma}}\ll(T+U)\,U^{1-2\sigma}\mathcal L^4.$$
+Since $\sigma\ge\frac12$, the factor $U^{1-2\sigma}$ decreases and $U^{2-2\sigma}$ increases with $U$, and $X\le U\lt Z$. Hence
+$$|\mathcal S'_U|\ll K^2\bigl(TX^{1-2\sigma}+Z^{2-2\sigma}\bigr)\mathcal L^4\ll\bigl(TX^{1-2\sigma}+Z^{2-2\sigma}\bigr)\mathcal L^6.$$
+A $1$-spaced subset costs a factor $O(\mathcal L)$ instead of $O(\mathcal L^3)$ in Step 4, and there are $K\ll\mathcal L$ blocks, so the zeros of type I number $\ll(TX^{1-2\sigma}+Z^{2-2\sigma})\mathcal L^8$.</p>
+
+<p><i>Step 8. Choosing the parameters.</i> Collecting Steps 4, 5 and 7, the number of zeros with $\beta\ge\sigma$ and $T\lt\gamma\le2T$ is
+$$\ll\Bigl(TX^{1-2\sigma}+Z^{2-2\sigma}+Y^{1-2\sigma}T^{4/3}\Bigr)\mathcal L^{8}.$$
+With $X=T$, the first term is $T^{2-2\sigma}$. With $Y=T^{4/3}$ and $Z=Y\mathcal L^2$, the second term is at most $T^{\frac83(1-\sigma)}\mathcal L^2$, and the third term is $T^{\frac43-\frac83\sigma+\frac43}=T^{\frac83(1-\sigma)}$. The value of $Y$ was chosen exactly to balance the last two terms. Since $2-2\sigma\le\frac83(1-\sigma)$, all three terms are $\ll T^{\frac83(1-\sigma)}\mathcal L^2$, and the count is $\ll T^{\frac83(1-\sigma)}\mathcal L^{10}$, which is better than the bound required in Step 0.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="c-ingham58"><div class="bar"><span class="hd"><b>Corollary 11.11</b> (Primes in intervals of length $x^{5/8+\varepsilon}$, Ingham, 1937)</span><span class="src"><a class="cite" href="#b-ing37">[Ing37]</a><a class="cite" href="#b-ik04">[IK04, Ch. 10]</a></span></div><div class="bd">
+<p>For every fixed $\theta\gt\frac58$, we have $\psi(x+x^\theta)-\psi(x)\sim x^\theta$ as $x\to\infty$. In particular, for $x$ large, the interval $(x,x+x^\theta]$ contains a prime.</p></div>
+<details><summary>Proof</summary><div>
+<p><a href="#t-ingham">Theorem 11.10</a> is the hypothesis of Theorem 23.6 with $A=\frac83$ and $B=13$, and $1-\frac1A=\frac58$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="rem-largevalues"><div class="bar"><span class="hd"><b>Remark</b> (Large values and the later exponents)</span><span class="src"><a class="cite" href="#b-mon71">[Mon71, Ch. 8–12]</a><a class="cite" href="#b-hux72">[Hux72]</a><a class="cite" href="#b-gm24">[GM24]</a></span></div><div class="bd">
+<p>The proof has two ingredients, a bound for $\zeta$ on the critical line, which enters through type II zeros, and an estimate for how often a Dirichlet polynomial can be large, which controls type I zeros. If $\zeta(\frac12+it)\ll t^{c+\varepsilon}$, the same argument gives $A=2(1+2c)$, so <a href="module-10.html#t-weylzeta">Theorem 10.8</a>, with $c=\frac16$, gives $A=\frac83$, and the Lindelöf hypothesis, with $c=0$, would give the density hypothesis $A=2$. Replacing the pointwise bound by the fourth moment of $\zeta$ gives Ingham's second estimate, $N(\sigma,T)\ll T^{\frac{3(1-\sigma)}{2-\sigma}}(\log T)^5$ of 1940, which is better near $\sigma=\frac12$.</p>
+<p>For type I, <a href="#l-discmv">Lemma 11.9</a> is sharp on average but wasteful when only a few points are large. The Halász–Montgomery inequality, refined by Huxley's subdivision of the range, bounds the number $R$ of $1$-spaced points $t_r\in[0,T]$ where $|\sum_{n\le N}a_nn^{-it_r}|\ge V$ by
+$$R\ll\bigl(GNV^{-2}+G^3NTV^{-6}\bigr)(\log NT)^{2},\qquad G=\sum_{n\le N}|a_n|^2,$$
+and Huxley (1972) combined it with the fourth moment to reach $A=\frac{12}5$. Guth and Maynard (2024) found the first substantial improvement of the large values estimate, and obtained $A=\frac{30}{13}$.</p></div></div>
+
+<div class="box rem" id="ex-11-5-1"><div class="bar"><span class="hd"><b>Example</b> (Primes in a short interval)</span></div><div class="bd"><p>For $x=10^8$ and $\theta=\frac58$, $x^\theta=10^5$. The interval $(10^8,10^8+10^5]$ contains $5411$ primes, while $10^5/\log10^8=5428.7$. <a href="#c-ingham58">Corollary 11.11</a> asserts $\psi(x+x^\theta)-\psi(x)\sim x^\theta$ for every $\theta\gt\frac58$.</p></div></div>
+<div class="box rem" id="ex-11-5-2"><div class="bar"><span class="hd"><b>Example</b> (Ingham's exponent at $\sigma=\frac34$)</span></div><div class="bd"><p><a href="#t-ingham">Theorem 11.10</a> gives $N(\frac34,T)\ll T^{2/3}(\log T)^{13}$. At $T=10^{12}$, $T^{2/3}=10^8$, against $N(T)\approx4.1\cdot10^{12}$, so at most a tiny proportion of zeros could lie to the right of $\frac34$.</p></div></div>
+<div class="box exr" id="sx-11-5-1"><div class="bar"><span class="hd"><b>Exercise 11.5.1</b></span></div><div class="bd"><p>Derive the exponent $\frac58$ from a density bound $N(\sigma,T)\ll T^{A(1-\sigma)+\varepsilon}$ with $A=\frac83$.</p></div>
+<details><summary>Solution</summary><div><p>The explicit formula with $T=x^{1-\theta+\varepsilon}$ gives $\psi(x+h)-\psi(x)-h\ll h\sum_\rho x^{\beta-1}+\cdots$, and this is $o(h)$ provided $T^{A(1-\sigma)}x^{\sigma-1}\to0$ uniformly, which needs $A(1-\theta)\lt1$. So $\theta\gt1-\frac1A=1-\frac38=\frac58$.</p></div></details></div>
+<div class="box exr" id="sx-11-5-2"><div class="bar"><span class="hd"><b>Exercise 11.5.2</b></span></div><div class="bd"><p>What would the density hypothesis $A=2$ give, and what does Remark state for the Lindelöf hypothesis?</p></div>
+<details><summary>Solution</summary><div><p>$A=2$ gives $\theta\gt\frac12$. The remark gives $A=2(1+2c)$ from $\zeta(\frac12+it)\ll t^{c+\varepsilon}$, so the Lindelöf hypothesis $c=0$ gives $A=2$.</p></div></details></div>
+<div class="box exr" id="sx-11-5-3"><div class="bar"><span class="hd"><b>Exercise 11.5.3</b></span></div><div class="bd"><p>Apply <a href="#l-discmv">Lemma 11.9</a> to $a_n=1$, $N=10$, $T=100$ and $t_r=r$ for $1\le r\le100$, and state the bound.</p></div>
+<details><summary>Solution</summary><div><p>The bound is $\ll(100+10)\log20\cdot10=3295$, up to the constant. The mean value $\frac1{100}\sum_r|D(t_r)|^2$ is then $O(33)$, consistent with the mean $\sum|a_n|^2=10$ of the continuous version.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2><span class="num">11.6</span>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Let $D(t)=\sum_{n\le N}n^{-it}$ and $T=\frac{\pi}{3\log N}$. Show that $\int_0^T|D(t)|^2dt\ge\frac{\pi N^2}{12\log N}$, and deduce that the term $CN$ in <a href="#t-mvt11">Theorem 11.2</a> cannot be replaced by $o(N/\log N)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $0\le t\le T$ and $n\le N$, the number $n^{-it}=e^{-it\log n}$ has argument in $[-\frac\pi3,0]$, so its real part is at least $\frac12$. Hence $|D(t)|\ge\operatorname{Re}D(t)\ge\frac N2$, and $\int_0^T|D|^2\ge\frac{TN^2}4=\frac{\pi N^2}{12\log N}$. On the other hand, $\sum|a_n|^2=N$, and $(T+C\sqrt{TN})N\ll N^{3/2}(\log N)^{-1/2}$, which is smaller than $\frac{\pi N^2}{12\log N}$ for large $N$. So any valid bound of the shape $(T+C\sqrt{TN}+E)N$ must have $E\gg N/\log N$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Using <a href="#t-hlapprox">Theorem 11.4</a> with $\sigma=\frac12$ and $x=t$, show that $\zeta(\frac12+it)\ll t^{1/2}$ for $t\ge1$, and compare with <a href="module-10.html#t-weylzeta">Theorem 10.8</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $x=t\ge t/\pi$, <a href="#t-hlapprox">Theorem 11.4</a> gives $\zeta(\frac12+it)=\sum_{n\le t}n^{-1/2-it}+O(1)$, since $\bigl|\frac{t^{1/2-it}}{1/2-it}\bigr|\le t^{-1/2}$. The sum is at most $\sum_{n\le t}n^{-1/2}\le2\sqrt t$. <a href="module-10.html#t-weylzeta">Theorem 10.8</a> replaces the exponent $\frac12$ by $\frac16$, using cancellation in the sum, and <a href="module-02.html#c-convex">Corollary 2.17</a> gives $\frac14$ by convexity.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $\frac12\lt \sigma\lt 1$. Use <a href="#t-msq">Theorem 11.5</a> and Chebyshev's inequality to show that the measure of the set of $t\in[T,2T]$ with $|\zeta(\sigma+it)|>V$ is $O_\sigma(T/V^2)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $E$ is the set in question, then $V^2|E|\le\int_E|\zeta(\sigma+it)|^2dt\le\int_T^{2T}|\zeta(\sigma+it)|^2dt\ll_\sigma T$, by <a href="#t-msq">Theorem 11.5</a>.</p></div></details></div>
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Suppose that $\zeta(\frac12+it)\ll t^{c}\log t$ for some $0\le c\le\frac14$. Redo Steps 5 and 8 of the proof of <a href="#t-ingham">Theorem 11.10</a> with $Y=T^{1+2c}$, and show that $N(\sigma,T)\ll T^{2(1+2c)(1-\sigma)}(\log T)^{13}$. What does the convexity bound, <a href="module-02.html#c-convex">Corollary 2.17</a>, give?</p></div><details><summary>Solution</summary><div><p>Step 5 now gives $|\mathcal S'_{\rm II}|\ll Y^{1-2\sigma}T^{2c}\mathcal L^5(T+X)\ll Y^{1-2\sigma}T^{1+2c}\mathcal L^5$, with $X=T$. Step 7 is unchanged. With $Y=T^{1+2c}$, the second and third terms of Step 8 become $T^{2(1+2c)(1-\sigma)}$ up to powers of $\mathcal L$, and the first term, $T^{2-2\sigma}$, is smaller. The convexity bound has $c=\frac14$ up to $t^\varepsilon$, and gives $A=3$, which is weaker than <a href="#t-ingham">Theorem 11.10</a>.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Use <a href="#l-discmv">Lemma 11.9</a> with $a_n=1$ for $n\le N$ to show that, for $1$-spaced points $t_r\in[N,2N]$, at most $O(N^{2-2\alpha}\log N)$ of them can satisfy $|\sum_{n\le N}n^{-it_r}|\ge N^{\alpha}$, for $\frac12\le\alpha\le1$.</p></div><details><summary>Solution</summary><div><p>If $R$ points satisfy the inequality, <a href="#l-discmv">Lemma 11.9</a> gives $RN^{2\alpha}\le\sum_r|D(t_r)|^2\ll(N+N)\log(2N)\cdot N$, so $R\ll N^{2-2\alpha}\log N$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Use <a href="#t-hlapprox">Theorem 11.4</a> and <a href="#t-mvt11">Theorem 11.2</a> to prove the bound $\int_T^{2T}|\zeta(\frac12+it)|^2dt\ll T\log T$ stated in <a href="#t-msq">Theorem 11.5</a>. Numerically $\int_{100}^{200}|\zeta(\frac12+it)|^2dt\approx441.2$. Compare with the Hardy–Littlewood main term $F(T)=T\log\frac T{2\pi}+(2\gamma-1)T$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $x=T$ in <a href="#t-hlapprox">Theorem 11.4</a>, which is allowed since $T\ge t/\pi$ for $t\le2T$. For $T\le t\le2T$,
+$$\zeta\bigl(\tfrac12+it\bigr)=\sum_{n\le T}n^{-1/2-it}+O\bigl(T^{-1/2}\bigr),$$
+because $\frac{x^{1/2-it}}{1/2-it}\ll T^{-1/2}$. By <a href="#t-mvt11">Theorem 11.2</a> with $a_n=n^{-1/2}$ and $N=T$,
+$$\int_T^{2T}\Bigl|\sum_{n\le T}n^{-1/2-it}\Bigr|^2dt\le\bigl(T+C(T+\sqrt{T\cdot T})\bigr)\sum_{n\le T}\frac1n\ll T\log T.$$
+The error term contributes $O(1)$ to the square integral, and cross terms are handled by Cauchy–Schwarz. Numerically $F(200)-F(100)\approx430.8$, against the true value $441.2$, an agreement within $2.5\%$. The Remark on the Montgomery–Vaughan theorem explains why the constant in front of $T\log T$ is exactly $1$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>For $\sigma=\frac34$ one finds $\frac1{100}\int_{100}^{200}|\zeta(\frac34+it)|^2dt\approx2.354$. Compare with $\zeta(\frac32)$, and explain why the mean square to the right of $\frac12$ should be $\zeta(2\sigma)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-hlapprox">Theorem 11.4</a> with $x=t$, $\zeta(\sigma+it)$ is essentially $\sum_{n\le t}n^{-\sigma-it}$. The Remark on the Montgomery–Vaughan theorem gives
+$$\int_0^T\Bigl|\sum_{n\le N}n^{-\sigma-it}\Bigr|^2dt=\sum_{n\le N}n^{-2\sigma}\bigl(T+O(n)\bigr),$$
+and since $\sum_nn^{-2\sigma}$ converges for $\sigma\gt\frac12$, the mean value tends to $\zeta(2\sigma)$. The error term is $O(\sum_{n\le T}n^{1-2\sigma})=O(T^{2-2\sigma})$, so the mean over $[T,2T]$ is $\zeta(2\sigma)+O(T^{1-2\sigma})$. Here $\zeta(\frac32)\approx2.612$, and the observed $2.354$ is within $10\%$, consistent with an error of relative size $T^{-1/2}=0.1$. <a href="#t-msq">Theorem 11.5</a> only claims the order of magnitude, with the constant $1+\frac1{2\sigma-1}=3$ for $\sigma=\frac34$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Show that the spacing condition in <a href="#l-discmv">Lemma 11.9</a> cannot be dropped, and that the term $T$ in <a href="#t-mvt11">Theorem 11.2</a> cannot be lowered.</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $a_n=1$ for $n\le N$, and let $t_1=\dots=t_R=0$ be the same point repeated, which violates the spacing condition. Then $\sum_r|D(t_r)|^2=RN^2$, which exceeds $(T+N)\log(2N)\cdot N$ as soon as $R\gt\frac{(T+N)\log2N}N$. So without spacing $R$ can be arbitrarily large while the right side stays fixed. The spacing $1$ matches the uncertainty principle, since $D(t)$ varies only on scales $\gg\frac1{\log N}$ and is roughly constant on shorter intervals.</p><p>For the second claim take $N=1$ and $a_1=1$. Then the integrand is $1$, the integral is $T$, and the right side of <a href="#t-mvt11">Theorem 11.2</a> is $T+2C$. So the coefficient $1$ of $T$ is optimal, and only the $O(N)$ term can be improved, as in the Remark on Montgomery and Vaughan.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Compare <a href="#t-bohrlandau">Theorem 11.8</a> and <a href="#t-ingham">Theorem 11.10</a>. For which $\sigma$ does Ingham's bound beat the Bohr–Landau bound, and what proportion of the zeros up to height $T$ lie in $\sigma\ge\frac34$?</p></div>
+<details><summary>Solution</summary><div>
+<p><a href="#t-ingham">Theorem 11.10</a> gives $N(\sigma,T)\ll T^{\frac83(1-\sigma)}(\log T)^{13}$, which is $o(T)$ exactly when $\frac83(1-\sigma)\lt1$, that is, $\sigma\gt\frac58$. For $\frac12\lt\sigma\le\frac58$ the Bohr–Landau bound $O_\sigma(T)$ is better. At $\sigma=\frac34$ Ingham gives $N(\frac34,T)\ll T^{2/3}(\log T)^{13}$, and since $N(T)\sim\frac{T}{2\pi}\log T$, the proportion is
+$$\frac{N(\frac34,T)}{N(T)}\ll\frac{(\log T)^{12}}{T^{1/3}}\to0.$$
+<a href="#t-bohrlandau">Theorem 11.8</a> alone gives only $O(1/\log T)$ for this proportion. Both theorems are compatible with the Riemann hypothesis, under which $N(\sigma,T)=0$ for every $\sigma\gt\frac12$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Suppose that $N(\sigma,T)\ll T^{A(1-\sigma)}(\log T)^B$ uniformly for $\frac12\le\sigma\le1$. Show that $\psi(x+h)-\psi(x)\sim h$ for $h=x^\theta$ with any fixed $\theta\gt1-\frac1A$. Evaluate $1-\frac1A$ for $A=\frac83$, $\frac{12}5$, $\frac{30}{13}$ and $2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="module-04.html#t-explicit">Theorem 4.18</a> with $T=x^{1-\theta}(\log x)^3$,
+$$\psi(x+h)-\psi(x)-h=-\sum_{|\gamma|\le T}\frac{(x+h)^\rho-x^\rho}\rho+O\Bigl(\frac{x\log^2x}T\Bigr),$$
+and the error is $O(h/\log x)$. Since $\bigl|\frac{(x+h)^\rho-x^\rho}{\rho}\bigr|=\bigl|\int_x^{x+h}u^{\rho-1}du\bigr|\le hx^{\beta-1}$, it suffices to show $\sum_{|\gamma|\le T}x^{\beta-1}=o(1)$. By <a href="module-04.html#c-vk">Corollary 4.24</a> every zero has $1-\beta\ge\eta=c(\log x)^{-3/4}$, say. Writing the sum as a Stieltjes integral against $-dN(\sigma,T)$ and integrating by parts,
+$$\sum_{|\gamma|\le T}x^{\beta-1}\ll\frac{N(0,T)}{\sqrt x}+\log x\int_{1/2}^{1-\eta}x^{\sigma-1}T^{A(1-\sigma)}(\log x)^B\,d\sigma.$$
+The first term is $O(x^{-1/2}T\log T)=o(1)$. In the integral, $x^{\sigma-1}T^{A(1-\sigma)}=(T^A/x)^{1-\sigma}$, and $T^A/x\le x^{-\delta}$ for some $\delta\gt0$ because $A(1-\theta)\lt1$. So the integrand is at most $x^{-\delta\eta}(\log x)^B=\exp\bigl(-c\delta(\log x)^{1/4}\bigr)(\log x)^B\to0$. This proves the claim.</p><p>The thresholds are $1-\frac38=\frac58$ for Ingham, which is <a href="#c-ingham58">Corollary 11.11</a>, then $1-\frac5{12}=\frac7{12}$ for Huxley, $1-\frac{13}{30}=\frac{17}{30}$ for Guth and Maynard, and $\frac12$ under the density hypothesis. A zero-free region of the Vinogradov type is essential here, since with only <a href="module-04.html#t-zfr">Theorem 4.15</a> the factor $x^{-\delta\eta}$ would be bounded below by a constant.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>Let $a_n=1$ for $n\le N$, $T=N^2$, and $V=N^{0.8}$. Compare the bounds for the number $R$ of $1$-spaced $t_r\in[0,T]$ with $|D(t_r)|\ge V$ given by <a href="#l-discmv">Lemma 11.9</a> and by the Halász–Montgomery inequality in the Remark.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $G=N$. <a href="#l-discmv">Lemma 11.9</a> gives $RV^2\ll(T+N)N\log N$, so $R\ll N^{3}N^{-1.6}\log N=N^{1.4}\log N$. The Halász–Montgomery inequality gives
+$$R\ll\bigl(N\cdot N\cdot N^{-1.6}+N^3\cdot N\cdot N^2\cdot N^{-4.8}\bigr)(\log N)^2=\bigl(N^{0.4}+N^{1.2}\bigr)(\log N)^2.$$
+So it saves a factor $N^{0.2}$. In general the gain appears when $T$ is large compared with $N$ and $V$ is close to $\sqrt{G N}$, the trivial maximum. <a href="#l-discmv">Lemma 11.9</a> pays for the full length $T$ in every case, while Halász–Montgomery uses the fact that a few large values must be well separated in frequency. This is the large values problem behind the exponents in the Remark.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bl14">[BL14] H. Bohr, E. Landau, Ein Satz über Dirichletsche Reihen mit Anwendung auf die ζ-Funktion und die L-Funktionen, <i>Rend. Circ. Mat. Palermo</i> 37 (1914), 269–272.</li>
+<li id="b-gm24">[GM24] L. Guth, J. Maynard, New large value estimates for Dirichlet polynomials, preprint, 2024. <a href="https://arxiv.org/abs/2405.20552">arXiv:2405.20552</a>.</li>
+<li id="b-hux72">[Hux72] M. N. Huxley, On the difference between consecutive primes, <i>Invent. Math.</i> 15 (1972), 164–170.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-ing37">[Ing37] A. E. Ingham, On the difference between consecutive primes, <i>Quart. J. Math. Oxford</i> 8 (1937), 255–266.</li>
+<li id="b-ivi85">[Ivi85] A. Ivić, <i>The Riemann Zeta-Function</i>, Wiley, 1985; reprinted by Dover, 2003.</li>
+<li id="b-mon71">[Mon71] H. L. Montgomery, <i>Topics in Multiplicative Number Theory</i>, Lecture Notes in Mathematics 227, Springer, 1971.</li>
+<li id="b-mon94">[Mon94] H. L. Montgomery, <i>Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis</i>, CBMS Regional Conference Series 84, AMS, 1994.</li>
+<li id="b-mv74">[MV74] H. L. Montgomery, R. C. Vaughan, Hilbert's inequality, <i>J. London Math. Soc.</i> (2) 8 (1974), 73–82.</li>
+<li id="b-ss03a">[SS03a] E. M. Stein, R. Shakarchi, <i>Fourier Analysis. An Introduction</i>, Princeton University Press, 2003.</li>
+<li id="b-tit86">[Tit86] E. C. Titchmarsh, <i>The Theory of the Riemann Zeta-Function</i>, 2nd ed., rev. D. R. Heath-Brown, Oxford University Press, 1986.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- 1. mean value of a Dirichlet polynomial ---------- */
+{
+  const get=canvas('mvCv');const TM=3000,DT=0.1,NP=Math.round(TM/DT);const cache={};
+  const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+  const coef=k=>{if(k==='r'){let sd=12345;const rnd=()=>{sd=(sd*1103515245+12345)%2147483648;return sd/2147483648};return Array.from({length:51},(_,n)=>n?(rnd()<0.5?-1:1):0)}
+    if(k==='p')return Array.from({length:101},(_,n)=>isP(n)?1:0);return Array.from({length:201},(_,n)=>n?1/Math.sqrt(n):0)};
+  const data=k=>{if(cache[k])return cache[k];const a=coef(k),N=a.length-1;const lg=a.map((_,n)=>n?Math.log(n):0);const v=new Float32Array(NP+1),m=new Float32Array(NP+1);let acc=0,prev=0;
+    for(let i=0;i<=NP;i++){const t=i*DT;let re=0,im=0;for(let n=1;n<=N;n++)if(a[n]){re+=a[n]*Math.cos(t*lg[n]);im-=a[n]*Math.sin(t*lg[n])}const q=re*re+im*im;v[i]=q;if(i){acc+=(q+prev)/2*DT;m[i]=acc/t}else m[i]=q;prev=q}
+    const S=a.reduce((s,x)=>s+x*x,0);return cache[k]={v,m,S,N}};
+  const w=widget('mvCv',t=>{const k=$('mvA').value;const D=data(k);const [x,W,H]=get();const L=44,R=W-12,T=12,B=H-26;
+    const top=D.S*2.2;const PX=xmap(L,R,0,TM),PY=xmap(B,T,0,top);
+    axes(x,L,R,T,B,[0,1000,2000,3000].map(v=>[PX(v),String(v)]),[0,D.S,2*D.S].map(v=>[PY(v),v.toFixed(v<10?1:0)]));
+    const K=Math.round(t*NP);const vmax=Math.max(...D.v);x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();const st=Math.max(1,Math.floor(NP/(R-L)));
+    for(let i=0;i<=K;i+=st){let mx=0;for(let j=i;j<Math.min(i+st,K+1);j++)mx=Math.max(mx,D.v[j]);const px=PX(i*DT);x.moveTo(px,B);x.lineTo(px,PY(mx/vmax*top*0.95))}x.stroke();
+    line(x,[[L,PY(D.S)],[R,PY(D.S)]],C.ink,1.2,[6,5]);
+    const pts=[];for(let i=10;i<=K;i+=st)pts.push([PX(i*DT),PY(Math.min(D.m[i],top))]);line(x,pts,C.thm,2.4);
+    $('mvOut').textContent=`N = ${D.N}; Σ|aₙ|² = ${D.S.toFixed(2)}; running mean at T = ${(K*DT).toFixed(0)} is ${D.m[K].toFixed(2)}`;
+  });
+  const play=()=>anim('mv',5000,t=>{w.t=t;w.draw(t)});$('mvPlay').onclick=play;$('mvA').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. mean square of zeta ---------- */
+{
+  const get=canvas('msCv');const BE=[1/6,-1/30,1/42,-1/30,5/66,-691/2730],FA=[2,24,720,40320,3628800,479001600];
+  const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+  const zeta=(sg,tt)=>{const N=10+Math.ceil(tt/(2*Math.PI));let re=0,im=0;for(let n=1;n<N;n++){const l=Math.log(n),r=Math.exp(-sg*l);re+=r*Math.cos(tt*l);im-=r*Math.sin(tt*l)}
+    const l=Math.log(N),r=Math.exp(-sg*l);const ws=[r*Math.cos(tt*l),-r*Math.sin(tt*l)];const t1=cd(cm(ws,[N,0]),[sg-1,tt]);re+=t1[0]+ws[0]/2;im+=t1[1]+ws[1]/2;
+    let po=[sg,tt],wp=cd(ws,[N,0]);for(let k=0;k<6;k++){const tm=cm(po,wp);re+=BE[k]/FA[k]*tm[0];im+=BE[k]/FA[k]*tm[1];po=cm(po,[sg+2*k+1,tt]);po=cm(po,[sg+2*k+2,tt]);wp=cd(wp,[N*N,0])}return[re,im]};
+  const TM=300,DT=0.05,NP=Math.round((TM-1)/DT);const cache={};
+  const data=sg=>{if(cache[sg])return cache[sg];const m=new Float32Array(NP+1);let acc=0,prev=0;for(let i=0;i<=NP;i++){const tt=1+i*DT;const z=zeta(sg,tt);const q=z[0]*z[0]+z[1]*z[1];if(i)acc+=(q+prev)/2*DT;m[i]=i?acc/(tt-1):q;prev=q}
+    const lim=sg>0.5?zeta(2*sg,0)[0]:null;return cache[sg]={m,lim}};
+  const w=widget('msCv',t=>{const sg=+$('msS').value;const D=data(sg);const [x,W,H]=get();const L=44,R=W-12,T=12,B=H-26;
+    const tgt=tt=>D.lim!==null?D.lim:Math.log(tt/(2*Math.PI))+2*0.5772156649-1;const top=Math.max(tgt(TM),D.lim||0)*1.6+0.5;
+    const PX=xmap(L,R,0,TM),PY=xmap(B,T,0,top);axes(x,L,R,T,B,[0,100,200,300].map(v=>[PX(v),String(v)]),[0,Math.round(top/2),Math.round(top)].map(v=>[PY(v),String(v)]));
+    const tp=[];for(let tt=8;tt<=TM;tt+=2)tp.push([PX(tt),PY(tgt(tt))]);line(x,tp,C.ink,1.2,[6,5]);
+    const K=Math.round(t*NP);const pts=[];for(let i=Math.round(4/DT);i<=K;i+=4)pts.push([PX(1+i*DT),PY(Math.min(D.m[i],top))]);line(x,pts,C.thm,2.2);
+    const T1=1+K*DT;$('msOut').textContent=`σ = ${sg}: running mean at T = ${T1.toFixed(0)} is ${D.m[K].toFixed(3)}; `+(D.lim!==null?`ζ(2σ) = ${D.lim.toFixed(3)}`:`log(T/2π) + 2γ − 1 = ${tgt(T1).toFixed(3)}`);
+  });
+  const play=()=>anim('ms',5000,t=>{w.t=t;w.draw(t)});$('msPlay').onclick=play;$('msS').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

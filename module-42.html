@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 42</title>
+<meta name="claude:search" content="Euler's pentagonal theorem, the Jacobi triple product, Hardy–Ramanujan and Rademacher formulas, Ramanujan's congruences, rank and crank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md on"><a href="module-42.html#start"><b>42</b>Partitions</a><ol id="toc"></ol></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 42</p>
+<h1>Partitions</h1>
+
+</div>
+<p class="lede">A partition of a positive integer $n$ is a way of writing $n$ as a sum of positive integers, where the order of the summands does not matter. The number of partitions of $n$ is denoted $p(n)$, with $p(0)=1$, so that, for example, $p(4)=5$ because of the partitions $4$, $3+1$, $2+2$, $2+1+1$ and $1+1+1+1$. This sequence is the meeting point of combinatorics and analytic number theory. Its generating function is essentially a modular form, the reciprocal of the Dedekind eta function, and the circle method of Chapter 19 was invented by Hardy and Ramanujan in order to compute $p(n)$. In this chapter we develop the combinatorial identities, the analytic formulas, and the congruences.</p>
+<p><i>Prerequisites.</i> Power series and the residue theorem from Appendix A, modular forms from Chapter 27, and the circle method of Chapter 19.</p>
+</section>
+
+<!-- 42.1 -->
+<section class="sec" id="euler" data-t="Euler's identities">
+<h2><span class="num">42.1</span>Generating functions and Euler's identities</h2>
+
+<div class="box thm" id="t-gf"><div class="bar"><span class="hd"><b>Theorem 42.1</b> (Euler's generating function)</span><span class="src"><a class="cite" href="#b-and76">[And76, Ch. 1]</a><a class="cite" href="#b-hw08">[HW08, §19.3]</a></span></div><div class="bd">
+<p>For complex $q$ with $|q|\lt 1$,
+$$\sum_{n\ge0}p(n)q^n=\prod_{k\ge1}\frac1{1-q^k},$$
+and both sides converge absolutely. More generally, if $S$ is a set of positive integers and $p_S(n)$ is the number of partitions of $n$ into parts from $S$, then $\sum_np_S(n)q^n=\prod_{k\in S}(1-q^k)^{-1}$, and the number $p_{\mathrm{d}}(n)$ of partitions of $n$ into distinct parts satisfies $\sum_np_{\mathrm d}(n)q^n=\prod_{k\ge1}(1+q^k)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Since $\sum_k|q|^k$ converges, the product $\prod_k(1-q^k)^{-1}$ converges absolutely, and we may expand it as a limit of finite products. For a finite set $S$, expanding each factor as a geometric series,
+$$\prod_{k\in S}\frac1{1-q^k}=\prod_{k\in S}\sum_{m_k\ge0}q^{km_k}=\sum_{(m_k)_{k\in S}}q^{\sum_kkm_k},$$
+and a family $(m_k)$ with $\sum_kkm_k=n$ is exactly a partition of $n$ in which the part $k$ occurs $m_k$ times. So the coefficient of $q^n$ is $p_S(n)$. For $S=\{1,\dots,K\}$ with $K\ge n$, we have $p_S(n)=p(n)$, and letting $K\to\infty$ gives the first identity, the coefficients of $q^n$ stabilizing once $K\ge n$. The identity for distinct parts is proved in the same way, with each factor $1+q^k$ recording whether the part $k$ is used or not. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-oddd"><div class="bar"><span class="hd"><b>Corollary 42.2</b> (Odd parts and distinct parts)</span><span class="src"><a class="cite" href="#b-and76">[And76, Cor. 1.2]</a></span></div><div class="bd">
+<p>For every $n$, the number of partitions of $n$ into odd parts equals the number of partitions of $n$ into distinct parts.</p></div>
+<details><summary>Proof</summary><div>
+<p>Using $1+q^k=(1-q^{2k})/(1-q^k)$, we find
+$$\prod_{k\ge1}(1+q^k)=\prod_{k\ge1}\frac{1-q^{2k}}{1-q^k}=\prod_{k\text{ odd}}\frac1{1-q^k},$$
+since the factors $1-q^{2k}$ in the numerator cancel exactly the factors with even index in the denominator. By <a href="#t-gf">Theorem 42.1</a>, the left side generates partitions into distinct parts and the right side generates partitions into odd parts. <span class="qed">∎</span></p></div></details></div>
+
+<p>The reciprocal of the generating function has a remarkably sparse expansion. Computing the first terms,
+$$\prod_{k\ge1}(1-q^k)=1-q-q^2+q^5+q^7-q^{12}-q^{15}+q^{22}+q^{26}-\cdots,$$
+and the exponents $1,2,5,7,12,15,\dots$ are the generalized pentagonal numbers $j(3j\mp1)/2$.</p>
+
+<div class="box thm" id="t-pent"><div class="bar"><span class="hd"><b>Theorem 42.3</b> (Euler's pentagonal number theorem)</span><span class="src"><a class="cite" href="#b-and76">[And76, Cor. 1.7]</a><a class="cite" href="#b-hw08">[HW08, Thm. 353]</a></span></div><div class="bd">
+<p>For $|q|\lt 1$,
+$$\prod_{k\ge1}(1-q^k)=\sum_{j=-\infty}^{\infty}(-1)^jq^{j(3j-1)/2}.$$
+Consequently, for $n\ge1$,
+$$p(n)=\sum_{j\ge1}(-1)^{j+1}\Bigl(p\bigl(n-\tfrac{j(3j-1)}2\bigr)+p\bigl(n-\tfrac{j(3j+1)}2\bigr)\Bigr),$$
+with the convention that $p(m)=0$ for $m\lt 0$.</p></div>
+<details><summary>Proof (Franklin's involution)</summary><div>
+<p><i>Step 1. Combinatorial meaning.</i> Expanding the product as in <a href="#t-gf">Theorem 42.1</a>, the coefficient of $q^n$ in $\prod_k(1-q^k)$ is $D_e(n)-D_o(n)$, where $D_e(n)$ and $D_o(n)$ are the numbers of partitions of $n$ into an even and an odd number of distinct parts. We must show that $D_e(n)-D_o(n)$ is $(-1)^j$ when $n=j(3j\mp1)/2$, and $0$ otherwise.</p>
+<p><i>Step 2. The two moves.</i> Draw a partition into distinct parts $\lambda_1>\lambda_2>\dots>\lambda_r$ as rows of dots. Let $s=\lambda_r$ be the smallest part, and let $\sigma$ be the length of the slope, which means the largest $\sigma$ such that $\lambda_1,\dots,\lambda_\sigma$ are consecutive integers. If $s\le\sigma$, move A removes the smallest part and adds one dot to each of the $s$ largest parts. If $s>\sigma$, move B removes one dot from each of the $\sigma$ largest parts and creates a new smallest part of size $\sigma$. Each move preserves $n$, changes the number of parts by exactly one, and so changes its parity.</p>
+<p><i>Step 3. When the moves are defined.</i> Move A produces distinct parts unless the smallest part is itself one of the slope rows and $s=\sigma$, that is, unless $r=\sigma=s$. Move B produces a valid partition, with the new part smaller than all others, unless the slope contains all rows and $s=\sigma+1$, that is, unless $r=\sigma$ and $s=\sigma+1$. Away from these two cases, one checks that move A applied to a partition gives a partition on which move B is defined and undoes it, and conversely, so the moves pair the partitions with an even number of parts with those with an odd number.</p>
+<p><i>Step 4. The exceptions.</i> In the first exceptional case, the parts are $2r-1,2r-2,\dots,r$, and $n=r(3r-1)/2$. In the second, the parts are $2r,2r-1,\dots,r+1$, and $n=r(3r+1)/2$. In each case there is exactly one unpaired partition, with $r$ parts, contributing $(-1)^r$. Writing $j=r$ in the first case and $j=-r$ in the second, we get the stated series, since $(-r)(3(-r)-1)/2=r(3r+1)/2$.</p>
+<p><i>Step 5. The recurrence.</i> Multiply the identity by $\sum_np(n)q^n$. By <a href="#t-gf">Theorem 42.1</a> the product is $1$, so for $n\ge1$ the coefficient of $q^n$ in $\sum_jp(n-j(3j-1)/2)(-1)^jq^n$ vanishes. The term $j=0$ is $p(n)$, and moving the others to the right side gives the recurrence. <span class="qed">∎</span></p></div></details></div>
+
+<p>The recurrence computes $p(n)$ for all $n\le N$ in about $N^{3/2}$ operations, since there are about $\sqrt{8n/3}$ pentagonal numbers below $n$. MacMahon used it in 1918 to compute $p(n)$ for $n\le200$, giving Hardy and Ramanujan the data against which they tested their formula. The pentagonal theorem is a special case of the following identity, which underlies most of the theory of theta functions.</p>
+
+<div class="box thm" id="t-jtp"><div class="bar"><span class="hd"><b>Theorem 42.4</b> (Jacobi's triple product identity)</span><span class="src"><a class="cite" href="#b-and76">[And76, Thm. 2.8]</a><a class="cite" href="#b-hw08">[HW08, Thm. 352]</a></span></div><div class="bd">
+<p>For complex $q$ and $z$ with $|q|\lt 1$ and $z\ne0$,
+$$\prod_{n\ge1}\bigl(1-q^{2n}\bigr)\bigl(1+zq^{2n-1}\bigr)\bigl(1+z^{-1}q^{2n-1}\bigr)=\sum_{m=-\infty}^\infty z^mq^{m^2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A functional equation.</i> Let $F(z)=\prod_{n\ge1}(1+zq^{2n-1})(1+z^{-1}q^{2n-1})$. The product converges absolutely and locally uniformly on $\mathbb C\setminus\{0\}$, so $F$ is holomorphic there and has a Laurent expansion $F(z)=\sum_ma_mz^m$, where the coefficients $a_m=a_m(q)$ do not depend on $z$. Replacing $z$ by $zq^2$ shifts the first family of factors by one index and the second by one index in the other direction, and one finds
+$$F(zq^2)=\frac{1+z^{-1}q^{-1}}{1+zq}\,F(z)=\frac1{zq}\,F(z).$$</p>
+<p><i>Step 2. The coefficients.</i> Comparing coefficients of $z^m$ in $zqF(zq^2)=F(z)$ gives $q^{2m-1}a_{m-1}=a_m$, and by induction, in both directions, $a_m=q^{m^2}a_0$. Hence $F(z)=a_0(q)\sum_mz^mq^{m^2}$, and it remains to show that $a_0(q)=\prod_n(1-q^{2n})^{-1}$.</p>
+<p><i>Step 3. The constant.</i> Replace $q$ by $q^{3/2}$ and put $z=-q^{1/2}$, for $0\lt q\lt 1$. Then $zq^{3(2n-1)/2}=-q^{3n-1}$ and $z^{-1}q^{3(2n-1)/2}=-q^{3n-2}$, so Step 2 becomes
+$$\prod_{n\ge1}(1-q^{3n-1})(1-q^{3n-2})=a_0\bigl(q^{3/2}\bigr)\sum_m(-1)^mq^{m(3m+1)/2}.$$
+By <a href="#t-pent">Theorem 42.3</a>, with $j=-m$, the sum equals $\prod_n(1-q^n)$, and the left side equals $\prod_n(1-q^n)/\prod_n(1-q^{3n})$. Therefore $a_0(q^{3/2})=\prod_n(1-q^{3n})^{-1}$, which says that $a_0(x)=\prod_n(1-x^{2n})^{-1}$ for $0\lt x\lt 1$, and by analytic continuation in $x$ for all $|x|\lt 1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-cube"><div class="bar"><span class="hd"><b>Corollary 42.5</b> (Jacobi's identity for the cube)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Thm. 357]</a></span></div><div class="bd">
+<p>For $|q|\lt 1$,
+$$\prod_{n\ge1}(1-q^n)^3=\sum_{k\ge0}(-1)^k(2k+1)\,q^{k(k+1)/2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>In <a href="#t-jtp">Theorem 42.4</a>, replace $q$ by $q^{1/2}$ and $z$ by $-zq^{1/2}$. Since $-zq^{1/2}q^{n-1/2}=-zq^n$ and $-z^{-1}q^{-1/2}q^{n-1/2}=-z^{-1}q^{n-1}$, we obtain
+$$\prod_{n\ge1}(1-q^n)(1-zq^n)(1-z^{-1}q^{n-1})=\sum_m(-1)^mz^mq^{m(m+1)/2}.$$
+The factor with $n=1$ in the last family is $1-z^{-1}$. Divide both sides by it. On the right, group the terms $m$ and $-m-1$, which have the same exponent $m(m+1)/2$, so that for $m\ge0$ they contribute
+$$(-1)^mq^{m(m+1)/2}\,\frac{z^m-z^{-m-1}}{1-z^{-1}}=(-1)^mq^{m(m+1)/2}\,z^{-m}\,\frac{z^{2m+1}-1}{z-1}.$$
+Now let $z\to1$. The left side tends to $\prod_n(1-q^n)^3$, and the fraction $(z^{2m+1}-1)/(z-1)=1+z+\cdots+z^{2m}$ tends to $2m+1$, the interchange of limit and sum being justified by uniform convergence for $z$ near $1$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Franklin's involution"><canvas id="frCv" height="280" aria-label="Ferrers diagrams of partitions into distinct parts paired by Franklin's involution"></canvas>
+<div class="ctl"><label>$n$ <input type="range" id="frN" min="3" max="15" step="1" value="12"></label><button class="pri" id="frPlay">Pair the partitions</button><span class="out" id="frOut"></span></div>
+<figcaption><b>Figure 1.</b> All partitions of $n$ into distinct parts, drawn as rows of dots, with an even number of parts on the left and an odd number on the right. The animation pairs them by Franklin's moves of <a href="#t-pent">Theorem 42.3</a>, highlighting the smallest part in red and the last dot of each slope row in blue, with green where the two meet. At a generalized pentagonal number, exactly one partition is left unpaired, and its side gives the sign $(-1)^j$.</figcaption></figure>
+
+<div class="box rem" id="ex-42-1-1"><div class="bar"><span class="hd"><b>Example</b> (Odd parts and distinct parts for $n=8$)</span></div><div class="bd"><p>The partitions of $8$ into odd parts are $7+1$, $5+3$, $5+1+1+1$, $3+3+1+1$, $3+1+\cdots+1$ and $1+\cdots+1$, six in all. The partitions into distinct parts are $8$, $7+1$, $6+2$, $5+3$, $5+2+1$, $4+3+1$, again six, as <a href="#t-oddd">Corollary 42.2</a> states.</p></div></div>
+<div class="box rem" id="ex-42-1-2"><div class="bar"><span class="hd"><b>Example</b> (The pentagonal recurrence)</span></div><div class="bd"><p><a href="#t-pent">Theorem 42.3</a> gives $p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)+\cdots$. For $n=10$, $p(10)=p(9)+p(8)-p(5)-p(3)=30+22-7-3=42$. Continuing, $p(20)=627$ and $p(100)=190569292$.</p></div></div>
+<div class="box exr" id="sx-42-1-1"><div class="bar"><span class="hd"><b>Exercise 42.1.1</b></span></div><div class="bd"><p>Expand $\prod_{n\ge1}(1-q^n)$ up to $q^{15}$ and identify the exponents.</p></div>
+<details><summary>Solution</summary><div><p>$1-q-q^2+q^5+q^7-q^{12}-q^{15}+\cdots$. The exponents are the pentagonal numbers $\frac{k(3k\mp1)}2=1,2,5,7,12,15$, with sign $(-1)^k$.</p></div></details></div>
+<div class="box exr" id="sx-42-1-2"><div class="bar"><span class="hd"><b>Exercise 42.1.2</b></span></div><div class="bd"><p>Check <a href="#t-cube">Corollary 42.5</a> up to $q^6$.</p></div>
+<details><summary>Solution</summary><div><p>The right side is $1-3q+5q^3-7q^6+\cdots$. On the left, $(1-q-q^2+q^5+\cdots)^3$ has coefficient $-3$ at $q$, $3-3=0$ at $q^2$ and $-1+6=5$ at $q^3$, in agreement.</p></div></details></div>
+<div class="box exr" id="sx-42-1-3"><div class="bar"><span class="hd"><b>Exercise 42.1.3</b></span></div><div class="bd"><p>Use <a href="#t-jtp">Theorem 42.4</a> with $z=1$ to express $\sum_mq^{m^2}$ as a product.</p></div>
+<details><summary>Solution</summary><div><p>$\sum_mq^{m^2}=\prod_{n\ge1}(1-q^{2n})(1+q^{2n-1})^2$, the product formula for Jacobi's $\theta_3$.</p></div></details></div>
+</section>
+
+<!-- 42.2 -->
+<section class="sec" id="growth" data-t="The growth of p(n)">
+<h2><span class="num">42.2</span>The growth of $p(n)$</h2>
+
+<p>The values grow quickly. One has $p(10)=42$, $p(100)=190569292$, and $p(200)=3972999029388$. The order of growth already follows from a one-line estimate for the generating function.</p>
+
+<div class="box thm" id="t-ub"><div class="bar"><span class="hd"><b>Theorem 42.6</b> (An elementary upper bound)</span><span class="src"><a class="cite" href="#b-apo90">[Apo90, §5.1]</a><a class="cite" href="#b-erd42">[Erd42]</a></span></div><div class="bd">
+<p>For every $n\ge1$,
+$$p(n)\lt e^{\pi\sqrt{2n/3}}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The logarithm of the generating function.</i> Let $0\lt x\lt 1$ and $P(x)=\prod_k(1-x^k)^{-1}$. Expanding $-\log(1-x^k)=\sum_mx^{km}/m$ and summing first over $k$, we get
+$$\log P(x)=\sum_{m\ge1}\frac1m\sum_{k\ge1}x^{km}=\sum_{m\ge1}\frac1m\,\frac{x^m}{1-x^m}.$$</p>
+<p><i>Step 2. A bound for each term.</i> Factor $1-x^m=(1-x)(1+x+\cdots+x^{m-1})$. Each of the $m$ terms in the second factor is at least $x^{m-1}$, so $1-x^m\ge m(1-x)x^{m-1}$, and therefore
+$$\frac{x^m}{1-x^m}\le\frac{x}{m(1-x)}.$$
+Inserting this into Step 1, and using $\sum_mm^{-2}=\pi^2/6$, we find
+$$\log P(x)\le\frac{\pi^2}{6}\cdot\frac{x}{1-x}.$$</p>
+<p><i>Step 3. Choosing $x$.</i> Since all coefficients of $P$ are positive, $p(n)x^n\lt P(x)$. Put $x=e^{-t}$ with $t>0$. Then $x/(1-x)=1/(e^t-1)\lt 1/t$, and so
+$$\log p(n)\lt \frac{\pi^2}{6t}+nt.$$
+The right side is smallest at $t=\pi/\sqrt{6n}$, where both terms equal $\pi\sqrt{n/6}$, and their sum is $2\pi\sqrt{n/6}=\pi\sqrt{2n/3}$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The bound is sharp in the exponent, and the precise asymptotic requires the behaviour of $P$ near every root of unity, not only near $x=1$. This is controlled by the modularity of the Dedekind eta function, defined for $\operatorname{Im}\tau>0$ by
+$$\eta(\tau)=e^{\pi i\tau/12}\prod_{n\ge1}\bigl(1-e^{2\pi in\tau}\bigr),$$
+so that $\sum_np(n)q^n=q^{1/24}/\eta(\tau)$ with $q=e^{2\pi i\tau}$.</p>
+
+<p>The general formula involves the Dedekind sums, whose basic property is a reciprocity law. We prove it by counting lattice points.</p>
+
+<div class="box lem" id="l-dedrec"><div class="bar"><span class="hd"><b>Lemma 42.12</b> (Dedekind reciprocity)</span><span class="src"><a class="cite" href="#b-rg72">[RG72, Ch. 2]</a><a class="cite" href="#b-apo90">[Apo90, Ch. 3]</a></span></div><div class="bd">
+<p>Let $s(h,k)=\sum_{r=1}^{k-1}\frac rk\bigl(\bigl(\frac{hr}k\bigr)\bigr)$ as in <a href="#t-eta">Theorem 42.7</a>. Then $s(h,k)$ depends only on $h$ modulo $k$, $s(-h,k)=-s(h,k)$, and for coprime integers $h,k\ge1$,
+$$s(h,k)+s(k,h)=-\frac14+\frac1{12}\Bigl(\frac hk+\frac kh+\frac1{hk}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Elementary properties.</i> The function $((x))$ has period $1$ and is odd, since $((-x))=-((x))$ for $x\notin\mathbb Z$ and both sides vanish for $x\in\mathbb Z$. The first two claims follow term by term. Moreover, if $\gcd(h,k)=1$ then $r\mapsto hr$ permutes the nonzero residues modulo $k$, so
+$$\sum_{r=1}^{k-1}\Bigl(\Bigl(\frac{hr}k\Bigr)\Bigr)=0,\qquad \sum_{r=1}^{k-1}\Bigl(\Bigl(\frac{hr}k\Bigr)\Bigr)^2=\sum_{r=1}^{k-1}\Bigl(\frac rk-\frac12\Bigr)^2=\frac{(k-1)(k-2)}{12k},$$
+the last value by the formulas for $\sum r$ and $\sum r^2$.</p>
+<p><i>Step 2. A sum of squares of integer parts.</i> Let $f(r)=\lfloor hr/k\rfloor$ for $1\le r\le k-1$. Since $k\nmid hr$, we have $f(r)=\frac{hr}k-\frac12-\bigl(\bigl(\frac{hr}k\bigr)\bigr)$. Squaring and summing, and using $\sum_r\frac{hr}k\bigl(\bigl(\frac{hr}k\bigr)\bigr)=h\,s(h,k)$ together with Step 1, we obtain
+$$\begin{aligned}\sum_{r=1}^{k-1}f(r)^2&=\sum_{r=1}^{k-1}\Bigl(\frac{hr}k-\frac12\Bigr)^2-2h\,s(h,k)+\frac{(k-1)(k-2)}{12k}\\&=\frac{(k-1)(2h^2k-h^2-3hk+2k-1)}{6k}-2h\,s(h,k).\end{aligned}$$</p>
+<p><i>Step 3. Counting the other way.</i> The values of $f$ lie in $\{0,\dots,h-1\}$, and $m^2=\sum_{s=1}^m(2s-1)$. Hence
+$$\sum_{r=1}^{k-1}f(r)^2=\sum_{s=1}^{h-1}(2s-1)\,\#\{1\le r\le k-1\,:\,f(r)\ge s\}.$$
+For $1\le s\le h-1$, the condition $f(r)\ge s$ means $r\ge ks/h$, and $ks/h$ is not an integer, so the count equals $k-1-g(s)$ with $g(s)=\lfloor ks/h\rfloor=\frac{ks}h-\frac12-\bigl(\bigl(\frac{ks}h\bigr)\bigr)$. Using Step 1 with the roles of $h$ and $k$ exchanged, and $\sum_s(2s-1)\bigl(\bigl(\frac{ks}h\bigr)\bigr)=2h\,s(k,h)$, we get
+$$\begin{aligned}\sum_{r=1}^{k-1}f(r)^2&=(k-1)(h-1)^2-\sum_{s=1}^{h-1}(2s-1)\Bigl(\frac{ks}h-\frac12\Bigr)+2h\,s(k,h)\\&=(k-1)(h-1)^2-\frac{(h-1)(4hk-3h-5k+3)}6+2h\,s(k,h).\end{aligned}$$</p>
+<p><i>Step 4. Comparison.</i> Equating Steps 2 and 3 and expanding the polynomials, we find
+$$2h\bigl(s(h,k)+s(k,h)\bigr)=\frac{h^2+k^2+1-3hk}{6k}.$$
+Dividing by $2h$ gives the reciprocity law. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-eta"><div class="bar"><span class="hd"><b>Theorem 42.7</b> (The transformation of $\eta$)</span><span class="src"><a class="cite" href="#b-apo90">[Apo90, Thms. 3.1 and 3.4]</a><a class="cite" href="#b-rg72">[RG72, Ch. 4]</a></span></div><div class="bd">
+<p>For $\operatorname{Im}\tau>0$, we have $\eta(\tau+1)=e^{\pi i/12}\eta(\tau)$ and
+$$\eta(-1/\tau)=\sqrt{-i\tau}\;\eta(\tau),$$
+with the principal branch of the square root. More generally, for $\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathrm{SL}_2(\mathbb Z)$ with $c>0$,
+$$\eta\Bigl(\frac{a\tau+b}{c\tau+d}\Bigr)=\exp\Bigl(\pi i\Bigl(\frac{a+d}{12c}-s(d,c)\Bigr)\Bigr)\sqrt{-i(c\tau+d)}\;\eta(\tau),$$
+where $s(h,k)=\sum_{r=1}^{k-1}\frac rk\bigl(\bigl(\frac{hr}k\bigr)\bigr)$ is the Dedekind sum, and $((x))=x-\lfloor x\rfloor-\frac12$ for $x\notin\mathbb Z$ and $((x))=0$ for $x\in\mathbb Z$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The generators.</i> The first two formulas are <a href="module-27.html#t-eta">Theorem 27.10</a>, since $\sqrt{\tau/i}=\sqrt{-i\tau}$ is the principal square root, $-i\tau$ lying in the right half-plane. Write $T\tau=\tau+1$ and $S\tau=-1/\tau$. For $\gamma\in\mathrm{SL}_2(\mathbb Z)$ with $c>0$, write $\psi(\gamma)=\exp\bigl(\pi i\bigl(\frac{a+d}{12c}-s(d,c)\bigr)\bigr)$. We prove the general formula by induction on $c$.</p>
+<p><i>Step 2. The case $c=1$.</i> Then $b=ad-1$, and multiplying matrices shows $\gamma=T^aST^d$, that is, $\gamma\tau=a-1/(\tau+d)$. Applying the two basic formulas, we get
+$$\eta(\gamma\tau)=e^{\pi ia/12}\sqrt{-i(\tau+d)}\;\eta(\tau+d)=e^{\pi i(a+d)/12}\sqrt{-i(\tau+d)}\;\eta(\tau),$$
+which is the claim, because $s(d,1)=0$ is an empty sum.</p>
+<p><i>Step 3. Reduction of $c$.</i> Let $c\ge2$ and suppose the formula holds for all matrices whose lower left entry lies in $[1,c-1]$. Since $\gcd(c,d)=1$ and $c\ge2$, we may write $d=mc+d'$ with $m\in\mathbb Z$ and $1\le d'\le c-1$. Put $b'=b-ma$, so that $ad'-b'c=1$, and let $\delta=\begin{pmatrix}b'&-a\\d'&-c\end{pmatrix}$, which has determinant $1$ and lower left entry $d'$. One checks that $\gamma\tau=\delta w$ with $w=-1/(\tau+m)$, and that
+$$d'w-c=-\frac{c\tau+d}{\tau+m}.$$
+By the induction hypothesis applied to $\delta$ at the point $w\in\mathbb H$, and by Step 1,
+$$\begin{aligned}\eta(\gamma\tau)&=\psi(\delta)\sqrt{-i(d'w-c)}\;\eta(w)\\&=\psi(\delta)\,e^{\pi im/12}\sqrt{\frac{i(c\tau+d)}{\tau+m}}\,\sqrt{-i(\tau+m)}\;\eta(\tau).\end{aligned}$$
+Both radicands lie in the right half-plane, so their arguments lie in $(-\frac\pi2,\frac\pi2)$, and the product of the two principal roots is the principal root of the product $c\tau+d$. Since $c\tau+d\in\mathbb H$, this root equals $e^{\pi i/4}\sqrt{-i(c\tau+d)}$. Therefore
+$$\eta(\gamma\tau)=\psi(\delta)\,e^{\pi i(m/12+1/4)}\sqrt{-i(c\tau+d)}\;\eta(\tau),$$
+and it remains to show that $\psi(\delta)e^{\pi i(m/12+1/4)}=\psi(\gamma)$.</p>
+<p><i>Step 4. The multiplier.</i> By <a href="#l-dedrec">Lemma 42.12</a>, $s(-c,d')=-s(c,d')$, $s(d,c)=s(d',c)$, and $s(c,d')=-s(d',c)-\frac14+\frac1{12}\bigl(\frac c{d'}+\frac{d'}c+\frac1{cd'}\bigr)$. Hence
+$$\begin{aligned}\frac{b'-c}{12d'}-s(-c,d')+\frac m{12}+\frac14&=\frac{b'-c}{12d'}+s(c,d')+\frac m{12}+\frac14\\&=-s(d,c)+\frac1{12}\Bigl(\frac{b'}{d'}+\frac{d'}c+\frac1{cd'}+m\Bigr).\end{aligned}$$
+Since $b'c+1=ad'$, we have $\frac{b'}{d'}+\frac1{cd'}=\frac ac$, and the bracket equals $\frac{a+d'+mc}c=\frac{a+d}c$. The exponents of $\psi(\delta)e^{\pi i(m/12+1/4)}$ and of $\psi(\gamma)$ therefore coincide exactly, which completes the induction. <span class="qed">∎</span></p></div></details></div>
+
+<p>The formula for $S$ is proved in Chapter 27 by Siegel's residue argument, which computes $\log\eta(i/y)-\log\eta(iy)$ by the residue theorem applied to $\cot(\pi z)\cot(\pi z/y)/z$ along a large parallelogram. Combined with <a href="#t-gf">Theorem 42.1</a>, it shows that $P(e^{-t})\sim\sqrt{t/2\pi}\,e^{\pi^2/6t}$ as $t\to0^+$, which refines Step 2 above.</p>
+
+<div class="box thm" id="t-hr"><div class="bar"><span class="hd"><b>Theorem 42.8</b> (Hardy–Ramanujan, 1918)</span><span class="src"><a class="cite" href="#b-hr18">[HR18]</a><a class="cite" href="#b-and76">[And76, Ch. 5]</a></span></div><div class="bd">
+<p>As $n\to\infty$,
+$$p(n)\sim\frac1{4n\sqrt3}\,e^{\pi\sqrt{2n/3}}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>We deduce this from <a href="#t-rad">Theorem 42.9</a> below, whose proof does not use <a href="#t-hr">Theorem 42.8</a>. Put $C=\pi\sqrt{2/3}$ and $\lambda=\sqrt{n-\frac1{24}}$, and write $p(n)=T_1+R$, where $T_1$ is the term $k=1$ of Rademacher's series and $R$ is the sum of the terms with $k\ge2$.</p>
+<p><i>Step 1. The main term.</i> Since $A_1(n)=1$ and $\frac d{dn}=\frac1{2\lambda}\frac d{d\lambda}$, a direct differentiation gives, with $x=C\lambda$,
+$$T_1=\frac1{\pi\sqrt2}\cdot\frac{x\cosh x-\sinh x}{2\lambda^3}=\frac{C\cosh(C\lambda)}{2\sqrt2\,\pi\lambda^2}\Bigl(1-\frac{\tanh(C\lambda)}{C\lambda}\Bigr).$$
+As $n\to\infty$, the last bracket tends to $1$ and $\cosh(C\lambda)\sim\frac12e^{C\lambda}$. Moreover $\lambda^2\sim n$ and $C\sqrt n-C\lambda=\frac{C}{24(\sqrt n+\lambda)}\to0$. Since $\frac C{4\sqrt2\,\pi}=\frac1{4\sqrt3}$, we obtain $T_1\sim e^{\pi\sqrt{2n/3}}/(4n\sqrt3)$.</p>
+<p><i>Step 2. The remaining terms.</i> Step 8 of the proof of <a href="#t-rad">Theorem 42.9</a> shows that the term of index $k$ has absolute value at most $C^3\cosh(C\lambda/k)/(6\sqrt2\,\pi k^{3/2})$. For $k\ge2$ we have $\cosh(C\lambda/k)\le e^{C\lambda/2}$, so
+$$|R|\le\frac{C^3\zeta(3/2)}{6\sqrt2\,\pi}\,e^{C\lambda/2}\le\frac{C^3\zeta(3/2)}{6\sqrt2\,\pi}\,e^{\pi\sqrt{2n/3}/2}.$$
+This is $o\bigl(e^{\pi\sqrt{2n/3}}/n\bigr)$, so $p(n)=T_1+R\sim T_1$, and Step 1 completes the proof. <span class="qed">∎</span></p>
+<p>A direct proof by the saddle point method, using only the transformation under $S$ near $q=1$, is given in [And76, Ch. 5], and a Tauberian proof using only the behaviour of $P$ on the positive axis is due to Ingham.</p></div></details></div>
+
+<p>Hardy and Ramanujan did more. Using the expansion of $P$ near every rational point $h/k$ of the circle, they obtained an asymptotic series whose terms are indexed by $k$, and they observed numerically that a few terms give $p(200)$ to the nearest integer. Rademacher modified their main terms in 1937 so that the series converges.</p>
+
+<p>The proof of Rademacher's formula needs two auxiliary facts, one about Farey fractions and Ford circles, and one about the Gamma function.</p>
+
+<div class="box lem" id="l-ford"><div class="bar"><span class="hd"><b>Lemma 42.13</b> (Farey fractions and Ford circles)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. III]</a><a class="cite" href="#b-apo90">[Apo90, Ch. 5]</a></span></div><div class="bd">
+<p>(a) Let $N\ge1$, and let $h_1/k_1\lt h_2/k_2$ be consecutive terms of the increasing sequence of all reduced fractions with denominators in $[1,N]$. Then $h_2k_1-h_1k_2=1$ and $k_1+k_2\gt N$.</p>
+<p>(b) For coprime $h,k$ with $k\ge1$, let $C(h,k)$ be the circle of radius $\frac1{2k^2}$ centred at $\frac hk+\frac i{2k^2}$. If $h'k-hk'=1$ with $k'\ge1$, then $C(h,k)$ and $C(h',k')$ are tangent at the point
+$$\frac hk+\frac{k'}{k(k^2+k'^2)}+\frac i{k^2+k'^2}=\frac{h'}{k'}-\frac{k}{k'(k^2+k'^2)}+\frac i{k^2+k'^2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>(a) Since $\gcd(h_1,k_1)=1$, there are integers $x,y$ with $k_1x-h_1y=1$, and replacing $(x,y)$ by $(x+th_1,y+tk_1)$ we may assume $N-k_1\lt y\le N$, so that $y\ge1$. The fraction $x/y$ is reduced, since any common divisor of $x$ and $y$ divides $1$, and $\frac xy-\frac{h_1}{k_1}=\frac1{k_1y}\gt0$. Hence $x/y$ belongs to the sequence and $x/y\ge h_2/k_2$. Suppose that $x/y\gt h_2/k_2$. Then $\frac xy-\frac{h_2}{k_2}\ge\frac1{k_2y}$ and $\frac{h_2}{k_2}-\frac{h_1}{k_1}\ge\frac1{k_1k_2}$, and adding,
+$$\frac1{k_1y}\ge\frac{k_1+y}{k_1k_2y}\gt\frac{N}{k_1k_2y}\ge\frac1{k_1y},$$
+a contradiction. Thus $h_2=x$ and $k_2=y$, so $h_2k_1-h_1k_2=1$ and $k_1+k_2=k_1+y\gt N$.</p>
+<p>(b) The two expressions agree because their difference is $\frac{h'}{k'}-\frac hk-\frac{k^2+k'^2}{kk'(k^2+k'^2)}=0$. Let $c,c'$ be the centres and $r,r'$ the radii. Since $\frac{h'}{k'}-\frac hk=\frac1{kk'}$,
+$$|c-c'|^2=\frac1{k^2k'^2}+\Bigl(\frac1{2k^2}-\frac1{2k'^2}\Bigr)^2=\Bigl(\frac1{2k^2}+\frac1{2k'^2}\Bigr)^2=(r+r')^2,$$
+so the circles are externally tangent and meet in exactly one point. Call the displayed point $P$. Then
+$$P-c=\frac{k'}{k(k^2+k'^2)}+\frac{i(k^2-k'^2)}{2k^2(k^2+k'^2)},$$
+and $|P-c|^2=\frac{4k^2k'^2+(k^2-k'^2)^2}{4k^4(k^2+k'^2)^2}=\frac1{4k^4}=r^2$. By the symmetry between the two expressions for $P$, also $|P-c'|=r'$, so $P$ is the point of tangency. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-invlap"><div class="bar"><span class="hd"><b>Lemma 42.14</b> (An inverse Laplace transform)</span><span class="src"><a class="cite" href="#b-apo90">[Apo90, Ch. 5]</a><a class="cite" href="#b-ww27">[WW27, Ch. 12]</a></span></div><div class="bd">
+<p>Let $a\gt1$ and $c\gt0$. With the principal branch of $s^{-a}$,
+$$\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}s^{-a}e^s\,ds=\frac1{\Gamma(a)},$$
+and the integral converges absolutely.</p></div>
+<details><summary>Proof</summary><div>
+<p>On the line $\operatorname{Re}s=c$ we have $|s^{-a}e^s|=e^c|s|^{-a}$, which is integrable since $a\gt1$. The value does not depend on $c$. Indeed, for $0\lt c\lt c'$, Cauchy's theorem applied to the rectangle with vertices $c\pm iR$ and $c'\pm iR$ shows that the two truncated integrals differ by at most $2(c'-c)e^{c'}R^{-a}$, which tends to $0$. So we may take $c=2$. Let $\rho=\sqrt{4+R^2}$ with $R\gt2$, and consider the closed contour formed by the segment from $2-iR$ to $2+iR$, the arc of $|s|=\rho$ from $2+iR$ to the upper side of the cut at $-\rho$, the reversed truncated Hankel path $\mathcal H(\rho)$ of <a href="module-06.html#l-hankel">Lemma 6.13</a>, and the arc of $|s|=\rho$ from the lower side of the cut at $-\rho$ to $2-iR$. The integrand is holomorphic off the cut $(-\infty,0]$, so the integral over this contour vanishes. On the two arcs, $|s^{-a}e^s|\le e^2\rho^{-a}$ and the total length is at most $2\pi\rho$, so their contribution is at most $2\pi e^2\rho^{1-a}\to0$. Letting $R\to\infty$, the integral over the vertical line equals $\int_{\mathcal H}s^{-a}e^s\,ds=2\pi i/\Gamma(a)$, by <a href="module-06.html#l-hankel">Lemma 6.13</a>. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-rad"><div class="bar"><span class="hd"><b>Theorem 42.9</b> (Rademacher's exact formula)</span><span class="src"><a class="cite" href="#b-rad37">[Rad37]</a><a class="cite" href="#b-apo90">[Apo90, Thm. 5.10]</a></span></div><div class="bd">
+<p>For $n\ge1$,
+$$p(n)=\frac1{\pi\sqrt2}\sum_{k\ge1}A_k(n)\sqrt k\;\frac{d}{dn}\Biggl(\frac{\sinh\Bigl(\frac\pi k\sqrt{\frac23\bigl(n-\frac1{24}\bigr)}\Bigr)}{\sqrt{n-\frac1{24}}}\Biggr),$$
+where
+$$A_k(n)=\sum_{\substack{0\le h\lt k\\ \gcd(h,k)=1}}\exp\Bigl(\pi i\,s(h,k)-\frac{2\pi inh}{k}\Bigr)$$
+is a Kloosterman-type sum, with $A_1(n)=1$. The series converges absolutely. More precisely, put $C=\pi\sqrt{2/3}$ and $\lambda=\sqrt{n-\frac1{24}}$. Then for every $N\ge1$ the terms with $k\gt N$ have total absolute value at most
+$$\frac{C^3\cosh(C\lambda/N)}{3\sqrt2\,\pi\sqrt N},$$
+and in particular the terms with $k\le8\sqrt n$ determine $p(n)$ after rounding to the nearest integer.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The integral.</i> Let $F(x)=\sum_{m\ge0}p(m)x^m=\prod_{m\ge1}(1-x^m)^{-1}$ for $|x|\lt1$, and $\Phi(\tau)=F(e^{2\pi i\tau})e^{-2\pi in\tau}$, which is holomorphic on $\mathbb H$ and has period $1$. Integrating the uniformly convergent series term by term over the segment from $i$ to $i+1$ gives $p(n)$. Since $\mathbb H$ is simply connected, the integral of $\Phi$ along any path in $\mathbb H$ from $i$ to $i+1$ equals $p(n)$. If $\tau_0\in\mathbb H$, a path from $\tau_0$ to $\tau_0+1$ is homotopic to a path from $\tau_0$ to $i$, then to $i+1$, then to $\tau_0+1$, and the first and last pieces cancel by periodicity. So the integral of $\Phi$ along any path in $\mathbb H$ from $\tau_0$ to $\tau_0+1$ equals $p(n)$.</p>
+<p><i>Step 2. Rademacher's path.</i> Fix $N\ge1$. For each reduced fraction $h/k$ with $1\le k\le N$, let $h_1/k_1$ and $h_2/k_2$ be its predecessor and successor among such fractions. By <a href="#l-ford">Lemma 42.13</a>, $C(h,k)$ touches $C(h_1,k_1)$ at a point $\alpha_1(h,k)$ to the left of $h/k$, and $C(h_2,k_2)$ at a point $\alpha_2(h,k)$ to the right. Let $\gamma(h,k)$ be the arc of $C(h,k)$ from $\alpha_1$ to $\alpha_2$ through its highest point $\frac hk+\frac i{k^2}$. Since $\alpha_2$ of one fraction is $\alpha_1$ of the next, the arcs $\gamma(h,k)$ with $0\le h\lt k\le N$ and $\gcd(h,k)=1$ join to a path in $\mathbb H$ from $\tau_0=\alpha_1(0,1)$ to $\alpha_1(1,1)=\tau_0+1$. By Step 1,
+$$p(n)=\sum_{k=1}^N\sum_{\substack{0\le h\lt k\\ \gcd(h,k)=1}}\int_{\gamma(h,k)}\Phi(\tau)\,d\tau.$$</p>
+<p><i>Step 3. Change of variables.</i> Fix $h,k$ and choose $H$ with $hH\equiv-1\pmod k$. Put $\tau=(h+iz)/k$, which maps the half-plane $\operatorname{Re}z\gt0$ onto $\mathbb H$. It maps the circle $K_k$ of radius $\frac1{2k}$ centred at $\frac1{2k}$ onto $C(h,k)$, the point $\frac1k$ to the highest point, and, by <a href="#l-ford">Lemma 42.13</a>(b), the points
+$$z_1=\frac{k+ik_1}{k^2+k_1^2},\qquad z_2=\frac{k-ik_2}{k^2+k_2^2}$$
+to $\alpha_1$ and $\alpha_2$. Apply <a href="#t-eta">Theorem 42.7</a> to the matrix with rows $\bigl(H,-\frac{hH+1}k\bigr)$ and $(k,-h)$. It maps $\tau$ to $(H+i/z)/k$, its lower row gives $c\tau+d=iz$, and $s(-h,k)=-s(h,k)$. Since $F(e^{2\pi i\tau})=e^{\pi i\tau/12}/\eta(\tau)$, a short computation gives
+$$F\bigl(e^{2\pi i(h+iz)/k}\bigr)=e^{\pi is(h,k)}\sqrt z\,\exp\Bigl(\frac{\pi}{12k}\Bigl(\frac1z-z\Bigr)\Bigr)F\bigl(e^{2\pi i(H+i/z)/k}\bigr).$$
+Write the last factor as $1+\sum_{m\ge1}p(m)e^{2\pi imH/k}e^{-2\pi m/(kz)}$, and put
+$$\begin{aligned}\Psi_k(z)&=\sqrt z\,\exp\Bigl(\frac{\pi}{12kz}+\frac{2\pi(n-\frac1{24})z}k\Bigr),\\ E_{h,k}(z)&=\sqrt z\,e^{2\pi(n-\frac1{24})z/k}\sum_{m\ge1}p(m)e^{2\pi imH/k}e^{-2\pi(m-\frac1{24})/(kz)}.\end{aligned}$$
+Since $d\tau=\frac ik\,dz$ and $e^{-2\pi in\tau}=e^{-2\pi inh/k}e^{2\pi nz/k}$, we obtain
+$$\int_{\gamma(h,k)}\Phi(\tau)\,d\tau=\frac ik\,e^{\pi is(h,k)-2\pi inh/k}\int_{z_1}^{z_2}\bigl(\Psi_k(z)+E_{h,k}(z)\bigr)\,dz,$$
+the integral taken along the arc of $K_k$ through $\frac1k$.</p>
+<p><i>Step 4. Geometry.</i> Let $D_k$ be the closed disc bounded by $K_k$. A point $z\ne0$ lies in $D_k$ exactly when $|z|^2\le\operatorname{Re}z/k$, so on $D_k\setminus\{0\}$ we have $0\lt\operatorname{Re}z\le\frac1k$ and $\operatorname{Re}(1/z)\ge k$, with equality on $K_k$. Moreover $|z_1|^2=1/(k^2+k_1^2)$, and since $k,k_1\le N$ and $k+k_1\gt N$ by <a href="#l-ford">Lemma 42.13</a>(a), $k^2+k_1^2\ge\frac12(k+k_1)^2\gt\frac12N^2$, so $|z_1|\lt\sqrt2/N$. Likewise $|z_2|\lt\sqrt2/N$.</p>
+<p><i>Step 5. The error terms.</i> For $z\in D_k\setminus\{0\}$, Step 4 gives
+$$|E_{h,k}(z)|\le|z|^{1/2}e^{2\pi n}\sum_{m\ge1}p(m)e^{-2\pi(m-\frac1{24})}=c_0|z|^{1/2}e^{2\pi n},$$
+with a finite constant $c_0$. The function $E_{h,k}$ is holomorphic on $\operatorname{Re}z\gt0$, and the arc from $z_1$ to $z_2$ through $\frac1k$ together with the chord $[z_1,z_2]$ bounds a region of $D_k$ not containing $0$, so we may integrate along the chord. On it $|z|\lt\sqrt2/N$, by convexity of the disc $|z|\lt\sqrt2/N$, and its length is less than $2\sqrt2/N$. Hence the integral of $E_{h,k}$ is at most $2^{7/4}c_0e^{2\pi n}N^{-3/2}$. Multiplying by $\frac1k$ and summing over at most $k$ values of $h$ and over $k\le N$, the total contribution of the $E_{h,k}$ is at most $2^{7/4}c_0e^{2\pi n}N^{-1/2}$.</p>
+<p><i>Step 6. Completing the circle.</i> On $K_k\setminus\{0\}$ we have $|e^{\pi/(12kz)}|=e^{\pi/12}$ and $|e^{2\pi(n-1/24)z/k}|\le e^{2\pi n}$, so $\Psi_k$ is bounded there, and its integral over all of $K_k$, traversed clockwise from $0$ to $0$, converges absolutely. Write the integral from $z_1$ to $z_2$ as this full integral minus the integrals over the arcs of $K_k$ from $0$ to $z_1$ and from $z_2$ to $0$. Parametrise $K_k$ by $z=\frac1k\cos\varphi\,e^{i\varphi}$ with $|\varphi|\lt\frac\pi2$. If $z_1$ has parameter $\varphi_1$, the arc from $0$ to $z_1$ has length $(\frac\pi2-\varphi_1)/k\le\frac\pi2|z_1|$, because $|z_1|=\sin(\frac\pi2-\varphi_1)/k$ and $x\le\frac\pi2\sin x$ on $[0,\frac\pi2]$. On this arc $|z|\le|z_1|$, so its contribution is at most $\frac\pi2|z_1|^{3/2}e^{\pi/12+2\pi n}\ll_nN^{-3/2}$, and the same holds for the arc from $z_2$ to $0$. As in Step 5, these arcs contribute $O_n(N^{-1/2})$ in total. Since $\Psi_k$ does not depend on $h$, Steps 2 to 6 give
+$$p(n)=\sum_{k=1}^N\frac ik\,A_k(n)\oint_{K_k}\Psi_k(z)\,dz+O_n\bigl(N^{-1/2}\bigr).$$</p>
+<p><i>Step 7. The circle integral.</i> The map $w=1/z$ sends $K_k\setminus\{0\}$ onto the line $\operatorname{Re}w=k$, traversed upwards, and $\sqrt z=w^{-1/2}$. Then put $w=12ks/\pi$, which moves the line to $\operatorname{Re}s=\frac\pi{12}$. With $\nu=\pi^2(n-\frac1{24})/(6k^2)\gt0$ we obtain
+$$\oint_{K_k}\Psi_k(z)\,dz=-\int_{k-i\infty}^{k+i\infty}w^{-5/2}e^{\frac{\pi w}{12k}+\frac{2\pi(n-1/24)}{kw}}\,dw=-\Bigl(\frac{\pi}{12k}\Bigr)^{3/2}\int_{\frac\pi{12}-i\infty}^{\frac\pi{12}+i\infty}s^{-5/2}e^{s+\nu/s}\,ds.$$
+Expand $e^{\nu/s}=\sum_m\nu^ms^{-m}/m!$. On the line $|s|\ge\frac\pi{12}$, so the series is dominated by $e^{12\nu/\pi}$, and termwise integration is justified. By <a href="#l-invlap">Lemma 42.14</a>, the last integral equals $2\pi iL(\nu)$ with
+$$L(\nu)=\sum_{m\ge0}\frac{\nu^m}{m!\,\Gamma(m+\frac52)}=\frac{d}{d\nu}\sum_{m\ge0}\frac{\nu^m}{m!\,\Gamma(m+\frac32)}=\frac{d}{d\nu}\,\frac{\sinh(2\sqrt\nu)}{\sqrt{\pi\nu}},$$
+where the last step uses $\Gamma(m+\frac32)=\frac{(2m+1)!\sqrt\pi}{2\cdot4^mm!}$. Now $2\sqrt\nu=\mu_k:=\frac\pi k\sqrt{\frac23(n-\frac1{24})}$ and $\frac{d\nu}{dn}=\frac{\pi^2}{6k^2}$. Converting the derivative in $\nu$ into a derivative in $n$ and collecting constants gives
+$$\frac ik\oint_{K_k}\Psi_k(z)\,dz=\frac{2\pi}k\Bigl(\frac\pi{12k}\Bigr)^{3/2}L(\nu)=\frac{\sqrt k}{\pi\sqrt2}\,\frac{d}{dn}\Bigl(\frac{\sinh\mu_k}{\sqrt{n-\frac1{24}}}\Bigr).$$</p>
+<p><i>Step 8. Convergence and the tail.</i> With $x=C\lambda/k$ and $\frac d{dn}=\frac1{2\lambda}\frac d{d\lambda}$, we find $\frac d{dn}\frac{\sinh x}\lambda=\frac{x\cosh x-\sinh x}{2\lambda^3}$. Comparing Taylor coefficients, $0\lt x\cosh x-\sinh x\le\frac{x^3}3\cosh x$ for $x\gt0$, since $\frac{2m}{(2m+1)!}\le\frac1{3(2m-2)!}$ for $m\ge1$. Hence the derivative lies between $0$ and $\frac{C^3\cosh(C\lambda/k)}{6k^3}$. As $|A_k(n)|\le k$, the term of index $k$ has absolute value at most $\frac{C^3\cosh(C\lambda/k)}{6\sqrt2\,\pi k^{3/2}}$, so the series converges absolutely, and letting $N\to\infty$ in Step 6 proves the formula. For the tail, $\cosh(C\lambda/k)\le\cosh(C\lambda/N)$ for $k\gt N$, and $\sum_{k\gt N}k^{-3/2}\lt\int_N^\infty x^{-3/2}dx=2/\sqrt N$, which gives the stated bound. If $N\ge8\sqrt n$, then $C\lambda/N\lt C/8$ and $\sqrt N\ge2\sqrt2$, so the tail is at most $C^3\cosh(C/8)/(12\pi)\lt0.48$, and rounding the partial sum gives $p(n)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The proof is the circle method of Chapter 19, with Ford circles in place of major and minor arcs, so that every point of the circle is treated as part of a major arc, and <a href="#t-eta">Theorem 42.7</a> gives the exact behaviour on each. The sums $A_k(n)$ are Kloosterman sums of half-integral weight, as in Chapter 30, and Weil's bound $A_k(n)\ll_\varepsilon k^{1/2+\varepsilon}$ sharpens the rate of convergence. Figure 2 shows how fast the series converges.</p>
+
+<figure class="viz" data-title="Rademacher's series"><canvas id="rdCv" height="300" aria-label="Partial sums of Rademacher's series approaching p(n)"></canvas>
+<div class="ctl"><label>$n$ <select id="rdN"><option>50</option><option selected>100</option><option>200</option><option>300</option></select></label><button class="pri" id="rdPlay">Add terms</button><span class="out" id="rdOut"></span></div>
+<figcaption><b>Figure 2.</b> The error of the partial sums of <a href="#t-rad">Theorem 42.9</a> with $k\le N$, for $N=1,\dots,16$, on a logarithmic scale, against the exact value of $p(n)$ computed from the recurrence of <a href="#t-pent">Theorem 42.3</a> with integer arithmetic. The first term alone has relative error about $10^{-6}$ for $n=100$. The dashed line marks an error of $\tfrac12$, below which rounding the partial sum gives $p(n)$ exactly. The leading term of <a href="#t-hr">Theorem 42.8</a> is shown in the readout for comparison.</figcaption></figure>
+
+<div class="box rem" id="ex-42-2-1"><div class="bar"><span class="hd"><b>Example</b> (Hardy–Ramanujan against the exact values)</span></div><div class="bd"><p>For $n=10,100,200$ the values $p(n)=42$, $190569292$, $3972999029388$ compare with $\frac1{4n\sqrt3}e^{\pi\sqrt{2n/3}}=48.1$, $1.993\cdot10^8$, $4.100\cdot10^{12}$. The ratios $1.15$, $1.046$, $1.032$ tend to $1$ slowly, as <a href="#t-hr">Theorem 42.8</a> predicts.</p></div></div>
+<div class="box rem" id="ex-42-2-2"><div class="bar"><span class="hd"><b>Example</b> (Rademacher's series at $n=100$)</span></div><div class="bd"><p>The terms of <a href="#t-rad">Theorem 42.9</a> give partial sums $190568944.78$, $190569293.65$, $190569291.06$, $190569291.74$ and $190569292.06$ for $k\le1,\dots,5$. Already at $k=5$ the nearest integer is $p(100)=190569292$.</p></div></div>
+<div class="box exr" id="sx-42-2-1"><div class="bar"><span class="hd"><b>Exercise 42.2.1</b></span></div><div class="bd"><p>Compare $p(100)$ with the bound of <a href="#t-ub">Theorem 42.6</a>.</p></div>
+<details><summary>Solution</summary><div><p>$e^{\pi\sqrt{200/3}}=1.38\cdot10^{11}$, about $720$ times $p(100)$. The bound has the right exponential rate but misses the factor $\frac1{4n\sqrt3}$.</p></div></details></div>
+<div class="box exr" id="sx-42-2-2"><div class="bar"><span class="hd"><b>Exercise 42.2.2</b></span></div><div class="bd"><p>Verify Dedekind reciprocity, <a href="#l-dedrec">Lemma 42.12</a>, for $(h,k)=(2,5)$.</p></div>
+<details><summary>Solution</summary><div><p>$s(2,5)=\frac15(-\frac1{10})+\frac25\cdot\frac3{10}+\frac35(-\frac3{10})+\frac45\cdot\frac1{10}=0$, and $s(5,2)=s(1,2)=0$. The right side is $-\frac14+\frac1{12}(\frac25+\frac52+\frac1{10})=-\frac14+\frac14=0$.</p></div></details></div>
+<div class="box exr" id="sx-42-2-3"><div class="bar"><span class="hd"><b>Exercise 42.2.3</b></span></div><div class="bd"><p>Check $\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ for $\tau=2i$.</p></div>
+<details><summary>Solution</summary><div><p>$-1/\tau=\frac i2$ and $\sqrt{-i\cdot2i}=\sqrt2$. Numerically $\eta(\frac i2)=0.837756$ and $\sqrt2\,\eta(2i)=0.837756$.</p></div></details></div>
+</section>
+
+<!-- 42.3 -->
+<section class="sec" id="congruences" data-t="Ramanujan's congruences">
+<h2><span class="num">42.3</span>Ramanujan's congruences</h2>
+
+<p>Examining MacMahon's table, Ramanujan noticed that $p(4)=5$, $p(9)=30$, $p(14)=135$, $p(19)=490$, and $p(24)=1575$ are all divisible by $5$, and he found similar patterns for $7$ and $11$.</p>
+
+<div class="box thm" id="t-ram5"><div class="bar"><span class="hd"><b>Theorem 42.10</b> (Ramanujan's congruence modulo $5$)</span><span class="src"><a class="cite" href="#b-ram19">[Ram19]</a><a class="cite" href="#b-hw08">[HW08, Thm. 359]</a></span></div><div class="bd">
+<p>For every $n\ge0$, $p(5n+4)\equiv0\pmod5$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Reduction.</i> Write $E(q)=\prod_k(1-q^k)$. By <a href="#t-gf">Theorem 42.1</a>,
+$$\sum_{n\ge0}p(n)q^{n+1}=\frac{q\,E(q)^4}{E(q)^5}.$$
+By the binomial theorem, $(1-x)^5\equiv1-x^5\pmod5$ as polynomials with integer coefficients, so $E(q)^5\equiv E(q^5)\pmod5$, coefficientwise. Since $E(q^5)$ has constant term $1$, its reciprocal has integer coefficients, and so
+$$\sum_{n\ge0}p(n)q^{n+1}\equiv\frac{q\,E(q)^4}{E(q^5)}\pmod5.$$
+The denominator is a power series in $q^5$. Hence the coefficients of $q^{5m}$ on the left, which are $p(5m-1)$, are all divisible by $5$ as soon as the coefficients of $q^{5m}$ in $qE(q)^4$ are all divisible by $5$.</p>
+<p><i>Step 2. Using Euler and Jacobi.</i> Write $qE(q)^4=q\,E(q)\,E(q)^3$. By <a href="#t-pent">Theorem 42.3</a> and <a href="#t-cube">Corollary 42.5</a>,
+$$qE(q)^4=\sum_{j\in\mathbb Z}\sum_{k\ge0}(-1)^{j+k}(2k+1)\,q^{\,1+j(3j-1)/2+k(k+1)/2}.$$</p>
+<p><i>Step 3. Arithmetic modulo $5$.</i> Let $e=1+j(3j-1)/2+k(k+1)/2$ be the exponent of a term. Then
+$$8e=8+12j^2-4j+4k^2+4k.$$
+Modulo $5$, we have $12j^2-4j+8\equiv2j^2+j+3$, and since $2(j+4)^2=2j^2+16j+32\equiv2j^2+j+2$, this is $2(j+4)^2+1$. Also $4k^2+4k=(2k+1)^2-1$. Adding, we obtain
+$$8e\equiv2(j+4)^2+(2k+1)^2\pmod5.$$
+Since $8$ is invertible modulo $5$, $5\mid e$ if and only if $2(j+4)^2+(2k+1)^2\equiv0\pmod5$. The squares modulo $5$ are $0$, $1$, $4$, so $2(j+4)^2\in\{0,2,3\}$ and $(2k+1)^2\in\{0,1,4\}$, and the only way the sum vanishes is $2(j+4)^2\equiv0$ and $(2k+1)^2\equiv0$. In particular $5\mid2k+1$, so every term of Step 2 with $5\mid e$ has a coefficient divisible by $5$. By Step 1, $5\mid p(5m-1)$ for all $m\ge1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-ram711"><div class="bar"><span class="hd"><b>Theorem 42.11</b> (Congruences modulo $7$ and $11$, and beyond)</span><span class="src"><a class="cite" href="#b-and76">[And76, Ch. 10]</a><a class="cite" href="#b-ono00">[Ono00]</a><a class="cite" href="#b-hw08">[HW08, Thm. 360]</a></span></div><div class="bd">
+<p>For every $n\ge0$,
+$$p(7n+5)\equiv0\pmod7,\qquad p(11n+6)\equiv0\pmod{11}.$$
+More generally, for $\ell\in\{5,7,11\}$ and $j\ge1$, if $24n\equiv1\pmod{\ell^j}$, then $p(n)\equiv0\pmod{\ell^{j'}}$, where $j'=j$ for $\ell=5,11$ and $j'=\lfloor j/2\rfloor+1$ for $\ell=7$. These are the only primes $\ell$ for which $p(\ell n+b)\equiv0\pmod\ell$ holds for a fixed $b$ and all $n$. For every prime $\ell\ge5$, there are nevertheless infinitely many arithmetic progressions $An+B$ with $p(An+B)\equiv0\pmod\ell$ for all $n$.</p></div>
+<details><summary>Proof of the congruence modulo $7$, and sources for the rest</summary><div>
+<p><i>Step 1. Reduction.</i> Write $E(q)=\prod_k(1-q^k)$. By <a href="#t-gf">Theorem 42.1</a>, $\sum_{n\ge0}p(n)q^{n+2}=q^2E(q)^6/E(q)^7$. Since $(1-x)^7\equiv1-x^7\pmod7$, exactly as in Step 1 of the proof of <a href="#t-ram5">Theorem 42.10</a> we get
+$$\sum_{n\ge0}p(n)q^{n+2}\equiv\frac{q^2E(q)^6}{E(q^7)}\pmod7,$$
+and since the denominator is a power series in $q^7$ with constant term $1$, it suffices to show that the coefficient of $q^{7m}$ in $q^2E(q)^6$ is divisible by $7$ for every $m$. The coefficient of $q^{7m}$ on the left is $p(7m-2)$, that is, $p(7n+5)$ with $n=m-1$.</p>
+<p><i>Step 2. Jacobi's identity.</i> By <a href="#t-cube">Corollary 42.5</a>, $E(q)^3=\sum_{k\ge0}(-1)^k(2k+1)q^{k(k+1)/2}$, so
+$$q^2E(q)^6=\sum_{k,l\ge0}(-1)^{k+l}(2k+1)(2l+1)\,q^{e(k,l)},\qquad e(k,l)=2+\frac{k(k+1)}2+\frac{l(l+1)}2.$$</p>
+<p><i>Step 3. Arithmetic modulo $7$.</i> We have $8e(k,l)=(2k+1)^2+(2l+1)^2+14$. If $7\mid e(k,l)$, then $(2k+1)^2\equiv-(2l+1)^2\pmod7$. If $7\nmid2l+1$, this makes $-1$ a square modulo $7$, which is false since $7\equiv3\pmod4$. Hence $7\mid2l+1$, and then $7\mid2k+1$ as well. Every term with exponent divisible by $7$ therefore has a coefficient divisible by $49$, and Step 1 gives $p(7n+5)\equiv0\pmod7$.</p>
+<p><i>Step 4. What is cited.</i> The congruence modulo $11$ has an elementary proof by Winquist [Win69], based on an identity for $E(q)^{10}$ of the same kind as <a href="#t-cube">Corollary 42.5</a>, and a proof by modular forms due to Ramanujan and completed by Watson. The congruences modulo powers of $5$ and $7$ are due to Watson [Wat38], with full proofs in [And76, Ch. 10], and those modulo powers of $11$ to Atkin [Atk67]. That $5,7,11$ are the only primes with a congruence $p(\ell n+b)\equiv0\pmod\ell$ is the theorem of Ahlgren and Boylan [AB03], and the infinitude of congruences modulo every prime $\ell\ge5$ is Ono's theorem [Ono00]. These statements are not proved here. <span class="qed">∎</span></p></div></details></div>
+
+<p>The proof above for $7$ follows the pattern of <a href="#t-ram5">Theorem 42.10</a>, and Exercise 42.4 asks the reader to reconstruct it. The congruence modulo $11$ is usually proved with the theory of modular forms. The statements for powers of $5$ and $7$ were conjectured by Ramanujan, with a correction for $7$ found by Chowla, and proved by Watson in 1938, and the case of $11$ is due to Atkin in 1967. The statement that $5$, $7$, $11$ are the only primes with a congruence of Ramanujan type is a theorem of Ahlgren and Boylan from 2003. The existence of infinitely many congruences for every prime $\ell\ge5$ is due to Ono in 2000, and Ahlgren extended it to all moduli coprime to $6$. These proofs use Serre's theory of modular forms modulo $\ell$ together with Shimura's correspondence, applied to $\eta(24\tau)^{-1}$.</p>
+
+<p>Dyson asked in 1944 for a combinatorial explanation. He defined the <b>rank</b> of a partition as its largest part minus its number of parts, and conjectured that the partitions of $5n+4$ fall into five classes of equal size according to the rank modulo $5$, and similarly for $7n+5$ modulo $7$. Atkin and Swinnerton-Dyer proved this in 1954. Since the rank fails modulo $11$, Dyson predicted a further statistic, the crank, and Andrews and Garvan found it in 1988. The crank of a partition without ones is its largest part, and for a partition with $\omega\ge1$ ones it is the number of parts larger than $\omega$ minus $\omega$. The crank divides the partitions of $\ell n+b$ into $\ell$ equal classes for each of the three congruences, with a small modification for $n\le1$. Figure 3 displays the residues.</p>
+
+<figure class="viz" data-title="Residues of p(n)"><canvas id="rmCv" height="300" aria-label="Residues of p(n) modulo a prime arranged by residue class of n"></canvas>
+<div class="ctl"><label>Modulus <select id="rmM"><option value="5">ℓ = 5</option><option value="7">ℓ = 7</option><option value="11">ℓ = 11</option><option value="13">ℓ = 13</option></select></label><button class="pri" id="rmPlay">Fill the table</button><span class="out" id="rmOut"></span></div>
+<figcaption><b>Figure 3.</b> The residues of $p(n)$ modulo $\ell$ for $n\lt 60\ell$, arranged with $n\bmod\ell$ as the column and $\lfloor n/\ell\rfloor$ as the row. Cells with $p(n)\equiv0$ are drawn in red, and the remaining residues in shades of blue. For $\ell=5,7,11$, one full column is red, which is Ramanujan's congruence. For $\ell=13$ no column is entirely red, and about one cell in $13$ is red, in accordance with the expectation that $p(n)$ is equidistributed modulo primes outside the three exceptional ones.</figcaption></figure>
+
+<div class="box rem" id="ex-42-3-1"><div class="bar"><span class="hd"><b>Example</b> (The congruences in small cases)</span></div><div class="bd"><p>$p(4)=5$, $p(9)=30$, $p(14)=135$ are divisible by $5$, $p(5)=7$ and $p(12)=77$ by $7$, and $p(6)=11$ and $p(17)=297$ by $11$, as in Theorems 42.10 and 42.11.</p></div></div>
+<div class="box rem" id="ex-42-3-2"><div class="bar"><span class="hd"><b>Example</b> (Higher powers)</span></div><div class="bd"><p>For $\ell=5$, $j=2$, the condition $24n\equiv1\pmod{25}$ gives $n=24$, and $p(24)=1575=63\cdot25$. For $\ell=7$, $j=2$, it gives $n=47$, and $p(47)=124754=2546\cdot49$, divisible by $7^{\lfloor2/2\rfloor+1}=49$.</p></div></div>
+<div class="box exr" id="sx-42-3-1"><div class="bar"><span class="hd"><b>Exercise 42.3.1</b></span></div><div class="bd"><p>Find the least $n$ with $24n\equiv1\pmod{125}$ and state the congruence for $p(n)$.</p></div>
+<details><summary>Solution</summary><div><p>$24\cdot99=2376=19\cdot125+1$, so $n=99$, and <a href="#t-ram711">Theorem 42.11</a> gives $p(99)\equiv0\pmod{125}$.</p></div></details></div>
+<div class="box exr" id="sx-42-3-2"><div class="bar"><span class="hd"><b>Exercise 42.3.2</b></span></div><div class="bd"><p>Explain why $24n\equiv1\pmod5$ is the same as $n\equiv4\pmod5$.</p></div>
+<details><summary>Solution</summary><div><p>$24\equiv-1\pmod5$, so the condition reads $-n\equiv1$, that is $n\equiv4$.</p></div></details></div>
+<div class="box exr" id="sx-42-3-3"><div class="bar"><span class="hd"><b>Exercise 42.3.3</b></span></div><div class="bd"><p>Is $p(5n+4)\equiv0\pmod{25}$ for all $n$?</p></div>
+<details><summary>Solution</summary><div><p>No. $p(4)=5$ is not divisible by $25$. The congruence modulo $25$ holds only on the progression $24n\equiv1\pmod{25}$, that is $n\equiv24\pmod{25}$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Leibniz asked Bernoulli in 1674 about the number of partitions, and Euler created the subject in his <i>Introductio in analysin infinitorum</i> of 1748, with the generating function, <a href="#t-oddd">Corollary 42.2</a>, and the pentagonal number theorem, which he found numerically in 1741 and proved in 1750. Franklin's involution dates from 1881 and is one of the earliest bijective proofs in combinatorics. Jacobi published the triple product in the <i>Fundamenta nova</i> of 1829, as a by-product of his theory of elliptic functions. The paper of Hardy and Ramanujan of 1918 introduced the circle method, and Rademacher found his convergent series in 1937 while preparing lectures on their work. Ramanujan's congruences appeared in 1919, in one of his last papers. In 2013 Bruinier and Ono proved that $p(n)$ is a finite sum of algebraic numbers given by values of a weak Maass form at CM points, and in 2011 Bringmann and Ono showed that Dyson's rank generating function is a mock theta function in the sense of Ramanujan's last letter to Hardy.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+<div class="box exr" id="x42-1"><div class="bar"><span class="hd"><b>Exercise 42.1</b></span></div><div class="bd"><p>Use the recurrence of <a href="#t-pent">Theorem 42.3</a> to compute $p(n)$ for $n\le10$.</p></div>
+<details><summary>Solution</summary><div><p>The recurrence reads $p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)+\cdots$. Starting from $p(0)=1$, it gives $p(1)=1$, $p(2)=2$, $p(3)=3$, $p(4)=5$, $p(5)=5+3-1=7$, $p(6)=7+5-1=11$, $p(7)=11+7-2-1=15$, $p(8)=15+11-3-1=22$, $p(9)=22+15-5-2=30$, and $p(10)=30+22-7-3=42$.</p></div></details></div>
+
+<div class="box exr" id="x42-2"><div class="bar"><span class="hd"><b>Exercise 42.2</b></span></div><div class="bd"><p>Show that the number of partitions of $n$ in which no part appears more than twice equals the number of partitions of $n$ into parts not divisible by $3$.</p></div>
+<details><summary>Solution</summary><div><p>The first set is generated by $\prod_k(1+q^k+q^{2k})=\prod_k(1-q^{3k})/(1-q^k)$. As in <a href="#t-oddd">Corollary 42.2</a>, the factors $1-q^{3k}$ cancel the factors of the denominator whose index is a multiple of $3$, leaving $\prod_{3\nmid k}(1-q^k)^{-1}$, which generates the second set.</p></div></details></div>
+
+<div class="box exr" id="x42-3"><div class="bar"><span class="hd"><b>Exercise 42.3</b></span></div><div class="bd"><p>Show that $\log p(n)\ge c\sqrt n$ for some $c>0$ and all $n\ge1$, using only partitions into distinct parts.</p></div>
+<details><summary>Solution</summary><div><p>Let $m=\lfloor\sqrt n\rfloor$. A subset $S\subseteq\{1,\dots,m-1\}$ has sum $\sigma(S)\lt m^2/2\le n/2$, and the partition $S\cup\{n-\sigma(S)\}$ of $n$ has distinct parts, since $n-\sigma(S)>n/2\ge m-1$, which exceeds every element of $S$. Different subsets give different partitions, so $p(n)\ge2^{m-1}$, and $\log p(n)\ge(\sqrt n-2)\log2$, which is at least $c\sqrt n$ for large $n$, and for small $n$ after adjusting $c$.</p></div></details></div>
+
+<div class="box exr" id="x42-4"><div class="bar"><span class="hd"><b>Exercise 42.4</b></span></div><div class="bd"><p>Prove that $p(7n+5)\equiv0\pmod 7$ following the method of <a href="#t-ram5">Theorem 42.10</a>, using $qE(q)^6=q\bigl(E(q)^3\bigr)^2$.</p></div>
+<details><summary>Solution</summary><div><p>As in Step 1, $\sum p(n)q^{n+2}\equiv q^2E(q)^6/E(q^7)\pmod7$, so it suffices to show that the coefficient of $q^{7m}$ in $q^2E(q)^6$ is divisible by $7$. By <a href="#t-cube">Corollary 42.5</a>, $q^2E(q)^6=\sum_{k,l\ge0}(-1)^{k+l}(2k+1)(2l+1)q^{2+k(k+1)/2+l(l+1)/2}$. With $e=2+k(k+1)/2+l(l+1)/2$, we have $8e=(2k+1)^2+(2l+1)^2+14\equiv(2k+1)^2+(2l+1)^2\pmod7$. Since $-1$ is not a square modulo $7$, the sum of two squares vanishes modulo $7$ only if both do, so $7\mid2k+1$ and the coefficient is divisible by $7$, in fact by $49$.</p></div></details></div>
+
+<div class="box exr" id="x42-5"><div class="bar"><span class="hd"><b>Exercise 42.5</b></span></div><div class="bd"><p>Check numerically that the first term of <a href="#t-rad">Theorem 42.9</a> is asymptotic to the expression in <a href="#t-hr">Theorem 42.8</a>.</p></div>
+<details><summary>Solution</summary><div><p>Put $\lambda=\sqrt{n-1/24}$ and $\mu=\pi\sqrt{2/3}\,\lambda$. The derivative of $\sinh(\mu)/\lambda$ with respect to $n$ is $\frac1{2\lambda}\bigl(\pi\sqrt{2/3}\cosh(\mu)/\lambda-\sinh(\mu)/\lambda^2\bigr)$, which is asymptotic to $\frac{\pi\sqrt{2/3}}{4\lambda^2}e^\mu$. Multiplying by $1/(\pi\sqrt2)$ gives $\frac{1}{4\sqrt3\,\lambda^2}e^\mu$, and since $\lambda^2\sim n$ and $\mu=\pi\sqrt{2n/3}+O(n^{-1/2})$, this is asymptotic to $e^{\pi\sqrt{2n/3}}/(4n\sqrt3)$.</p></div></details></div>
+
+<div class="box exr" id="x42-6"><div class="bar"><span class="hd"><b>Exercise 42.6</b></span></div><div class="bd"><p>Use <a href="#l-dedrec">Lemma 42.12</a> to show that $s(1,k)=\dfrac{(k-1)(k-2)}{12k}$ for $k\ge1$. Then compute $s(3,7)$ from the definition and check the reciprocity law for the pair $(3,7)$.</p></div>
+<details><summary>Solution</summary><div><p>Apply <a href="#l-dedrec">Lemma 42.12</a> with $h=1$. Since $s(k,1)$ is an empty sum, it vanishes, and
+$$\begin{aligned}s(1,k)&=-\frac14+\frac1{12}\Bigl(\frac1k+k+\frac1k\Bigr)=\frac{-3k+2+k^2}{12k}=\frac{(k-1)(k-2)}{12k}.\end{aligned}$$
+For example $s(1,3)=\frac1{18}$ and $s(1,7)=\frac5{14}$.</p><p>For $s(3,7)$, the values of $3r\bmod7$ for $r=1,\dots,6$ are $3,6,2,5,1,4$, so $((3r/7))=\frac{3r\bmod7}{7}-\frac12$ takes the values $-\frac1{14},\frac5{14},-\frac3{14},\frac3{14},-\frac5{14},\frac1{14}$. Hence
+$$\begin{aligned}s(3,7)&=\frac1{98}\bigl(-1+10-9+12-25+6\bigr)=-\frac7{98}=-\frac1{14}.\end{aligned}$$
+Since $s(7,3)=s(1,3)=\frac1{18}$, the left side of the reciprocity law is $-\frac1{14}+\frac1{18}=-\frac1{63}$. The right side is $-\frac14+\frac1{12}\bigl(\frac37+\frac73+\frac1{21}\bigr)=-\frac14+\frac1{12}\cdot\frac{59}{21}=-\frac1{63}$, as it should be.</p></div></details></div>
+
+<div class="box exr" id="x42-7"><div class="bar"><span class="hd"><b>Exercise 42.7</b></span></div><div class="bd"><p>Compute the Kloosterman-type sums $A_k(n)$ of <a href="#t-rad">Theorem 42.9</a> for $k=1,2,3$, and show that $A_3(n)=2\cos\bigl(\pi(12n-1)/18\bigr)$.</p></div>
+<details><summary>Solution</summary><div><p>For $k=1$ the only term is $h=0$ with $s(0,1)=0$, so $A_1(n)=1$. For $k=2$ the only term is $h=1$, and $s(1,2)=0$ by Exercise 42.6, so $A_2(n)=e^{-\pi in}=(-1)^n$.</p><p>For $k=3$ the terms are $h=1,2$, with $s(1,3)=\frac1{18}$ and $s(2,3)=s(-1,3)=-\frac1{18}$ by <a href="#l-dedrec">Lemma 42.12</a>. Since $e^{-4\pi in/3}=e^{2\pi in/3}$,
+$$\begin{aligned}A_3(n)&=e^{\pi i/18-2\pi in/3}+e^{-\pi i/18+2\pi in/3}=2\cos\Bigl(\frac{\pi}{18}-\frac{2\pi n}3\Bigr)=2\cos\frac{\pi(12n-1)}{18}.\end{aligned}$$
+This is periodic in $n$ with period $3$, with values $2\cos(\pi/18)=1.9696$, $2\cos(11\pi/18)=-0.6840$, $2\cos(23\pi/18)=-1.2856$ for $n\equiv0,1,2\pmod3$. In particular $|A_k(n)|\le\varphi(k)$, which is the trivial bound used to show that the series in <a href="#t-rad">Theorem 42.9</a> converges.</p></div></details></div>
+
+<div class="box exr" id="x42-8"><div class="bar"><span class="hd"><b>Exercise 42.8</b></span></div><div class="bd"><p>Evaluate the first eight terms of Rademacher's series in <a href="#t-rad">Theorem 42.9</a> for $n=100$, and compare with $p(100)=190569292$.</p></div>
+<details><summary>Solution</summary><div><p>With the values of $A_k(100)$ from the definition, the $k$-th term $T_k$ and the partial sums are as follows, rounded.
+$$\begin{aligned}T_1&=190568944.783,&\quad T_1+T_2&=190569293.655,\\ T_3&=-2.598,&\quad \textstyle\sum_{k\le3}&=190569291.057,\\ T_4&=0.685,&\quad \textstyle\sum_{k\le4}&=190569291.742,\\ T_5&=0.318,&\quad \textstyle\sum_{k\le5}&=190569292.060,\\ T_8&=-0.020,&\quad \textstyle\sum_{k\le8}&=190569291.994.\end{aligned}$$
+Here $T_2=348.872$, and $T_6$, $T_7$ are $-0.064$ and $0.018$. The first term alone is within $350$ of the truth, which reflects the fact that the $k=2$ term involves only $e^{\pi\sqrt{2n/3}/2}$, the square root of the main exponential. After five terms the partial sum is within $0.1$ of the integer $p(100)$, so rounding it gives the exact value. This is the practical point of an exact convergent formula.</p></div></details></div>
+
+<div class="box exr" id="x42-9"><div class="bar"><span class="hd"><b>Exercise 42.9</b></span></div><div class="bd"><p>Let $\Delta(\tau)=\eta(\tau)^{24}$. Using <a href="#t-eta">Theorem 42.7</a>, show that $\Delta(\tau+1)=\Delta(\tau)$ and $\Delta(-1/\tau)=\tau^{12}\Delta(\tau)$, so that $\Delta$ transforms like a modular form of weight $12$ for $\mathrm{SL}_2(\mathbb Z)$.</p></div>
+<details><summary>Solution</summary><div><p>From $\eta(\tau+1)=e^{\pi i/12}\eta(\tau)$ we get $\Delta(\tau+1)=e^{24\pi i/12}\Delta(\tau)=e^{2\pi i}\Delta(\tau)=\Delta(\tau)$.</p><p>From $\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ we get $\Delta(-1/\tau)=(\sqrt{-i\tau})^{24}\Delta(\tau)=(-i\tau)^{12}\Delta(\tau)$. Since $(-i)^{12}=\bigl((-i)^4\bigr)^3=1$, this is $\tau^{12}\Delta(\tau)$. The branch of the square root plays no role, because its $24$-th power is a polynomial in $\tau$.</p><p>The matrices $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $S=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ generate $\mathrm{SL}_2(\mathbb Z)$, and the factor $(c\tau+d)^{12}$ satisfies the cocycle relation, so these two rules give $\Delta\bigl(\frac{a\tau+b}{c\tau+d}\bigr)=(c\tau+d)^{12}\Delta(\tau)$ for every matrix in $\mathrm{SL}_2(\mathbb Z)$. The $24$-th power is exactly what is needed to kill the root of unity $e^{\pi i/12}$, which explains the shift $n-\frac1{24}$ in <a href="#t-rad">Theorem 42.9</a>.</p></div></details></div>
+
+<div class="box exr" id="x42-10"><div class="bar"><span class="hd"><b>Exercise 42.10</b></span></div><div class="bd"><p>Explain how the progressions $5n+4$, $7n+5$, $11n+6$ correspond to the condition $24n\equiv1\pmod\ell$ of <a href="#t-ram711">Theorem 42.11</a>, and check the cases $\ell^j=25$ and $\ell^j=49$ numerically.</p></div>
+<details><summary>Solution</summary><div><p>The condition $24m\equiv1\pmod\ell$ fixes $m$ modulo $\ell$. Since $24\cdot4=96\equiv1\pmod5$, $24\cdot5=120\equiv1\pmod7$ and $24\cdot6=144\equiv1\pmod{11}$, the three classes are $m\equiv4\pmod5$, $m\equiv5\pmod7$ and $m\equiv6\pmod{11}$, which are the classical congruences. For instance $p(4)=5$, $p(9)=30$, $p(5)=7$, $p(12)=77$, $p(6)=11$ and $p(17)=297=27\cdot11$.</p><p>For $\ell^j=25$, we need $24m\equiv1\pmod{25}$, which gives $m\equiv24$. <a href="#t-ram711">Theorem 42.11</a> with $j'=2$ predicts $25\mid p(24)$, and indeed $p(24)=1575=25\cdot63$.</p><p>For $\ell^j=49$, we need $24m\equiv1\pmod{49}$, and $24\cdot47=1128=23\cdot49+1$, so $m\equiv47$. Here $j'=\lfloor2/2\rfloor+1=2$, and indeed $p(47)=124754=49\cdot2546$. For $\ell=7$ the exponent grows only like $j/2$, and this is not a weakness of the proof. For $j=3$ the class is $24m\equiv1\pmod{343}$, which contains $m=243$, and $p(243)=133978259344888$ is divisible by $49$ but not by $343$, as Chowla observed.</p></div></details></div>
+
+<div class="box exr" id="x42-11"><div class="bar"><span class="hd"><b>Exercise 42.11</b></span></div><div class="bd"><p>Show that there is no $b\in\{0,1,\dots,12\}$ such that $p(13n+b)\equiv0\pmod{13}$ for all $n\ge0$, in agreement with <a href="#t-ram711">Theorem 42.11</a>.</p></div>
+<details><summary>Solution</summary><div><p>It suffices to take $n=0$. The values $p(0),\dots,p(12)$ are
+$$1,1,2,3,5,7,11,15,22,30,42,56,77,$$
+and none of them is divisible by $13$, since $13\cdot1$, $13\cdot2$, $13\cdot3$, $13\cdot4$, $13\cdot5$ are $13,26,39,52,65$, none of which appears in the list. So every residue class $b$ modulo $13$ contains a value of $p$ not divisible by $13$.</p><p>The same check shows why $b$ must be chosen carefully even for $\ell=5$. The classes $b=0,1,2,3$ contain $p(0)=1$, $p(1)=1$, $p(2)=2$, $p(3)=3$, so only $b=4$ can work. <a href="#t-ram711">Theorem 42.11</a> says that for $\ell=13$ one must pass to progressions with larger moduli $A$, and these moduli are huge, which is why such congruences were found only with the theory of modular forms.</p></div></details></div>
+
+<div class="box exr" id="x42-12"><div class="bar"><span class="hd"><b>Exercise 42.12</b></span></div><div class="bd"><p>Put $z=-1$ in Jacobi's triple product identity, <a href="#t-jtp">Theorem 42.4</a>, and deduce that $\displaystyle\sum_{m\in\mathbb Z}(-1)^mq^{m^2}=\prod_{n\ge1}\frac{1-q^n}{1+q^n}$ for $|q|\lt1$. Check the first coefficients.</p></div>
+<details><summary>Solution</summary><div><p>With $z=-1$ the identity reads
+$$\begin{aligned}\sum_{m\in\mathbb Z}(-1)^mq^{m^2}=\prod_{n\ge1}(1-q^{2n})(1-q^{2n-1})^2.\end{aligned}$$
+Splitting $\prod_n(1-q^n)$ into even and odd indices gives $\prod_n(1-q^{2n-1})=\prod_n(1-q^n)/\prod_n(1-q^{2n})$. Hence the right side equals
+$$\begin{aligned}\frac{\prod_n(1-q^n)^2}{\prod_n(1-q^{2n})}=\prod_{n\ge1}\frac{(1-q^n)^2}{(1-q^n)(1+q^n)}=\prod_{n\ge1}\frac{1-q^n}{1+q^n}.\end{aligned}$$
+The left side is $1-2q+2q^4-2q^9+2q^{16}-\cdots$. Expanding the product to order $q^{19}$ gives exactly the same coefficients, all other coefficients being $0$. Gauss used this identity to evaluate the number of representations of $n$ as a sum of squares.</p></div></details></div>
+
+<div class="box exr" id="x42-13"><div class="bar"><span class="hd"><b>Exercise 42.13</b></span></div><div class="bd"><p>Compare the upper bound of <a href="#t-ub">Theorem 42.6</a> with the true value $p(100)=190569292$, and explain the ratio using <a href="#t-hr">Theorem 42.8</a>.</p></div>
+<details><summary>Solution</summary><div><p>For $n=100$ we have $e^{\pi\sqrt{200/3}}=1.3807\times10^{11}$, so the bound of <a href="#t-ub">Theorem 42.6</a> exceeds $p(100)$ by a factor of about $724$, since $p(100)/e^{\pi\sqrt{200/3}}=0.00138$.</p><p><a href="#t-hr">Theorem 42.8</a> explains this. The asymptotic formula has the same exponential and the extra factor $\frac1{4n\sqrt3}$, so the ratio of the bound to $p(n)$ is about $4n\sqrt3$, which is $692.8$ for $n=100$. The remaining discrepancy comes from the slow convergence in <a href="#t-hr">Theorem 42.8</a>, where $p(100)$ is only $0.956$ times the asymptotic value. So the elementary bound has the correct exponential rate and loses only a polynomial factor in $n$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p>Andrews's book is the standard reference for the combinatorial theory, Apostol's book contains complete proofs of the eta transformation and of Rademacher's formula, and Hardy and Wright give the elementary identities and the congruences modulo $5$ and $7$. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-ab03">[AB03] S. Ahlgren, M. Boylan, Arithmetic properties of the partition function, <i>Invent. Math.</i> 153 (2003), 487–502.</li>
+<li id="b-ag88">[AG88] G. E. Andrews, F. G. Garvan, Dyson's crank of a partition, <i>Bull. Amer. Math. Soc.</i> 18 (1988), 167–171.</li>
+<li id="b-and76">[And76] G. E. Andrews, <i>The Theory of Partitions</i>, Encyclopedia of Mathematics and its Applications 2, Addison-Wesley, 1976. Reprinted by Cambridge University Press, 1998.</li>
+<li id="b-apo90">[Apo90] T. M. Apostol, <i>Modular Functions and Dirichlet Series in Number Theory</i>, 2nd ed., Graduate Texts in Mathematics 41, Springer, 1990.</li>
+<li id="b-asd54">[ASD54] A. O. L. Atkin, H. P. F. Swinnerton-Dyer, Some properties of partitions, <i>Proc. London Math. Soc.</i> (3) 4 (1954), 84–106.</li>
+<li id="b-atk67">[Atk67] A. O. L. Atkin, Proof of a conjecture of Ramanujan, <i>Glasgow Math. J.</i> 8 (1967), 14–32.</li>
+<li id="b-erd42">[Erd42] P. Erdős, On an elementary proof of some asymptotic formulas in the theory of partitions, <i>Ann. of Math.</i> 43 (1942), 437–450.</li>
+<li id="b-hr18">[HR18] G. H. Hardy, S. Ramanujan, Asymptotic formulae in combinatory analysis, <i>Proc. London Math. Soc.</i> (2) 17 (1918), 75–115.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., Oxford University Press, 2008.</li>
+<li id="b-ono00">[Ono00] K. Ono, Distribution of the partition function modulo $m$, <i>Ann. of Math.</i> 151 (2000), 293–307.</li>
+<li id="b-rad37">[Rad37] H. Rademacher, On the partition function $p(n)$, <i>Proc. London Math. Soc.</i> (2) 43 (1937), 241–254.</li>
+<li id="b-ram19">[Ram19] S. Ramanujan, Some properties of $p(n)$, the number of partitions of $n$, <i>Proc. Cambridge Philos. Soc.</i> 19 (1919), 207–210.</li>
+<li id="b-rg72">[RG72] H. Rademacher, E. Grosswald, <i>Dedekind Sums</i>, Carus Mathematical Monographs 16, Mathematical Association of America, 1972.</li>
+<li id="b-wat38">[Wat38] G. N. Watson, Ramanujans Vermutung über Zerfällungsanzahlen, <i>J. Reine Angew. Math.</i> 179 (1938), 97–128.</li>
+<li id="b-win69">[Win69] L. Winquist, An elementary proof of $p(11m+6)\equiv0\pmod{11}$, <i>J. Combinatorial Theory</i> 6 (1969), 56–59.</li>
+<li id="b-ww27">[WW27] E. T. Whittaker, G. N. Watson, <i>A Course of Modern Analysis</i>, 4th ed., Cambridge University Press, 1927.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- shared: partition numbers ---------- */
+const PN=(()=>{const P=[1n];for(let n=1;n<=800;n++){let s=0n;for(let k=1;;k++){const a=k*(3*k-1)/2;if(a>n)break;const sg=k%2?1n:-1n;s+=sg*P[n-a];const b=k*(3*k+1)/2;if(b<=n)s+=sg*P[n-b]}P.push(s)}return P})();
+
+/* ---------- 1. Franklin's involution ---------- */
+{
+  const get=canvas('frCv');
+  const dist=n=>{const out=[];const rec=(rem,mx,cur)=>{if(rem===0){out.push(cur.slice());return}for(let a=Math.min(rem,mx);a>=1;a--){cur.push(a);rec(rem-a,a-1,cur);cur.pop()}};rec(n,n,[]);return out};
+  const slope=l=>{let s=1;while(s<l.length&&l[s]===l[s-1]-1)s++;return s};
+  const fr=l=>{const r=l.length,s=l[r-1],g=slope(l);
+    if(s<=g&&!(r===g&&s===g)){const m=l.slice(0,r-1);for(let i=0;i<s;i++)m[i]++;return m}
+    if(s>g&&!(r===g&&s===g+1)){const m=l.slice();for(let i=0;i<g;i++)m[i]--;m.push(g);return m}
+    return null};
+  const key=l=>l.join(',');
+  const build=n=>{const L=dist(n);const seen=new Set();const pairs=[];let fix=null;
+    for(const l of L){if(seen.has(key(l)))continue;const m=fr(l);seen.add(key(l));if(!m){fix=l;continue}seen.add(key(m));
+      pairs.push(l.length%2===0?[l,m]:[m,l])}return {pairs,fix,tot:L.length}};
+  const diag=(x,l,X,Y,d,hl)=>{const r=l.length,s=l[r-1],g=slope(l);
+    for(let i=0;i<r;i++)for(let j=0;j<l[i];j++){let c=C.mute;if(hl){if(i===r-1)c=C.thm;else if(i<g&&j===l[i]-1)c=C.def}
+      if(hl&&i===r-1&&i<g&&j===l[i]-1)c=C.lem;x.fillStyle=c;x.beginPath();x.arc(X+j*d+d/2,Y+i*d+d/2,d*0.34,0,7);x.fill()}};
+  const w=widget('frCv',t=>{const n=+$('frN').value;const D=build(n);const [x,W,H]=get();
+    const items=D.pairs.length+(D.fix?1:0);const cols=items<=3?items:items<=10?2:3;const rows=Math.ceil(items/cols);
+    const cw=W/cols,ch=H/rows;const maxr=Math.max(1,...D.pairs.flat().map(l=>l.length),D.fix?D.fix.length:1);
+    const d=Math.max(2,Math.min((cw-24)/(2*n+2),(ch-8)/maxr,14));const oy=Math.max(0,(H-rows*Math.min(ch,d*maxr+12))/2);
+    const K=Math.round((t??1)*D.pairs.length);
+    D.pairs.forEach((p,i)=>{const cx=(i%cols)*cw,cy=oy+Math.floor(i/cols)*Math.min(ch,d*maxr+12)+4;const sh=i<K;
+      diag(x,p[0],cx+6,cy,d,sh);diag(x,p[1],cx+cw/2+4,cy,d,sh);
+      if(sh){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(cx+cw/2-4,cy+d);x.lineTo(cx+cw/2+1,cy+d);x.stroke()}});
+    if(D.fix){const i=D.pairs.length;const cx=(i%cols)*cw,cy=oy+Math.floor(i/cols)*Math.min(ch,d*maxr+12)+4;const sg=D.fix.length%2===0?0:cw/2;
+      x.strokeStyle=C.thm;x.lineWidth=2;x.strokeRect(cx+sg+2,cy-2,d*D.fix[0]+8,d*D.fix.length+4);diag(x,D.fix,cx+sg+6,cy,d,true)}
+    const pent=D.fix?`n is pentagonal, one unpaired partition with ${D.fix.length} parts, so the coefficient is ${D.fix.length%2?'−1':'+1'}`:'n is not pentagonal, every partition is paired, so the coefficient is 0';
+    $('frOut').textContent=`${D.tot} partitions into distinct parts, ${Math.min(K,D.pairs.length)} pairs shown, ${pent}`;
+  });
+  $('frN').oninput=()=>{w.t=1;w.draw(1)};
+  const play=()=>anim('fr',4000,t=>{w.t=t;w.draw(t)});$('frPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- 2. Rademacher ---------- */
+{
+  const get=canvas('rdCv');const NT=16;
+  const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+  const ds=(h,k)=>{let s=0;for(let r=1;r<k;r++){const v=h*r/k,f=v-Math.floor(v);s+=(r/k)*(f<1e-12?0:f-0.5)}return s};
+  const A=(k,n)=>{if(k===1)return 1;let re=0;for(let h=1;h<k;h++){if(gcd(h,k)!==1)continue;re+=Math.cos(Math.PI*(ds(h,k)-2*n*h/k))}return re};
+  const term=(k,n)=>{const l=Math.sqrt(n-1/24),c=Math.PI/k*Math.sqrt(2/3),mu=c*l;return A(k,n)*Math.sqrt(k)/(Math.PI*Math.SQRT2)/(2*l)*(c*Math.cosh(mu)/l-Math.sinh(mu)/(l*l))};
+  const cache={};
+  const data=n=>{if(cache[n])return cache[n];const ex=Number(PN[n]);const out=[];let s=0;for(let k=1;k<=NT;k++){s+=term(k,n);out.push({k,s,e:Math.abs(s-ex)})}return cache[n]={ex,out}};
+  const w=widget('rdCv',t=>{const n=+$('rdN').value;const D=data(n);const [x,W,H]=get();const L0=48,R=W-12,Tp=12,B0=H-28;
+    const PX=xmap(L0,R,0.5,NT+0.5),PY=xmap(B0,Tp,-4,8);const ly=e=>PY(Math.max(-4,Math.log10(Math.max(e,1e-4))));
+    axes(x,L0,R,Tp,B0,[1,4,8,12,16].map(v=>[PX(v),'N = '+v]),[-4,-2,0,2,4,6,8].map(v=>[PY(v),'10'+String(v).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])]));
+    line(x,[[L0,ly(0.5)],[R,ly(0.5)]],C.thm,1.5,[6,4]);
+    const K=Math.max(1,Math.round((t??1)*NT));const pts=D.out.slice(0,K).map(q=>[PX(q.k),ly(q.e)]);line(x,pts,C.line,1);
+    for(const p of pts){x.fillStyle=C.def;x.beginPath();x.arc(p[0],p[1],4,0,7);x.fill()}
+    const q=D.out[K-1];const hr=Math.exp(Math.PI*Math.sqrt(2*n/3))/(4*n*Math.sqrt(3));
+    $('rdOut').textContent=`p(${n}) = ${PN[n]}, sum of ${K} term${K>1?'s':''} = ${q.s.toFixed(3)}, error ${q.e.toExponential(1)}${q.e<0.5?', rounds to p(n)':''}, Hardy–Ramanujan leading term ${(hr/D.ex).toFixed(4)} × p(n)`;
+  });
+  $('rdN').onchange=()=>{w.t=1;w.draw(1)};
+  const play=()=>anim('rd',4500,t=>{w.t=t;w.draw(t)});$('rdPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- 3. Residues ---------- */
+{
+  const get=canvas('rmCv');const RW=60;
+  const w=widget('rmCv',t=>{const m=+$('rmM').value;const [x,W,H]=get();const L0=30,Tp=18;
+    const cw=Math.min(50,(W-L0-10)/m),chh=(H-Tp-6)/RW;const M=BigInt(m);const tot=RW*m;const K=Math.round((t??1)*tot);let z=0;const colz=new Array(m).fill(0);
+    x.fillStyle=C.mute;x.font='11px system-ui';for(let c=0;c<m;c++)x.fillText(String(c),L0+c*cw+cw/2-3,Tp-5);
+    for(let n=0;n<K;n++){const r=Number(PN[n]%M);const c=n%m,row=Math.floor(n/m);
+      if(r===0){z++;colz[c]++;x.fillStyle=C.thm;x.globalAlpha=1}else{x.fillStyle=C.def;x.globalAlpha=0.15+0.6*r/(m-1)}
+      x.fillRect(L0+c*cw+1,Tp+row*chh,cw-2,Math.max(1,chh-0.6))}
+    x.globalAlpha=1;
+    const full=colz.map((v,c)=>[v,c]).filter(([v,c])=>v===Math.ceil((K-c)/m)&&K>c&&K>=tot).map(([v,c])=>c);
+    $('rmOut').textContent=`n < ${K}, p(n) ≡ 0 mod ${m} for ${z} values (${(K?z/K:0).toFixed(3)} of them)${full.length?', the whole column n ≡ '+full.join(', ')+' is zero':''}`;
+  });
+  $('rmM').onchange=()=>{w.t=1;w.draw(1)};
+  const play=()=>anim('rm',4000,t=>{w.t=t;w.draw(t)});$('rmPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

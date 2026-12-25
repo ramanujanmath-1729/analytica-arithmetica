@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 44</title>
+<meta name="claude:search" content="Bertrand's postulate, Rosser–Schoenfeld, computing pi(x), the Riemann–Siegel formula and zero verification, Carmichael numbers, Miller–Rabin, Pocklington, Pollard rho and factoring">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md on"><a href="module-44.html#start"><b>44</b>Explicit and computational ANT</a><ol id="toc"></ol></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 44</p>
+<h1>Explicit and Computational Analytic Number Theory</h1>
+
+</div>
+<p class="lede">An asymptotic formula with an unspecified error term says nothing about any particular number. Many applications, among them the ternary Goldbach theorem of Helfgott, the classification of imaginary quadratic fields of small class number, and the bounds for solutions of Diophantine equations from Chapter 40, require statements with explicit constants, valid for every $x$ beyond an explicit point, together with a computation that covers all smaller cases. This chapter develops the tools for both halves of such arguments.</p>
+<p><i>Prerequisites.</i> Chebyshev's bounds of Chapter 1, the explicit formula and zero counting of Chapter 4, the approximate functional equation of Chapter 11, and elementary group theory.</p>
+</section>
+
+<!-- 44.1 -->
+<section class="sec" id="explicit" data-t="Explicit inequalities">
+<h2><span class="num">44.1</span>Explicit inequalities for primes</h2>
+
+<p>The simplest explicit result already has a clean proof. We write $\theta(x)=\sum_{p\le x}\log p$ for Chebyshev's function, as in Chapter 1.</p>
+
+<div class="box lem" id="l-4x"><div class="bar"><span class="hd"><b>Lemma 44.1</b> (The product of the primes up to $x$)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Thm. 415]</a><a class="cite" href="#b-az18">[AZ18, Ch. 2]</a></span></div><div class="bd">
+<p>For every real $x\ge1$, $\prod_{p\le x}p\lt 4^x$, that is, $\theta(x)\lt x\log4$.</p></div>
+<details><summary>Proof</summary><div>
+<p>It suffices to treat integers $x=m$, and we argue by induction on $m$, the cases $m=1,2$ being clear. If $m>2$ is even, then $m$ is not prime and the claim follows from the case $m-1$. If $m=2k+1$ is odd, then every prime $p$ with $k+1\lt p\le2k+1$ divides the binomial coefficient
+$$\binom{2k+1}{k}=\frac{(2k+1)!}{k!\,(k+1)!},$$
+since it divides the numerator but not the denominator. This coefficient appears twice in the expansion of $(1+1)^{2k+1}$, as $\binom{2k+1}k$ and $\binom{2k+1}{k+1}$, so it is at most $\tfrac12\cdot2^{2k+1}=4^k$. Hence, by the induction hypothesis applied to $k+1$,
+$$\prod_{p\le2k+1}p=\prod_{p\le k+1}p\cdot\prod_{k+1\lt p\le2k+1}p\lt 4^{k+1}\cdot4^k=4^{2k+1}. \qquad\text{∎}$$</p></div></details></div>
+
+<div class="box thm" id="t-bertrand"><div class="bar"><span class="hd"><b>Theorem 44.2</b> (Bertrand's postulate, Chebyshev 1852, Erdős 1932)</span><span class="src"><a class="cite" href="#b-az18">[AZ18, Ch. 2]</a><a class="cite" href="#b-hw08">[HW08, Thm. 418]</a></span></div><div class="bd">
+<p>For every integer $n\ge1$, there is a prime $p$ with $n\lt p\le2n$.</p></div>
+<details><summary>Proof (Erdős)</summary><div>
+<p><i>Step 1. Small $n$.</i> Each of the primes $2,3,5,7,13,23,43,83,163,317,631$ is less than twice its predecessor. For $n\lt 631$, let $q$ be the largest prime of this list with $q\le n$, and let $q'$ be the next one. Then $n\lt q'\lt 2q\le2n$. So we may assume $n\ge631$.</p>
+<p><i>Step 2. Three facts about $N=\binom{2n}n$.</i> First, $N$ is the largest of the $2n+1$ coefficients in the expansion of $(1+1)^{2n}$, and grouping the two outer coefficients $1+1$ as one term gives $4^n\le2n\cdot N$. Second, by Legendre's formula, the exponent of a prime $p$ in $N$ is
+$$\sum_{j\ge1}\Bigl(\Bigl\lfloor\frac{2n}{p^j}\Bigr\rfloor-2\Bigl\lfloor\frac n{p^j}\Bigr\rfloor\Bigr),$$
+and each term is $0$ or $1$, and vanishes once $p^j>2n$. So the power of $p$ dividing $N$ is at most $2n$, and if $p>\sqrt{2n}$, then $p$ divides $N$ at most once. Third, if $2n/3\lt p\le n$, then $p\nmid N$, since then $p$ and $2p$ are the only multiples of $p$ up to $2n$, and the exponent is $\lfloor2n/p\rfloor-2\lfloor n/p\rfloor=2-2=0$, where we use $p^2>2n$, valid because $p>2n/3\ge\sqrt{2n}$ for $n\ge5$.</p>
+<p><i>Step 3. The contradiction.</i> Suppose that there is no prime in $(n,2n]$. Then every prime factor of $N$ is at most $2n/3$. The primes $p\le\sqrt{2n}$, of which there are fewer than $\sqrt{2n}$, contribute at most $2n$ each, and the primes in $(\sqrt{2n},2n/3]$ contribute at most $p$ each, so by <a href="#l-4x">Lemma 44.1</a>,
+$$\frac{4^n}{2n}\le N\le(2n)^{\sqrt{2n}}\cdot4^{2n/3}.$$
+This gives $4^{n/3}\le(2n)^{1+\sqrt{2n}}$, or, taking logarithms to base $2$,
+$$\frac{2n}{3}\le\bigl(1+\sqrt{2n}\bigr)\log_2(2n).$$
+At $n=631$, the left side is $420.7$ and the right side is about $376.2$, and the difference of the two sides increases with $n$, since the derivative of the left side is $2/3$ while that of the right side is $O\bigl(n^{-1/2}\log n\bigr)$, which is less than $0.4$ for $n\ge631$. This contradiction proves the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<p>The same binomial coefficients give explicit bounds of Chebyshev's type for $\pi(x)$, valid for all $x$ and proved entirely by hand.</p>
+
+<div class="box prop" id="p-cheb"><div class="bar"><span class="hd"><b>Proposition 44.10</b> (Explicit Chebyshev bounds)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. XXII]</a><a class="cite" href="#b-az18">[AZ18, Ch. 2]</a></span></div><div class="bd">
+<p>For every real $x\gt1$,
+$$\pi(x)\lt3.51\,\frac x{\log x},$$
+and for every real $x\ge3$,
+$$\pi(x)\gt\frac12\cdot\frac x{\log x}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Upper bound.</i> There are at most $\sqrt x$ primes $p\le\sqrt x$. Each prime $p\in(\sqrt x,x]$ has $\log p\gt\frac12\log x$, so by <a href="#l-4x">Lemma 44.1</a> there are at most $2\theta(x)/\log x\lt2\log4\cdot x/\log x$ of them. The function $\log x/\sqrt x$ attains its maximum $2/e$ at $x=e^2$, so $\sqrt x\le\frac2e\cdot\frac x{\log x}$. Adding, $\pi(x)\lt(\log16+\frac2e)\frac x{\log x}$, and $\log16+\frac2e=3.5083\ldots$</p>
+<p><i>Lower bound.</i> Let $n\ge1$ and $N=\binom{2n}n$. By Step 2 of the proof of <a href="#t-bertrand">Theorem 44.2</a>, $4^n\le2n\cdot N$, and every prime power dividing $N$ is at most $2n$, while only primes $p\le2n$ divide $N$. Hence $N\le(2n)^{\pi(2n)}$, and
+$$\pi(2n)\ge\frac{n\log4-\log(2n)}{\log(2n)}=\frac{n\log4}{\log(2n)}-1.$$
+For $x\ge2$ take $n=\lfloor x/2\rfloor$, so that $x-2\lt2n\le x$. Then
+$$\pi(x)\ge\pi(2n)\gt\frac{(x-2)\log2}{\log x}-1.$$
+The right side is at least $\frac x{2\log x}$ as soon as $f(x)=(\log2-\frac12)x-2\log2-\log x\ge0$. Now $f(25)=0.22\ldots$ and $f'(x)=\log2-\frac12-\frac1x\gt0$ for $x\ge6$, so this holds for $x\ge25$. For $3\le x\lt25$, the function $x/\log x$ is increasing, so on each interval $[p_k,p_{k+1})$ between consecutive primes it suffices to check $k\gt p_{k+1}/(2\log p_{k+1})$. For the pairs $(3,5),(5,7),(7,11),(11,13),(13,17),(17,19),(19,23),(23,29)$ the left sides are $2,3,\dots,9$ and the right sides are less than $1.6$, $1.8$, $2.3$, $2.6$, $3.1$, $3.3$, $3.7$, $4.4$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Much sharper inequalities follow from the explicit formula of Chapter 4 combined with a numerical verification of the Riemann hypothesis up to a height $T_0$ and an explicit zero-free region beyond it. The classical results of Rosser and Schoenfeld are typical.</p>
+
+<div class="box thm" id="t-rs"><div class="bar"><span class="hd"><b>Theorem 44.3</b> (Rosser–Schoenfeld inequalities, 1962)</span><span class="src"><a class="cite" href="#b-rs62">[RS62]</a><a class="cite" href="#b-dus18">[Dus18]</a></span></div><div class="bd">
+<p>For $x\ge17$, $\pi(x)>x/\log x$, and for $x>1$,
+$$\pi(x)\lt 1.25506\,\frac{x}{\log x}.$$
+For $x\ge2$, $\theta(x)\lt 1.01624\,x$, and for $n\ge6$ the $n$th prime satisfies $n(\log n+\log\log n-1)\lt p_n\lt n(\log n+\log\log n)$.</p></div>
+<details><summary>About the proof</summary><div>
+<p>The four inequalities are cited from Rosser and Schoenfeld [RS62] and are not proved here. Their proofs combine the explicit formula for $\psi(x)$ with three numerical inputs, namely a computer verification that the zeros of $\zeta(s)$ up to a certain height lie on the critical line, an explicit zero-free region with numerical constants, and direct computation of $\pi(x)$, $\theta(x)$ and $p_n$ for small arguments. The method is sketched after this box. What can be proved by hand, with the same structure of statement but weaker constants, is <a href="#p-cheb">Proposition 44.10</a>, which gives $\frac12\cdot\frac x{\log x}\lt\pi(x)\lt3.51\,\frac x{\log x}$ for $x\ge3$, and <a href="#l-4x">Lemma 44.1</a>, which gives $\theta(x)\lt1.3863\,x$.</p></div></details></div>
+
+<p>The method is as follows. In the explicit formula $\psi(x)=x-\sum_\rho x^\rho/\rho+O(\log x)$, in the truncated form of <a href="module-04.html#t-explicit">Theorem 4.18</a>, the zeros with $|\gamma|\le T_0$ lie on the critical line by computation, and contribute at most $\sqrt x\sum_{|\gamma|\le T_0}1/|\rho|$, while the zeros above $T_0$ are handled by a zero-free region $\sigma\ge1-1/(R\log|t|)$ with explicit $R$, together with an explicit form of the zero-counting formula $N(T)=\frac T{2\pi}\log\frac T{2\pi e}+O(\log T)$. Current values are $T_0=3\cdot10^{12}$, from Platt and Trudgian, and $R=5.5587$, from Mossinghoff, Trudgian and Yang. Dusart and others have refined the constants, and such bounds are now stored in libraries of formal proofs, as described in Chapter 45.</p>
+
+<div class="box rem" id="ex-44-1-1"><div class="bar"><span class="hd"><b>Example</b> (The primorial against $4^x$)</span></div><div class="bd"><p>$\prod_{p\le10}p=210\lt4^{10}$, and $\theta(100)=\sum_{p\le100}\log p=83.73\lt100\log4=138.63$, as <a href="#l-4x">Lemma 44.1</a> asserts. The true size is $\theta(x)\sim x$, so the constant $\log4$ is off by a factor $1.39$.</p></div></div>
+<div class="box rem" id="ex-44-1-2"><div class="bar"><span class="hd"><b>Example</b> (A Bertrand chain)</span></div><div class="bd"><p>The primes $2,3,5,7,13,23,43,83,163,317,631$ each lie below twice the previous one, so <a href="#t-bertrand">Theorem 44.2</a> is verified for all $n\lt631$ by this chain. This is the standard way of checking the small cases of Bertrand's postulate.</p></div></div>
+<div class="box exr" id="sx-44-1-1"><div class="bar"><span class="hd"><b>Exercise 44.1.1</b></span></div><div class="bd"><p>Check the Rosser–Schoenfeld bounds of <a href="#t-rs">Theorem 44.3</a> at $x=10^6$.</p></div>
+<details><summary>Solution</summary><div><p>$\pi(10^6)=78498$. The lower bound $\frac x{\log x}=72382$ and the upper bound $1.25506\frac x{\log x}=90844$ both hold.</p></div></details></div>
+<div class="box exr" id="sx-44-1-2"><div class="bar"><span class="hd"><b>Exercise 44.1.2</b></span></div><div class="bd"><p>Check the bounds for $p_n$ in <a href="#t-rs">Theorem 44.3</a> at $n=1000$.</p></div>
+<details><summary>Solution</summary><div><p>$p_{1000}=7919$. The bounds are $1000(\log1000+\log\log1000-1)=7840.4$ and $8840.4$.</p></div></details></div>
+<div class="box exr" id="sx-44-1-3"><div class="bar"><span class="hd"><b>Exercise 44.1.3</b></span></div><div class="bd"><p>Use <a href="#p-cheb">Proposition 44.10</a> to show that there are at least $1000$ primes below $20000$.</p></div>
+<details><summary>Solution</summary><div><p>$\pi(20000)\gt\frac12\cdot\frac{20000}{\log20000}=\frac{10000}{9.903}=1009.8$. In fact $\pi(20000)=2262$.</p></div></details></div>
+</section>
+
+<!-- 44.2 -->
+<section class="sec" id="pix" data-t="Computing π(x)">
+<h2><span class="num">44.2</span>Computing $\pi(x)$</h2>
+
+<p>The sieve of Eratosthenes lists the primes up to $x$ in $O(x\log\log x)$ operations, which is useless for $x=10^{25}$. Legendre observed that one can count primes without listing them. Let $\phi(x,a)$ be the number of integers $1\le n\le x$ that are not divisible by any of the first $a$ primes $p_1,\dots,p_a$.</p>
+
+<div class="box thm" id="t-leg"><div class="bar"><span class="hd"><b>Proposition 44.4</b> (Legendre's formula and its recursion)</span><span class="src"><a class="cite" href="#b-cp05">[CP05, §3.7]</a><a class="cite" href="#b-lmo85">[LMO85]</a></span></div><div class="bd">
+<p>For $x\ge1$ and $a\ge1$,
+$$\phi(x,a)=\phi(x,a-1)-\phi\Bigl(\frac x{p_a},a-1\Bigr),\qquad\phi(x,0)=\lfloor x\rfloor,$$
+and if $a=\pi(\sqrt x)$, then $\pi(x)=\phi(x,a)+a-1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>The integers up to $x$ free of $p_1,\dots,p_{a-1}$ split into those not divisible by $p_a$, counted by $\phi(x,a)$, and those divisible by $p_a$. The latter are $p_am$ with $m\le x/p_a$ free of $p_1,\dots,p_{a-1}$, and there are $\phi(x/p_a,a-1)$ of them. This is the recursion. For the second statement, if $a=\pi(\sqrt x)$, then an integer $2\le n\le x$ free of all primes up to $\sqrt x$ has no prime factor at most $\sqrt x$, so it is a prime greater than $\sqrt x$. Counting also $n=1$, we get $\phi(x,a)=1+\pi(x)-a$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Applied naively, the recursion has too many leaves. Meissel in 1870 and Lehmer in 1959 truncated it at $a=\pi(x^{1/3})$ and corrected by counting integers with exactly two large prime factors, which requires $\pi(y)$ only for $y\le x^{2/3}$. Lagarias, Miller and Odlyzko organized the leaves of the recursion into a sieve and reached $O(x^{2/3+\varepsilon})$ operations and $O(x^{1/3+\varepsilon})$ memory in 1985, and refinements by Deléglise and Rivat, and later by Walisch's implementation, have carried the computation of $\pi(x)$ beyond $x=10^{28}$. Lagarias and Odlyzko gave an analytic method in 1987, based on a smoothed form of the explicit formula evaluated by numerical integration of $\log\zeta$, which takes $O(x^{1/2+\varepsilon})$ operations and was implemented by Platt for $x=10^{24}$, confirming the combinatorial value.</p>
+
+<div class="box rem" id="ex-44-2-1"><div class="bar"><span class="hd"><b>Example</b> (Legendre's formula for $\pi(100)$)</span></div><div class="bd"><p>With $a=\pi(10)=4$, $\phi(100,4)$ counts $n\le100$ coprime to $210$, which is $22$. <a href="#t-leg">Proposition 44.4</a> gives $\pi(100)=22+4-1=25$, the $22$ consisting of $1$ and the $21$ primes in $(10,100]$.</p></div></div>
+<div class="box rem" id="ex-44-2-2"><div class="bar"><span class="hd"><b>Example</b> (The recursion in action)</span></div><div class="bd"><p>$\phi(100,1)=100-50=50$, $\phi(100,2)=50-\phi(33,1)=50-17=33$, $\phi(100,3)=33-\phi(20,2)=33-7=26$ and $\phi(100,4)=26-\phi(14,3)=26-4=22$. Here $\phi(14,3)=4$ counts $1,7,11,13$.</p></div></div>
+<div class="box exr" id="sx-44-2-1"><div class="bar"><span class="hd"><b>Exercise 44.2.1</b></span></div><div class="bd"><p>Compute $\pi(50)$ by Legendre's formula.</p></div>
+<details><summary>Solution</summary><div><p>$a=\pi(7)=4$, and $\phi(50,4)$ counts $n\le50$ coprime to $210$, namely $1$ and the primes $11,13,\dots,47$, which are $11$. So $\phi(50,4)=12$ and $\pi(50)=12+3=15$.</p></div></details></div>
+<div class="box exr" id="sx-44-2-2"><div class="bar"><span class="hd"><b>Exercise 44.2.2</b></span></div><div class="bd"><p>Why does $\pi(x)=\phi(x,a)+a-1$ hold with $a=\pi(\sqrt x)$?</p></div>
+<details><summary>Solution</summary><div><p>$\phi(x,a)$ counts $1$ and the integers in $(1,x]$ with no prime factor up to $\sqrt x$, which are exactly the primes in $(\sqrt x,x]$. Adding the $a$ primes up to $\sqrt x$ and removing $1$ gives $\pi(x)$.</p></div></details></div>
+<div class="box exr" id="sx-44-2-3"><div class="bar"><span class="hd"><b>Exercise 44.2.3</b></span></div><div class="bd"><p>How many terms does the unpruned recursion for $\phi(x,a)$ produce?</p></div>
+<details><summary>Solution</summary><div><p>Each step doubles the number of terms, so a full expansion has $2^a$ leaves. Meissel's and Lehmer's methods prune leaves with $x/d\lt1$ and treat large $d$ in bulk, giving algorithms of complexity about $x^{2/3}$.</p></div></details></div>
+</section>
+
+<!-- 44.3 -->
+<section class="sec" id="rh" data-t="Verifying the Riemann hypothesis">
+<h2><span class="num">44.3</span>Verifying the Riemann hypothesis numerically</h2>
+
+<p>On the critical line, the function $\zeta(\tfrac12+it)$ is real up to a phase. Let $\vartheta(t)=\arg\Gamma(\tfrac14+\tfrac{it}2)-\tfrac t2\log\pi$, the Riemann–Siegel theta function, defined by continuity with $\vartheta(0)=0$, and let $Z(t)=e^{i\vartheta(t)}\zeta(\tfrac12+it)$. The functional equation of Chapter 3 shows that $Z(t)$ is real for real $t$, so that zeros of $\zeta$ on the critical line are the real zeros of $Z$, and each sign change of $Z$ locates one. Stirling's formula gives
+$$\vartheta(t)=\frac t2\log\frac t{2\pi}-\frac t2-\frac\pi8+\frac1{48t}+\frac7{5760t^3}+O\bigl(t^{-5}\bigr).$$</p>
+
+<div class="box thm" id="t-rsf"><div class="bar"><span class="hd"><b>Theorem 44.5</b> (The Riemann–Siegel formula)</span><span class="src"><a class="cite" href="#b-edw74">[Edw74, Ch. 7]</a><a class="cite" href="#b-tit86">[Tit86, §4.16]</a></span></div><div class="bd">
+<p>Let $t>2\pi$, put $a=\sqrt{t/2\pi}$, $N=\lfloor a\rfloor$, and $p=a-N$. Then
+$$Z(t)=2\sum_{n\le N}\frac{\cos\bigl(\vartheta(t)-t\log n\bigr)}{\sqrt n}+(-1)^{N-1}a^{-1/2}\,\Psi(p)+O\bigl(t^{-3/4}\bigr),$$
+where
+$$\Psi(p)=\frac{\cos\bigl(2\pi(p^2-p-\tfrac1{16})\bigr)}{\cos(2\pi p)}.$$
+Further correction terms, in powers of $a^{-1}$, can be computed to any order.</p></div><details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Write $\zeta(s)$ as a contour integral, move the contour across the poles $2\pi in$, $n\le N$, to collect the second sum, and let it pass through the saddle point $2\pi ia$, where the integrand becomes a Gaussian divided by $e^w-1$. That model integral can be computed in closed form, and it is $\Psi(p)$.</p><div class="flow"><span>$\zeta(s)=\oint\frac{(-z)^{s-1}e^{-Nz}}{e^z-1}$</span><span>residues at $2\pi in$ give $\chi(s)\sum n^{s-1}$</span><span>saddle at $\eta=2\pi ia$</span><span>Gaussian model integral</span><span class=goal>$\Psi(p)$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>Riemann’s contour formula for $\zeta(s)-\sum_{n\le N}n^{-s}$</td><td>Hankel contour, <a href="module-02.html#t-refl">Theorem 2.7</a></td></tr><tr><td>2</td><td>Moving the contour across $2\pi in$, $1\le n\le N$, produces $\chi(s)\sum_{n\le N}n^{s-1}$, hence the main sum for $Z(t)$</td><td>residue theorem, <a href="module-03.html#c-fe">Corollary 3.12</a></td></tr><tr><td>3</td><td>Away from the line through $2\pi i(N+\frac12)$ in direction $e^{i\pi/4}$, the integral is exponentially small</td><td>size of $\arg(-z)$</td></tr><tr><td>4</td><td>On that line the integrand is a Gaussian of width $O(1)$ times $1/(e^{w+2\pi ip}-1)$, up to a factor $1+O(|w|^3/a+|w|/a)$</td><td>Taylor expansion at the saddle</td></tr><tr><td>5</td><td>The constant in front is $(-1)^{N-1}a^{-1/2}e^{i\pi(p^2+1/8)}/2\pi i$</td><td><a href="module-02.html#t-stir">Theorem 2.8</a>, <a href="module-03.html#t-hardyZ">Proposition 3.16</a></td></tr><tr><td>6</td><td>The model integral equals $2\pi ie^{-i\pi(p^2+1/8)}\Psi(p)$</td><td>shift by $2\pi i$ and one residue</td></tr></table><p class="idea"><b>Full proof.</b> The proof below, which follows [Tit86, §4.16] and [Edw74, §7.2–7.4]. Part (a) of Step 5 alone already gives the weaker formula $Z(t)=2\sum_{n\le N}n^{-1/2}\cos(\vartheta(t)-t\log n)+O(t^{-1/4})$.</p></div>
+<p>Throughout, $s=\frac12+it$ with $t$ large, $a=\sqrt{t/2\pi}$, $N=\lfloor a\rfloor$, $p=a-N$, and powers $(-z)^{s-1}$ use the principal branch, $|\arg(-z)|\lt\pi$, cut along $z\in[0,\infty)$. For bounded $t$ the theorem is trivial, since $\Psi$ is bounded on $[0,1]$ (its singularities at $p=\frac14,\frac34$ are removable).</p>
+<p><i>Step 1. Riemann's contour formula.</i> Let $C_H$ be a Hankel contour, which comes from $+\infty$ along the upper side of the positive real axis, circles $0$ counterclockwise at a small radius, and returns to $+\infty$ along the lower side. We claim that, for every integer $N\ge0$ and $s\notin\{1,2,\dots\}$,
+$$\zeta(s)=\sum_{n\le N}n^{-s}-\frac{\Gamma(1-s)}{2\pi i}\int_{C_H}\frac{(-z)^{s-1}e^{-Nz}}{e^z-1}\,dz.\tag{44.1}$$
+Both sides are holomorphic in $s$, so it suffices to take $\sigma\gt1$. On the upper side $(-z)^{s-1}=x^{s-1}e^{-i\pi(s-1)}$, on the lower side $(-z)^{s-1}=x^{s-1}e^{i\pi(s-1)}$, and the small circle contributes nothing in the limit. So for $n\ge1$, using <a href="module-02.html#d-gamma">Definition 2.4</a> and <a href="module-02.html#t-refl">Theorem 2.7</a>,
+$$\int_{C_H}(-z)^{s-1}e^{-nz}\,dz=2i\sin(\pi(s-1))\int_0^\infty x^{s-1}e^{-nx}\,dx=-2i\sin(\pi s)\Gamma(s)n^{-s}=-\frac{2\pi i\,n^{-s}}{\Gamma(1-s)}.$$
+Since $\frac{e^{-Nz}}{e^z-1}=\sum_{n\gt N}e^{-nz}$ on the contour's straight parts, summing over $n\gt N$ gives (44.1).</p>
+<p><i>Step 2. Moving the contour.</i> Put $\eta=2\pi ia$, the saddle point, and $\mu=2\pi i(N+\frac12)$. Let $L_1$ be the half-line $z=\mu+ue^{i\pi/4}$, $u\ge u_*=-\frac32\sqrt2\pi a$, run from $u=+\infty$ down to $u_*$, ending at $z_*=x_*+iy_*$ with $x_*=-\frac32\pi a$ and $0\lt y_*\le0.6\pi a$. Let $L_2$ be the vertical segment from $z_*$ down to $x_*-i\pi$, and $L_3$ the half-line $z=x-i\pi$, $x\ge x_*$, run to the right. The path $C'=L_1+L_2+L_3$ goes around $0$ in the same sense as $C_H$, never meets $[0,\infty)$, and between $C_H$ and $C'$ lie exactly the poles $2\pi in$, $1\le n\le N$. The integrand decays like $e^{-(N+1)\operatorname{Re}z}$ as $\operatorname{Re}z\to+\infty$ away from the poles, so the residue theorem gives
+$$\int_{C_H}=\int_{C'}-2\pi i\sum_{n=1}^N(-2\pi in)^{s-1}.$$
+Here $(-2\pi in)^{s-1}=(2\pi n)^{s-1}e^{-i\pi(s-1)/2}$, and since $2\sin\frac{\pi s}2=e^{-i\pi(s-1)/2}-ie^{i\pi s/2}$, <a href="module-03.html#c-fe">Corollary 3.12</a> gives $\Gamma(1-s)(-2\pi in)^{s-1}=\chi(s)n^{s-1}+O(e^{-\pi t})$. Hence
+$$\zeta(s)=\sum_{n\le N}n^{-s}+\chi(s)\sum_{n\le N}n^{s-1}+R,\qquad R=-\frac{\Gamma(1-s)}{2\pi i}\int_{C'}\frac{(-z)^{s-1}e^{-Nz}}{e^z-1}\,dz+O(ae^{-\pi t}).$$
+Multiply by $e^{i\vartheta(t)}$. Since $Z(t)$ is real and $\zeta(s)=\chi(s)\overline{\zeta(s)}$ on the critical line, $e^{i\vartheta}\chi(s)=e^{-i\vartheta}$, so the two sums combine into $2\sum_{n\le N}n^{-1/2}\cos(\vartheta(t)-t\log n)$. It remains to show that $e^{i\vartheta}R=(-1)^{N-1}a^{-1/2}\Psi(p)+O(a^{-3/2})$.</p>
+<p><i>Step 3. The paths $L_2$ and $L_3$.</i> We have $|\Gamma(1-s)|\le\sqrt{2\pi}e^{-\pi t/2}$, and $|(-z)^{s-1}e^{-Nz}|=|z|^{-1/2}e^{-t\arg(-z)-N\operatorname{Re}z}$. On $L_2\cup L_3$ we have $-N\operatorname{Re}z\le\frac32\pi aN\le0.75t$. On $L_2$, $-t\arg(-z)\le t\arctan\frac{y_*}{|x_*|}\le t\arctan0.4\lt0.39t$ and $|e^z-1|\ge\frac12$. On $L_3$, $\arg(-z)\in(0,\pi)$, and $|e^z-1|=e^x+1$, which makes the integral over $x\ge0$ converge. Both paths have length $O(a)$ where the integrand is not already decaying, so they contribute $\ll ae^{-\pi t/2+1.14t}$ to $R$, which is $O(e^{-0.4t})$.</p>
+<p><i>Step 4. The integrand near the saddle.</i> On $L_1$ write $z=\eta+w$, so $w=2\pi i(\frac12-p)+ue^{i\pi/4}$. Expanding $\log(1+w/\eta)$, and using $it/\eta=a$ and $it/\eta^2=-i/(2\pi)$, we find
+$$(-z)^{s-1}e^{-Nz}=(-\eta)^{s-1}e^{-N\eta}\,h(w)E(w),\qquad h(w)=e^{iw^2/4\pi+pw},$$
+$$E(w)=\Bigl(1+\frac w\eta\Bigr)^{-1/2}\exp\Bigl(it\Bigl[\log\Bigl(1+\frac w\eta\Bigr)-\frac w\eta+\frac{w^2}{2\eta^2}\Bigr]\Bigr).$$
+Also $e^z-1=e^{w+2\pi ip}-1$. By <a href="module-02.html#t-stir">Theorem 2.8</a>, $\Gamma(\frac12-it)=\sqrt{2\pi}e^{-\pi t/2}e^{-it\log t+it}(1+O(\frac1t))$, and $(-\eta)^{s-1}=(2\pi a)^{-1/2}e^{\pi t/2}e^{\frac{it}2\log(2\pi t)+i\pi/4}$. With <a href="module-03.html#t-hardyZ">Proposition 3.16</a> for $e^{i\vartheta}$, all terms in $t\log t$ cancel, and $\frac t2-2\pi aN=\pi p^2-\pi N^2$, with $e^{-i\pi N^2}=(-1)^N$. Therefore
+$$e^{i\vartheta}R=P_0\int_{L_1}\frac{h(w)E(w)}{e^{w+2\pi ip}-1}\,dw+O(e^{-0.4t}),\qquad P_0=\frac{(-1)^{N-1}e^{i\pi(p^2+1/8)}}{2\pi i\,a^{1/2}}\Bigl(1+O\Bigl(\frac1t\Bigr)\Bigr).$$</p>
+<p><i>Step 5. Bounds on $L_1$.</i> (a) Let $G(w)=it\log(1+w/\eta)-aw$. On the line through $\eta$ itself, $w=ue^{i\pi/4}$, put $\rho=u/(2\sqrt2\pi a)$, so that $w/\eta=\rho(1-i)$. A direct computation gives
+$$\operatorname{Re}G(ue^{i\pi/4})=-t\,g(\rho),\qquad g(\rho)=\rho-\arctan\frac{\rho}{1+\rho},\qquad g'(\rho)=\frac{2\rho(1+\rho)}{(1+\rho)^2+\rho^2}.$$
+So $g$ decreases on $(-1,0]$ and increases on $[0,\infty)$, with $g(0)=0$. For $|\rho|\le\frac12$ we have $|g'|\ge0.4|\rho|$, hence $tg(\rho)\ge0.2t\rho^2=\frac{u^2}{20\pi}$. For $\rho\ge\frac12$, $g'\ge\frac13$, hence $tg(\rho)\ge\frac{t\rho}{20}\ge\frac{au}{30}$. For $-\frac34\le\rho\le-\frac12$, $tg(\rho)\ge0.05t$.<br>
+(b) Moving from $ue^{i\pi/4}$ to $w=ue^{i\pi/4}+2\pi i(\frac12-p)$ is a vertical step of length at most $\pi$. Since $G'(w)=-aw/z$ and $|z|\ge\sqrt2\pi a-\pi\ge4a$ there, $G$ changes by at most $|u|+3$. Also $|pw|\le|u|+\pi$, $|1+w/\eta|^{-1/2}\le2$, and $|e^{w+2\pi ip}-1|=|e^{ue^{i\pi/4}}+1|\ge c_0\gt0$ for all real $u$. Since $hE=e^{G+pw}(1+w/\eta)^{-1/2}$, on $L_1$
+$$\Bigl|\frac{h(w)E(w)}{e^{w+2\pi ip}-1}\Bigr|\ll\exp\Bigl(2|u|-\min\Bigl(\frac{u^2}{20\pi},\ \frac{a|u|}{30},\ 0.05t\Bigr)\Bigr).$$
+This is integrable, with integral $O(1)$, and its integral over $|u|\ge a^{1/4}$ is $O(e^{-a^{1/2}/100})$. In particular $e^{i\vartheta}R\ll a^{-1/2}\asymp t^{-1/4}$, which is the weaker formula.<br>
+(c) For $|u|\le a^{1/4}$ we have $|w|\le2a^{1/4}$, and $\log(1+\xi)-\xi+\frac{\xi^2}2=O(|\xi|^3)$ gives $E(w)=1+O\bigl((|w|+|w|^3)/a\bigr)$. Moreover $|h(w)|\le e^{-u^2/4\pi+3|u|}$, because $\operatorname{Im}w^2=u^2+O(|u|)$. So, on $|u|\le a^{1/4}$, replacing $E$ by $1$ costs $O(1/a)$, and the model integrand $h/(e^{w+2\pi ip}-1)$ over the rest of the full line is $O(e^{-a^{1/2}/100})$. Altogether
+$$\int_{L_1}\frac{hE}{e^{w+2\pi ip}-1}\,dw=I(p)+O\Bigl(\frac1a\Bigr),\qquad I(p)=\int_{\Lambda}\frac{h(w)}{e^{w+2\pi ip}-1}\,dw,$$
+where $\Lambda$ is the full line $w=2\pi i(\frac12-p)+ue^{i\pi/4}$, run downwards. By Step 4, $e^{i\vartheta}R=P_0I(p)+O(a^{-3/2})$.</p>
+<p><i>Step 6. The model integral.</i> Let $c=2\pi ip$, and let $I^\uparrow=-I(p)$ be the integral along $\Lambda$ run upwards. Completing the square, $h(w)=e^{i\pi p^2}e^{i(w-c)^2/4\pi}$, and since $h$ is entire with Gaussian decay along these directions,
+$$H=\int_{\Lambda\uparrow}h(w)\,dw=e^{i\pi p^2}e^{i\pi/4}\int_{-\infty}^\infty e^{-u^2/4\pi}du=2\pi e^{i\pi/4}e^{i\pi p^2}.$$
+A direct computation gives $h(w-2\pi i)=-h(w)e^{w-c}$. The integral of $h(w-2\pi i)/(e^{w+c}-1)$ over $\Lambda\uparrow$ equals the integral of $h/(e^{w+c}-1)$ over $\Lambda-2\pi i$, which differs from $I^\uparrow$ by $2\pi i$ times the residue at the only pole in between, $w_0=-c$, where the residue is $h(w_0)=e^{-3\pi ip^2}$. On the other hand, $h(w-2\pi i)=-e^{-2c}h(w)e^{w+c}$, and $\frac{e^{w+c}}{e^{w+c}-1}=1+\frac1{e^{w+c}-1}$. Comparing the two expressions,
+$$-e^{-2c}\bigl(H+I^\uparrow\bigr)=I^\uparrow+2\pi i\,e^{-3\pi ip^2},\qquad\text{so}\qquad I^\uparrow=-\frac{H+2\pi i\,e^{4\pi ip}e^{-3\pi ip^2}}{1+e^{4\pi ip}}.$$
+Put $\theta=2\pi(p^2-p-\frac1{16})$. Using $1+e^{4\pi ip}=2e^{2\pi ip}\cos2\pi p$, the two terms of the numerator become $2\pi ie^{i\theta}$ and $2\pi ie^{-i\theta}$ after multiplication by $e^{i\pi(p^2+1/8)}e^{-2\pi ip}$, and we obtain
+$$\frac{e^{i\pi(p^2+1/8)}}{2\pi i}\,I(p)=\frac{2\pi i\,(e^{i\theta}+e^{-i\theta})}{2\pi i\cdot2\cos2\pi p}=\Psi(p).$$
+Both sides are continuous in $p\in[0,1]$, so this also holds at $p=\frac14,\frac34$.</p>
+<p><i>Step 7. Conclusion.</i> By Steps 5 and 6, $e^{i\vartheta}R=(-1)^{N-1}a^{-1/2}\Psi(p)+O(a^{-3/2})$, and $a^{-3/2}\asymp t^{-3/4}$. Together with Step 2 this proves the theorem. <span class="qed">∎</span></p>
+<table class="road"><tr><th>$t$</th><th>$Z(t)$ minus main sum</th><th>error after adding the $\Psi$ term</th><th>error $\times\,t^{3/4}$</th></tr>
+<tr><td>$100.37$</td><td>$0.462$</td><td>$3.7\cdot10^{-3}$</td><td>$0.117$</td></tr>
+<tr><td>$400.37$</td><td>$0.313$</td><td>$1.0\cdot10^{-3}$</td><td>$0.092$</td></tr>
+<tr><td>$1600.37$</td><td>$0.208$</td><td>$2.3\cdot10^{-4}$</td><td>$0.058$</td></tr>
+<tr><td>$6400.37$</td><td>$0.131$</td><td>$1.7\cdot10^{-5}$</td><td>$0.012$</td></tr></table>
+<p>The table, computed with mpmath, shows the correction term of size $t^{-1/4}$ and the remainder of size at most $t^{-3/4}$.</p></div></details></div>
+
+<p>The main sum is the approximate functional equation of Chapter 11 at its symmetric point, so that the evaluation of $Z(t)$ costs about $\sqrt t$ operations. Riemann had this formula in his unpublished notes, and Siegel recovered it from them in 1932. To verify the Riemann hypothesis up to height $T$, one counts sign changes of $Z$ on $[0,T]$, usually guided by Gram points $g_n$, defined by $\vartheta(g_n)=n\pi$, and compares the count with $N(T)$. Turing showed in 1953 how to compute $N(T)$ exactly from the values of $Z$ near $T$, using the formula
+$$N(T)=\frac{\vartheta(T)}\pi+1+S(T),$$
+together with a bound for the average of $S(t)$ on an interval, so that if the sign changes found equal $N(T)$, then all zeros up to $T$ are simple and lie on the critical line.</p>
+
+<figure class="viz" data-title="Zeros on the critical line"><canvas id="zsCv" height="300" aria-label="The function Z(t) and its sign changes"></canvas>
+<div class="ctl"><label>Window <select id="zsW"><option value="0">0 to 100</option><option value="1">100 to 200</option><option value="2">1000 to 1050</option><option value="3">7000 to 7010</option></select></label><button class="pri" id="zsPlay">Trace $Z(t)$</button><span class="out" id="zsOut"></span></div>
+<figcaption><b>Figure 1.</b> The function $Z(t)$ computed with the main sum and the first correction term of <a href="#t-rsf">Theorem 44.5</a>, with the sign changes marked as zeros and the Gram points marked as ticks on the axis. The readout compares the number of sign changes up to the right end of the window with $\vartheta(T)/\pi+1$, the smooth part of the counting function. The last window, near $t=7005$, contains Lehmer's pair of close zeros, where $Z$ only barely crosses the axis.</figcaption></figure>
+
+<p>Van de Lune, te Riele and Winter verified the first $1.5\cdot10^9$ zeros in 1986, Gourdon reported $10^{13}$ zeros in 2004 by Odlyzko and Schönhage's algorithm, which evaluates $Z$ at many points at once by fast multipole methods, and Platt and Trudgian gave a rigorous verification up to height $3\cdot10^{12}$ in 2021, using interval arithmetic throughout. Odlyzko also computed long stretches of zeros near the $10^{23}$rd, which provided the evidence for the random matrix statistics of Chapter 13.</p>
+
+<div class="box rem" id="ex-44-3-1"><div class="bar"><span class="hd"><b>Example</b> (Riemann–Siegel at $t=100$)</span></div><div class="bd"><p>Here $a=\sqrt{100/2\pi}=3.989$, $N=3$ and $p=0.989$. The main sum plus the correction term of <a href="#t-rsf">Theorem 44.5</a> gives $Z(100)\approx2.6894$, while the true value is $2.6927$. The error $0.0033$ is well below $t^{-3/4}=0.0316$.</p></div></div>
+<div class="box rem" id="ex-44-3-2"><div class="bar"><span class="hd"><b>Example</b> (How many terms)</span></div><div class="bd"><p>At height $t$ the main sum has $N=\lfloor\sqrt{t/2\pi}\rfloor$ terms. For $t=10^{12}$ this is $N=398942$, compared with $t$ terms needed for the Dirichlet series directly, which is why Riemann–Siegel makes large-scale verification feasible.</p></div></div>
+<div class="box exr" id="sx-44-3-1"><div class="bar"><span class="hd"><b>Exercise 44.3.1</b></span></div><div class="bd"><p>Use Gram's law to explain how a sign change of $Z$ certifies a zero on the critical line.</p></div>
+<details><summary>Solution</summary><div><p>$Z(t)$ is real and continuous, and $|Z(t)|=|\zeta(\frac12+it)|$. If $Z(t_1)$ and $Z(t_2)$ have opposite signs, $Z$ vanishes in between, giving a zero $\frac12+i\gamma$ exactly on the line.</p></div></details></div>
+<div class="box exr" id="sx-44-3-2"><div class="bar"><span class="hd"><b>Exercise 44.3.2</b></span></div><div class="bd"><p>Why does one also need to count zeros in the critical strip to verify RH up to height $T$?</p></div>
+<details><summary>Solution</summary><div><p>Sign changes give lower bounds for the zeros on the line. Comparing with $N(T)$, computed by the argument principle or Turing's method, shows that no zeros are left off the line.</p></div></details></div>
+<div class="box exr" id="sx-44-3-3"><div class="bar"><span class="hd"><b>Exercise 44.3.3</b></span></div><div class="bd"><p>Compute $N=\lfloor\sqrt{t/2\pi}\rfloor$ and $p$ for $t=1000$.</p></div>
+<details><summary>Solution</summary><div><p>$\sqrt{1000/2\pi}=12.616$, so $N=12$ and $p=0.616$.</p></div></details></div>
+</section>
+
+<!-- 44.4 -->
+<section class="sec" id="primality" data-t="Primality tests">
+<h2><span class="num">44.4</span>Primality tests and certificates</h2>
+
+<p>Fermat's little theorem gives a fast necessary condition. If $n$ is prime and $\gcd(a,n)=1$, then $a^{n-1}\equiv1\pmod n$, and the power can be computed with $O(\log n)$ multiplications by repeated squaring. The converse fails, and it fails completely for the following numbers.</p>
+
+<div class="box thm" id="t-korselt"><div class="bar"><span class="hd"><b>Theorem 44.6</b> (Korselt's criterion, 1899)</span><span class="src"><a class="cite" href="#b-cp05">[CP05, Thm. 3.4.6]</a></span></div><div class="bd">
+<p>A composite integer $n$ satisfies $a^n\equiv a\pmod n$ for every integer $a$ if and only if $n$ is squarefree and $p-1$ divides $n-1$ for every prime $p\mid n$. Such $n$ are called Carmichael numbers, the smallest being $561=3\cdot11\cdot17$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>The conditions are sufficient.</i> Let $p\mid n$. If $p\mid a$, then $a^n\equiv0\equiv a\pmod p$. If $p\nmid a$, then $a^{p-1}\equiv1$, and since $p-1$ divides $n-1$, also $a^{n-1}\equiv1$, so $a^n\equiv a\pmod p$. Since $n$ is squarefree, it is the product of its distinct prime factors, and the Chinese remainder theorem gives $a^n\equiv a\pmod n$.</p>
+<p><i>The conditions are necessary.</i> Suppose $p^2\mid n$ for a prime $p$, and take $a=1+p$. By the binomial theorem, $a^n\equiv1+np\equiv1\pmod{p^2}$, while $a\not\equiv1\pmod{p^2}$, so $a^n\not\equiv a\pmod{p^2}$, and hence not modulo $n$. Thus $n$ is squarefree. Now let $p\mid n$, and let $g$ be a primitive root modulo $p$. From $g^n\equiv g\pmod p$ and $p\nmid g$ we get $g^{n-1}\equiv1\pmod p$, and since $g$ has order $p-1$, it follows that $p-1$ divides $n-1$. For $561$, the numbers $2$, $10$, $16$ all divide $560$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Alford, Granville and Pomerance proved in 1994 that there are infinitely many Carmichael numbers, indeed more than $x^{2/7}$ of them up to $x$ for large $x$. The remedy is to use more of the structure of $(\mathbb Z/n\mathbb Z)^\times$. Write $n-1=2^sd$ with $d$ odd. If $n$ is prime, then the only square roots of $1$ modulo $n$ are $\pm1$, so the sequence $a^d,a^{2d},\dots,a^{2^sd}\equiv1$ either starts at $1$ or reaches $-1$ just before reaching $1$. An integer $a$ for which neither happens is a witness that $n$ is composite.</p>
+
+<div class="box thm" id="t-mr"><div class="bar"><span class="hd"><b>Theorem 44.7</b> (Strong probable primes, Miller 1976, Rabin 1980, Monier 1980)</span><span class="src"><a class="cite" href="#b-cp05">[CP05, Thm. 3.5.4]</a><a class="cite" href="#b-rab80">[Rab80]</a><a class="cite" href="#b-mon80">[Mon80]</a></span></div><div class="bd">
+<p>Let $n>9$ be an odd composite number. Then at most $\varphi(n)/4$ of the residues $a\bmod n$ fail to be witnesses. Consequently, $k$ independent random choices of $a$ declare a composite $n$ prime with probability at most $4^{-k}$. Under the generalized Riemann hypothesis for Dirichlet $L$-functions, some $a\le2(\log n)^2$ is a witness for every odd composite $n$, as Bach showed in 1990, so that the test becomes deterministic.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The non-witnesses.</i> Write $n-1=2^sd$ with $d$ odd, and $n=\prod_{j=1}^mp_j^{e_j}$ with distinct odd primes $p_j$. Write $p_j-1=2^{s_j}d_j$ with $d_j$ odd, and let $\nu=\min_js_j\ge1$. A non-witness $a$ satisfies $a^d\equiv1$ or $a^{2^id}\equiv-1\pmod n$ for some $0\le i\lt s$, so it is coprime to $n$. If $a^{2^id}\equiv-1\pmod n$, then modulo each $p_j$ the order of $a$ divides $2^{i+1}d$ but not $2^id$, so it is divisible by $2^{i+1}$, and since it divides $p_j-1$, we get $i+1\le s_j$. Hence every non-witness lies in one of the disjoint sets
+$$S_*=\{a\,:\,a^d\equiv1\},\qquad S_i=\{a\,:\,a^{2^id}\equiv-1\}\quad(0\le i\lt\nu)$$
+of residues modulo $n$.</p>
+<p><i>Step 2. Counting.</i> The group $G_j=(\mathbb Z/p_j^{e_j}\mathbb Z)^\times$ is cyclic of order $\varphi_j=p_j^{e_j-1}(p_j-1)$, because primitive roots exist modulo powers of odd primes, so the equation $x^k=1$ has exactly $\gcd(k,\varphi_j)$ solutions in $G_j$. Since $p_j\nmid d$, we have $\gcd(d,\varphi_j)=\gcd(d,p_j-1)=:g_j$, and $g_j$ divides $d_j$. As $-1$ is the only element of order $2$ in $G_j$, the solutions of $x^{2^id}=-1$ are the solutions of $x^{2^{i+1}d}=1$ that do not solve $x^{2^id}=1$. For $i+1\le s_j$ their number is $2^{i+1}g_j-2^ig_j=2^ig_j$. By the Chinese remainder theorem,
+$$|S_*|+\sum_{i=0}^{\nu-1}|S_i|=g_1\cdots g_m\Bigl(1+\sum_{i=0}^{\nu-1}2^{im}\Bigr)=g_1\cdots g_m\Bigl(1+\frac{2^{\nu m}-1}{2^m-1}\Bigr).$$</p>
+<p><i>Step 3. Comparison with $\varphi(n)$.</i> Since $\varphi(n)=\prod_jp_j^{e_j-1}2^{s_j}d_j$, the proportion of non-witnesses among the $\varphi(n)$ units is at most
+$$\rho=\prod_{j=1}^m\frac{g_j}{d_j\,p_j^{e_j-1}}\cdot2^{-(s_1+\cdots+s_m)}\Bigl(1+\frac{2^{\nu m}-1}{2^m-1}\Bigr).$$
+Using $s_1+\cdots+s_m\ge\nu m$ and $\nu\ge1$, the last two factors are at most
+$$2^{-\nu m}+\frac{1-2^{-\nu m}}{2^m-1}=\frac1{2^m-1}+2^{-\nu m}\,\frac{2^m-2}{2^m-1}\le\frac{1+1-2^{1-m}}{2^m-1}=2^{1-m}.$$</p>
+<p><i>Step 4. The cases.</i> If $m\ge3$, then $\rho\le2^{1-m}\le\frac14$. If $m=1$, then $n=p^e$ with $e\ge2$, the second and third factors of $\rho$ equal $2^{-\nu}\cdot2^\nu=1$, and $\rho\le p^{1-e}$. This is at most $\frac15$ for $p\ge5$ and at most $\frac19$ for $p=3$ and $e\ge3$, and $n=9$ is excluded. Let $m=2$. If some $e_j\ge2$, then $\rho\le\frac12\cdot\frac13$. Otherwise $n=pq$ with primes $p\ne q$. If $s_1\ne s_2$, then $s_1+s_2\ge2\nu+1$, and
+$$\rho\le2^{-2\nu-1}\Bigl(1+\frac{4^\nu-1}3\Bigr)=\frac12\Bigl(\frac13+\frac{2}{3\cdot4^\nu}\Bigr)\le\frac14.$$
+If $s_1=s_2=\nu$, then $\rho=\frac{g_1g_2}{d_1d_2}\cdot\frac{1+2\cdot4^{-\nu}}3\le\frac{g_1g_2}{2d_1d_2}$. Suppose $g_1=d_1$ and $g_2=d_2$. Since $p\equiv q\equiv1\pmod{2^\nu}$, $2^\nu$ divides $n-1$, and with $d_j\mid d$ this gives $p-1\mid n-1$ and $q-1\mid n-1$. From $n-1=q(p-1)+(q-1)$ we get $p-1\mid q-1$, and symmetrically $q-1\mid p-1$, so $p=q$, a contradiction. Hence some $g_j$ is a proper divisor of the odd number $d_j$, so $g_j\le d_j/3$, and $\rho\le\frac16$. In all cases there are at most $\varphi(n)/4$ non-witnesses.</p>
+<p><i>Step 5. The remaining claims.</i> Choosing $a$ uniformly from $\{1,\dots,n-1\}$, the probability of a non-witness is at most $\varphi(n)/(4(n-1))\le\frac14$, and independent choices multiply these probabilities. The conditional bound of Bach rests on an explicit form of the generalized Riemann hypothesis for the least character non-residue and is cited from [Bac90], not proved here. <span class="qed">∎</span></p></div></details></div>
+
+<p>The conditional statement uses an explicit form, under the generalized Riemann hypothesis, of the bound for the least integer outside a given proper subgroup of $(\mathbb Z/n\mathbb Z)^\times$, applied to a proper subgroup containing all non-witnesses. Unconditionally, primality can be proved by exhibiting a certificate that can be checked quickly. The simplest kind uses a partial factorization of $n-1$.</p>
+
+<div class="box thm" id="t-pock"><div class="bar"><span class="hd"><b>Theorem 44.8</b> (Pocklington's criterion, 1914)</span><span class="src"><a class="cite" href="#b-cp05">[CP05, Thm. 4.1.3]</a></span></div><div class="bd">
+<p>Let $n>1$, and write $n-1=FR$ with $F>\sqrt n$ and the prime factorization of $F$ known. Suppose that for each prime $q\mid F$ there is an integer $a_q$ with
+$$a_q^{\,n-1}\equiv1\pmod n\qquad\text{and}\qquad\gcd\bigl(a_q^{(n-1)/q}-1,\ n\bigr)=1.$$
+Then $n$ is prime.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $p$ be a prime factor of $n$, and let $q^e$ be the exact power of a prime $q$ dividing $F$. The order of $a_q$ modulo $p$ divides $n-1$, because $a_q^{n-1}\equiv1\pmod p$, but does not divide $(n-1)/q$, because $p$ does not divide $a_q^{(n-1)/q}-1$. Hence the order is divisible by the full power of $q$ dividing $n-1$, which is at least $q^e$. The order also divides $p-1$, so $q^e\mid p-1$. As this holds for every prime power exactly dividing $F$, we get $F\mid p-1$, and so $p>F>\sqrt n$. Every prime factor of $n$ thus exceeds $\sqrt n$, which is only possible if $n$ is itself prime. <span class="qed">∎</span></p></div></details></div>
+
+<p>Applying the criterion recursively to the prime factors of $F$ gives the Pratt certificate, which shows that the primes are in the complexity class NP. Agrawal, Kayal and Saxena proved in 2002 that primality can be decided in deterministic polynomial time, using the congruence $(X+a)^n\equiv X^n+a$ modulo $(n,X^r-1)$ for a suitable small $r$ and a few values of $a$, with running time $\tilde O\bigl((\log n)^6\bigr)$ in the version of Lenstra and Pomerance. In practice, general primes of thousands of digits are certified by the elliptic curve method of Goldwasser, Kilian and Atkin, which replaces the group $(\mathbb Z/p\mathbb Z)^\times$ in Pocklington's argument by the group of points of an elliptic curve, whose order varies in the Hasse interval of Chapter 37.</p>
+
+<div class="box rem" id="ex-44-4-1"><div class="bar"><span class="hd"><b>Example</b> (Carmichael numbers)</span></div><div class="bd"><p>For $561=3\cdot11\cdot17$, $560$ is divisible by $2$, $10$ and $16$, so Korselt's criterion, <a href="#t-korselt">Theorem 44.6</a>, applies. For $1105=5\cdot13\cdot17$, $1104$ is divisible by $4$, $12$ and $16$. Both satisfy $a^n\equiv a$ for all $a$ though composite.</p></div></div>
+<div class="box rem" id="ex-44-4-2"><div class="bar"><span class="hd"><b>Example</b> (A strong pseudoprime)</span></div><div class="bd"><p>$2047=23\cdot89$ and $2046=2\cdot1023$. Since $2^{1023}\equiv1\pmod{2047}$, the base $2$ is not a witness. The base $3$ is one, as $3^{1023}\equiv1565$ and $3^{2046}\equiv1013$, neither $\pm1$ in the required places, in line with <a href="#t-mr">Theorem 44.7</a>.</p></div></div>
+<div class="box exr" id="sx-44-4-1"><div class="bar"><span class="hd"><b>Exercise 44.4.1</b></span></div><div class="bd"><p>Prove that $97$ is prime with Pocklington's criterion.</p></div>
+<details><summary>Solution</summary><div><p>$96=2^5\cdot3$, and $F=32\gt\sqrt{97}$. With $a=5$, $5^{96}\equiv1$ and $5^{48}\equiv-1\pmod{97}$, so $\gcd(5^{48}-1,97)=\gcd(-2,97)=1$. <a href="#t-pock">Theorem 44.8</a> shows that $97$ is prime.</p></div></details></div>
+<div class="box exr" id="sx-44-4-2"><div class="bar"><span class="hd"><b>Exercise 44.4.2</b></span></div><div class="bd"><p>Show that a Carmichael number has at least three prime factors.</p></div>
+<details><summary>Solution</summary><div><p>If $n=pq$ with $p\lt q$, then $q-1\mid n-1=pq-1=p(q-1)+p-1$, so $q-1\mid p-1$, impossible as $p-1\lt q-1$. Squarefreeness rules out prime powers.</p></div></details></div>
+<div class="box exr" id="sx-44-4-3"><div class="bar"><span class="hd"><b>Exercise 44.4.3</b></span></div><div class="bd"><p>How many random bases make the error probability of the Miller–Rabin test below $10^{-20}$?</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-mr">Theorem 44.7</a> the error is at most $4^{-k}$, and $4^{-k}\lt10^{-20}$ needs $k\ge34$.</p></div></details></div>
+</section>
+
+<!-- 44.5 -->
+<section class="sec" id="factoring" data-t="Factoring">
+<h2><span class="num">44.5</span>Factoring</h2>
+
+<p>No polynomial time algorithm for factoring integers is known, and the security of the RSA cryptosystem rests on this. The simplest method that improves on trial division is Pollard's rho method of 1975. Choose $f(x)=x^2+1$, a starting value $x_0$, and iterate $x_{i+1}=f(x_i)\bmod n$. If $p$ is an unknown prime factor of $n$, then the sequence modulo $p$ is eventually periodic, and once $x_i\equiv x_j\pmod p$ with $x_i\ne x_j$, the greatest common divisor $\gcd(x_i-x_j,n)$ reveals a factor. Floyd's cycle-finding method compares $x_i$ with $x_{2i}$, so that only two values need to be stored.</p>
+
+<div class="box thm" id="t-birthday"><div class="bar"><span class="hd"><b>Proposition 44.9</b> (The birthday bound)</span><span class="src"><a class="cite" href="#b-cp05">[CP05, §5.2]</a></span></div><div class="bd">
+<p>Let $f$ be a map from a set of $p$ elements to itself, chosen uniformly at random, and let $x_0$ be fixed. The probability that $x_0,x_1,\dots,x_{k-1}$ are pairwise distinct is
+$$\prod_{i=1}^{k-1}\Bigl(1-\frac ip\Bigr)\le\exp\Bigl(-\frac{k(k-1)}{2p}\Bigr).$$
+Consequently, the expected number of distinct values before the first repetition is at most $\sqrt{\pi p/2}+1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Given that $x_0,\dots,x_{i-1}$ are distinct, the value $x_i=f(x_{i-1})$ is the image of a point at which $f$ has not yet been examined, so it is uniform and independent of the past, and it avoids the $i$ previous values with probability $1-i/p$. Multiplying these conditional probabilities gives the product, and $1-u\le e^{-u}$ gives the bound, since $\sum_{i\lt k}i=k(k-1)/2$. If $L$ denotes the number of distinct values, then $\Pr(L\ge k)$ is this product, so
+$$\mathbb E[L]=\sum_{k\ge1}\Pr(L\ge k)\le\sum_{j\ge0}e^{-j^2/2p}\le1+\int_0^\infty e^{-u^2/2p}\,du=1+\sqrt{\frac{\pi p}2},$$
+where we used $k(k-1)\ge(k-1)^2$, put $j=k-1$, and compared the decreasing terms with $j\ge1$ to the integral. <span class="qed">∎</span></p></div></details></div>
+
+<p>For the map $x\mapsto x^2+1$, which is not random, the same behaviour is observed and is assumed in the analysis, which predicts about $\sqrt p$ steps to find a prime factor $p$, independently of the size of $n$. Figure 2 shows the shape of the Greek letter that gives the method its name.</p>
+
+<figure class="viz" data-title="Pollard's rho"><canvas id="rhCv" height="320" aria-label="Iterates of x squared plus one modulo a prime factor, forming a rho shape"></canvas>
+<div class="ctl"><label>$n$ <select id="rhN"><option value="0">8051 = 83 · 97</option><option value="1">455459 = 613 · 743</option><option value="2" selected>10967535067 = 104723 · 104729</option><option value="3">1000000016000000063 = (10⁹ + 7)(10⁹ + 9)</option></select></label><button class="pri" id="rhPlay">Iterate</button><span class="out" id="rhOut"></span></div>
+<figcaption><b>Figure 2.</b> The iterates $x_{i+1}=x_i^2+1$, starting at $x_0=2$, reduced modulo the smaller prime factor $p$ of $n$, and laid out by their index, the tail as a straight stem in blue and the cycle as a loop in red, so that the sequence forms the letter $\rho$. The two marked points are the start $x_0$ and the first value that is repeated, where the tail joins the cycle. The readout gives the length of the tail and of the cycle, their sum compared with $\sqrt{\pi p/2}$, and the step at which Floyd's method, which knows only $n$, first finds a nontrivial factor as a greatest common divisor. This factor may be the other prime, if its cycle closes first.</figcaption></figure>
+
+<p>The fastest methods are subexponential. With the notation $L_n[\alpha,c]=\exp\bigl((c+o(1))(\log n)^\alpha(\log\log n)^{1-\alpha}\bigr)$, Lenstra's elliptic curve method of 1987 finds a prime factor $p$ in time $L_p[\tfrac12,\sqrt2]$, by replacing the group $(\mathbb Z/p\mathbb Z)^\times$ of Pollard's $p-1$ method with the group of points of a random elliptic curve modulo $p$, whose order is smooth with a probability computed from the smooth number estimates of Chapter 25. The quadratic sieve of Pomerance runs heuristically in time $L_n[\tfrac12,1]$, and the number field sieve, which finds smooth values of two polynomials with a common root modulo $n$, runs heuristically in time $L_n\bigl[\tfrac13,(64/9)^{1/3}\bigr]$. Its largest success to date on a number without special form is the $250$-digit challenge number RSA-250, factored in 2020 by Boudot, Gaudry, Guillevic, Heninger, Thomé and Zimmermann. Shor showed in 1994 that a quantum computer could factor in polynomial time.</p>
+
+<div class="box rem" id="ex-44-5-1"><div class="bar"><span class="hd"><b>Example</b> (Pollard's rho method on $8051$)</span></div><div class="bd"><p>With $f(x)=x^2+1$ and $x_0=2$, Floyd's cycle detection gives after three steps $x_3=677$, $x_6=871$, and $\gcd(871-677,8051)=97$. So $8051=83\cdot97$.</p></div></div>
+<div class="box rem" id="ex-44-5-2"><div class="bar"><span class="hd"><b>Example</b> (The birthday bound in numbers)</span></div><div class="bd"><p>For $p=97$, <a href="#t-birthday">Proposition 44.9</a> gives an expected collision after about $\sqrt{\pi p/2}=12.3$ steps. Modulo $97$ the sequence of the previous example becomes periodic quickly, which is why a factor near $\sqrt{8051}$ is found in a handful of steps.</p></div></div>
+<div class="box exr" id="sx-44-5-1"><div class="bar"><span class="hd"><b>Exercise 44.5.1</b></span></div><div class="bd"><p>Compute the probability bound of <a href="#t-birthday">Proposition 44.9</a> for $p=100$ and $k=20$.</p></div>
+<details><summary>Solution</summary><div><p>$\exp(-\frac{20\cdot19}{200})=e^{-1.9}=0.150$, so with probability at least $0.85$ a repetition has occurred among the first $20$ terms.</p></div></details></div>
+<div class="box exr" id="sx-44-5-2"><div class="bar"><span class="hd"><b>Exercise 44.5.2</b></span></div><div class="bd"><p>Why does Pollard's rho method find small prime factors faster than trial division?</p></div>
+<details><summary>Solution</summary><div><p>It finds $p$ after about $\sqrt p$ steps, by the birthday bound, while trial division needs about $p/\log p$ divisions. For $p\approx10^{12}$ this is $10^6$ against $3.6\cdot10^{10}$.</p></div></details></div>
+<div class="box exr" id="sx-44-5-3"><div class="bar"><span class="hd"><b>Exercise 44.5.3</b></span></div><div class="bd"><p>Apply Pollard's rho with $f(x)=x^2+1$ and $x_0=2$ to $n=1001$.</p></div>
+<details><summary>Solution</summary><div><p>$x_1=5$ and $x_2=26$, and already $\gcd(x_2-x_1,1001)=\gcd(21,1001)=7$. So $1001=7\cdot143$, and repeating on $143$ gives $11\cdot13$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Gauss counted the primes up to three million by hand, in blocks of a thousand, and wrote in his letter to Encke of 1849 that the density of primes near $x$ is about $1/\log x$. Meissel computed $\pi(10^9)$ by hand in 1885, with an error of $56$ that Lehmer found in 1959 with an electronic computer. Bertrand verified his postulate numerically up to three million in 1845, and Chebyshev proved it in 1852. Erdős found the proof above at the age of nineteen, in his first paper. Riemann computed the first few zeros of $\zeta$ himself, as Siegel discovered in the Göttingen library in 1932. Gram computed fifteen zeros in 1903, Titchmarsh computed $1041$ zeros with punched card machines in 1936, and Turing ran the first electronic computation of zeros on the Manchester Mark 1 in 1950. The idea of a primality certificate goes back to Lucas, and Pratt formalized it in 1975.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+<div class="box exr" id="x44-1"><div class="bar"><span class="hd"><b>Exercise 44.1</b></span></div><div class="bd"><p>Compute $\pi(100)$ with <a href="#t-leg">Proposition 44.4</a>.</p></div>
+<details><summary>Solution</summary><div><p>Here $\sqrt{100}=10$ and $a=\pi(10)=4$. Removing the multiples of $2,3,5,7$ from $1,\dots,100$ by inclusion and exclusion, $\phi(100,4)=100-(50+33+20+14)+(16+10+7+6+4+2)-(3+2+1+0)+0=22$. Hence $\pi(100)=22+4-1=25$.</p></div></details></div>
+
+<div class="box exr" id="x44-2"><div class="bar"><span class="hd"><b>Exercise 44.2</b></span></div><div class="bd"><p>Show that $1105=5\cdot13\cdot17$ and $1729=7\cdot13\cdot19$ are Carmichael numbers, and that $2$ is a witness for $561$ in the sense of <a href="#t-mr">Theorem 44.7</a>.</p></div>
+<details><summary>Solution</summary><div><p>For $1105$, the numbers $4$, $12$, $16$ divide $1104$, and for $1729$, the numbers $6$, $12$, $18$ divide $1728$, so <a href="#t-korselt">Theorem 44.6</a> applies. For $561$, we have $560=2^4\cdot35$, and modulo $561$ one finds $2^{35}\equiv263$, $2^{70}\equiv166$, $2^{140}\equiv67$, and $2^{280}\equiv1$. The sequence reaches $1$ from $67\ne-1$, so $67$ is a square root of $1$ different from $\pm1$, and $2$ is a witness. Indeed $\gcd(67-1,561)=33$ gives a factor.</p></div></details></div>
+
+<div class="box exr" id="x44-3"><div class="bar"><span class="hd"><b>Exercise 44.3</b></span></div><div class="bd"><p>Use <a href="#t-pock">Theorem 44.8</a> to prove that $n=1009$ is prime.</p></div>
+<details><summary>Solution</summary><div><p>We have $n-1=1008=2^4\cdot3^2\cdot7$, and we may take $F=1008>\sqrt{1009}$. The number $11$ is a primitive root modulo $1009$, so $11^{1008}\equiv1$ and $11^{1008/q}\not\equiv1$ for $q=2,3,7$. Since $1009$ has no factor below $32$, these residues are coprime to $1009$, and the criterion applies with $a_q=11$ for all $q$. A computer check confirms $11^{504}\equiv-1$, $11^{336}\equiv374$, and $11^{144}\equiv935$ modulo $1009$.</p></div></details></div>
+
+<div class="box exr" id="x44-4"><div class="bar"><span class="hd"><b>Exercise 44.4</b></span></div><div class="bd"><p>Show that the bound $\theta(x)\lt x\log4$ of <a href="#l-4x">Lemma 44.1</a> implies $\pi(x)\le(\log4+o(1))\,x/\log x$.</p></div>
+<details><summary>Solution</summary><div><p>For $1\lt y\lt x$, we have $\theta(x)\ge\sum_{y\lt p\le x}\log p\ge(\pi(x)-\pi(y))\log y$, so $\pi(x)\le y+x\log4/\log y$. Taking $y=x/(\log x)^2$ gives $\log y=\log x-2\log\log x$, so that $\pi(x)\le x/(\log x)^2+(\log4+o(1))\,x/\log x$, which gives the claim.</p></div></details></div>
+
+<div class="box exr" id="x44-5"><div class="bar"><span class="hd"><b>Exercise 44.5</b></span></div><div class="bd"><p>For $n=10$, check that the product of the primes in $(n,2n]$ divides $\binom{2n}n$, and that $\binom{2n}{n}\ge4^n/(2n+1)$. Explain why these two facts are the starting point of the proof of <a href="#t-bertrand">Theorem 44.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>The primes in $(10,20]$ are $11,13,17,19$, with product $46189$, and $\binom{20}{10}=184756=4\cdot46189$. Each such prime $p$ divides $(2n)!$ once and does not divide $(n!)^2$, so it divides $\binom{2n}n$ exactly once. The lower bound holds because $\binom{2n}n$ is the largest of the $2n+1$ terms in $\sum_k\binom{2n}k=4^n$, and here $184756\ge4^{10}/21=49932.2$.</p><p>In the proof of <a href="#t-bertrand">Theorem 44.2</a>, one supposes that there is no prime in $(n,2n]$ and shows that then $\binom{2n}n$ is a product only of primes $p\le\frac23n$, each to a power $p^k\le2n$. Combined with <a href="#l-4x">Lemma 44.1</a> this gives an upper bound for $\binom{2n}n$ that contradicts $4^n/(2n+1)$ for large $n$, and small $n$ are checked by hand.</p></div></details></div>
+
+<div class="box exr" id="x44-6"><div class="bar"><span class="hd"><b>Exercise 44.6</b></span></div><div class="bd"><p>Check the inequalities of <a href="#t-rs">Theorem 44.3</a> for $\pi(x)$ at $x=17$ and at $x=10^6$, using $\pi(17)=7$ and $\pi(10^6)=78498$.</p></div>
+<details><summary>Solution</summary><div><p>At $x=17$ we have $x/\log x=6.0003$, which is just below $\pi(17)=7$, and $1.25506\,x/\log x=7.53$, which is above it. Some lower limit on $x$ is needed, since the lower bound fails for smaller values, for example $\pi(10)=4\lt4.34=10/\log10$ and $\pi(12.9)=5\lt5.04$. In fact it holds for all $x\ge13$, and the limit $17$ is a convenient round choice.</p><p>At $x=10^6$ we have $x/\log x=72382$ and $1.25506\,x/\log x=90844$, and indeed $72382\lt78498\lt90844$. The ratio $\pi(x)\log x/x=1.0845$ is still far from its limit $1$, which reflects the secondary term in $\pi(x)\approx x/\log x+x/\log^2x$.</p></div></details></div>
+
+<div class="box exr" id="x44-7"><div class="bar"><span class="hd"><b>Exercise 44.7</b></span></div><div class="bd"><p>Use <a href="#t-rsf">Theorem 44.5</a> with only the first term of the main sum and the correction $\Psi$ to approximate $Z(t)$ at $t=20$ and at $t=21.022$. Compare with the true values $Z(20)=1.1478$ and $Z(21.022)\approx0$.</p></div>
+<details><summary>Solution</summary><div><p>For $t\lt8\pi$ we have $a=\sqrt{t/2\pi}\lt2$, so $N=1$ and the formula reads $Z(t)\approx2\cos\vartheta(t)+a^{-1/2}\Psi(p)$ with $p=a-1$.</p><p>At $t=20$ we have $a=1.78412$, $p=0.78412$ and $\vartheta(20)=1.18689$, so the main term is $2\cos(1.18689)=0.74908$ and the correction is $a^{-1/2}\Psi(p)=0.40208$. The sum $1.15116$ differs from the true value $1.14784$ by $0.0033$, well within $O(t^{-3/4})$.</p><p>At $t=21.022$ we have $p=0.82914$ and $\vartheta=1.79135$, the main term is $-0.43754$, and the total is $0.0027$, very close to $0$. Here the main term alone would suggest $Z\lt0$, and the correction is essential to locate the second zero of $\zeta$ on the critical line, at $t=21.0220\ldots$. A sign change of $Z$ found in this way proves a zero, because $Z$ is real and continuous.</p></div></details></div>
+
+<div class="box exr" id="x44-8"><div class="bar"><span class="hd"><b>Exercise 44.8</b></span></div><div class="bd"><p>Use <a href="#t-korselt">Theorem 44.6</a> to show that every Carmichael number has at least three prime factors.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-korselt">Theorem 44.6</a> a Carmichael number $n$ is squarefree and composite. Suppose that $n=pq$ with primes $p\lt q$. Then $q-1$ divides $n-1$, and
+$$\begin{aligned}n-1=pq-1=p(q-1)+(p-1),\end{aligned}$$
+so $q-1$ divides $p-1$. But $0\lt p-1\lt q-1$, which is impossible. So $n$ has at least three prime factors, as in $561=3\cdot11\cdot17$.</p></div></details></div>
+
+<div class="box exr" id="x44-9"><div class="bar"><span class="hd"><b>Exercise 44.9</b></span></div><div class="bd"><p>Show that $2047=23\cdot89$ passes the strong probable prime test of <a href="#t-mr">Theorem 44.7</a> to base $2$, but that $3$ is a witness.</p></div>
+<details><summary>Solution</summary><div><p>Write $n-1=2046=2\cdot1023$, so the test computes $a^{1023}$ and its square. Since $2^{11}=2048\equiv1\pmod{2047}$ and $1023=11\cdot93$, we get $2^{1023}\equiv1$, so $2047$ is a strong probable prime to base $2$, although it is composite.</p><p>For $a=3$, a computation by repeated squaring gives $3^{1023}\equiv1565\pmod{2047}$, which is neither $1$ nor $-1$. The only further value in the test is $3^{2046}\equiv1013\not\equiv-1$, so $3$ is a witness, and indeed even Fermat's test $3^{n-1}\equiv1$ fails. <a href="#t-mr">Theorem 44.7</a> guarantees that at least three quarters of the bases are witnesses, so base $2$ was an unlucky choice.</p></div></details></div>
+
+<div class="box exr" id="x44-10"><div class="bar"><span class="hd"><b>Exercise 44.10</b></span></div><div class="bd"><p>Run Pollard's rho method with $f(x)=x^2+1$, $x_0=2$ and Floyd's comparison of $x_i$ with $x_{2i}$ on $n=8051$.</p></div>
+<details><summary>Solution</summary><div><p>Write $x_i$ for the iterates and $y_i=x_{2i}$. Then
+$$\begin{aligned}(x_1,y_1)&=(5,26),&\gcd(21,8051)&=1,\\ (x_2,y_2)&=(26,7474),&\gcd(7448,8051)&=1,\\ (x_3,y_3)&=(677,871),&\gcd(194,8051)&=97.\end{aligned}$$
+So the factor $97$ is found after three steps, and $8051=83\cdot97$.</p><p>Modulo $97$ the sequence is $2,5,26,95,5,26,95,\ldots$, with a tail of length $1$ and a cycle of length $3$, and $x_6\equiv x_3\pmod{97}$ is the first coincidence that Floyd's method sees. Only four distinct values occur, fewer than the average $\sqrt{97\pi/2}+1\approx13$ of <a href="#t-birthday">Proposition 44.9</a>. The method never needs to know $97$, since the gcd detects the collision modulo the unknown factor.</p></div></details></div>
+
+<div class="box exr" id="x44-11"><div class="bar"><span class="hd"><b>Exercise 44.11</b></span></div><div class="bd"><p>Use <a href="#t-birthday">Proposition 44.9</a> with $p=365$ and $k=23$ to estimate the probability that $23$ people have distinct birthdays, and compare with the exact product.</p></div>
+<details><summary>Solution</summary><div><p>The exact product is $\prod_{i=1}^{22}\bigl(1-\frac i{365}\bigr)=0.49270$, so with $23$ people the probability of a shared birthday exceeds one half. The bound of <a href="#t-birthday">Proposition 44.9</a> is $\exp\bigl(-\frac{23\cdot22}{730}\bigr)=\exp(-0.69315)=0.49999$, only slightly larger.</p><p>The expected number of distinct values before the first repetition is at most $\sqrt{365\pi/2}+1=24.9$. In Pollard's method the same computation, with $p$ the unknown prime factor, explains the running time of about $\sqrt p$ steps.</p></div></details></div>
+
+<div class="box exr" id="x44-12"><div class="bar"><span class="hd"><b>Exercise 44.12</b></span></div><div class="bd"><p>Use <a href="#t-pock">Theorem 44.8</a> to prove that $n=2^{16}+1=65537$ is prime, with $a=3$.</p></div>
+<details><summary>Solution</summary><div><p>We have $n-1=2^{16}$, so we can take $F=2^{16}=65536\gt\sqrt n$ and $R=1$, and the only prime dividing $F$ is $q=2$. Repeated squaring, sixteen times, gives $3^{(n-1)/2}=3^{2^{15}}\equiv-1\pmod n$, hence $3^{n-1}\equiv1\pmod n$. Moreover $\gcd\bigl(3^{(n-1)/2}-1,n\bigr)=\gcd(-2,n)=1$, since $n$ is odd.</p><p>Both conditions hold, so $n$ is prime by <a href="#t-pock">Theorem 44.8</a>. For Fermat numbers this is Pépin's test, and $3$ always works because $3$ is a quadratic nonresidue modulo a Fermat prime $F_k$ with $k\ge1$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p>The book of Crandall and Pomerance is the standard reference for computation with primes, Edwards treats the Riemann–Siegel formula and the computation of zeros, and Aigner and Ziegler reproduce Erdős's proof of Bertrand's postulate. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-agp94">[AGP94] W. R. Alford, A. Granville, C. Pomerance, There are infinitely many Carmichael numbers, <i>Ann. of Math.</i> 139 (1994), 703–722.</li>
+<li id="b-aks04">[AKS04] M. Agrawal, N. Kayal, N. Saxena, PRIMES is in P, <i>Ann. of Math.</i> 160 (2004), 781–793.</li>
+<li id="b-az18">[AZ18] M. Aigner, G. M. Ziegler, <i>Proofs from THE BOOK</i>, 6th ed., Springer, 2018.</li>
+<li id="b-bac90">[Bac90] E. Bach, Explicit bounds for primality testing and related problems, <i>Math. Comp.</i> 55 (1990), 355–380.</li>
+<li id="b-cp05">[CP05] R. Crandall, C. Pomerance, <i>Prime Numbers. A Computational Perspective</i>, 2nd ed., Springer, 2005.</li>
+<li id="b-dus18">[Dus18] P. Dusart, Explicit estimates of some functions over primes, <i>Ramanujan J.</i> 45 (2018), 227–251.</li>
+<li id="b-edw74">[Edw74] H. M. Edwards, <i>Riemann's Zeta Function</i>, Academic Press, 1974. Reprinted by Dover, 2001.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., Oxford University Press, 2008.</li>
+<li id="b-lmo85">[LMO85] J. C. Lagarias, V. S. Miller, A. M. Odlyzko, Computing $\pi(x)$. The Meissel–Lehmer method, <i>Math. Comp.</i> 44 (1985), 537–560.</li>
+<li id="b-mon80">[Mon80] L. Monier, Evaluation and comparison of two efficient probabilistic primality testing algorithms, <i>Theoret. Comput. Sci.</i> 12 (1980), 97–108.</li>
+<li id="b-pt21">[PT21] D. Platt, T. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, <i>Bull. London Math. Soc.</i> 53 (2021), 792–797.</li>
+<li id="b-rab80">[Rab80] M. O. Rabin, Probabilistic algorithm for testing primality, <i>J. Number Theory</i> 12 (1980), 128–138.</li>
+<li id="b-rs62">[RS62] J. B. Rosser, L. Schoenfeld, Approximate formulas for some functions of prime numbers, <i>Illinois J. Math.</i> 6 (1962), 64–94.</li>
+<li id="b-tit86">[Tit86] E. C. Titchmarsh, <i>The Theory of the Riemann Zeta-Function</i>, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- 1. Z(t) ---------- */
+{
+  const get=canvas('zsCv');const WIN=[[0,100],[100,200],[1000,1050],[7000,7010]];
+  const th=t=>t/2*Math.log(t/(2*Math.PI))-t/2-Math.PI/8+1/(48*t)+7/(5760*t**3);
+  const Zf=t=>{const a=Math.sqrt(t/(2*Math.PI));const N=Math.floor(a);let s=0;const T=th(t);for(let n=1;n<=N;n++)s+=Math.cos(T-t*Math.log(n))/Math.sqrt(n);s*=2;const p=a-N;
+    const c=Math.cos(2*Math.PI*p);const C0=Math.abs(c)<1e-9?0.38268343:Math.cos(2*Math.PI*(p*p-p-1/16))/c;return s+(N%2?1:-1)*Math.pow(a,-0.5)*C0};
+  const cache={};
+  const data=k=>{if(cache[k])return cache[k];const [A,B]=WIN[k];const t0=Math.max(A,7);const M=k===3?6000:3000;const pts=[];const zs=[];let prev=null;
+    for(let i=0;i<=M;i++){const t=t0+(B-t0)*i/M;const v=Zf(t);pts.push([t,v]);if(prev&&prev[1]*v<0)zs.push(prev[0]-prev[1]*(t-prev[0])/(v-prev[1]));prev=[t,v]}
+    let below=0;if(A>0){let pv=Zf(7.5);for(let t=7.5+0.005;t<=A;t+=0.005){const v=Zf(t);if(pv*v<0)below++;pv=v}}
+    const gr=[];for(let n=Math.ceil(th(Math.max(t0,10))/Math.PI);;n++){let lo=Math.max(t0,10),hi=B+1;if(th(hi)<n*Math.PI)break;for(let j=0;j<60;j++){const md=(lo+hi)/2;th(md)<n*Math.PI?lo=md:hi=md}if(lo>B)break;gr.push(lo)}
+    const ym=Math.max(...pts.map(p=>Math.abs(p[1])))*1.05;return cache[k]={pts,zs,below,gr,ym}};
+  const w=widget('zsCv',t=>{const k=+$('zsW').value;const D=data(k);const [x,W,H]=get();const [A,B]=WIN[k];const L0=48,R=W-12,Tp=12,B0=H-28;
+    const PX=xmap(L0,R,A,B),PY=xmap(B0,Tp,-D.ym,D.ym);const st=(B-A)/5;
+    axes(x,L0,R,Tp,B0,[0,1,2,3,4,5].map(i=>[PX(A+i*st),String(+(A+i*st).toFixed(1))]),[-D.ym,0,D.ym].map(v=>[PY(v),v.toFixed(1)]));
+    line(x,[[L0,PY(0)],[R,PY(0)]],C.ink,1,[4,4]);
+    const tc=A+(t??1)*(B-A);const P=D.pts.filter(p=>p[0]<=tc).map(p=>[PX(p[0]),PY(p[1])]);line(x,P,C.def,1.8);
+    x.strokeStyle=C.mute;x.lineWidth=1;for(const g of D.gr){if(g>tc)break;x.beginPath();x.moveTo(PX(g),PY(0)-4);x.lineTo(PX(g),PY(0)+4);x.stroke()}
+    let c=0;for(const z of D.zs){if(z>tc)break;c++;x.fillStyle=C.thm;x.beginPath();x.arc(PX(z),PY(0),3.5,0,7);x.fill()}
+    const tot=D.below+c;const sm=th(tc)/Math.PI+1;
+    $('zsOut').textContent=`T = ${tc.toFixed(2)}, ${c} zeros in the window, ${tot} sign changes in (0, T], ϑ(T)/π + 1 = ${sm.toFixed(2)}${k===3&&D.zs.length?', closest pair '+(()=>{let m=1e9,a=0;for(let i=1;i<D.zs.length;i++)if(D.zs[i]-D.zs[i-1]<m){m=D.zs[i]-D.zs[i-1];a=D.zs[i-1]}return a.toFixed(3)+' and '+(a+m).toFixed(3)})():''}`;
+  });
+  $('zsW').onchange=()=>{w.t=1;w.draw(1)};
+  const play=()=>anim('zs',5000,t=>{w.t=t;w.draw(t)});$('zsPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- 2. Pollard rho ---------- */
+{
+  const get=canvas('rhCv');const NS=[[8051n,83n],[455459n,613n],[10967535067n,104723n],[1000000016000000063n,1000000007n]];
+  const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b]}return a};
+  const cache={};
+  const data=k=>{if(cache[k])return cache[k];const [n,p]=NS[k];const seen=new Map();const seq=[];let v=2n%p;let i=0;
+    while(!seen.has(v)){seen.set(v,i);seq.push(Number(v)/Number(p));v=(v*v+1n)%p;i++}
+    const mu=seen.get(v),lam=i-mu;
+    let a=2n,b=2n,st=0,g=1n;while(g===1n){a=(a*a+1n)%n;b=(b*b+1n)%n;b=(b*b+1n)%n;st++;g=gcd(a-b,n)}
+    return cache[k]={seq,mu,lam,st,g,p}};
+  const w=widget('rhCv',t=>{const k=+$('rhN').value;const D=data(k);const [x,W,H]=get();
+    const L=D.mu+D.lam;const Rc=Math.min(W*0.4,(H-20)*D.lam/L*0.5+20,H/2-10);const cx=W/2,cy=10+Rc;const stem=H-12-(cy+Rc);
+    const pos=i=>{if(i<D.mu){const f=D.mu>1?i/(D.mu-1):0;return [cx,H-12-f*Math.max(0,stem-6)]}const a=(i-D.mu)/D.lam;return [cx+Rc*Math.sin(2*Math.PI*a),cy+Rc*Math.cos(2*Math.PI*a)]};
+    const K=Math.max(2,Math.round((t??1)*(L+1)));
+    for(let i=1;i<Math.min(K,L+1);i++){const a=pos(i-1),b=pos(i<L?i:D.mu);x.strokeStyle=i<=D.mu?C.def:C.thm;x.lineWidth=2;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+    const rr=L>2000?0:L>300?1.6:3;if(rr)for(let i=0;i<Math.min(K,L);i++){const a=pos(i);x.fillStyle=i<D.mu?C.def:C.thm;x.beginPath();x.arc(a[0],a[1],rr,0,7);x.fill()}
+    const s0=pos(0);x.fillStyle=C.ink;x.beginPath();x.arc(s0[0],s0[1],4.5,0,7);x.fill();
+    x.font='12px system-ui';x.textAlign='left';x.fillStyle=C.mute;x.fillText('x₀ = 2',s0[0]+8,s0[1]+4);
+    if(K>D.mu){const m=pos(D.mu);x.fillStyle=C.ink;x.beginPath();x.arc(m[0],m[1],4.5,0,7);x.fill();x.fillStyle=C.mute;x.fillText('first repeated value, x'+String(D.mu).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c])+' mod p',m[0]+8,m[1]+14)}
+    const pn=Number(D.p);$('rhOut').textContent=`p = ${D.p}, tail ${D.mu}, cycle ${D.lam}, together ${D.mu+D.lam} against √(πp/2) = ${Math.sqrt(Math.PI*pn/2).toFixed(0)}, Floyd finds gcd = ${D.g} at step ${D.st}`;
+  });
+  $('rhN').onchange=()=>{w.t=1;w.draw(1)};
+  const play=()=>anim('rh',5000,t=>{w.t=t;w.draw(t)});$('rhPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

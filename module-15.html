@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 15</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 15: Gauss's circle problem, Dirichlet's divisor problem, the sawtooth function, van der Corput's method, Voronoi's bound and series, and lower bounds, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md on"><a href="module-15.html#start"><b>15</b>Lattice points</a><ol id="toc"></ol></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 15</p>
+<h1>Lattice Points</h1>
+
+</div>
+<p class="lede">How many points of the integer lattice $\mathbb Z^2$ lie in the disc $m^2+n^2\le x$, or under the hyperbola $mn\le x$ with $m,n\ge1$? The answers are approximately the areas, $\pi x$ and $x\log x+(2\gamma-1)x$, and the two classical problems ask for the size of the errors. Gauss showed that the error for the disc is $O(\sqrt x)$, and Dirichlet showed the same for the hyperbola (<a href="module-01.html#t-div">Theorem 1.12</a>). Both errors are conjectured to be $O(x^{1/4+\varepsilon})$, and both conjectures are open.</p>
+<p>The errors are sums of the sawtooth function $\psi(u)=u-\lfloor u\rfloor-\frac12$ along smooth curves. This chapter proves Voronoi's bound $O(x^{1/3}\log x)$ for the divisor problem, by combining a smoothing of $\psi$ with van der Corput's second derivative test from Chapter 10, and describes the deeper theory, which connects the divisor problem with the mean square of $\zeta$ on the critical line (Section 12.3).</p>
+<p><i>Prerequisites.</i> <a href="module-01.html#t-div">Theorem 1.12</a>, <a href="module-02.html#t-em">Theorem 2.2</a>, and Chapter 10.</p>
+</section>
+
+<!-- 15.1 -->
+<section class="sec" id="problems" data-t="The two problems">
+<h2><span class="num">15.1</span>The two problems</h2>
+
+<div class="box def" id="d-lattice"><div class="bar"><span class="hd"><b>Definition 15.1</b> (The lattice point counts)</span><span class="src"><a class="cite" href="#b-ivi85">[Ivi85, Ch. 13]</a><a class="cite" href="#b-gk91">[GK91, Ch. 4]</a></span></div><div class="bd">
+<p>For $x\ge0$, let $R(x)$ be the number of pairs of integers $(m,n)$ with $m^2+n^2\le x$, and define the error $P(x)$ in the <b>circle problem</b> by $R(x)=\pi x+P(x)$. For $x\ge1$, let $D(x)=\sum_{n\le x}d(n)$, which is the number of pairs of positive integers $(m,n)$ with $mn\le x$, and define the error $\Delta(x)$ in the <b>divisor problem</b> by
+$$D(x)=x\log x+(2\gamma-1)x+\Delta(x).$$
+The <b>sawtooth function</b> is the $1$-periodic function $\psi(u)=u-\lfloor u\rfloor-\frac12$, so that $|\psi(u)|\le\frac12$ and $\int_0^1\psi(u)\,du=0$.</p></div></div>
+
+<div class="box thm" id="t-gauss"><div class="bar"><span class="hd"><b>Theorem 15.2</b> (Gauss's bound for the circle problem)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. XVIII]</a><a class="cite" href="#b-ivi85">[Ivi85, Ch. 13]</a></span></div><div class="bd">
+<p>For $x\ge1$, $|P(x)|\le2\sqrt2\,\pi\sqrt x+2\pi$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Put $r=\sqrt x$. To each lattice point $(m,n)$ attach the unit square $Q_{m,n}=[m,m+1)\times[n,n+1)$, whose points are at distance at most $\sqrt2$ from $(m,n)$. These squares are disjoint, and each has area $1$.</p>
+<p>If $m^2+n^2\le x$, then $Q_{m,n}$ lies in the disc of radius $r+\sqrt2$ about the origin, so $R(x)\le\pi(r+\sqrt2)^2$. Conversely, every point $y$ of the disc of radius $r-\sqrt2$, when $r>\sqrt2$, lies in some square $Q_{m,n}$, and then $(m,n)$ is at distance at most $\sqrt2$ from $y$, hence lies in the disc of radius $r$. So the squares of the counted points cover the smaller disc, and $R(x)\ge\pi(r-\sqrt2)^2$, which is also true trivially when $r\le\sqrt2$. Expanding,
+$$\pi x-2\sqrt2\,\pi r\le\pi(r-\sqrt2)^2\le R(x)\le\pi(r+\sqrt2)^2=\pi x+2\sqrt2\,\pi r+2\pi,$$
+which gives the claim. <span class="qed">∎</span></p></div></details></div>
+
+<p>For the divisor problem we need an exact expression for $\Delta(x)$ in terms of $\psi$.</p>
+
+<div class="box lem" id="l-harm"><div class="bar"><span class="hd"><b>Lemma 15.3</b> (The harmonic sum with its sawtooth term)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. XII]</a></span></div><div class="bd">
+<p>For real $y\ge1$,
+$$\sum_{n\le y}\frac1n=\log y+\gamma-\frac{\psi(y)}y+O\Bigl(\frac1{y^2}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Summation by parts.</i> Since $\lfloor u\rfloor=u-\frac12-\psi(u)$, the Riemann–Stieltjes integral gives
+$$\sum_{1\lt n\le y}\frac1n=\int_1^y\frac{d\lfloor u\rfloor}{u}=\int_1^y\frac{du}u-\int_1^y\frac{d\psi(u)}{u}=\log y-\Bigl[\frac{\psi(u)}u\Bigr]_1^y-\int_1^y\frac{\psi(u)}{u^2}\,du.$$
+Since $\psi(1)=-\frac12$, adding the term $n=1$ gives
+$$\sum_{n\le y}\frac1n=\log y+\frac12-\frac{\psi(y)}y-\int_1^\infty\frac{\psi(u)}{u^2}du+\int_y^\infty\frac{\psi(u)}{u^2}du.$$</p>
+<p><i>Step 2. The tail integral.</i> Let $\Psi(u)=\int_0^u\psi(v)\,dv$. Since $\psi$ has period $1$ and mean $0$, $\Psi$ is periodic, and $|\Psi(u)|\le\frac18$. Integrating by parts,
+$$\int_y^\infty\frac{\psi(u)}{u^2}du=\Bigl[\frac{\Psi(u)}{u^2}\Bigr]_y^\infty+2\int_y^\infty\frac{\Psi(u)}{u^3}du=O\Bigl(\frac1{y^2}\Bigr).$$</p>
+<p><i>Step 3. The constant.</i> By Steps 1 and 2, $\sum_{n\le y}\frac1n-\log y$ tends to $\frac12-\int_1^\infty\psi(u)u^{-2}du$ as $y\to\infty$. By <a href="module-01.html#t-harm">Theorem 1.10</a>, the same limit is $\gamma$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-hyp"><div class="bar"><span class="hd"><b>Lemma 15.4</b> (The divisor problem as a sawtooth sum)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. XII]</a><a class="cite" href="#b-gk91">[GK91, Ch. 4]</a></span></div><div class="bd">
+<p>For $x\ge1$,
+$$\Delta(x)=-2\sum_{n\le\sqrt x}\psi\Bigl(\frac xn\Bigr)+O(1).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The hyperbola method.</i> Put $y=\sqrt x$. The pairs $(m,n)$ with $mn\le x$ split into those with $n\le y$, those with $m\le y$, and the overlap $m,n\le y$, which is counted twice. So
+$$D(x)=2\sum_{n\le y}\Bigl\lfloor\frac xn\Bigr\rfloor-\lfloor y\rfloor^2.$$</p>
+<p><i>Step 2. Substitution.</i> Write $\lfloor x/n\rfloor=\frac xn-\frac12-\psi(\frac xn)$ and $\lfloor y\rfloor=y-\frac12-\psi(y)$. By <a href="#l-harm">Lemma 15.3</a>,
+$$2\sum_{n\le y}\frac xn=2x\Bigl(\frac12\log x+\gamma-\frac{\psi(y)}{y}+O\Bigl(\frac1x\Bigr)\Bigr)=x\log x+2\gamma x-2y\,\psi(y)+O(1).$$
+The terms $-\frac12$ contribute $-\lfloor y\rfloor=-y+O(1)$. Finally,
+$$\lfloor y\rfloor^2=y^2-2y\Bigl(\frac12+\psi(y)\Bigr)+O(1)=x-y-2y\,\psi(y)+O(1).$$</p>
+<p><i>Step 3. Conclusion.</i> Combining,
+$$D(x)=x\log x+2\gamma x-2y\,\psi(y)-y-2\sum_{n\le y}\psi\Bigl(\frac xn\Bigr)-x+y+2y\,\psi(y)+O(1),$$
+and the terms $\pm y$ and $\pm2y\psi(y)$ cancel. <span class="qed">∎</span></p></div></details></div>
+
+<p>Since $|\psi|\le\frac12$, <a href="#l-hyp">Lemma 15.4</a> gives $\Delta(x)\ll\sqrt x$ at once, which is <a href="module-01.html#t-div">Theorem 1.12</a>. Any cancellation among the values $\psi(x/n)$ improves this. The points $x/n$ are spread over many periods of $\psi$, and the problem is to show that they are equidistributed modulo $1$ in a quantitative sense.</p>
+
+<figure class="viz" data-title="Lattice points in a disc">
+<canvas id="lcCv" height="360" aria-label="Lattice points inside a growing disc, with the count compared with the area"></canvas>
+<div class="ctl">radius up to <select id="lcR"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option></select><button class="pri" id="lcPlay">Animate</button><span class="out" id="lcOut"></span></div>
+<figcaption><b>Figure 1.</b> As the radius $\sqrt x$ grows, the lattice points with $m^2+n^2\le x$ are marked, and those that entered most recently are highlighted. The readout compares $R(x)$ with the area $\pi x$, and normalises the error by $x^{1/4}$, the conjectured order of magnitude, and by $x^{1/2}$, Gauss's bound. The error changes by jumps of $r(n)=\#\{(m,k)\colon m^2+k^2=n\}$, which is $0$ for most $n$ and occasionally large.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-15-1-1"><div class="bar"><span class="hd"><b>Example</b> (Counting lattice points in circles)</span></div><div class="bd"><p>One finds $R(100)=317$, $R(10^4)=31417$ and $R(10^6)=3141549$, so $P(x)\approx2.84$, $1.07$ and $-43.65$. Gauss's bound of <a href="#t-gauss">Theorem 15.2</a> allows $95.1$, $894.9$ and $8892$. The true errors are of size about $x^{1/4}$, which is $3.2$, $10$ and $31.6$ here.</p></div></div>
+<div class="box rem" id="ex-15-1-2"><div class="bar"><span class="hd"><b>Example</b> (The divisor problem in numbers)</span></div><div class="bd"><p>By the hyperbola method $D(x)=2\sum_{n\le\sqrt x}\lfloor x/n\rfloor-\lfloor\sqrt x\rfloor^2$, which gives $D(100)=482$, $D(10^4)=93668$, $D(10^6)=13970034$. The errors are $\Delta(100)\approx6.04$, $\Delta(10^4)\approx20.28$ and $\Delta(10^6)\approx92.11$. <a href="#l-hyp">Lemma 15.4</a> at $x=10^6$ gives $-2\sum_{n\le1000}\psi(10^6/n)\approx92.28$, within the $O(1)$ of $\Delta(10^6)$.</p></div></div>
+<div class="box exr" id="sx-15-1-1"><div class="bar"><span class="hd"><b>Exercise 15.1.1</b></span></div><div class="bd"><p>Verify the hyperbola identity for $x=10$.</p></div>
+<details><summary>Solution</summary><div><p>$D(10)=\sum_{n\le10}d(n)=1+2+2+3+2+4+2+4+3+4=27$. The formula gives $2(10+5+3)-3^2=36-9=27$.</p></div></details></div>
+<div class="box exr" id="sx-15-1-2"><div class="bar"><span class="hd"><b>Exercise 15.1.2</b></span></div><div class="bd"><p>Check <a href="#l-harm">Lemma 15.3</a> numerically at $y=10.5$.</p></div>
+<details><summary>Solution</summary><div><p>Here $\psi(10.5)=0$, so the lemma predicts $\sum_{n\le10}\frac1n=\log10.5+\gamma+O(y^{-2})$. The left side is $2.928968$ and $\log10.5+\gamma\approx2.928591$, a difference of $3.8\times10^{-4}$, comparable to $\frac1{12y^2}\approx7.6\times10^{-4}$.</p></div></details></div>
+<div class="box exr" id="sx-15-1-3"><div class="bar"><span class="hd"><b>Exercise 15.1.3</b></span></div><div class="bd"><p>Show that $R(x)=\sum_{|m|\le\sqrt x}\bigl(2\lfloor\sqrt{x-m^2}\rfloor+1\bigr)$.</p></div>
+<details><summary>Solution</summary><div><p>For each integer $m$ with $m^2\le x$, the admissible $n$ are those with $|n|\le\sqrt{x-m^2}$, of which there are $2\lfloor\sqrt{x-m^2}\rfloor+1$. Summing over $m$ gives $R(x)$. For $x=100$ this yields $317$.</p></div></details></div>
+</section>
+
+<!-- 15.2 VAN DER CORPUT -->
+<section class="sec" id="vdc" data-t="Van der Corput's method">
+<h2><span class="num">15.2</span>Van der Corput's method</h2>
+
+<p>To exploit the exponential sum estimates of Chapter 10, we replace $\psi$ by a function with rapidly decaying Fourier coefficients. The Fourier series of $\psi$ itself is $-\sum_{h\ne0}\frac{e(hu)}{2\pi ih}$, valid for $u\notin\mathbb Z$, and its coefficients decay too slowly to be summed absolutely.</p>
+
+<div class="box lem" id="l-smooth"><div class="bar"><span class="hd"><b>Lemma 15.5</b> (Smoothing the sawtooth)</span><span class="src"><a class="cite" href="#b-gk91">[GK91, Ch. 4]</a><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a></span></div><div class="bd">
+<p>For $0\lt \delta\le1$, let $\psi_\delta(u)=\frac1\delta\int_0^\delta\psi(u+v)\,dv$. Then, for all real $u$,
+$$\psi_\delta(u)-\delta\le\psi(u)\le\psi_\delta(u-\delta)+\delta,$$
+and $\psi_\delta(u)=\sum_{h\ne0}c_he(hu)$, where the series converges absolutely and
+$$|c_h|\le\min\Bigl(\frac1{2\pi|h|},\ \frac1{2\pi^2h^2\delta}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The inequalities.</i> For $w\le u$, the function $\psi$ increases with slope $1$ between integers and drops by $1$ at each integer, so $\psi(u)-\psi(w)=(u-w)-J$, where $J\ge0$ is the number of integers in $(w,u]$. Hence $\psi(u)\le\psi(w)+(u-w)$. Averaging over $w\in[u-\delta,u]$ gives $\psi(u)\le\psi_\delta(u-\delta)+\delta$. Similarly, for $w\in[u,u+\delta]$ we have $\psi(w)\le\psi(u)+(w-u)\le\psi(u)+\delta$, and averaging over $w$ gives $\psi_\delta(u)\le\psi(u)+\delta$.</p>
+<p><i>Step 2. The Fourier coefficients.</i> For $h\ne0$, integration by parts gives $\int_0^1(u-\frac12)e(-hu)\,du=-\frac1{2\pi ih}$, and the coefficient for $h=0$ is $0$. Since $\psi_\delta$ is the average of the translates $\psi(\cdot+v)$, whose coefficients are $-\frac{e(hv)}{2\pi ih}$, we get
+$$c_h=-\frac1{2\pi ih}\cdot\frac1\delta\int_0^\delta e(hv)\,dv=-\frac{1}{2\pi ih}\cdot\frac{e(h\delta)-1}{2\pi ih\delta},\qquad c_0=0.$$
+The second factor has absolute value at most $1$, since it is an average of numbers of absolute value $1$, and at most $\frac{2}{2\pi|h|\delta}$, which gives the bound for $|c_h|$.</p>
+<p><i>Step 3. Convergence.</i> Since $\sum|c_h|\lt \infty$, the Fourier series converges absolutely and uniformly to a continuous function with the same Fourier coefficients as $\psi_\delta$. The function $\psi_\delta$ is continuous, since it is an integral of a bounded function over a moving interval, and two continuous periodic functions with the same Fourier coefficients coincide. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-psisum"><div class="bar"><span class="hd"><b>Theorem 15.6</b> (Sawtooth sums along curves, van der Corput)</span><span class="src"><a class="cite" href="#b-gk91">[GK91, Ch. 4]</a><a class="cite" href="#b-tit86">[Tit86, Ch. V]</a></span></div><div class="bd">
+<p>Let $N\ge1$, let $f$ be twice continuously differentiable on $[N,2N]$, and suppose that $\lambda\le|f''(u)|\le\alpha\lambda$ there, with $0\lt \lambda\le1$ and $\alpha\ge1$. Then
+$$\sum_{N\lt n\le2N}\psi\bigl(f(n)\bigr)\ll\alpha N\lambda^{1/3}+\lambda^{-1/2},$$
+with an absolute implied constant.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Smoothing.</i> Let $\delta=\lambda^{1/3}\le1$, and write $S_h=\sum_{N\lt n\le2N}e(hf(n))$, so that $S_{-h}=\overline{S_h}$. By <a href="#l-smooth">Lemma 15.5</a>, applied at the points $u=f(n)$ and summed over the at most $2N$ values of $n$,
+$$\sum_n\psi(f(n))\le\sum_n\psi_\delta\bigl(f(n)-\delta\bigr)+2N\delta=\sum_{h\ne0}c_he(-h\delta)S_h+2N\delta,$$
+and similarly $\sum_n\psi(f(n))\ge\sum_{h\ne0}c_hS_h-2N\delta$. Hence
+$$\Bigl|\sum_n\psi(f(n))\Bigr|\le2N\delta+2\sum_{h\ge1}\max(|c_h|,|c_{-h}|)\,|S_h|.$$</p>
+<p><i>Step 2. The exponential sums.</i> For $h\ge1$, the function $hf$ satisfies $h\lambda\le|hf''|\le\alpha h\lambda$ on an interval of length $N\ge1$. By <a href="module-10.html#t-vdc2">Theorem 10.3</a>,
+$$|S_h|\le C\bigl(\alpha N(h\lambda)^{1/2}+(h\lambda)^{-1/2}\bigr).$$</p>
+<p><i>Step 3. Summation over $h$.</i> Let $H=\delta^{-1}\ge1$. By the bound for $c_h$,
+$$\sum_{h\ge1}|c_{\pm h}|\,h^{1/2}\le\sum_{h\le H}\frac{h^{-1/2}}{2\pi}+\sum_{h>H}\frac{h^{-3/2}}{2\pi^2\delta}\ll H^{1/2}+\frac{H^{-1/2}}{\delta}\ll\delta^{-1/2},$$
+and $\sum_{h\ge1}|c_{\pm h}|h^{-1/2}\le\sum_hh^{-3/2}\ll1$. Inserting Step 2 into Step 1,
+$$\sum_n\psi(f(n))\ll N\delta+\alpha N\lambda^{1/2}\delta^{-1/2}+\lambda^{-1/2}=N\lambda^{1/3}+\alpha N\lambda^{1/3}+\lambda^{-1/2},$$
+which is the claim. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-voronoi13"><div class="bar"><span class="hd"><b>Theorem 15.7</b> (Voronoi's bound for the divisor problem, 1903)</span><span class="src"><a class="cite" href="#b-vor03">[Vor03]</a><a class="cite" href="#b-tit86">[Tit86, Ch. XII]</a><a class="cite" href="#b-gk91">[GK91, Ch. 4]</a></span></div><div class="bd">
+<p>For $x\ge2$, $\Delta(x)\ll x^{1/3}\log x$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Dyadic decomposition.</i> By <a href="#l-hyp">Lemma 15.4</a>, it suffices to bound $\sum_{n\le\sqrt x}\psi(x/n)$. Split the range $x^{1/3}\lt n\le\sqrt x$ into $O(\log x)$ intervals $(N,2N]$, each intersected with $(x^{1/3},\sqrt x]$, and bound the terms $n\le x^{1/3}$ trivially by $\frac12$ each, which gives $O(x^{1/3})$.</p>
+<p><i>Step 2. One dyadic block.</i> Let $x^{1/3}/2\le N\le\sqrt x$ and $f(u)=x/u$, so that $f''(u)=2x/u^3$. On $[N,2N]$,
+$$\frac{x}{4N^3}\le f''(u)\le\frac{2x}{N^3},$$
+so <a href="#t-psisum">Theorem 15.6</a> applies with $\lambda=\frac{x}{4N^3}$ and $\alpha=8$, provided $\lambda\le1$. If $\lambda>1$, then $N\lt x^{1/3}$, and the block is bounded trivially by $N\ll x^{1/3}$. Otherwise <a href="#t-psisum">Theorem 15.6</a> gives
+$$\sum_{N\lt n\le2N}\psi\Bigl(\frac xn\Bigr)\ll N\Bigl(\frac{x}{N^3}\Bigr)^{1/3}+\Bigl(\frac{N^3}{x}\Bigr)^{1/2}=x^{1/3}+\frac{N^{3/2}}{x^{1/2}}\le x^{1/3}+x^{1/4},$$
+since $N\le\sqrt x$. The same bound holds for a block truncated at $\sqrt x$, since <a href="#t-psisum">Theorem 15.6</a> applies equally to sums over any subinterval $(N,M]$ with $N\lt M\le2N$, with the same proof.</p>
+<p><i>Step 3. Conclusion.</i> Summing over the $O(\log x)$ blocks gives $\sum_{n\le\sqrt x}\psi(x/n)\ll x^{1/3}\log x$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The same method applies to the circle problem. Counting lattice points in one eighth of the disc reduces $P(x)$ to sums $\sum\psi(\sqrt{x-m^2})$ over ranges where the second derivative of $\sqrt{x-m^2}$ has size $x^{-1/2}$, and <a href="#t-psisum">Theorem 15.6</a> gives $P(x)\ll x^{1/3}$, a result of Sierpiński (1906). The third derivative test (<a href="module-10.html#t-vdc3">Theorem 10.5</a>) and its refinements reduce the exponent $\frac13$ further.</p>
+
+<div class="box rem" id="ex-15-2-1"><div class="bar"><span class="hd"><b>Example</b> (How large is the divisor error)</span></div><div class="bd"><p>Over $x\le10^6$ at integers, the largest $|\Delta(x)|$ is $169.2$, at $x=982128$. Here $x^{1/4}\approx31.5$ and $x^{1/3}\approx99.4$, so this extreme value exceeds the Voronoi exponent's size. The ratio $|\Delta(x)|/x^{1/4}$ stays below $5.4$ in this range, consistent with the conjecture $\Delta(x)\ll x^{1/4+\varepsilon}$.</p></div></div>
+<div class="box rem" id="ex-15-2-2"><div class="bar"><span class="hd"><b>Example</b> (Exponent bookkeeping in Voronoi's bound)</span></div><div class="bd"><p>For the dyadic block $N\lt n\le2N$ of <a href="#l-hyp">Lemma 15.4</a> take $f(u)=x/u$, so $f''(u)=2x/u^3$ and $\lambda\asymp x/N^3$ with $\alpha=8$. <a href="#t-psisum">Theorem 15.6</a> gives
+$$\sum_{N\lt n\le2N}\psi\Bigl(\frac xn\Bigr)\ll N\Bigl(\frac x{N^3}\Bigr)^{1/3}+\Bigl(\frac{N^3}x\Bigr)^{1/2}=x^{1/3}+\frac{N^{3/2}}{x^{1/2}}.$$
+For $N\le\sqrt x$ the second term is at most $x^{1/4}$, and summing over $O(\log x)$ blocks gives <a href="#t-voronoi13">Theorem 15.7</a>.</p></div></div>
+<div class="box exr" id="sx-15-2-1"><div class="bar"><span class="hd"><b>Exercise 15.2.1</b></span></div><div class="bd"><p>In the second example, why is the condition $\lambda\le1$ of <a href="#t-psisum">Theorem 15.6</a> satisfied, and what happens for small $N$?</p></div>
+<details><summary>Solution</summary><div><p>We need $x/N^3\lesssim1$, that is $N\gtrsim x^{1/3}$. For $N\le x^{1/3}$ one uses the trivial bound $|\psi|\le\frac12$, giving $\ll N\le x^{1/3}$, which is of the same size.</p></div></details></div>
+<div class="box exr" id="sx-15-2-2"><div class="bar"><span class="hd"><b>Exercise 15.2.2</b></span></div><div class="bd"><p>Derive <a href="#l-hyp">Lemma 15.4</a> from the hyperbola identity and <a href="#l-harm">Lemma 15.3</a>, up to $O(1)$.</p></div>
+<details><summary>Solution</summary><div><p>Write $\lfloor x/n\rfloor=x/n-\psi(x/n)-\frac12$. Then $D(x)=2x\sum_{n\le y}\frac1n-2\sum_{n\le y}\psi(\frac xn)-y'-\lfloor y\rfloor^2$ with $y=\sqrt x$, $y'=\lfloor y\rfloor$. Inserting <a href="#l-harm">Lemma 15.3</a> gives $2x\log y+2\gamma x-2x\psi(y)/y$, and $\lfloor y\rfloor^2+\lfloor y\rfloor=(y-\psi(y)-\frac12)^2+y-\psi(y)-\frac12=x-2y\psi(y)+O(1)$. The terms $\pm2\sqrt x\psi(\sqrt x)$ cancel, leaving $x\log x+(2\gamma-1)x-2\sum\psi(x/n)+O(1)$.</p></div></details></div>
+<div class="box exr" id="sx-15-2-3"><div class="bar"><span class="hd"><b>Exercise 15.2.3</b></span></div><div class="bd"><p>What exponent would <a href="#t-psisum">Theorem 15.6</a> give if it only had the term $\lambda^{-1/2}$?</p></div>
+<details><summary>Solution</summary><div><p>That term alone gives at most $(N^3/x)^{1/2}\le x^{1/4}$ for $N\le\sqrt x$, the conjectured exponent. The term $N\lambda^{1/3}$, coming from the smoothing in <a href="#l-smooth">Lemma 15.5</a>, is what limits the method to $\frac13$, and refinements of van der Corput's method improve it.</p></div></details></div>
+</section>
+
+<!-- 15.3 -->
+<section class="sec" id="voronoi" data-t="The Voronoi formula and lower bounds">
+<h2><span class="num">15.3</span>The Voronoi formula and lower bounds</h2>
+
+<p>The sawtooth sum of <a href="#l-hyp">Lemma 15.4</a> can be transformed, by Poisson summation applied to the hyperbola, into a rapidly oscillating series over the divisor function. This identity, found by Voronoi in 1904, is the divisor analogue of the explicit formula for primes, and of Hardy's identity for the circle problem.</p>
+
+<div class="box lem" id="l-gammafac"><div class="bar"><span class="hd"><b>Lemma 15.9</b> (The two gamma factors)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, §4.12, §12.4]</a><a class="cite" href="#b-ivi85">[Ivi85, Ch. 3]</a></span></div><div class="bd">
+<p>Let $\chi(s)$ be as in <a href="module-03.html#c-fe">Corollary 3.12</a>, let $Z(s)=\sum_{n\ge1}r(n)n^{-s}$ for $\sigma\gt1$, and put
+$$\chi_Z(s)=\pi^{2s-1}\,\frac{\Gamma(1-s)}{\Gamma(s)}.$$
+(a) $Z(s)$ extends to a meromorphic function on $\mathbb C$ whose only pole is a simple pole at $s=1$ with residue $\pi$. Moreover $Z(0)=-1$, and $Z(s)=\chi_Z(s)Z(1-s)$.<br>
+(b) For $-1\le\sigma\le2$ and $t\ge2$,
+$$\begin{aligned}\chi(s)^2&=\Bigl(\frac{2\pi}t\Bigr)^{2s-1}e^{2it}\,i\,\Bigl(1+O\Bigl(\frac1t\Bigr)\Bigr),\\ \chi_Z(s)&=\Bigl(\frac{\pi}t\Bigr)^{2s-1}e^{2it}\Bigl(1+O\Bigl(\frac1t\Bigr)\Bigr).\end{aligned}$$
+(c) Let $0\lt a\le\frac14$. For $-a\le\sigma\le1+a$ and $|t|\ge2$, both $\zeta(s)^2$ and $Z(s)$ are $\ll_a|t|^{1+a-\sigma}$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Part (a).</i> Let $\theta(x)=\sum_{n\in\mathbb Z}e^{-\pi n^2x}$. Then $\theta(x)^2=\sum_{m,n}e^{-\pi(m^2+n^2)x}=1+\sum_{n\ge1}r(n)e^{-\pi nx}$, and <a href="module-02.html#t-theta">Theorem 2.12</a> gives $\theta(1/x)^2=x\,\theta(x)^2$. For $\sigma\gt1$, integrating term by term,
+$$\pi^{-s}\Gamma(s)Z(s)=\int_0^\infty\bigl(\theta(x)^2-1\bigr)x^{s-1}\,dx.$$
+On $(0,1)$ we substitute $x\mapsto1/x$ and use $\theta(1/x)^2-1=x\bigl(\theta(x)^2-1\bigr)+x-1$. This gives
+$$\pi^{-s}\Gamma(s)Z(s)=\int_1^\infty\bigl(\theta(x)^2-1\bigr)\bigl(x^{s-1}+x^{-s}\bigr)dx+\frac1{s-1}-\frac1s.$$
+The integral is entire, because $\theta(x)^2-1\ll e^{-\pi x}$ for $x\ge1$, and the right side is unchanged by $s\mapsto1-s$. This is the continuation, and $\pi^{-s}\Gamma(s)Z(s)=\pi^{-(1-s)}\Gamma(1-s)Z(1-s)$, which is the functional equation. Near $s=1$ the right side is $\frac1{s-1}+O(1)$, so the residue of $Z$ is $\pi/\Gamma(1)=\pi$. Near $s=0$ it is $-\frac1s+O(1)$, while $\pi^{-s}\Gamma(s)=\frac1s+O(1)$, so $Z(0)=-1$.</p>
+<p><i>Part (b).</i> Write $s=\sigma+it$ and $L=\log t$. For $t\ge2$ and bounded $\sigma$,
+$$\begin{aligned}\log s&=L+\frac{i\pi}2-\frac{i\sigma}t+O\Bigl(\frac1{t^2}\Bigr),\\ \log(1-s)&=L-\frac{i\pi}2+\frac{i(1-\sigma)}t+O\Bigl(\frac1{t^2}\Bigr).\end{aligned}$$
+<a href="module-02.html#t-stir">Theorem 2.8</a>, applied to $\Gamma(1-s)$ and $\Gamma(s)$, gives
+$$\begin{aligned}\log\frac{\Gamma(1-s)}{\Gamma(s)}&=\Bigl(\frac12-s\Bigr)\log(1-s)-\Bigl(s-\frac12\Bigr)\log s+2s-1+O\Bigl(\frac1t\Bigr)\\&=-(2s-1)L+\frac{i(s-\frac12)(2\sigma-1)}{t}+2s-1+O\Bigl(\frac1t\Bigr).\end{aligned}$$
+The terms with $\frac{i\pi}2$ cancel. Since $s-\frac12=it+O(1)$, the middle term equals $1-2\sigma+O(\frac1t)$, and $2s-1+1-2\sigma=2it$. Adding $(2s-1)\log\pi$ gives $\log\chi_Z(s)=(2s-1)\log\frac\pi t+2it+O(\frac1t)$, which is the second formula. The first is obtained in the same way from $\chi(s)=\pi^{s-\frac12}\Gamma\bigl(\frac{1-s}2\bigr)/\Gamma\bigl(\frac s2\bigr)$ (proof of <a href="module-03.html#c-fe">Corollary 3.12</a>). The same expansions, with $\log\frac t2$ in place of $L$, give
+$$\log\chi(s)=\Bigl(s-\frac12\Bigr)\log\frac{2\pi}t+it+\frac{i\pi}4+O\Bigl(\frac1t\Bigr),$$
+and squaring gives the factor $e^{2it}e^{i\pi/2}=ie^{2it}$.</p>
+<p><i>Part (c).</i> This is the argument of <a href="module-02.html#c-convex">Corollary 2.17</a>, run on the whole strip. The function $f(s)=(s-1)Z(s)$ is entire and of polynomial growth in vertical strips. On $\sigma=1+a$ we have $|f(s)|\le|s-1|Z(1+a)\ll_a|t|$. On $\sigma=-a$, part (a) and part (b) give $|f(s)|=|s-1|\,|\chi_Z(s)|\,|Z(1+a-it)|\ll_a|t|^{2+2a}$. <a href="module-02.html#t-pl">Theorem 2.16</a> with $\alpha=2+2a$ and $\beta=1$ gives $f(s)\ll_a|t|^{\mu(\sigma)}$, where $\mu$ is linear with $\mu(-a)=2+2a$ and $\mu(1+a)=1$, that is $\mu(\sigma)=2+a-\sigma$. Dividing by $|s-1|\asymp|t|$ gives the claim for $Z$. For $\zeta^2$ the same argument with $f(s)=(s-1)^2\zeta(s)^2$ and $|\chi(s)|^2\asymp|t|^{1-2\sigma}$ (<a href="module-03.html#c-fe">Corollary 3.12</a>) gives the same exponent. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-modelint"><div class="bar"><span class="hd"><b>Lemma 15.10</b> (A model stationary phase integral)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, §4.6]</a><a class="cite" href="#b-ik04">[IK04, §8.1]</a></span></div><div class="bd">
+<p>Let $\phi(u)=u-u\log u$, let $0\le a\le\frac14$, $\lambda\ge1$, $0\lt u_1\le\frac12$ and $U\gt u_1$, and put
+$$K=\int_{u_1}^{U}u^{2a}e^{i\lambda\phi(u)}\,du.$$
+(i) If $U\lt1$, then $|K|\le\dfrac{6\,U^{2a}}{\lambda\log(1/U)}$.<br>
+(ii) If $U\gt1$, then, with an absolute implied constant,
+$$K=\sqrt{\frac{2\pi}\lambda}\,e^{i(\lambda-\pi/4)}+O\Bigl(\frac{U^{2a}}\lambda+\frac1{\lambda\min(1,U-1)}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>We have $\phi'(u)=-\log u$, which is decreasing and vanishes only at $u=1$, and $\phi''(u)=-\frac1u$. So $u=1$ is the only stationary point, with $\phi(1)=1$.</p>
+<p><i>Step 1. Monotone amplitude.</i> Let $[c,d]\subset(0,\infty)$ be an interval on which $|\log u|\ge m\gt0$, and let $g=u^{2a}$, which is increasing, with $0\lt g\le d^{2a}$. By Bonnet's form of the second mean value theorem, $\int_c^dg\cos(\lambda\phi)\,du=d^{2a}\int_\xi^d\cos(\lambda\phi)\,du$ for some $\xi\in[c,d]$, and the same holds for the sine. <a href="module-12.html#l-intdt">Lemma 12.1</a>(i), with $F=\lambda\phi$ and $|F'|\ge\lambda m$, bounds each of these by $\frac{3}{\lambda m}$. Hence
+$$\Bigl|\int_c^du^{2a}e^{i\lambda\phi(u)}\,du\Bigr|\le\frac{6\,d^{2a}}{\lambda m}.$$
+With $[c,d]=[u_1,U]$ and $m=\log(1/U)$, this is part (i).</p>
+<p><i>Step 2. Away from $u=1$.</i> Let $U\gt1$ and $V=\min(U,2)$. On $[u_1,\frac12]$ and on $[2,U]$ (if $U\gt2$) we have $|\log u|\ge\log2$, and Step 1 bounds these two pieces by $\frac{9}{\lambda}$ and $\frac{9U^{2a}}\lambda$. It remains to treat $[\frac12,V]$.</p>
+<p><i>Step 3. A change of variable.</i> Taylor's formula with integral remainder, and the substitution $v=1+\tau(u-1)$, give
+$$1-\phi(u)=\int_1^u\frac{u-v}{v}\,dv=(u-1)^2q(u),\qquad q(u)=\int_0^1\frac{1-\tau}{1+\tau(u-1)}\,d\tau.$$
+The function $q$ is smooth and decreasing on $[\frac12,2]$, with $q(1)=\frac12$ and $q(2)=2\log2-1\gt0.38$. Put $w(u)=(u-1)\sqrt{2q(u)}$, so that $\phi(u)=1-\frac{w^2}2$. Differentiating $w^2=2(1-\phi)$ gives $w'(u)=\log u/w(u)\gt0$ for $u\ne1$, and $w'(1)=1$. So $w$ maps $[\frac12,2]$ smoothly and increasingly onto an interval $[w_-,w_+]$, where $w_-=-\sqrt{1-\log2}$, and its inverse $u(w)$ is smooth with $u'(0)=1$. Therefore
+$$\int_{1/2}^Vu^{2a}e^{i\lambda\phi(u)}\,du=e^{i\lambda}\int_{w_-}^{\beta}h(w)\,e^{-i\lambda w^2/2}\,dw,\qquad h(w)=u(w)^{2a}u'(w),$$
+with $\beta=w(V)\gt0$. Since $u(w)\in[\frac12,2]$ and $0\le a\le\frac14$, the function $h$ and its first two derivatives are bounded by an absolute constant, and $h(0)=1$. Also $\beta\ge\sqrt{0.76}\,(V-1)\ge0.8\min(1,U-1)$.</p>
+<p><i>Step 4. The stationary point.</i> Write $h(w)=1+w\,k(w)$, where $k(w)=\int_0^1h'(\tau w)\,d\tau$, so that $k$ and $k'$ are bounded. Since $\frac{d}{dw}e^{-i\lambda w^2/2}=-i\lambda w\,e^{-i\lambda w^2/2}$, integration by parts gives
+$$\Bigl|\int_{w_-}^\beta w\,k(w)e^{-i\lambda w^2/2}\,dw\Bigr|\le\frac{|k(w_-)|+|k(\beta)|+\int_{w_-}^\beta|k'|}{\lambda}\ll\frac1\lambda.$$
+For the main part we use the Fresnel integral
+$$\int_{-\infty}^\infty e^{-i\lambda w^2/2}\,dw=\sqrt{\frac{2\pi}\lambda}\,e^{-i\pi/4}.$$
+It follows from <a href="module-02.html#l-gauss">Lemma 2.11</a>, which gives $\int e^{-zw^2/2}dw=\sqrt{2\pi/z}$ for real $z\gt0$, hence for $\operatorname{Re}z\gt0$ by analytic continuation, and letting $z=\varepsilon+i\lambda$ with $\varepsilon\to0^+$ (the tails $|w|\ge1$ converge uniformly in $\varepsilon$, by one integration by parts). By <a href="module-12.html#l-intdt">Lemma 12.1</a>(i), applied with $F(w)=-\lambda w^2/2$ and $|F'|=\lambda|w|$, the two tails satisfy
+$$\Bigl|\int_\beta^\infty e^{-i\lambda w^2/2}dw\Bigr|\le\frac3{\lambda\beta},\qquad\Bigl|\int_{-\infty}^{w_-}e^{-i\lambda w^2/2}dw\Bigr|\le\frac3{\lambda|w_-|}\le\frac6\lambda.$$
+Collecting Steps 2 to 4, and using $\beta\ge0.8\min(1,U-1)$, proves part (ii). <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="r-voronoi"><div class="bar"><span class="hd"><b>Theorem 15.8</b> (The Voronoi and Hardy series, 1904, 1915)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. XII]</a><a class="cite" href="#b-ivi85">[Ivi85, Ch. 3]</a><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a></span></div><div class="bd">
+<p>For $x\ge1$ and $2\le N\le x$,
+$$\Delta(x)=\frac{x^{1/4}}{\pi\sqrt2}\sum_{n\le N}\frac{d(n)}{n^{3/4}}\cos\Bigl(4\pi\sqrt{nx}-\frac\pi4\Bigr)+O\Bigl(x^{1/2+\varepsilon}N^{-1/2}\Bigr),$$
+and, with $r(n)$ the number of representations of $n$ as a sum of two squares,
+$$P(x)=\frac{x^{1/4}}{\pi}\sum_{n\le N}\frac{r(n)}{n^{3/4}}\cos\Bigl(2\pi\sqrt{nx}-\frac{3\pi}4\Bigr)+O\Bigl(x^{1/2+\varepsilon}N^{-1/2}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Perron’s formula turns $D(x)$ into an integral of $\zeta(s)^2x^s/s$, the functional equation turns the far left part of that integral into a sum over $n$ of integrals with phase $t\log\frac{4\pi^2nx}{t^2}+2t$, and each of these has one stationary point $t=2\pi\sqrt{nx}$, which produces the $n$-th term of the series.</p><div class="flow"><span>$D(x)$</span><span>Perron at height $T$</span><span>shift to $\sigma=-a$</span><span>$\zeta(s)^2=\chi(s)^2\zeta(1-s)^2$</span><span>one integral per $n$</span><span>stationary point $t=2\pi\sqrt{nx}$</span><span class=goal>Voronoi sum</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$D(x)$ is the integral of $\zeta(s)^2x^s/s$ over $[1+a-iT,1+a+iT]$, up to $O(x^{1+2a}/T)$</td><td><a href="module-02.html#l-perron">Lemma 2.15</a></td></tr><tr><td>2</td><td>Moving the line to $\sigma=-a$ picks up $x\log x+(2\gamma-1)x+\frac14$, and the horizontal sides are small</td><td><a href="#l-gammafac">Lemma 15.9</a>(c)</td></tr><tr><td>3</td><td>On $\sigma=-a$, the series for $\zeta(1-s)^2$ converges absolutely, so the integral is $\sum_n\frac{d(n)}nJ_n$</td><td><a href="module-03.html#c-fe">Corollary 3.12</a></td></tr><tr><td>4</td><td>With $t=2\pi\sqrt{nx}\,u$, each $J_n$ is a multiple of the model integral $K$</td><td><a href="#l-gammafac">Lemma 15.9</a>(b)</td></tr><tr><td>5</td><td>$n\le N$ gives the $n$-th cosine term, $n\gt N$ gives almost nothing</td><td><a href="#l-modelint">Lemma 15.10</a></td></tr><tr><td>6</td><td>The choice $T^2=4\pi^2(N+\frac12)x$ makes all errors $O(x^{1/2+\varepsilon}N^{-1/2})$</td><td>divisor bound</td></tr></table><p class="idea"><b>Full proof.</b> The proof below, which follows [Tit86, §12.4] with the stationary phase step made explicit.</p></div>
+<p><i>Setting up.</i> We treat both cases at once. For the divisor problem let $a_n=d(n)$, $F(s)=\zeta(s)^2$, $X(s)=\chi(s)^2$, $A=2\pi$, $\omega=i$ and $M(x)=x\log x+(2\gamma-1)x+\frac14$. For the circle problem let $a_n=r(n)$, $F(s)=Z(s)$, $X(s)=\chi_Z(s)$, $A=\pi$, $\omega=1$ and $M(x)=\pi x-1$. Then $F(s)=X(s)F(1-s)$, and by <a href="#l-gammafac">Lemma 15.9</a>(b)
+$$X(s)=\Bigl(\frac At\Bigr)^{2s-1}e^{2it}\,\omega\,\Bigl(1+O\Bigl(\frac1t\Bigr)\Bigr)\qquad(t\ge2).\tag{15.1}$$
+Fix $0\lt a\le\frac14$. All implied constants may depend on $a$. We have $a_n\ll n^a$, by the divisor bound $d(n)\ll n^a$ and $r(n)\le4d(n)$ [HW08, Theorems 278 and 315]. Since the theorem is trivial for bounded $x$, we assume $x\ge2$, and we put
+$$T=A\sqrt{(N+\tfrac12)x}.$$
+Note that $\sqrt{Nx}\ll T\ll\sqrt{Nx}$, so $\frac{x^{1+2a}}T\ll x^{1/2+2a}N^{-1/2}$, and $x^{2a}\log^2x\ll x^{1/2+3a}N^{-1/2}$ because $N\le x$. We show that every error below is $\ll x^{1/2+3a}N^{-1/2}$. Taking $a=\varepsilon/3$ then proves the theorem.</p>
+<p><i>Step 1. Perron's formula.</i> Let $c=1+a$. By <a href="module-02.html#l-perron">Lemma 2.15</a> applied with $y=x/n$ for each $n$,
+$${\sum_{n\le x}}'a_n=\frac1{2\pi i}\int_{c-iT}^{c+iT}F(s)\frac{x^s}s\,ds+O\Bigl(\sum_{n\ge1}a_n\Bigl(\frac xn\Bigr)^c\min\Bigl(1,\frac1{T|\log(x/n)|}\Bigr)\Bigr),$$
+where the dash means that a term $n=x$ is counted with weight $\frac12$. The terms with $n\le\frac x2$ or $n\ge2x$ have $|\log(x/n)|\ge\log2$ and contribute $\ll\frac{x^{c}}T\sum_na_nn^{-c}\ll\frac{x^{1+a}}T$. For $\frac x2\lt n\lt2x$ we have $|\log(x/n)|\ge\frac{|x-n|}{2x}$, $(x/n)^c\le4$ and $a_n\ll x^a$, so these terms contribute
+$$\ll x^a\sum_{|n-x|\lt x}\min\Bigl(1,\frac{2x}{T|n-x|}\Bigr)\ll x^a\Bigl(1+\frac{x\log x}T\Bigr).$$
+The weight $\frac12$ at $n=x$ changes the sum by $\ll x^a$. So
+$$\sum_{n\le x}a_n=\frac1{2\pi i}\int_{c-iT}^{c+iT}F(s)\frac{x^s}s\,ds+O\Bigl(\frac{x^{1+2a}}T+x^a\Bigr).$$</p>
+<p><i>Step 2. Moving the contour.</i> We move the segment to the line $\sigma=-a$. Inside the rectangle, $F(s)x^s/s$ has poles at $s=1$ and $s=0$. At $s=1$, with $\zeta(s)=\frac1{s-1}+\gamma+O(s-1)$, the residue is $x\log x+(2\gamma-1)x$ for the divisor problem, and $\pi x$ for the circle problem (<a href="#l-gammafac">Lemma 15.9</a>(a)). At $s=0$ the residue is $F(0)$, which is $\zeta(0)^2=\frac14$, respectively $Z(0)=-1$. Together they give $M(x)$. By <a href="#l-gammafac">Lemma 15.9</a>(c), on the horizontal sides $s=\sigma\pm iT$, $-a\le\sigma\le c$,
+$$\Bigl|F(s)\frac{x^s}{s}\Bigr|\ll\frac{T^{1+a-\sigma}x^\sigma}{T}=T^a\Bigl(\frac xT\Bigr)^{\sigma}\le T^{a}\Bigl(\frac{x^{1+a}}{T^{1+a}}+\frac{T^a}{x^a}\Bigr),$$
+since the middle expression is a monotone function of $\sigma$. As $T^2\asymp Nx$, both sides contribute $\ll\frac{x^{1+a}}T+N^{a}$. Since $R(x)=1+\sum_{n\le x}r(n)$, in both cases we obtain
+$$E(x)=\frac1{2\pi}\int_{-T}^{T}F(-a+it)\frac{x^{-a+it}}{-a+it}\,dt+O\Bigl(\frac{x^{1+2a}}T+x^{2a}\Bigr),$$
+where $E(x)=\Delta(x)-\frac14$ for the divisor problem and $E(x)=P(x)$ for the circle problem.</p>
+<p><i>Step 3. The functional equation.</i> On $\sigma=-a$ the series $F(1-s)=\sum_na_nn^{s-1}$ converges absolutely and uniformly, since $\operatorname{Re}(1-s)=1+a$. Hence, with $y=nx$,
+$$\frac1{2\pi}\int_{-T}^{T}F(s)\frac{x^{s}}{s}\,dt=\sum_{n\ge1}\frac{a_n}n\,J_n,\qquad J_n=\frac1{2\pi}\int_{-T}^{T}X(s)\frac{y^s}s\,dt\quad(s=-a+it).$$
+Because $X(\bar s)=\overline{X(s)}$, the part of $J_n$ with $t\lt0$ is the complex conjugate of the part with $t\gt0$. The part with $|t|\le2$ is $O(y^{-a})$, and $\sum_n\frac{a_n}n(nx)^{-a}\ll x^{-a}$. So $J_n=2\operatorname{Re}J_n^++O(y^{-a})$, where $J_n^+$ is the integral over $2\le t\le T$.</p>
+<p><i>Step 4. Reduction to the model integral.</i> Put $t_0=A\sqrt y$ and $\lambda=2t_0$. For $s=-a+it$, $t\ge2$, formula (15.1) and $\frac1s=\frac1{it}(1+O(\frac1t))$ give
+$$X(s)\frac{y^s}s=\frac{\omega}{iA}\Bigl(\frac tA\Bigr)^{2a}y^{-a}e^{iG(t)}\Bigl(1+O\Bigl(\frac1t\Bigr)\Bigr),\qquad G(t)=t\Bigl(\log\frac{A^2y}{t^2}+2\Bigr).$$
+The error term contributes to $J_n^+$ at most $\ll\int_2^T(t/A)^{2a}y^{-a}\frac{dt}{t}\ll(T^2/A^2y)^a=\bigl(\frac{N+1/2}{n}\bigr)^a$. In the main term substitute $t=t_0u$. Since $A^2y=t_0^2$, we get $G(t)=2t_0(u-u\log u)=\lambda\phi(u)$ and $(t/A)^{2a}y^{-a}=u^{2a}$. Therefore
+$$J_n^+=\frac{\omega\sqrt y}{2\pi i}\,K_n+O\Bigl(\Bigl(\frac{N+\frac12}n\Bigr)^a\Bigr),\qquad K_n=\int_{2/t_0}^{U_n}u^{2a}e^{i\lambda\phi(u)}\,du,\quad U_n=\frac T{t_0}=\sqrt{\frac{N+\frac12}{n}}.$$
+Here $2/t_0\le\frac12$, because $t_0\ge\pi\sqrt2\gt4$. Summed over $n$ with the weights $a_n/n$, the error term is $\ll N^a\sum_na_nn^{-1-a}\ll x^a$.</p>
+<p><i>Step 5. The terms $n\le N$.</i> Then $U_n\gt1$, and <a href="#l-modelint">Lemma 15.10</a>(ii) gives $K_n=\sqrt{2\pi/\lambda}\,e^{i(\lambda-\pi/4)}+O\bigl(\frac{U_n^{2a}}\lambda+\frac{1}{\lambda\min(1,U_n-1)}\bigr)$. Since $\frac{\sqrt y}{2\pi}\sqrt{\frac{2\pi}\lambda}=\frac{y^{1/4}}{2\sqrt{\pi A}}$, the main part of $2\operatorname{Re}J_n^+$ is
+$$\frac{y^{1/4}}{\sqrt{\pi A}}\operatorname{Re}\Bigl(\frac\omega i\,e^{i(2A\sqrt y-\pi/4)}\Bigr)=\begin{cases}\dfrac{(nx)^{1/4}}{\pi\sqrt2}\cos\bigl(4\pi\sqrt{nx}-\frac\pi4\bigr)&\text{(divisors)},\\[2ex]\dfrac{(nx)^{1/4}}{\pi}\cos\bigl(2\pi\sqrt{nx}-\frac{3\pi}4\bigr)&\text{(circle)},\end{cases}$$
+using $\operatorname{Re}(-ie^{i\theta})=\sin\theta=\cos(\theta-\frac\pi2)$ in the second case. After multiplication by $\frac{a_n}n$ this is exactly the $n$-th term of the theorem. Because $\sqrt y/\lambda=\frac1{2A}$, the error part contributes $\ll\frac{a_n}n\bigl(U_n^{2a}+\frac1{\min(1,U_n-1)}\bigr)$. For $n\le\frac N4$ we have $U_n\ge2$, and these terms add up to $\ll N^a\sum a_nn^{-1-a}+\sum_{n\le N}\frac{a_n}n\ll x^{a}\log x$. For $\frac N4\lt n\le N$ we have $U_n\le3$, so $U_n-1=\frac{U_n^2-1}{U_n+1}\ge\frac{N+\frac12-n}{4n}$, and the terms add up to
+$$\ll\sum_{N/4\lt n\le N}\frac{a_n}{N+\frac12-n}\ll x^a\log x.$$</p>
+<p><i>Step 6. The terms $n\gt N$.</i> Then $U_n\lt1$, and <a href="#l-modelint">Lemma 15.10</a>(i) gives $|J_n^+|\ll\sqrt y\,\frac{U_n^{2a}}{\lambda\log(1/U_n)}+\bigl(\frac{N+1/2}n\bigr)^a\ll\bigl(\frac{2N}n\bigr)^a\bigl(1+\frac1{\log(n/(N+\frac12))}\bigr)$. For $n\ge2N+1$ the logarithm is at least $\log2$, and these terms contribute $\ll N^a\sum_na_nn^{-1-a}\ll x^a$. For $N\lt n\le2N$, $\log\frac{n}{N+1/2}\ge\frac{n-N-1/2}{2N}$ and $\frac{2N}n\lt2$, and these terms contribute $\ll\sum_{N\lt n\le2N}\frac{a_n}n+\sum_{N\lt n\le2N}\frac{a_n}{n-N-\frac12}\ll x^a\log x$.</p>
+<p><i>Step 7. Conclusion.</i> Collecting Steps 1 to 6, $E(x)$ equals the sum in the theorem plus an error $\ll\frac{x^{1+2a}}T+x^{2a}\log x\ll x^{1/2+3a}N^{-1/2}$. For the divisor problem the constant $\frac14$ in $E(x)=\Delta(x)-\frac14$ is absorbed in this error. <span class="qed">∎</span></p>
+<p>As a numerical check, for $x=10000.3$ we have $\Delta(x)-\frac14=16.924$, while the truncated divisor sum equals $12.92$, $15.74$ and $16.95$ for $N=5\cdot10^3$, $10^5$ and $2\cdot10^6$. The slow approach matches the error $x^{1/2}N^{-1/2}$.</p></div></details></div>
+
+<p>The terms of the Voronoi series have size $x^{1/4}d(n)n^{-3/4}$, and they oscillate with frequencies $2\sqrt n$ in the variable $\sqrt x$, which are essentially independent. This suggests both the conjecture $\Delta(x)\ll x^{1/4+\varepsilon}$ and the fact that $x^{1/4}$ cannot be beaten.</p>
+
+<div class="box thm" id="r-lower"><div class="bar"><span class="hd"><b>Remark</b> (Lower bounds and the mean square)</span><span class="src"><a class="cite" href="#b-har15">[Har15]</a><a class="cite" href="#b-tit86">[Tit86, Ch. XII]</a><a class="cite" href="#b-ivi85">[Ivi85, Ch. 13]</a></span></div><div class="bd">
+<p>Hardy (1915) proved that $\Delta(x)=\Omega(x^{1/4})$ and $P(x)=\Omega(x^{1/4})$, using the Voronoi and Hardy series. The best known lower bounds, due to Hafner (1981) and Soundararajan (2003), exceed $x^{1/4}$ by a factor that grows like $(\log x)^{1/4}$ times a power of $\log\log x$. Cramér (1922) proved the mean square formula
+$$\int_1^X\Delta(x)^2\,dx\sim\frac{1}{6\pi^2}\Bigl(\sum_{n=1}^\infty\frac{d(n)^2}{n^{3/2}}\Bigr)X^{3/2},$$
+which follows by squaring the Voronoi series and integrating term by term, the cross terms being small because the frequencies $\sqrt m$ and $\sqrt n$ are distinct. So $\Delta(x)$ has size $x^{1/4}$ on average. Heath-Brown (1992) proved that $\Delta(x)x^{-1/4}$ has a limiting distribution with a density, which is not Gaussian.</p></div></div>
+
+<figure class="viz" data-title="The error term in the divisor problem">
+<canvas id="dvCv" height="320" aria-label="The normalized error term Delta of x over x to the one quarter"></canvas>
+<div class="ctl">$x$ up to <select id="dvX"><option value="10000" selected>10 000</option><option value="100000">100 000</option><option value="1000000">1 000 000</option></select><button class="pri" id="dvPlay">Animate</button><span class="out" id="dvOut"></span></div>
+<figcaption><b>Figure 2.</b> The normalised error $\Delta(x)/x^{1/4}$ for $1\le x\le X$, computed exactly from a sieve for $d(n)$. Each vertical stroke spans the minimum and maximum of $\Delta(x)/x^{1/4}$ over a short range of $x$, since the function oscillates with period about $\frac12\sqrt x$ in $x$, too fast to draw point by point. The values are taken at the midpoints $x=n+\frac12$. Between integers $\Delta$ decreases with slope $\log x+2\gamma$, and at an integer $n$ it jumps up by $d(n)$, so the rare spikes come just after integers with many divisors, where $d(n)$ exceeds $n^{1/4}$. The bulk of the values is of size about $1$, in agreement with Cramér's mean square formula, whose constant $\frac1{6\pi^2}\sum d(n)^2n^{-3/2}=\frac{\zeta(3/2)^4}{6\pi^2\zeta(3)}$ predicts a root mean square of about $0.99$ for $\Delta(x)/x^{1/4}$. The readout reports the root mean square of the computed values.</figcaption>
+</figure>
+
+<div class="box thm" id="r-records"><div class="bar"><span class="hd"><b>Open problem</b> (Exponents in the two problems)</span><span class="src"><a class="cite" href="#b-hux03">[Hux03]</a><a class="cite" href="#b-ivi85">[Ivi85, Ch. 13]</a></span></div><div class="bd">
+<p>Let $\theta$ denote an exponent for which $\Delta(x)\ll x^{\theta+\varepsilon}$, or $P(x)\ll x^{\theta+\varepsilon}$. Dirichlet and Gauss had $\theta=\frac12$. Voronoi (1903) and Sierpiński (1906) obtained $\frac13$, by the method of <a href="#t-voronoi13">Theorem 15.7</a>. Van der Corput (1922–1928) went below $\frac13$ with exponential sum methods. Iwaniec and Mozzochi (1988) obtained $\frac7{22}=0.3181\ldots$ for both problems, by a method that combines the large sieve with counting rational points near curves, and Huxley (2003) obtained $\frac{131}{416}=0.3149\ldots$ by refining it. Bourgain and Watt (2017), using Bourgain's decoupling estimates, obtained $\frac{517}{1648}=0.3137\ldots$. The conjecture is $\theta=\frac14$, and by Hardy's theorem no smaller value is possible.</p></div></div>
+
+<div class="box hist" id="h-lattice"><div class="bar"><span class="hd"><b>Historical note</b> (Gauss, Dirichlet and Voronoi)</span></div><div class="bd">
+<p>Gauss used the circle problem in his work on binary quadratic forms, where the number of lattice points in an ellipse measures the average number of representations by a form, and his bound $O(\sqrt x)$ appears in the posthumously published papers. Dirichlet introduced the hyperbola method in 1849 to prove $\Delta(x)=O(\sqrt x)$. Georgy Voronoi, a student of Markov in St Petersburg, obtained $O(x^{1/3}\log x)$ in 1903 by an elementary geometric method, and in 1904 found the summation formula that bears his name. Sierpiński's bound for the circle was his doctoral thesis in Warsaw. Hardy's lower bound of 1915 was the first $\Omega$-result in the theory, and the connection between $\Delta(x)$ and the error $E(T)$ in the mean square of $\zeta$, made precise by Atkinson's formula of 1949, shows that the divisor problem and the moment problem of Chapter 12 are two faces of one question.</p></div></div>
+
+<div class="box rem" id="ex-15-3-1"><div class="bar"><span class="hd"><b>Example</b> (The Voronoi series in action)</span></div><div class="bd"><p>At $x=10^4+\frac12$, the first $2000$ terms of the Voronoi series in <a href="#r-voronoi">Theorem 15.8</a> give $12.03$, while $\Delta(x)\approx15.10$. The error term $x^{1/2+\varepsilon}N^{-1/2}$ is about $2.2$ here without the $\varepsilon$, matching the discrepancy in size. Taking more terms improves the agreement slowly.</p></div></div>
+<div class="box rem" id="ex-15-3-2"><div class="bar"><span class="hd"><b>Example</b> (Why x to the one quarter is the natural size)</span></div><div class="bd"><p>Each term of the Voronoi series has amplitude $\frac{x^{1/4}}{\pi\sqrt2}\frac{d(n)}{n^{3/4}}$. The first term alone has amplitude $\frac{x^{1/4}}{\pi\sqrt2}\approx0.225x^{1/4}$, and the phases $4\pi\sqrt{nx}$ are nearly independent for different squarefree $n$. So $\Delta(x)$ behaves like $x^{1/4}$ times an almost periodic function, which is the content of Hardy's $\Omega$ result and of the mean square in the remark.</p></div></div>
+<div class="box exr" id="sx-15-3-1"><div class="bar"><span class="hd"><b>Exercise 15.3.1</b></span></div><div class="bd"><p>Show that $\sum_{n\ge1}d(n)^2n^{-3/2}$ converges, and explain its role.</p></div>
+<details><summary>Solution</summary><div><p>Since $d(n)\ll n^\varepsilon$, the terms are $\ll n^{-3/2+2\varepsilon}$, summable. By orthogonality of the phases, the mean square of $\Delta(x)/x^{1/4}$ is $\frac1{4\pi^2}\sum_nd(n)^2n^{-3/2}$, each $\cos^2$ averaging to $\frac12$, which is equivalent to Cramér's formula $\int_1^X\Delta(x)^2dx\sim\frac1{6\pi^2}\sum_nd(n)^2n^{-3/2}X^{3/2}$.</p></div></details></div>
+<div class="box exr" id="sx-15-3-2"><div class="bar"><span class="hd"><b>Exercise 15.3.2</b></span></div><div class="bd"><p>Use <a href="#l-gammafac">Lemma 15.9</a>(a) to find the residue of $Z(s)=\sum r(n)n^{-s}$ at $s=1$, and relate it to the main term of $R(x)$.</p></div>
+<details><summary>Solution</summary><div><p>Since $Z(s)=4\zeta(s)L(s,\chi_{-4})$ and $L(1,\chi_{-4})=\frac\pi4$, the residue is $4\cdot\frac\pi4=\pi$. By Perron's formula the pole contributes $\pi x$ to $\sum_{n\le x}r(n)=R(x)-1$, the area of the disc.</p></div></details></div>
+<div class="box exr" id="sx-15-3-3"><div class="bar"><span class="hd"><b>Exercise 15.3.3</b></span></div><div class="bd"><p>Why can the Voronoi series not be summed absolutely?</p></div>
+<details><summary>Solution</summary><div><p>The terms have size $x^{1/4}d(n)n^{-3/4}$, and $\sum d(n)n^{-3/4}$ diverges. Convergence depends on cancellation from the oscillating factor $\cos(4\pi\sqrt{nx}-\frac\pi4)$, which is why <a href="#r-voronoi">Theorem 15.8</a> truncates at $N$ with an explicit error.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Use <a href="module-01.html#t-div">Theorem 1.12</a> and partial summation to show that
+$$\sum_{n\le x}\frac{d(n)}n=\frac12\log^2x+2\gamma\log x+C+O\bigl(x^{-1/2}\bigr)$$
+for some constant $C$, and explain why <a href="#t-voronoi13">Theorem 15.7</a> improves the error to $O(x^{-2/3}\log x)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By partial summation, $\sum_{n\le x}\frac{d(n)}n=\frac{D(x)}x+\int_1^x\frac{D(u)}{u^2}du$. Inserting $D(u)=u\log u+(2\gamma-1)u+\Delta(u)$,
+$$\sum_{n\le x}\frac{d(n)}n=\log x+2\gamma-1+\frac{\Delta(x)}x+\frac12\log^2x+(2\gamma-1)\log x+\int_1^\infty\frac{\Delta(u)}{u^2}du-\int_x^\infty\frac{\Delta(u)}{u^2}du.$$
+The infinite integral converges because $\Delta(u)\ll\sqrt u$, and the tail and $\Delta(x)/x$ are $O(x^{-1/2})$. Collecting terms gives the formula with $C=2\gamma-1+\int_1^\infty\Delta(u)u^{-2}du$. With $\Delta(u)\ll u^{1/3}\log u$, the tail and $\Delta(x)/x$ are $O(x^{-2/3}\log x)$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $\sum_{1\le n\le x}\frac{r(n)}n=\pi\log x+C'+O(x^{-1/2})$ for some constant $C'$, using <a href="#t-gauss">Theorem 15.2</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\sum_{1\le n\le x}r(n)=R(x)-1=\pi x+P(x)-1$. By partial summation,
+$$\sum_{1\le n\le x}\frac{r(n)}n=\frac{R(x)-1}{x}+\int_1^x\frac{R(u)-1}{u^2}du=\pi+\frac{P(x)-1}x+\pi\log x+\int_1^x\frac{P(u)-1}{u^2}du.$$
+By <a href="#t-gauss">Theorem 15.2</a>, $P(u)\ll\sqrt u$, so the integral converges at infinity with tail $O(x^{-1/2})$, and $\frac{P(x)-1}{x}=O(x^{-1/2})$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $0\lt \delta\le1$. Show that $\int_0^1|\psi(u)-\psi_\delta(u)|\,du\le\delta$, where $\psi_\delta$ is the function of <a href="#l-smooth">Lemma 15.5</a>, and explain why this is consistent with the pointwise inequalities of <a href="#l-smooth">Lemma 15.5</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>On $[0,1-\delta]$, the function $\psi$ is linear on $[u,u+\delta]$, so $\psi_\delta(u)=\psi(u)+\frac\delta2$, and $|\psi-\psi_\delta|=\frac\delta2$ there. On $(1-\delta,1)$, the interval $[u,u+\delta]$ contains the jump at $1$, and a direct computation gives $\psi_\delta(u)=\psi(u)+\frac\delta2-w$, with $w=\frac{u+\delta-1}{\delta}\in(0,1)$. Substituting $u=1-\delta+\delta w$,
+$$\int_{1-\delta}^1|\psi-\psi_\delta|\,du=\delta\int_0^1\Bigl|\frac\delta2-w\Bigr|dw=\frac\delta2\Bigl(\Bigl(\frac\delta2\Bigr)^2+\Bigl(1-\frac\delta2\Bigr)^2\Bigr)\le\frac\delta2.$$
+So the whole integral is at most $\frac\delta2(1-\delta)+\frac\delta2\le\delta$. Near the jump the pointwise difference is close to $1$, and the inequalities of <a href="#l-smooth">Lemma 15.5</a> avoid this by comparing $\psi(u)$ with $\psi_\delta$ at shifted points.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Compute $P(100)$, $P(10^4)$, $\Delta(100)$ and $\Delta(10^4)$, and compare with the bounds of Theorems 15.2 and 15.7.</p></div>
+<details><summary>Solution</summary><div>
+<p>Counting lattice points column by column, $R(x)=\sum_{|m|\le\sqrt x}\bigl(2\lfloor\sqrt{x-m^2}\rfloor+1\bigr)$ gives $R(100)=317$ and $R(10^4)=31417$, so
+$$P(100)\approx317-314.159=2.841,\qquad P(10^4)\approx31417-31415.927=1.073.$$
+Gauss's bound gives about $95.1$ and $894.9$, far larger. Similarly $D(100)=\sum_{n\le100}\lfloor100/n\rfloor=482$ and $D(10^4)=93668$. With $2\gamma-1\approx0.15443$ this gives $\Delta(100)\approx6.04$ and $\Delta(10^4)\approx20.28$, compared with $x^{1/3}\approx4.6$ and $21.5$ (without the logarithm). The observed errors are of the order $x^{1/4}$, which is $3.2$ and $10$, as the mean square of the remark after <a href="#r-voronoi">Theorem 15.8</a> predicts on average.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Check <a href="#l-hyp">Lemma 15.4</a> numerically at $x=100$.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $\psi(u)=\{u\}-\frac12$ and $\sqrt{100}=10$, the values of $\psi(100/n)$ for $n=1,\ldots,10$ are
+$$-\tfrac12,\ -\tfrac12,\ -\tfrac16,\ -\tfrac12,\ -\tfrac12,\ \tfrac16,\ -\tfrac3{14},\ 0,\ -\tfrac7{18},\ -\tfrac12,$$
+since for instance $\{100/3\}=\frac13$, $\{100/7\}=\frac27$ and $\{100/9\}=\frac19$. Their sum is about $-3.1032$, so $-2\sum_{n\le10}\psi(100/n)\approx6.206$. The exact value $\Delta(100)\approx6.040$ from Exercise 4 differs by $0.17$, well within the $O(1)$ of the lemma. The dominant contribution comes from the $n$ dividing $100$, where $\psi=-\frac12$ is extreme.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Using $Z(s)=4\zeta(s)L(s,\chi_{-4})$, verify the residue $\pi$ at $s=1$ and the value $Z(0)=-1$ in <a href="#l-gammafac">Lemma 15.9</a>(a).</p></div>
+<details><summary>Solution</summary><div>
+<p>The identity $r(n)=4\sum_{d\mid n}\chi_{-4}(d)$ gives $Z(s)=4\zeta(s)L(s,\chi_{-4})$. At $s=1$, $\zeta$ has residue $1$ and $L(1,\chi_{-4})=1-\frac13+\frac15-\cdots=\frac\pi4$, so the residue is $4\cdot\frac\pi4=\pi$, the area of the unit disc, as it must be since $R(x)\sim\pi x$. At $s=0$, $\zeta(0)=-\frac12$ and $L(0,\chi_{-4})=\frac12$, for instance from the functional equation or from $L(0,\chi)=-\frac1q\sum_{a=1}^qa\chi(a)=-\frac14(1-3)=\frac12$. Hence $Z(0)=4\cdot(-\frac12)\cdot\frac12=-1$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Evaluate the truncated Voronoi series of <a href="#r-voronoi">Theorem 15.8</a> at $x=10000.5$ with $N=10^2,10^3,10^4,10^5$ terms, and compare with $\Delta(10000.5)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $D(10000.5)=D(10^4)=93668$, and $\Delta(10000.5)\approx15.101$. The truncated sums $\frac{x^{1/4}}{\pi\sqrt2}\sum_{n\le N}\frac{d(n)}{n^{3/4}}\cos(4\pi\sqrt{nx}-\frac\pi4)$ are approximately
+$$8.12,\quad11.97,\quad16.88,\quad15.54\qquad(N=10^2,10^3,10^4,10^5).$$
+The error term $x^{1/2+\varepsilon}N^{-1/2}$ is about $100/\sqrt N$, namely $10$, $3.2$, $1$ and $0.3$ up to the factor $x^\varepsilon$, consistent with the observed deviations. We chose $x$ halfway between integers because at an integer $x$ the function $\Delta$ jumps by $d(x)$ and the series converges to the midpoint.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>The remark after <a href="#r-voronoi">Theorem 15.8</a> gives $\int_1^X\Delta(x)^2dx\sim cX^{3/2}$ with $c=\frac1{6\pi^2}\sum_nd(n)^2n^{-3/2}$. Show that $c=\frac{\zeta(3/2)^4}{6\pi^2\zeta(3)}\approx0.6543$, compare with numerics at $X=10^5$, and deduce that $\Delta(x)$ is not $o(x^{1/4})$.</p></div>
+<details><summary>Solution</summary><div>
+<p>From the Euler product, as in Ramanujan's identity, $\sum_nd(n)^2n^{-s}=\zeta(s)^4/\zeta(2s)$, and with $s=\frac32$ we get $c=\frac{\zeta(3/2)^4}{6\pi^2\zeta(3)}\approx0.65428$. Integrating $\Delta^2$ numerically up to $X=10^5$ gives $\int_1^X\Delta^2\approx2.002\cdot10^7$, that is $0.633X^{3/2}$, approaching $c$ slowly from below.</p><p>If $|\Delta(x)|\le\varepsilon x^{1/4}$ for all $x\ge x_0$, then $\int_1^X\Delta^2\le C(x_0)+\frac23\varepsilon^2X^{3/2}$, which is less than $\frac c2X^{3/2}$ for large $X$ once $\varepsilon^2\lt\frac{3c}4$. This contradicts the asymptotic, so $\limsup|\Delta(x)|x^{-1/4}\gt0$. Hence no exponent $\theta\lt\frac14$ is possible in the frontier remark, and the conjecture $\theta=\frac14$ would be optimal.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Check <a href="#l-harm">Lemma 15.3</a> at $y=10.5$ and $y=10.9$, and explain why the sawtooth term is needed.</p></div>
+<details><summary>Solution</summary><div>
+<p>For both values $\sum_{n\le y}\frac1n=H_{10}\approx2.928968$. At $y=10.5$, $\psi(y)=0$ and $\log10.5+\gamma\approx2.928591$, a difference of $3.8\cdot10^{-4}$. At $y=10.9$, $\psi(y)=0.4$, and $\log10.9+\gamma-\frac{0.4}{10.9}\approx2.929281$, a difference of $-3.1\cdot10^{-4}$. Both differences are of the size $O(y^{-2})\approx0.008$ allowed by the lemma. Without the term $\psi(y)/y$ the error at $y=10.9$ would be $H_{10}-\log10.9-\gamma\approx-0.0370$, of order $1/y$. The left side is a step function while $\log y+\gamma$ is smooth, and $-\psi(y)/y$ is exactly the sawtooth correction that accounts for the steps. This is why $\psi$ appears in <a href="#l-hyp">Lemma 15.4</a> when the hyperbola method is applied.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Show heuristically that $\Delta(x)$ has mean value $\frac14$, by locating the constant term in Perron's formula for $D(x)$, and check it numerically.</p></div>
+<details><summary>Solution</summary><div>
+<p>By Perron's formula, $D(x)$ is $\frac1{2\pi i}\int\zeta(s)^2\frac{x^s}s\,ds$ over a vertical line to the right of $1$. Shifting the contour to the left, the double pole at $s=1$ gives $x\log x+(2\gamma-1)x$, and the simple pole of $\frac1s$ at $s=0$ gives the residue $\zeta(0)^2=\frac14$. The remaining integral on a line $\operatorname{Re}s=-\delta$ is the oscillating Voronoi series, whose terms $\cos(4\pi\sqrt{nx}-\frac\pi4)$ have mean $0$ in $x$. Integrating <a href="#r-voronoi">Theorem 15.8</a> in $x$ gains a factor $x^{-1/2}$ from each oscillation, so $\int_1^X\Delta(x)\,dx=\frac X4+O(X^{3/4})$. Numerically, $\frac1X\int_1^X\Delta(x)\,dx\approx0.2525$, $0.2431$, $0.2537$ for $X=10^3,10^4,10^5$, in agreement with $\frac14$ up to fluctuations of size $X^{-1/4}$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-gk91">[GK91] S. W. Graham, G. Kolesnik, <i>Van der Corput's Method of Exponential Sums</i>, London Math. Soc. Lecture Note Series 126, Cambridge University Press, 1991.</li>
+<li id="b-har15">[Har15] G. H. Hardy, On the expression of a number as the sum of two squares, <i>Quart. J. Math.</i> 46 (1915), 263–283.</li>
+<li id="b-hux03">[Hux03] M. N. Huxley, Exponential sums and lattice points III, <i>Proc. London Math. Soc.</i> (3) 87 (2003), 591–609.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., rev. D. R. Heath-Brown and J. H. Silverman, Oxford University Press, 2008.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-ivi85">[Ivi85] A. Ivić, <i>The Riemann Zeta-Function</i>, Wiley, 1985; reprinted by Dover, 2003.</li>
+<li id="b-tit86">[Tit86] E. C. Titchmarsh, <i>The Theory of the Riemann Zeta-Function</i>, 2nd ed., rev. D. R. Heath-Brown, Oxford University Press, 1986.</li>
+<li id="b-vor03">[Vor03] G. Voronoi, Sur un problème du calcul des fonctions asymptotiques, <i>J. Reine Angew. Math.</i> 126 (1903), 241–282.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- 1. lattice points in a disc ---------- */
+{
+  const get=canvas('lcCv');
+  const w=widget('lcCv',t=>{const RM=+$('lcR').value;const [x,W,H]=get();x.clearRect(0,0,W,H);const S=(Math.min(W,H)/2-12)/RM,cx=W/2,cy=H/2;
+    const r=Math.max(0.5,t*RM),X=r*r;let cnt=0;
+    x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(cx-RM*S,cy);x.lineTo(cx+RM*S,cy);x.moveTo(cx,cy-RM*S);x.lineTo(cx,cy+RM*S);x.stroke();
+    const dot=Math.max(1.2,Math.min(3,S*0.18));
+    for(let m=-RM;m<=RM;m++)for(let n=-RM;n<=RM;n++){const q=m*m+n*n;if(q<=X){cnt++;x.fillStyle=q>X-2*r*0.6-1?C.thm:C.def}else{x.fillStyle=alpha(C.mute,0.25)}x.fillRect(cx+m*S-dot/2,cy-n*S-dot/2,dot,dot)}
+    x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,r*S,0,7);x.stroke();
+    const P=cnt-Math.PI*X;
+    $('lcOut').textContent=`x = ${X.toFixed(1)}: R(x) = ${cnt}, πx = ${(Math.PI*X).toFixed(1)}, P(x) = ${P.toFixed(1)}, P/x^(1/4) = ${(P/Math.pow(X,0.25)).toFixed(2)}, P/x^(1/2) = ${(P/Math.sqrt(X)).toFixed(3)}`;
+  });
+  const play=()=>anim('lc',7000,t=>{w.t=t;w.draw(t)});$('lcPlay').onclick=play;$('lcR').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. the divisor problem ---------- */
+{
+  const get=canvas('dvCv');const G=0.5772156649015329;const cache={};let cur=null;
+  const build=X=>{if(cache[X])return cache[X];const d=new Uint16Array(X+1);for(let a=1;a<=X;a++)for(let b=a;b<=X;b+=a)d[b]++;
+    const NP=800,lo=new Float32Array(NP),hi=new Float32Array(NP).fill(-1e9);lo.fill(1e9);let D=0,mx=0,mx3=0,ss=0,cnt=0;
+    for(let n=1;n<=X;n++){const bin=Math.min(NP-1,Math.floor((n-1)/X*NP));
+      for(const [xx,DD] of [[n+0.5,D+d[n]]]){const del=DD-(xx*Math.log(xx)+(2*G-1)*xx);const v=del/Math.pow(xx,0.25);mx=Math.max(mx,Math.abs(v));lo[bin]=Math.min(lo[bin],v);hi[bin]=Math.max(hi[bin],v);if(n>100)mx3=Math.max(mx3,Math.abs(del)/Math.cbrt(xx))}
+      D+=d[n];const xm=n+0.5,v=(D-(xm*Math.log(xm)+(2*G-1)*xm))/Math.pow(xm,0.25);if(n>100){ss+=v*v;cnt++}}
+    return cache[X]={lo,hi,NP,mx,mx3,rms:Math.sqrt(ss/Math.max(cnt,1))}};
+  const w=widget('dvCv',t=>{const X=+$('dvX').value;const D=cur||(cur=build(X));const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-26;
+    const top=5.6;const PX=xmap(L,R,0,X),PY=xmap(B,Tp,-top,top);
+    axes(x,L,R,Tp,B,[0,X/2,X].map(v=>[PX(v),v.toLocaleString('en-US')]),[-4,-2,0,2,4].map(v=>[PY(v),String(v)]));line(x,[[L,PY(0)],[R,PY(0)]],C.line,1);
+    const K=Math.round(t*D.NP);x.strokeStyle=C.def;x.lineWidth=1.2;x.beginPath();for(let k=0;k<K;k++){const px=PX((k+0.5)/D.NP*X);x.moveTo(px,PY(Math.max(-top,D.lo[k])));x.lineTo(px,PY(Math.min(top,D.hi[k])))}x.stroke();
+    $('dvOut').textContent=`max |Δ(x)|/x^(1/4) = ${D.mx.toFixed(2)}; root mean square ${D.rms.toFixed(2)}; max |Δ(x)|/x^(1/3) for x > 100 = ${D.mx3.toFixed(2)}`;
+  });
+  const play=()=>anim('dv',5000,t=>{w.t=t;w.draw(t)});$('dvPlay').onclick=play;$('dvX').addEventListener('change',()=>{cur=build(+$('dvX').value);w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

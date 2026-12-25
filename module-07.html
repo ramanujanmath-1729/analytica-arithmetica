@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 7</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 7: the Hadamard product for Dirichlet L-functions, the zero-free region and exceptional zeros, the Landau-Page theorem, Siegel's theorem, and the Siegel-Walfisz theorem, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md on"><a href="module-07.html#start"><b>7</b>Zeros of L-functions and Siegel zeros</a><ol id="toc"></ol></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 7</p>
+<h1>Zeros of L-functions and Siegel Zeros</h1>
+
+</div>
+<p class="lede">Chapter 6 showed that the primes are evenly spread among the reduced residue classes modulo $q$ in a weak, averaged sense. To count them with an error term, uniformly in $q$, we need to know where the zeros of $L(s,\chi)$ lie, just as Chapter 4 needed the zeros of $\zeta$. Most of the theory carries over with $\log(q(|t|+2))$ in place of $\log(|t|+2)$. One feature does not. The classical method cannot exclude a single real zero, very close to $s=1$, of the $L$-function of a single real character, and this possible <i>Siegel zero</i> is the central obstruction of the subject.</p>
+<p>We prove the zero-free region with its possible exception, show that exceptions are rare, prove Siegel's theorem that they cannot be too close to $1$, and deduce the Siegel–Walfisz theorem on primes in progressions to small moduli. Siegel's theorem is ineffective, and the reason is explained along the way.</p>
+<p><i>Prerequisites.</i> Chapters 4 and 6.</p>
+</section>
+
+<!-- 7.1 HADAMARD PRODUCT -->
+<section class="sec" id="hadamard" data-t="The Hadamard product">
+<h2><span class="num">7.1</span>The Hadamard product</h2>
+
+<p>Throughout this section $\chi$ is a primitive character modulo $q>1$, and $\mathfrak a\in\{0,1\}$, $\varepsilon(\chi)$ and $\Lambda(s,\chi)$ are as in <a href="module-06.html#t-fechi">Theorem 6.11</a>. By <a href="module-06.html#c-trivz">Corollary 6.12</a>, the zeros of $\Lambda(s,\chi)$ are exactly the non-trivial zeros $\rho=\beta+i\gamma$ of $L(s,\chi)$, and they satisfy $0\le\beta\le1$. We write
+$$\mathcal L=\mathcal L(t)=\log\bigl(q(|t|+2)\bigr),$$
+which is always at least $\log 6>1$.</p>
+
+<div class="box thm" id="t-lprod"><div class="bar"><span class="hd"><b>Theorem 7.1</b> (The product for Λ(s, χ))</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 12]</a><a class="cite" href="#b-mv07">[MV07, Ch. 10]</a></span></div><div class="bd">
+<p>There are constants $A=A(\chi)$ and $B=B(\chi)$ such that, for all $s$,
+$$\Lambda(s,\chi)=e^{A+Bs}\prod_\rho\Bigl(1-\frac s\rho\Bigr)e^{s/\rho},$$
+where $\rho$ runs over the non-trivial zeros of $L(s,\chi)$ and $\sum_\rho|\rho|^{-1-\delta}\lt \infty$ for every $\delta>0$. Moreover
+$$\operatorname{Re}B(\chi)=-\sum_\rho\operatorname{Re}\frac1\rho,$$
+where the series on the right converges absolutely.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Growth.</i> Let $\sigma\ge\frac12$ and $|s|\ge3$. By partial summation, as in Step 3 of the proof of <a href="module-06.html#t-lbasic">Theorem 6.3</a>,
+$$L(s,\chi)=s\int_1^\infty\frac{A(x)}{x^{s+1}}\,dx,\qquad\text{so}\qquad|L(s,\chi)|\le|s|\int_1^\infty\frac{q\,dx}{x^{3/2}}=2q|s|.$$
+By <a href="module-02.html#t-stir">Theorem 2.8</a>, $\log|\Gamma(\frac{s+\mathfrak a}2)|\le|s|\log|s|+O(|s|)$, and $|(q/\pi)^{(s+\mathfrak a)/2}|\le\exp(|s|\log q)$. Hence $|\Lambda(s,\chi)|\le\exp\bigl(C|s|\log(|s|+2)\bigr)$ for $\sigma\ge\frac12$, with $C$ depending on $q$, after enlarging $C$ to cover the compact set $|s|\le3$. For $\sigma\lt \frac12$ we use $|\Lambda(s,\chi)|=|\Lambda(1-s,\bar\chi)|$, which follows from <a href="module-06.html#t-fechi">Theorem 6.11</a> and $|\varepsilon(\chi)|=1$.</p>
+<p><i>Step 2. The product.</i> By Step 3 of the proof of <a href="module-06.html#c-trivz">Corollary 6.12</a>, $\Lambda(0,\chi)\ne0$. So <a href="module-04.html#t-hadamard">Theorem 4.9</a> applies to $\Lambda(s,\chi)$, and gives the product and the convergence of $\sum|\rho|^{-1-\delta}$.</p>
+<p><i>Step 3. The real part of $B$.</i> Taking logarithmic derivatives in the product, for $s$ not a zero,
+$$\frac{\Lambda'}{\Lambda}(s,\chi)=B(\chi)+\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr).\tag{1}$$
+Since $\Lambda(s,\bar\chi)=\overline{\Lambda(\bar s,\chi)}$, the zeros for $\bar\chi$ are the conjugates $\bar\rho$, and comparing (1) for $\chi$ and $\bar\chi$ gives $B(\bar\chi)=\overline{B(\chi)}$. On the other hand, differentiating the functional equation $\Lambda(s,\chi)=\varepsilon(\chi)\Lambda(1-s,\bar\chi)$ gives $\frac{\Lambda'}{\Lambda}(s,\chi)=-\frac{\Lambda'}{\Lambda}(1-s,\bar\chi)$. Evaluating both sides at $s=0$ with (1), and using that the zeros for $\bar\chi$ are the numbers $1-\rho$, by <a href="module-06.html#c-trivz">Corollary 6.12</a>, we get
+$$B(\chi)=-B(\bar\chi)-\sum_\rho\Bigl(\frac1{1-(1-\rho)}+\frac1{1-\rho}\Bigr)=-\overline{B(\chi)}-\sum_\rho\Bigl(\frac1\rho+\frac1{1-\rho}\Bigr).$$
+Here the series $\sum_\rho\frac{1}{\rho(1-\rho)}$ converges absolutely. Taking real parts,
+$$2\operatorname{Re}B(\chi)=-\sum_\rho\Bigl(\frac{\beta}{|\rho|^2}+\frac{1-\beta}{|1-\rho|^2}\Bigr),$$
+and both series on the right converge absolutely, since $0\le\beta\le1$ and $\sum|\rho|^{-2}\lt \infty$. Finally, the multiset of numbers $1-\rho$ is the multiset of numbers $\bar\rho$, by the symmetry $\rho\mapsto1-\bar\rho$ of <a href="module-06.html#c-trivz">Corollary 6.12</a>, so the second series equals the first, and the claim follows. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-lpf"><div class="bar"><span class="hd"><b>Lemma 7.2</b> (Partial fractions for L′/L)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 12]</a></span></div><div class="bd">
+<p>For every $s$ that is not a zero of $L(s,\chi)$,
+$$-\frac{L'}{L}(s,\chi)=\frac12\log\frac q\pi+\frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac{s+\mathfrak a}{2}\Bigr)-B(\chi)-\sum_\rho\Bigl(\frac1{s-\rho}+\frac1\rho\Bigr),$$
+and consequently
+$$-\operatorname{Re}\frac{L'}{L}(s,\chi)=\frac12\log\frac q\pi+\frac12\operatorname{Re}\frac{\Gamma'}{\Gamma}\Bigl(\frac{s+\mathfrak a}{2}\Bigr)-\sum_\rho\operatorname{Re}\frac1{s-\rho}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>By the definition of $\Lambda(s,\chi)$ in <a href="module-06.html#t-fechi">Theorem 6.11</a>,
+$$\frac{\Lambda'}{\Lambda}(s,\chi)=\frac12\log\frac q\pi+\frac12\,\frac{\Gamma'}{\Gamma}\Bigl(\frac{s+\mathfrak a}2\Bigr)+\frac{L'}{L}(s,\chi).$$
+Equating this with (1) gives the first formula. Taking real parts, the terms $-\operatorname{Re}B(\chi)$ and $-\sum_\rho\operatorname{Re}\frac1\rho$ cancel by <a href="#t-lprod">Theorem 7.1</a>, which gives the second. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-llocal"><div class="bar"><span class="hd"><b>Lemma 7.3</b> (L′/L near a point)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 16]</a><a class="cite" href="#b-mv07">[MV07, Ch. 10]</a></span></div><div class="bd">
+<p>For every real $t$,
+$$\sum_\rho\frac{1}{1+(t-\gamma)^2}\ll\mathcal L(t).$$
+In particular, the number of zeros with $|\gamma-t|\le1$ is $O(\mathcal L(t))$. Moreover, for $\frac12\le\sigma\le2$, with $s$ not a zero,
+$$\frac{L'}{L}(s,\chi)=\sum_{|\gamma-t|\le1}\frac1{s-\rho}+O\bigl(\mathcal L(t)\bigr).$$
+The implied constants are absolute.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The Gamma factor.</i> We claim that $\frac{\Gamma'}{\Gamma}(z)\ll\log(|z|+2)$ for $\operatorname{Re}z\ge\frac14$. For $\operatorname{Re}z\ge\frac12$ this is <a href="module-04.html#l-digamma">Lemma 4.11</a>. For $\frac14\le\operatorname{Re}z\lt \frac12$, the relation $\Gamma(z+1)=z\Gamma(z)$ of <a href="module-02.html#t-gamma">Theorem 2.5</a> gives $\frac{\Gamma'}{\Gamma}(z)=\frac{\Gamma'}{\Gamma}(z+1)-\frac1z$, and $|1/z|\le4$. For $\frac12\le\sigma\le2$ we have $\operatorname{Re}\frac{s+\mathfrak a}2\ge\frac14$, so the Gamma term in <a href="#l-lpf">Lemma 7.2</a> is $O(\log(|t|+2))=O(\mathcal L)$.</p>
+<p><i>Step 2. The point $s_1=2+it$.</i> Here $\bigl|\frac{L'}{L}(s_1,\chi)\bigr|\le\sum_n\Lambda(n)n^{-2}=O(1)$. So the real-part formula of <a href="#l-lpf">Lemma 7.2</a> at $s_1$ gives
+$$\sum_\rho\operatorname{Re}\frac1{s_1-\rho}=O(\mathcal L).$$
+Each term is positive, since $1\le2-\beta\le2$, and
+$$\operatorname{Re}\frac1{s_1-\rho}=\frac{2-\beta}{(2-\beta)^2+(t-\gamma)^2}\ge\frac1{4+(t-\gamma)^2}\ge\frac14\cdot\frac1{1+(t-\gamma)^2}.$$
+This proves the first claim, and each zero with $|\gamma-t|\le1$ contributes at least $\frac18$ to the sum.</p>
+<p><i>Step 3. Subtracting.</i> Subtract the first formula of <a href="#l-lpf">Lemma 7.2</a> at $s_1$ from the same formula at $s$. The constants $\frac12\log\frac q\pi$, $B(\chi)$ and $\sum\frac1\rho$ cancel, the two Gamma terms are $O(\mathcal L)$ by Step 1, and $\frac{L'}{L}(s_1,\chi)=O(1)$. Hence
+$$\frac{L'}{L}(s,\chi)=\sum_\rho\Bigl(\frac1{s-\rho}-\frac1{s_1-\rho}\Bigr)+O(\mathcal L).$$</p>
+<p><i>Step 4. Distant and nearby zeros.</i> If $|\gamma-t|>1$, then
+$$\Bigl|\frac1{s-\rho}-\frac1{s_1-\rho}\Bigr|=\frac{2-\sigma}{|s-\rho|\,|s_1-\rho|}\le\frac{2}{(t-\gamma)^2}\le\frac{4}{1+(t-\gamma)^2},$$
+so by Step 2 these zeros contribute $O(\mathcal L)$. If $|\gamma-t|\le1$, then $|s_1-\rho|\ge1$, and there are $O(\mathcal L)$ such zeros, so the terms $\frac1{s_1-\rho}$ contribute $O(\mathcal L)$. What remains is $\sum_{|\gamma-t|\le1}\frac1{s-\rho}$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Zeros of Dirichlet L-functions">
+<canvas id="lzCv" height="300" aria-label="The absolute value of L on the critical line for several characters"></canvas>
+<div class="ctl">$\chi=$ <select id="lzC"></select><button class="pri" id="lzPlay">Animate</button><span class="out" id="lzOut"></span></div>
+<figcaption><b>Figure 1.</b> The function $|L(\frac12+it,\chi)|$ for $0\le t\le40$, computed from the Hurwitz zeta function by Euler–Maclaurin summation, for several primitive characters of small modulus. Each zero is marked by a dot. For the character modulo $4$ the first zero is at $t=6.0209\ldots$, and modulo $3$ it is at $t=8.0397\ldots$, both lower than the first zero $14.1347\ldots$ of $\zeta$. For a complex character, $|L(\frac12+it,\chi)|$ and $|L(\frac12-it,\chi)|$ differ, so the zeros are not symmetric about the real axis. By <a href="#l-llocal">Lemma 7.3</a> the number of zeros up to height $T$ grows like $\frac{T}{2\pi}\log\frac{qT}{2\pi e}$, a formula proved like <a href="module-04.html#t-rvm">Theorem 4.14</a>, and the readout compares the count with this main term.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-7-1-1"><div class="bar"><span class="hd"><b>Example</b> (The first zeros of the character modulo four)</span></div><div class="bd"><p>The non-trivial zeros of $L(s,\chi_{-4})$ with $0\lt\gamma\le22$ are $\frac12+i\gamma$ with $\gamma=6.0209$, $10.2438$, $12.9881$, $16.3426$, $18.2920$ and $21.4506$. Since $\chi_{-4}$ is real, $\bar\rho$ is also a zero, so the product of <a href="#t-lprod">Theorem 7.1</a> contains the factors for $\pm\gamma$ in pairs.</p></div></div>
+<div class="box rem" id="ex-7-1-2"><div class="bar"><span class="hd"><b>Example</b> (Pairing factors in a Hadamard product)</span></div><div class="bd"><p>For $\sin(\pi s)/(\pi s)$, whose zeros are $\pm n$ with $n\ge1$, the factors for $n$ and $-n$ combine as $(1-\frac sn)e^{s/n}(1+\frac sn)e^{-s/n}=1-\frac{s^2}{n^2}$. The exponentials cancel in symmetric pairs, which is exactly what happens in <a href="#t-lprod">Theorem 7.1</a> when the zeros of $\Lambda(s,\chi)$ are symmetric about the origin of the variable $s-\frac12$.</p></div></div>
+<div class="box exr" id="sx-7-1-1"><div class="bar"><span class="hd"><b>Exercise 7.1.1</b></span></div><div class="bd"><p>Let $\chi$ be real and primitive. Show that if $\rho$ is a zero of $L(s,\chi)$ in the critical strip, so are $\bar\rho$, $1-\rho$ and $1-\bar\rho$.</p></div>
+<details><summary>Solution</summary><div><p>$L(\bar s,\chi)=\overline{L(s,\chi)}$ because the coefficients are real, which gives $\bar\rho$. <a href="module-06.html#t-fechi">Theorem 6.11</a> with $\bar\chi=\chi$ gives $\Lambda(s,\chi)=\varepsilon\Lambda(1-s,\chi)$, so $1-\rho$ is a zero, and then $1-\bar\rho$ by conjugation.</p></div></details></div>
+<div class="box exr" id="sx-7-1-2"><div class="bar"><span class="hd"><b>Exercise 7.1.2</b></span></div><div class="bd"><p>Using the zeros listed in the first example, count the zeros with $|\gamma-12|\le1$ and compare with $\mathcal L(12)=\log(4\cdot14)$.</p></div>
+<details><summary>Solution</summary><div><p>Only $\gamma=12.9881$ qualifies, so the count is $1$, while $\mathcal L(12)=\log56=4.03$. <a href="#l-llocal">Lemma 7.3</a> only asserts the bound $O(\mathcal L(t))$, which is consistent.</p></div></details></div>
+<div class="box exr" id="sx-7-1-3"><div class="bar"><span class="hd"><b>Exercise 7.1.3</b></span></div><div class="bd"><p>Show that the sum $\sum_\rho\operatorname{Re}(1/\rho)$ of <a href="#t-lprod">Theorem 7.1</a> converges absolutely even though $\sum_\rho1/|\rho|$ diverges.</p></div>
+<details><summary>Solution</summary><div><p>For $\rho=\beta+i\gamma$, $\operatorname{Re}(1/\rho)=\beta/|\rho|^2$ with $0\le\beta\le1$, so it is at most $1/|\rho|^2$, and $\sum|\rho|^{-2}$ converges by <a href="#t-lprod">Theorem 7.1</a> with $\delta=1$. The divergence of $\sum1/|\rho|$ comes from the $\asymp T\log(qT)$ zeros up to height $T$.</p></div></details></div>
+</section>
+
+<!-- 7.2 ZERO-FREE REGION -->
+<section class="sec" id="zfr" data-t="The zero-free region">
+<h2><span class="num">7.2</span>The zero-free region</h2>
+
+<p>We return to arbitrary characters. If $\chi$ modulo $q$ is induced by the primitive character $\chi^*$ modulo $q^*$, then by <a href="module-06.html#t-lbasic">Theorem 6.3</a>(iv) the zeros of $L(s,\chi)$ with $\sigma>0$ are those of $L(s,\chi^*)$, and $\log(q^*(|t|+2))\le\log(q(|t|+2))$. So statements about zeros with $\sigma>0$ need only be proved for primitive characters, and for the principal character, where they reduce to statements about $\zeta$.</p>
+
+<div class="box thm" id="t-lzfr"><div class="bar"><span class="hd"><b>Theorem 7.4</b> (The zero-free region for L(s, χ))</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 14]</a><a class="cite" href="#b-mv07">[MV07, Ch. 11]</a><a class="cite" href="#b-ik04">[IK04, Ch. 5]</a></span></div><div class="bd">
+<p>There is an absolute constant $c>0$ with the following property. Let $\chi$ be a character modulo $q$. If $\chi$ is not real, then $L(s,\chi)$ has no zeros in the region
+$$\sigma\ge1-\frac{c}{\log\bigl(q(|t|+2)\bigr)}.\tag{2}$$
+If $\chi$ is real, then $L(s,\chi)$ has at most one zero in the region (2), counted with multiplicity, and such a zero, if it exists, is real and simple. It is called an <b>exceptional zero</b> and is denoted $\beta_1$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Reductions.</i> For $\chi=\chi_0$ the claim follows from <a href="module-04.html#t-zfr">Theorem 4.15</a>, since $L(s,\chi_0)$ and $\zeta(s)$ have the same zeros with $\sigma>0$. By the remarks before the theorem, we may therefore assume that $\chi$ is primitive and non-principal, with modulus $q>1$. We fix $1\lt \sigma\le2$ and write $\chi_0$ for the principal character modulo $q$.</p>
+<p><i>Step 2. Positivity.</i> For $(n,q)=1$ write $\chi(n)n^{-it}=e^{i\phi_n}$. Then
+$$\operatorname{Re}\bigl(3+4\chi(n)n^{-it}+\chi(n)^2n^{-2it}\bigr)=3+4\cos\phi_n+\cos2\phi_n=2(1+\cos\phi_n)^2\ge0.$$
+Multiplying by $\Lambda(n)n^{-\sigma}$, summing over $n$, and using $-\frac{L'}{L}(s,\psi)=\sum_n\Lambda(n)\psi(n)n^{-s}$ for each character $\psi$, we get
+$$3\Bigl(-\frac{L'}{L}(\sigma,\chi_0)\Bigr)+4\Bigl(-\operatorname{Re}\frac{L'}{L}(\sigma+it,\chi)\Bigr)+\Bigl(-\operatorname{Re}\frac{L'}{L}(\sigma+2it,\chi^2)\Bigr)\ge0.\tag{3}$$</p>
+<p><i>Step 3. The first two terms.</i> There is an absolute constant $C\ge1$ such that the following bounds hold, with $\mathcal L=\mathcal L(t)$.</p>
+<ul>
+<li>The coefficients of $-\frac{L'}{L}(s,\chi_0)$ are at most those of $-\frac{\zeta'}{\zeta}(s)$, so $-\frac{L'}{L}(\sigma,\chi_0)\le-\frac{\zeta'}{\zeta}(\sigma)\le\frac1{\sigma-1}+C$, by <a href="module-03.html#t-zcont">Theorem 3.8</a>.</li>
+<li>Let $\rho_0=\beta_0+i\gamma_0$ be a zero of $L(s,\chi)$, and take $t=\gamma_0$. In the real-part formula of <a href="#l-lpf">Lemma 7.2</a> the Gamma term is $O(\mathcal L)$, by Step 1 of the proof of <a href="#l-llocal">Lemma 7.3</a>, and every term $\operatorname{Re}\frac1{s-\rho}=\frac{\sigma-\beta}{|s-\rho|^2}$ is positive. Dropping all of them except the one for $\rho_0$, which equals $\frac1{\sigma-\beta_0}$, we get
+$$-\operatorname{Re}\frac{L'}{L}(\sigma+i\gamma_0,\chi)\le C\mathcal L-\frac1{\sigma-\beta_0}.$$</li>
+</ul>
+<p><i>Step 4. The third term, when $\chi$ is not real.</i> Then $\chi^2\ne\chi_0$. Let $\chi_1$ be the primitive character modulo $q_1\mid q$ that induces $\chi^2$. By <a href="module-06.html#t-lbasic">Theorem 6.3</a>(iv),
+$$-\frac{L'}{L}(s,\chi^2)=-\frac{L'}{L}(s,\chi_1)-\sum_{p\mid q}\frac{\chi_1(p)\log p}{p^{s}-\chi_1(p)},$$
+and the last sum is at most $\sum_{p\mid q}\log p\le\log q$ in absolute value, because $|p^s-\chi_1(p)|\ge p-1\ge1$. Dropping all the zero terms in <a href="#l-lpf">Lemma 7.2</a> for $\chi_1$ at $\sigma+2i\gamma_0$, we obtain $-\operatorname{Re}\frac{L'}{L}(\sigma+2i\gamma_0,\chi^2)\le C\mathcal L$, after enlarging $C$.</p>
+<p><i>Step 5. Conclusion when $\chi$ is not real.</i> Inserting Steps 3 and 4 into (3), with $t=\gamma_0$,
+$$\frac3{\sigma-1}-\frac4{\sigma-\beta_0}+8C\mathcal L\ge0.$$
+Take $\sigma=1+\frac{\delta}{\mathcal L}$ with $\delta=\frac1{16C}$. Then
+$$\frac4{\sigma-\beta_0}\le\Bigl(\frac3\delta+8C\Bigr)\mathcal L=56C\mathcal L,\qquad\text{so}\qquad 1-\beta_0\ge\frac{4}{56C\mathcal L}-\frac{\delta}{\mathcal L}=\frac{1}{112C\mathcal L}.$$
+This holds for every zero, including those with $\gamma_0$ small, which proves the theorem for complex $\chi$ with $c=\frac1{112C}$.</p>
+<p><i>Step 6. The third term, when $\chi$ is real.</i> Now $\chi^2=\chi_0$, and the bound of Step 4 fails near $t=0$, because $L(s,\chi_0)$ has a pole at $s=1$. <a href="module-04.html#c-pf">Corollary 4.12</a>, together with <a href="module-04.html#l-digamma">Lemma 4.11</a> for the Gamma term and the positivity of $\operatorname{Re}\frac1{s-\rho}$ for the zeros of $\zeta$, gives $-\operatorname{Re}\frac{\zeta'}{\zeta}(s)\le\operatorname{Re}\frac1{s-1}+C\log(|t|+2)$ for $1\lt \sigma\le2$. Since $L(s,\chi_0)$ differs from $\zeta(s)$ by the factors $1-p^{-s}$ with $p\mid q$, whose logarithmic derivatives are bounded by $\log q$ as in Step 4,
+$$-\operatorname{Re}\frac{L'}{L}(\sigma+2i\gamma_0,\chi_0)\le\frac{\sigma-1}{(\sigma-1)^2+4\gamma_0^2}+C\mathcal L.$$</p>
+<p><i>Step 7. Zeros with $|\gamma_0|\ge\sigma-1$.</i> Take $\sigma=1+\frac{\delta}{\mathcal L}$, with $\delta>0$ to be chosen. If $|\gamma_0|\ge\frac{\delta}{\mathcal L}=\sigma-1$, the fraction in Step 6 is at most $\frac{1}{5(\sigma-1)}$, and (3) gives
+$$\frac{16}{5(\sigma-1)}-\frac4{\sigma-\beta_0}+8C\mathcal L\ge0,\qquad\text{so}\qquad\sigma-\beta_0\ge\frac{4\delta}{(16/5+8C\delta)\,\mathcal L}.$$
+With $\delta=\frac{1}{40C}$ we have $16/5+8C\delta=3.4$, and therefore
+$$1-\beta_0\ge\Bigl(\frac{4}{3.4}-1\Bigr)\frac{\delta}{\mathcal L}\ge\frac{\delta}{9\mathcal L}=\frac{1}{360C\mathcal L}.$$</p>
+<p><i>Step 8. Zeros with $|\gamma_0|\lt \sigma-1$.</i> Here we use the simpler inequality $1+\chi(n)\ge0$, which gives, for real $\sigma>1$,
+$$-\frac{L'}{L}(\sigma,\chi_0)-\frac{L'}{L}(\sigma,\chi)\ge0.\tag{4}$$
+Put $\mathcal L_0=\log(2q)$, fix $\kappa=\frac1{4C}$, and put $\sigma=1+\frac\kappa{\mathcal L_0}$, which is at most $2$. Suppose that there are two zeros $\rho$, $\rho'$ (possibly a double zero, or a pair $\rho$, $\bar\rho$) with $|\gamma|,|\gamma'|\lt \frac{\kappa}{10\mathcal L_0}$ and $\beta,\beta'\ge1-\frac{\kappa}{10\mathcal L_0}$. Since $\chi$ is real, $L(\bar s,\chi)=\overline{L(s,\chi)}$, so a non-real zero $\rho$ comes with its conjugate $\bar\rho$. For each of the two zeros, $\sigma-\beta\le\frac{1.1\kappa}{\mathcal L_0}$ and $|\gamma|\le\frac{0.1\kappa}{\mathcal L_0}$, so
+$$\operatorname{Re}\frac1{\sigma-\rho}=\frac{\sigma-\beta}{(\sigma-\beta)^2+\gamma^2}\ge\frac{1.1\kappa/\mathcal L_0}{(1.21+0.01)\kappa^2/\mathcal L_0^2}>\frac{0.9\,\mathcal L_0}{\kappa}.$$
+Using these two terms in <a href="#l-lpf">Lemma 7.2</a> for $\chi$ at $s=\sigma$, and the first bound of Step 3, (4) gives
+$$\frac{\mathcal L_0}{\kappa}+C+C\mathcal L_0-\frac{1.8\,\mathcal L_0}{\kappa}\ge0,$$
+that is, $\frac{0.8}{\kappa}\le C+\frac{C}{\mathcal L_0}\le2C$. This is false, since $\frac{0.8}\kappa=3.2C$. So the rectangle $\beta\ge1-\frac{\kappa}{10\mathcal L_0}$, $|\gamma|\lt \frac{\kappa}{10\mathcal L_0}$ contains at most one zero, counted with multiplicity. That zero is real, since otherwise its conjugate would be a second one.</p>
+<p><i>Step 9. Conclusion when $\chi$ is real.</i> Let $c=\frac{1}{400C}$, and let $\rho_0$ be a zero in the region (2). If $|\gamma_0|\ge\frac{\delta}{\mathcal L}$, Step 7 gives $1-\beta_0\ge\frac{1}{360C\mathcal L}>\frac{c}{\mathcal L}$, which is impossible. Hence $|\gamma_0|\lt \frac{\delta}{\mathcal L}=\frac{1}{40C\mathcal L}$. In particular $|\gamma_0|\lt 1$, so $\mathcal L_0\le\mathcal L\le\log(3q)\le2\mathcal L_0$. Therefore
+$$|\gamma_0|\lt \frac{1}{40C\mathcal L_0}=\frac{\kappa}{10\mathcal L_0}\qquad\text{and}\qquad1-\beta_0\le\frac{c}{\mathcal L}\le\frac{1}{400C\mathcal L_0}\lt \frac{\kappa}{10\mathcal L_0},$$
+so $\rho_0$ lies in the rectangle of Step 8. That rectangle contains at most one zero, counted with multiplicity, and that zero is real. Since $\frac1{400C}\lt \frac1{112C}$, the same $c$ also works for complex characters in Step 5. <span class="qed">∎</span></p></div></details></div>
+
+<p><a href="#t-lzfr">Theorem 7.4</a> leaves open the possibility of one real zero very close to $1$ for each real character. The next theorem shows that, for a given modulus, at most one real character can have such a zero.</p>
+
+<div class="box thm" id="t-page"><div class="bar"><span class="hd"><b>Theorem 7.5</b> (At most one exceptional character, Landau, Page)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 14]</a><a class="cite" href="#b-mv07">[MV07, Ch. 11]</a></span></div><div class="bd">
+<p>There is an absolute constant $c_1>0$ such that, for every $q\ge2$, at most one real non-principal character $\chi$ modulo $q$ has a real zero $\beta$ with
+$$\beta>1-\frac{c_1}{\log(2q)}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Positivity.</i> Suppose that $\chi_1\ne\chi_2$ are real non-principal characters modulo $q$ with real zeros $\beta_1$ and $\beta_2$. The product $\chi_1\chi_2$ is real and non-principal, since $\chi_1\chi_2=\chi_0$ would mean $\chi_2=\bar\chi_1=\chi_1$. For $(n,q)=1$ we have $(1+\chi_1(n))(1+\chi_2(n))\ge0$, and expanding, as in Step 2 of the proof of <a href="#t-lzfr">Theorem 7.4</a>, we get for real $\sigma>1$
+$$-\frac{L'}{L}(\sigma,\chi_0)-\frac{L'}{L}(\sigma,\chi_1)-\frac{L'}{L}(\sigma,\chi_2)-\frac{L'}{L}(\sigma,\chi_1\chi_2)\ge0.$$</p>
+<p><i>Step 2. The four terms.</i> Let $1\lt \sigma\le2$ and $\mathcal L_0=\log(2q)$. The first term is at most $\frac1{\sigma-1}+C$, as in Step 3 of the proof of <a href="#t-lzfr">Theorem 7.4</a>. For a non-principal $\chi$ modulo $q$ induced by $\chi^*$, Step 4 of that proof shows that $-\frac{L'}{L}(\sigma,\chi)$ and $-\frac{L'}{L}(\sigma,\chi^*)$ differ by at most $\log q$. In the real-part formula of <a href="#l-lpf">Lemma 7.2</a> for $\chi^*$ at the real point $\sigma$, the constant and the Gamma term are $O(\mathcal L_0)$, and every zero term is positive. The zero $\beta_i$ of $L(s,\chi_i)$ is a zero of $L(s,\chi_i^*)$, because $\beta_i>0$. Keeping only that term, we obtain
+$$-\frac{L'}{L}(\sigma,\chi_i)\le C\mathcal L_0-\frac1{\sigma-\beta_i}\quad(i=1,2),\qquad -\frac{L'}{L}(\sigma,\chi_1\chi_2)\le C\mathcal L_0.$$</p>
+<p><i>Step 3. Conclusion.</i> Combining,
+$$\frac1{\sigma-1}+4C\mathcal L_0-\frac1{\sigma-\beta_1}-\frac1{\sigma-\beta_2}\ge0.$$
+Let $\kappa=\frac1{8C}$, take $\sigma=1+\frac\kappa{\mathcal L_0}$, and suppose that $\beta_1,\beta_2\ge1-\frac{\kappa}{10\mathcal L_0}$. Then $\sigma-\beta_i\le\frac{1.1\kappa}{\mathcal L_0}$, so
+$$\frac{\mathcal L_0}{\kappa}+4C\mathcal L_0\ge\frac{2\mathcal L_0}{1.1\kappa}>\frac{1.8\,\mathcal L_0}{\kappa},$$
+that is, $4C>\frac{0.8}{\kappa}=6.4C$, which is false. Hence $\min(\beta_1,\beta_2)\lt 1-\frac{c_1}{\log2q}$ with $c_1=\frac{1}{80C}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Zero-free regions for L-functions)</span></div><div class="bd"><p>De la Vallée Poussin (1899) obtained a zero-free region for each fixed $L(s,\chi)$, which gave the prime number theorem for progressions to a fixed modulus. Uniformity in $q$ came later. Gronwall (1913) and Landau (1918) obtained <a href="#t-lzfr">Theorem 7.4</a> with its possible exception, and Landau proved that two real characters of comparable moduli cannot both have exceptional zeros. Arnold Page (1935) proved <a href="#t-page">Theorem 7.5</a> in the form given here and drew the consequences for primes in progressions. The positivity argument with $3+4\cos\phi+\cos2\phi$ is due to Mertens (1898).</p></div></div>
+
+<div class="box rem" id="ex-7-2-1"><div class="bar"><span class="hd"><b>Example</b> (No real zeros for the character modulo four)</span></div><div class="bd"><p>For $0\lt\sigma\lt1$, $L(\sigma,\chi_{-4})=(1-3^{-\sigma})+(5^{-\sigma}-7^{-\sigma})+\cdots$, a sum of positive brackets. Hence $L(\sigma,\chi_{-4})\gt0$, and $\chi_{-4}$ has no exceptional zero. The same bracketing works for $L(\sigma,\chi_{-3})=(1-2^{-\sigma})+(4^{-\sigma}-5^{-\sigma})+\cdots$.</p></div></div>
+<div class="box rem" id="ex-7-2-2"><div class="bar"><span class="hd"><b>Example</b> (The width of the region)</span></div><div class="bd"><p><a href="#t-lzfr">Theorem 7.4</a> excludes zeros with $\sigma\ge1-c/\log(q(|t|+2))$. For $q=10^6$ and $|t|\le10$ the width is $c/\log(1.2\cdot10^7)=c/16.3$, while for $q=4$ and $|t|=10^6$ it is $c/\log(4\cdot10^6)=c/15.2$. The modulus and the height enter on the same logarithmic scale.</p></div></div>
+<div class="box exr" id="sx-7-2-1"><div class="bar"><span class="hd"><b>Exercise 7.2.1</b></span></div><div class="bd"><p>Why does the method of <a href="#t-lzfr">Theorem 7.4</a> fail to exclude a real zero for a real character?</p></div>
+<details><summary>Solution</summary><div><p>The proof compares $L(s,\chi)$ with $L(s,\chi^2)$ at the point $1+2i\gamma$. For real $\chi$ and $\gamma$ small, $\chi^2=\chi_0$ and $L(\sigma+2i\gamma,\chi_0)$ is near the pole of $\zeta$, so the inequality loses its strength and cannot rule out one zero near $1$.</p></div></details></div>
+<div class="box exr" id="sx-7-2-2"><div class="bar"><span class="hd"><b>Exercise 7.2.2</b></span></div><div class="bd"><p>Suppose real characters $\chi_1\ne\chi_2$ modulo $q$ had real zeros $\beta_1,\beta_2$ close to $1$. Which product of $L$-functions leads to a contradiction in <a href="#t-page">Theorem 7.5</a>?</p></div>
+<details><summary>Solution</summary><div><p>$F(s)=\zeta(s)L(s,\chi_1)L(s,\chi_2)L(s,\chi_1\chi_2)$ has non-negative coefficients, as $\log F$ is a sum of $(1+\chi_1)(1+\chi_2)$ terms. It has a simple pole at $1$, but two zeros $\beta_1,\beta_2$ very near $1$. The bound for $-F'/F$ on the real axis then fails, as in <a href="#t-lzfr">Theorem 7.4</a>.</p></div></details></div>
+<div class="box exr" id="sx-7-2-3"><div class="bar"><span class="hd"><b>Exercise 7.2.3</b></span></div><div class="bd"><p>Give the zero-free width $c/\log(q(|t|+2))$ at $q=7$, $t=0$, and explain the factor $2$.</p></div>
+<details><summary>Solution</summary><div><p>It is $c/\log14=0.379c$. The $+2$ keeps $\log(|t|+2)\ge\log2\gt0$, so the region stays non-degenerate at $t=0$ even when $q$ is small.</p></div></details></div>
+</section>
+
+<!-- 7.3 SIEGEL'S THEOREM -->
+<section class="sec" id="siegel" data-t="Siegel's theorem">
+<h2><span class="num">7.3</span>Siegel's theorem</h2>
+
+<p>Since $L(\beta_1,\chi)=0$ and $L'(\sigma,\chi)$ is small near $\sigma=1$, an exceptional zero $\beta_1$ forces $L(1,\chi)$ to be small, and conversely a lower bound for $L(1,\chi)$ pushes $\beta_1$ away from $1$. We begin with the easy upper bound.</p>
+
+<div class="box thm" id="t-l1upper"><div class="bar"><span class="hd"><b>Theorem 7.6</b> (An upper bound for L(1, χ))</span><span class="src"><a class="cite" href="#b-mv07">[MV07, Ch. 4]</a></span></div><div class="bd">
+<p>For every non-principal character $\chi$ modulo $q$, we have $|L(1,\chi)|\le\log q+3$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Split the series at $q$. The terms with $n\le q$ contribute at most $\sum_{n\le q}\frac1n\le1+\log q$. By <a href="module-06.html#l-tail">Lemma 6.2</a> with $f(t)=1/t$ and $z=q$, the terms with $n>q$ contribute at most $2q\cdot\frac1q=2$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-estermann"><div class="bar"><span class="hd"><b>Lemma 7.7</b> (The key lemma, Estermann)</span><span class="src"><a class="cite" href="#b-est48">[Est48]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 21]</a></span></div><div class="bd">
+<p>Let $\chi_1\ne\chi_2$ be real primitive characters modulo $q_1>1$ and $q_2>1$, and put
+$$F(s)=\zeta(s)\,L(s,\chi_1)\,L(s,\chi_2)\,L(s,\chi_1\chi_2),\qquad \lambda=L(1,\chi_1)\,L(1,\chi_2)\,L(1,\chi_1\chi_2),$$
+where $\chi_1\chi_2$ is regarded as a character modulo $q_1q_2$. Then the following hold.</p>
+<p>(i) For $\sigma>1$, $F(s)=\sum_na_nn^{-s}$ with $a_n\ge0$ for all $n$ and $a_1=1$.</p>
+<p>(ii) There is an absolute constant $c_2>0$ such that, if $\frac78\lt \beta\lt 1$ and $F(\beta)\le0$, then
+$$\lambda\ge c_2\,(1-\beta)\,(q_1q_2)^{-8(1-\beta)}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The coefficients.</i> The character $\chi_1\chi_2$ is non-principal, because $\chi_1\chi_2=\chi_0$ would mean that $\chi_1$ and $\chi_2$ agree on all integers coprime to $q_1q_2$, and then, by the uniqueness in <a href="module-05.html#t-cond">Theorem 5.8</a>, $\chi_1=\chi_2$. As in the proof of <a href="module-06.html#l-prod">Lemma 6.4</a>, for $\sigma>1$ we have $\log F(s)=\sum_p\sum_{k\ge1}\frac{e(p^k)}{k}p^{-ks}$, where
+$$e(n)=1+\chi_1(n)+\chi_2(n)+\chi_1\chi_2(n).$$
+If $p\nmid q_1q_2$ then $e(p^k)=(1+\chi_1(p^k))(1+\chi_2(p^k))\ge0$. If $p$ divides $q_1$ but not $q_2$, then $e(p^k)=1+\chi_2(p^k)\ge0$, and symmetrically. If $p$ divides both, then $e(p^k)=1$. So $\log F(s)$ is a Dirichlet series with non-negative coefficients and no constant term. Expanding $F=\exp(\log F)=\sum_{j\ge0}(\log F)^j/j!$ and multiplying out, we see that $F$ is a Dirichlet series with non-negative coefficients, whose first coefficient is $a_1=1$.</p>
+<p><i>Step 2. Analytic facts.</i> The function $F$ is meromorphic, with a single simple pole at $s=1$, of residue $\lambda$, because the three $L$-functions are entire, by Theorems 6.3 and 6.11. So
+$$G(s)=F(s)-\frac{\lambda}{s-1}$$
+is entire. Since $\chi_1$ is real, $\lambda$ is real, and it is positive, by Exercise 3 of Chapter 6. By <a href="#t-l1upper">Theorem 7.6</a>, $\lambda\le(\log q_1+3)(\log q_2+3)(\log q_1q_2+3)$.</p>
+<p><i>Step 3. A bound on a circle.</i> On the circle $|s-2|=\frac32$ we have $\sigma\ge\frac12$ and $|s|\le\frac72$. The bound $|L(s,\chi)|\le2q|s|\le7q$ from Step 1 of the proof of <a href="#t-lprod">Theorem 7.1</a> holds for any non-principal $\chi$ modulo $q$, and $\zeta$ is bounded on the circle by an absolute constant, since the circle stays at distance at least $\frac12$ from $s=1$. Hence $|G(s)|\le C_3(q_1q_2)^2$ on the circle, with $C_3$ absolute, and by the maximum principle also inside it.</p>
+<p><i>Step 4. Taylor coefficients.</i> Let $F(s)=\sum_{m\ge0}b_m(2-s)^m$ be the Taylor expansion of $F$ about $s=2$, valid for $|s-2|\lt 1$. Differentiating the Dirichlet series term by term,
+$$b_m=\frac{(-1)^mF^{(m)}(2)}{m!}=\sum_{n\ge1}\frac{a_n(\log n)^m}{m!\,n^2}\ge0,\qquad b_0=F(2)\ge a_1=1.$$
+Since $\frac{\lambda}{s-1}=\lambda\sum_{m\ge0}(2-s)^m$ for $|s-2|\lt 1$, the Taylor coefficients of the entire function $G$ about $2$ are $b_m-\lambda$. Cauchy's estimate on the circle of Step 3 gives
+$$|b_m-\lambda|\le C_3(q_1q_2)^2\Bigl(\frac23\Bigr)^m.$$</p>
+<p><i>Step 5. Evaluating at $\beta$.</i> Let $\frac78\lt \beta\lt 1$, so that $1\lt 2-\beta\lt \frac98$. The Taylor series of $G$ converges everywhere, so for every integer $M\ge1$,
+$$F(\beta)=\frac{\lambda}{\beta-1}+\sum_{m\lt M}(b_m-\lambda)(2-\beta)^m+\sum_{m\ge M}(b_m-\lambda)(2-\beta)^m.$$
+In the first sum we use $b_0\ge1$ and $b_m\ge0$, so that it is at least
+$$1-\lambda\sum_{m\lt M}(2-\beta)^m=1-\lambda\,\frac{(2-\beta)^M-1}{1-\beta}.$$
+The second sum is at most $C_3(q_1q_2)^2\sum_{m\ge M}\bigl(\frac23\cdot\frac98\bigr)^m=4C_3(q_1q_2)^2\bigl(\frac34\bigr)^M$ in absolute value. Adding, the terms $\pm\frac{\lambda}{1-\beta}$ cancel, and we obtain
+$$F(\beta)\ge1-\frac{\lambda\,(2-\beta)^M}{1-\beta}-4C_3(q_1q_2)^2\Bigl(\frac34\Bigr)^M.$$</p>
+<p><i>Step 6. The choice of $M$.</i> Let $M$ be the least integer with $4C_3(q_1q_2)^2(\frac34)^M\le\frac12$. Then
+$$M\le1+\frac{\log\bigl(8C_3(q_1q_2)^2\bigr)}{\log(4/3)}\le\frac{2}{\log(4/3)}\log(q_1q_2)+C_4,$$
+and $\frac2{\log(4/3)}=6.95\ldots\lt 8$. If $F(\beta)\le0$, Step 5 gives $\lambda(2-\beta)^M\ge\frac12(1-\beta)$. Since $2-\beta\le e^{1-\beta}$,
+$$(2-\beta)^M\le e^{(1-\beta)M}\le e^{C_4}(q_1q_2)^{8(1-\beta)},$$
+and so $\lambda\ge\frac12e^{-C_4}(1-\beta)(q_1q_2)^{-8(1-\beta)}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-siegel"><div class="bar"><span class="hd"><b>Theorem 7.8</b> (Siegel's theorem, 1935)</span><span class="src"><a class="cite" href="#b-sie35">[Sie35]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 21]</a><a class="cite" href="#b-ik04">[IK04, Ch. 5]</a></span></div><div class="bd">
+<p>For every $\varepsilon>0$ there is a constant $c(\varepsilon)>0$ such that
+$$L(1,\chi)>c(\varepsilon)\,q^{-\varepsilon}$$
+for every real primitive character $\chi$ modulo $q>1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>We may assume $\varepsilon\le1$. The proof divides into two cases, and in each case we fix one auxiliary character $\chi_1$, modulo $q_1$, depending only on $\varepsilon$. Let $\chi_2=\chi$ be any real primitive character modulo $q_2=q$ with $\chi_2\ne\chi_1$. The single character $\chi_1$ itself is covered by shrinking $c(\varepsilon)$. Let $F$ and $\lambda$ be as in <a href="#l-estermann">Lemma 7.7</a>. Since $L(1,\chi_1)$ and $L(1,\chi_1\chi_2)$ are positive and bounded by <a href="#t-l1upper">Theorem 7.6</a>,
+$$\lambda\le L(1,\chi_2)\,(\log q_1+3)\,(\log q_1q_2+3).\tag{5}$$</p>
+<p><i>Case 1. Some real primitive character has a real zero in $(1-\frac\varepsilon{16},1)$.</i> Let $\chi_1$ be such a character and $\beta_1$ such a zero. Then $F(\beta_1)=0$, because $L(\beta_1,\chi_1)=0$ and the other factors are finite. <a href="#l-estermann">Lemma 7.7</a>, with $8(1-\beta_1)\lt \frac\varepsilon2$, gives $\lambda\ge c_2(1-\beta_1)(q_1q_2)^{-\varepsilon/2}$.</p>
+<p><i>Case 2. No real primitive character has a real zero in $(1-\frac\varepsilon{16},1)$.</i> Let $\chi_1$ be any real primitive character, say the one modulo $3$, and put $\beta=1-\frac{\varepsilon}{32}$. We claim that $F(\beta)\lt 0$. First, $\zeta(\beta)\lt 0$, by Exercise 1. Next, for each real primitive $\psi$, the function $L(\sigma,\psi)$ is positive for $\sigma>1$, by its Euler product, it does not vanish at $\sigma=1$, by <a href="module-06.html#t-nvr">Theorem 6.6</a>, and by assumption it has no zeros in $[\beta,1)$. Being continuous, it is positive on $[\beta,\infty)$. This applies to $\chi_1$ and $\chi_2$. Finally, $\chi_1\chi_2$ is induced by a real primitive character $\psi$, and by <a href="module-06.html#t-lbasic">Theorem 6.3</a>(iv), $L(\beta,\chi_1\chi_2)$ equals $L(\beta,\psi)>0$ times a product of the positive factors $1-\psi(p)p^{-\beta}$. So $F(\beta)$ is a product of one negative and three positive numbers. <a href="#l-estermann">Lemma 7.7</a> gives $\lambda\ge c_2\frac{\varepsilon}{32}(q_1q_2)^{-\varepsilon/4}$.</p>
+<p><i>Conclusion.</i> In both cases, $\lambda\ge c'(\varepsilon)\,q^{-\varepsilon/2}$, where $c'(\varepsilon)$ depends on $\varepsilon$ and on the fixed $\chi_1$ and $\beta_1$, hence only on $\varepsilon$. By (5),
+$$L(1,\chi)\ge\frac{c'(\varepsilon)\,q^{-\varepsilon/2}}{(\log q_1+3)(\log q_1q+3)}\ge c(\varepsilon)\,q^{-\varepsilon},$$
+since $q^{\varepsilon/2}$ grows faster than $\log q_1q+3$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The proof is <b>ineffective</b>. In Case 1, the constant depends on a character $\chi_1$ with a zero in $(1-\frac\varepsilon{16},1)$, which we cannot exhibit, and indeed we expect that no such character exists. In Case 2 everything is explicit. Since we do not know which case holds, the proof gives no way of computing $c(\varepsilon)$ for any $\varepsilon\lt \frac12$. This is not an artefact of the presentation. Every known proof of Siegel's theorem has the same feature, and Tatuzawa (1951) showed that the bound holds with an effective constant for all real primitive characters with at most one exception.</p>
+
+<div class="box thm" id="c-siegelzero"><div class="bar"><span class="hd"><b>Corollary 7.9</b> (Real zeros are not too close to 1)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 21]</a></span></div><div class="bd">
+<p>For every $\varepsilon>0$ there is $c(\varepsilon)>0$ such that, if $\chi$ is a real primitive character modulo $q>1$ and $\beta$ is a real zero of $L(s,\chi)$, then $\beta\lt 1-c(\varepsilon)\,q^{-\varepsilon}$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A bound for $L'$.</i> Real primitive characters exist only for $q\ge3$. Let $1-\frac1{\log q}\le\sigma\le1$. Then
+$$-L'(\sigma,\chi)=\sum_{n\ge1}\frac{\chi(n)\log n}{n^{\sigma}}.$$
+For $n\le q$ we have $n^{-\sigma}=n^{-1}n^{1-\sigma}\le e/n$, so these terms contribute at most $e\sum_{n\le q}\frac{\log n}n\le e(1+\log^2q)$. For $n>q$, the function $f(t)=t^{-\sigma}\log t$ is decreasing for $t\ge e^{1/\sigma}$, and $e^{1/\sigma}\le e^2\le q$ when $q\ge8$, so <a href="module-06.html#l-tail">Lemma 6.2</a> bounds these terms by $2q\cdot q^{-\sigma}\log q\le2e\log q$. Hence $|L'(\sigma,\chi)|\le C\log^2q$, where the finitely many $q\lt 8$ are covered by enlarging $C$.</p>
+<p><i>Step 2. The mean value theorem.</i> If $\beta\lt 1-\frac1{\log q}$, the claim holds as soon as $c(\varepsilon)q^{-\varepsilon}\le\frac1{\log q}$ for all $q$, which is true for small $c(\varepsilon)$. Otherwise, since $L(\beta,\chi)=0$, there is $\xi\in(\beta,1)$ with
+$$L(1,\chi)=L(1,\chi)-L(\beta,\chi)=(1-\beta)\,L'(\xi,\chi)\le C(1-\beta)\log^2q.$$
+By <a href="#t-siegel">Theorem 7.8</a> with $\frac\varepsilon2$ in place of $\varepsilon$, $L(1,\chi)>c(\frac\varepsilon2)q^{-\varepsilon/2}$. Therefore
+$$1-\beta>\frac{c(\varepsilon/2)\,q^{-\varepsilon/2}}{C\log^2q}\ge c(\varepsilon)\,q^{-\varepsilon}$$
+for a suitable $c(\varepsilon)>0$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="L(σ, χ) on the real line">
+<canvas id="sgCv" height="300" aria-label="Real L-functions of imaginary quadratic characters on the real axis"></canvas>
+<div class="ctl">$d=$ <select id="sgD"></select><button class="pri" id="sgPlay">Animate</button><span class="out" id="sgOut"></span></div>
+<figcaption><b>Figure 2.</b> The function $L(\sigma,\chi_{-d})$ for $0\lt \sigma\le2$, where $\chi_{-d}(n)=\bigl(\frac{-d}{n}\bigr)$ is the real primitive character attached to the imaginary quadratic field $\mathbb Q(\sqrt{-d})$. A Siegel zero would appear as a crossing of the axis just to the left of $\sigma=1$. None occurs, and none is known for any character. The readout gives $L(1,\chi_{-d})$ and the number $\frac{w\sqrt d}{2\pi}L(1,\chi_{-d})$, where $w$ is $6$, $4$ or $2$ according as $d=3$, $d=4$ or $d>4$. By Dirichlet's class number formula, proved in Chapter 36, this number is the class number $h(-d)$, so it is always a positive integer. The case $d=163$, the largest $d$ with $h(-d)=1$, shows how small $L(1,\chi)$ can be when the class number is small.</figcaption>
+</figure>
+
+<div class="box fr" id="fr-ls"><div class="bar"><span class="hd"><b>Open problem</b> (The Landau–Siegel zero problem)</span><span class="tag2">Open problem</span></div><div class="bd">
+<p>Prove that there is an effectively computable constant $c>0$ such that $L(\sigma,\chi)\ne0$ for $\sigma>1-\frac{c}{\log q}$ and every real character $\chi$ modulo $q$. This is implied by the generalised Riemann hypothesis but is open unconditionally. The best effective lower bound for class numbers, $h(-d)\gg\log d$ up to a factor $\prod_{p\mid d}(1-\frac{2\sqrt p}{p+1})$, comes from the work of Goldfeld (1976) and Gross and Zagier (1986). Conversely, Heath-Brown (1983) showed that the existence of infinitely many Siegel zeros would imply the twin prime conjecture. Claims of a solution have appeared, but none has been accepted by the community as of this writing.</p></div></div>
+<div class="box fr claim" id="cl-sz"><div class="bar"><span class="hd"><b>Unverified claim (2026)</b> (no Landau–Siegel zeros)</span><span class="tag2">Unverified claim</span><span class="src"><a class="cite" href="#b-oai26a">[OAI26a]</a><a class="cite" href="#b-ban26">[Ban26]</a></span></div><div class="bd"><p><b>The claim.</b> An OpenAI manuscript dated 1 October 2026 claims that there is an absolute constant $c\gt0$ such that every real zero $\beta$ of every primitive real $L(s,\chi)$ of conductor $q\ge3$ satisfies $(1-\beta)\log q\ge c$. That is, Landau–Siegel zeros do not exist. The argument builds an integer interpolation determinant in a biquadratic field. A zero near $1$ forces $\chi(p)=-1$ for most small primes, Frobenius congruences then make the determinant divisible by high powers of those primes, and Hadamard's inequality bounds it from above, which is a contradiction.</p><p><b>Status.</b> As of 21 December 2026, W. D. Banks has posted a detailed proof along the same lines [Ban26], submitted on 11 October 2026, with the explicit constant $c=3.0\times10^{-3}$ for all $q\ge3$. A Lean statement of the result exists, but nobody has yet checked that it matches the paper. Neither text has been refereed.</p><p><b>Assuming the claim is correct.</b></p><ul><li>Siegel's theorem, <a href="#t-siegel">Theorem 7.8</a>, becomes effective, $L(1,\chi)\gg1/\log q$ with a computable constant, and so do the constants in the Siegel–Walfisz theorem, <a href="#t-sw">Theorem 7.10</a>.</li><li>The class number satisfies $h(-d)\gg\sqrt d/\log d$ with an effective constant, so the imaginary quadratic fields with any given class number can be listed by a finite computation.</li><li>In the proof of Linnik's theorem, <a href="#t-linnik">Theorem 7.13</a>, the exceptional case and the Deuring–Heilbronn phenomenon, <a href="#t-dh">Theorem 7.12</a>, are no longer needed.</li></ul></div></div>
+
+<div class="box rem" id="ex-7-3-1"><div class="bar"><span class="hd"><b>Example</b> (Class numbers from L-values)</span></div><div class="bd"><p>For a fundamental discriminant $d\lt-4$, the class number formula reads $h(d)=\sqrt{|d|}\,L(1,\chi_d)/\pi$. The values $L(1,\chi_{-23})=1.965202$ and $L(1,\chi_{-47})=2.291242$ give $h(-23)=3$ and $h(-47)=5$. For $d=-163$, $L(1,\chi_{-163})=\pi/\sqrt{163}=0.246069$ and $h=1$.</p></div></div>
+<div class="box rem" id="ex-7-3-2"><div class="bar"><span class="hd"><b>Example</b> (Theorem 7.6 against a small value)</span></div><div class="bd"><p>For $q=163$, <a href="#t-l1upper">Theorem 7.6</a> gives $L(1,\chi)\le\log163+3=8.09$. The actual value $0.2461$ is small, though not small enough to contradict <a href="#t-siegel">Theorem 7.8</a>, which allows $L(1,\chi)$ as small as $c(\varepsilon)q^{-\varepsilon}$.</p></div></div>
+<div class="box exr" id="sx-7-3-1"><div class="bar"><span class="hd"><b>Exercise 7.3.1</b></span></div><div class="bd"><p>Deduce from <a href="#t-siegel">Theorem 7.8</a> that $h(d)\gg_\varepsilon|d|^{1/2-\varepsilon}$.</p></div>
+<details><summary>Solution</summary><div><p>$h(d)=w_d\sqrt{|d|}L(1,\chi_d)/(2\pi)$ with $w_d\ge2$. <a href="#t-siegel">Theorem 7.8</a> gives $L(1,\chi_d)\gt c(\varepsilon)|d|^{-\varepsilon}$, hence $h(d)\ge\frac{c(\varepsilon)}\pi|d|^{1/2-\varepsilon}$.</p></div></details></div>
+<div class="box exr" id="sx-7-3-2"><div class="bar"><span class="hd"><b>Exercise 7.3.2</b></span></div><div class="bd"><p>Show that $L(1,\chi)\le\log q+3$ is consistent with $L(1,\chi_{-4})=\pi/4$ and $L(1,\chi_{-3})$.</p></div>
+<details><summary>Solution</summary><div><p>$\log4+3=4.386\gt0.785$ and $\log3+3=4.099\gt0.605$. The bound of <a href="#t-l1upper">Theorem 7.6</a> is weak for small $q$ but has the right shape, since $L(1,\chi)\ll\log q$ is close to the truth on average.</p></div></details></div>
+<div class="box exr" id="sx-7-3-3"><div class="bar"><span class="hd"><b>Exercise 7.3.3</b></span></div><div class="bd"><p>How does <a href="#c-siegelzero">Corollary 7.9</a> follow from <a href="#t-siegel">Theorem 7.8</a> and the mean value theorem?</p></div>
+<details><summary>Solution</summary><div><p>If $L(\beta,\chi)=0$, then $L(1,\chi)=(1-\beta)L'(\sigma,\chi)$ for some $\sigma\in(\beta,1)$. A bound $L'(\sigma,\chi)\ll\log^2q$ on this range together with $L(1,\chi)\gt c(\varepsilon)q^{-\varepsilon}$ gives $1-\beta\gg q^{-\varepsilon}/\log^2q$, which is at least $c'(\varepsilon)q^{-2\varepsilon}$.</p></div></details></div>
+</section>
+
+<!-- 7.4 SIEGEL-WALFISZ -->
+<section class="sec" id="sw" data-t="The Siegel–Walfisz theorem">
+<h2><span class="num">7.4</span>The Siegel–Walfisz theorem</h2>
+
+<p>For a character $\chi$ modulo $q$ put $\psi(x,\chi)=\sum_{n\le x}\chi(n)\Lambda(n)$, and for $(a,q)=1$ put
+$$\psi(x;q,a)=\sum_{\substack{n\le x\\ n\equiv a\ (\mathrm{mod}\ q)}}\Lambda(n)=\frac1{\varphi(q)}\sum_{\chi\bmod q}\bar\chi(a)\,\psi(x,\chi),$$
+where the second expression comes from <a href="module-05.html#c-dorth">Corollary 5.5</a>.</p>
+
+<div class="box thm" id="t-sw"><div class="bar"><span class="hd"><b>Theorem 7.10</b> (The Siegel–Walfisz theorem, 1936)</span><span class="src"><a class="cite" href="#b-wal36">[Wal36]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 22]</a><a class="cite" href="#b-ik04">[IK04, Ch. 5]</a></span></div><div class="bd">
+<p>There is an absolute constant $c>0$ with the following property. For every $A>0$, uniformly for $q\le(\log x)^A$ and $(a,q)=1$,
+$$\psi(x;q,a)=\frac{x}{\varphi(q)}+O_A\Bigl(x\,e^{-c\sqrt{\log x}}\Bigr).$$
+The implied constant depends on $A$ and cannot at present be computed.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Reduction to single characters.</i> By the formula above, it is enough to prove that, uniformly for $q\le(\log x)^A$,
+$$\psi(x,\chi_0)=x+O\bigl(xe^{-c\sqrt{\log x}}\bigr)\qquad\text{and}\qquad\psi(x,\chi)\ll_A xe^{-c\sqrt{\log x}}\quad(\chi\ne\chi_0),$$
+since then the average over $\chi$ with weights $\bar\chi(a)/\varphi(q)$ has the required form.</p>
+<p><i>Step 2. Removing imprimitivity.</i> If $\chi$ is induced by $\chi^*$, the two functions $\psi(x,\chi)$ and $\psi(x,\chi^*)$ differ only at prime powers $p^k\le x$ with $p\mid q$, so
+$$|\psi(x,\chi)-\psi(x,\chi^*)|\le\sum_{p\mid q}\sum_{p^k\le x}\log p\le\omega(q)\log x\ll\log^2x.$$
+For $\chi=\chi_0$ we have $\chi^*=1$ and $\psi(x,1)=\psi(x)$, and <a href="module-04.html#t-pnterr">Theorem 4.17</a> gives the first claim. So it remains to treat a primitive non-principal character $\chi$ modulo $q$, with $1\lt q\le(\log x)^A$.</p>
+<p><i>Step 3. Perron's formula.</i> Steps 1 and 2 of the proof of <a href="module-04.html#t-pnterr">Theorem 4.17</a> apply verbatim to the coefficients $\chi(n)\Lambda(n)$, since $|\chi(n)\Lambda(n)|\le\Lambda(n)$. With $c_0=1+\frac1{\log x}$ and $3\le T\le x$, they give
+$$\psi(x,\chi)=\frac1{2\pi i}\int_{c_0-iT}^{c_0+iT}\Bigl(-\frac{L'}{L}(s,\chi)\Bigr)\frac{x^s}{s}\,ds+O\Bigl(\frac{x\log^2x}{T}\Bigr).$$</p>
+<p><i>Step 4. Locating the zeros.</i> Take $T=e^{\sqrt{\log x}}$ and put $\mathcal L_T=\log(q(T+3))$. Since $q\le(\log x)^A$, we have $\sqrt{\log x}\le\mathcal L_T\le2\sqrt{\log x}$ for $x\ge x_0(A)$. Let $c$ be the constant of <a href="#t-lzfr">Theorem 7.4</a>. Every zero with $|\gamma|\le T+1$, other than an exceptional zero, satisfies $\beta\le1-\frac{c}{\mathcal L_T}$. If an exceptional zero $\beta_1$ exists, <a href="#c-siegelzero">Corollary 7.9</a> with $\varepsilon=\frac1{4A}$ gives
+$$1-\beta_1\ge c(\varepsilon)\,q^{-1/(4A)}\ge c(\varepsilon)\,(\log x)^{-1/4}\ge\frac{c}{\sqrt{\log x}}\ge\frac{c}{\mathcal L_T}$$
+for $x\ge x_1(A)$. So for $x\ge x_1(A)$ every zero with $|\gamma|\le T+1$ satisfies $\beta\le1-\frac{c}{\mathcal L_T}$.</p>
+<p><i>Step 5. Moving the contour.</i> Let $\sigma_1=1-\frac{c}{2\mathcal L_T}$. By Step 4 the rectangle with vertices $c_0\pm iT$ and $\sigma_1\pm iT$ contains no zeros of $L(s,\chi)$, and the integrand has no other poles there, since $L(s,\chi)$ is entire and $s=0$ lies outside. By Cauchy's theorem, the integral over the right-hand side of the rectangle equals the sum of the integrals over the other three sides.</p>
+<p><i>Step 6. Bounding $L'/L$.</i> Let $s$ lie on one of these three sides. A zero with $|\gamma-t|\le1$ has $|\gamma|\le T+1$, so $|s-\rho|\ge\sigma-\beta\ge\frac{c}{2\mathcal L_T}$. By <a href="#l-llocal">Lemma 7.3</a> there are $O(\mathcal L_T)$ such zeros, and therefore
+$$\frac{L'}{L}(s,\chi)\ll\mathcal L_T\cdot\frac{\mathcal L_T}{c}+\mathcal L_T\ll\mathcal L_T^2\ll\log x.$$</p>
+<p><i>Step 7. Conclusion.</i> The two horizontal sides contribute $\ll\log x\cdot\frac{x^{c_0}}{T}\ll\frac{x\log x}{T}$. On the vertical side $|s|\ge\sigma_1\ge\frac12$, so it contributes
+$$\ll\log x\cdot x^{\sigma_1}\int_{-T}^{T}\frac{dt}{|\sigma_1+it|}\ll x^{\sigma_1}\log x\,\log T\le x\exp\Bigl(-\frac{c\log x}{4\sqrt{\log x}}\Bigr)\log^2x.$$
+Adding the error from Step 3, and recalling $T=e^{\sqrt{\log x}}$, we obtain
+$$\psi(x,\chi)\ll x\log^2x\;e^{-\sqrt{\log x}}+x\log^2x\;e^{-\frac c4\sqrt{\log x}}\ll xe^{-\frac c5\sqrt{\log x}}$$
+for $x\ge x_1(A)$, assuming as we may that $c\le1$. For $2\le x\lt x_1(A)$ the trivial bound $|\psi(x,\chi)|\le\psi(x)\ll x$ suffices, at the cost of an implied constant depending on $A$. Replacing $c$ by the minimum of $\frac c5$ and the constant of <a href="module-04.html#t-pnterr">Theorem 4.17</a> completes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<p>The restriction $q\le(\log x)^A$ is severe. For larger moduli the possible exceptional zero contributes a term $-\frac{\bar\chi_1(a)}{\varphi(q)}\frac{x^{\beta_1}}{\beta_1}$, which cannot be shown to be small. The Bombieri–Vinogradov theorem of Chapter 9 shows that, on average over $q$, the error term is small for moduli almost as large as $\sqrt x$.</p>
+
+<div class="box rem" id="ex-7-4-1"><div class="bar"><span class="hd"><b>Example</b> (The progressions modulo four up to a million)</span></div><div class="bd"><p>Counting prime powers with weight $\log p$, $\psi(10^6;4,1)=499368.8$ and $\psi(10^6;4,3)=500204.6$. Both are within $0.13\%$ of the main term $500000$ of <a href="#t-sw">Theorem 7.10</a>, with errors $-631$ and $+205$, comparable to $\sqrt x=1000$.</p></div></div>
+<div class="box rem" id="ex-7-4-2"><div class="bar"><span class="hd"><b>Example</b> (The admissible range of moduli)</span></div><div class="bd"><p>With $x=10^6$ we have $\log x=13.8$, so $A=2$ allows $q\le190$ and $A=3$ allows $q\le2637$. The range $q\le(\log x)^A$ is tiny compared with $x$, which is what the large sieve methods of later chapters improve on average.</p></div></div>
+<div class="box exr" id="sx-7-4-1"><div class="bar"><span class="hd"><b>Exercise 7.4.1</b></span></div><div class="bd"><p>Show that the error term $xe^{-c\sqrt{\log x}}$ is smaller than $x/(\log x)^B$ for every fixed $B$ and large $x$.</p></div>
+<details><summary>Solution</summary><div><p>$e^{-c\sqrt{\log x}}(\log x)^B=\exp(-c\sqrt{\log x}+B\log\log x)\to0$, since $\sqrt u$ dominates $\log u$.</p></div></details></div>
+<div class="box exr" id="sx-7-4-2"><div class="bar"><span class="hd"><b>Exercise 7.4.2</b></span></div><div class="bd"><p>Explain why the implied constant in <a href="#t-sw">Theorem 7.10</a> cannot be computed.</p></div>
+<details><summary>Solution</summary><div><p>The proof handles a possible exceptional zero $\beta$ with <a href="#c-siegelzero">Corollary 7.9</a>, which depends on <a href="#t-siegel">Theorem 7.8</a>. Siegel's proof gives $c(\varepsilon)$ only through a hypothetical counterexample, so no numerical value is available.</p></div></details></div>
+<div class="box exr" id="sx-7-4-3"><div class="bar"><span class="hd"><b>Exercise 7.4.3</b></span></div><div class="bd"><p>Deduce from <a href="#t-sw">Theorem 7.10</a> the asymptotic $\pi(x;q,a)\sim\operatorname{li}(x)/\varphi(q)$ for fixed $q$.</p></div>
+<details><summary>Solution</summary><div><p>Partial summation turns $\psi(x;q,a)=x/\varphi(q)+O(x/\log^2x)$ into $\theta(x;q,a)$ with the same main term, since prime powers contribute $O(\sqrt x\log x)$, and then into $\pi(x;q,a)=\operatorname{li}(x)/\varphi(q)+O(x/\log^2x)$.</p></div></details></div>
+</section>
+
+<!-- 7.5 LINNIK -->
+<section class="sec" id="linnik" data-t="Linnik's theorem">
+<h2><span class="num">7.5</span>Linnik's theorem on the least prime in a progression</h2>
+<p>Let $P(q,a)$ denote the least prime $p\equiv a\pmod q$, for $(a,q)=1$. <a href="#t-sw">Theorem 7.10</a> controls $\psi(x;q,a)$ only when $q$ is smaller than a power of $\log x$, so it shows merely that $P(q,a)\ll\exp(q^\varepsilon)$, and the generalised Riemann hypothesis would give $P(q,a)\ll\varphi(q)^2\log^2q$. Linnik found an unconditional bound polynomial in $q$. His proof rests on three principles about the zeros of all the $L(s,\chi)$ with $\chi$ modulo $q$, taken together. The first is the zero-free region of <a href="#t-lzfr">Theorem 7.4</a>. The other two are stated below.</p>
+
+<div class="box thm" id="t-logfree"><div class="bar"><span class="hd"><b>Theorem 7.11</b> (The log-free zero-density estimate, Linnik 1944, Gallagher 1970)</span><span class="src"><a class="cite" href="#b-gal70">[Gal70]</a><a class="cite" href="#b-ik04">[IK04, Ch. 18]</a><a class="cite" href="#b-mon71">[Mon71, Ch. 12]</a></span></div><div class="bd">
+<p>Let $N(\sigma,T,\chi)$ be the number of zeros $\rho=\beta+i\gamma$ of $L(s,\chi)$ with $\beta\ge\sigma$ and $|\gamma|\le T$. There is an absolute constant $c_2$ such that, for $q\ge1$, $T\ge1$ and $0\le\sigma\le1$,
+$$\sum_{\chi\bmod q}N(\sigma,T,\chi)\ll(qT)^{c_2(1-\sigma)}.$$</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> A zero of $L(s,\chi)$ close to $1$ forces a short Dirichlet polynomial twisted by $\chi$ to be large at that point, and the large sieve says such large values cannot occur for many characters and many heights at once.</p><div class="flow"><span>zero $\rho$ near $1$</span><span>mollified sum large at $\rho$</span><span>large values of polynomials</span><span>large sieve over $\chi$ and $t$</span><span class=goal>$(qT)^{c_2(1-\sigma)}$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>If $L(\rho,\chi)=0$, then $\sum_{X\lt n\le Y}a_n\chi(n)n^{-\rho}\gg1$, where $a_n=\sum_{d\mid n,\,d\le X}\mu(d)$ and $X,Y$ are powers of $qT$</td><td>mollifier, as in Theorem 11.10</td></tr><tr><td>2</td><td>Zeros are grouped into unit squares, so the points $(\chi,\gamma)$ chosen are well spaced</td><td>Jensen's formula, <a href="module-04.html#l-jensen">Lemma 4.5</a></td></tr><tr><td>3</td><td>The number of well spaced points where a Dirichlet polynomial of length $N$ is large is at most $(N+qT)/N$ times its normalised mean square</td><td>hybrid large sieve, Theorem 8.4</td></tr><tr><td>4</td><td>For $1-\sigma$ of size $1/\log qT$ the Cauchy–Schwarz step would lose a power of $\log qT$, so it is replaced by a lower bound for one large power sum</td><td>Turán's power sum method, <a href="#t-turan">Theorem 7.14</a></td></tr><tr><td>5</td><td>Combining the two ranges of $\sigma$ gives the stated bound with no logarithms</td><td>bookkeeping</td></tr></table><p class="idea"><b>Full proof.</b> A complete proof is [IK04, Theorem 18.21 and §18.3], and Gallagher's simpler version is [Gal70]. [Mon71, Ch. 12] explains the role of Turán's method.</p></div>
+<p>The proof follows the pattern of Theorem 11.10, with two changes. First, the mollifier $M(s,\chi)=\sum_{m\le X}\mu(m)\chi(m)m^{-s}$ is combined with a smooth weight, and the detecting polynomial is only of length $(qT)^{O(1)}$, so that the sums over $\chi$ and $\gamma$ can be handled by the large sieve inequality for characters, Theorem 8.4, in its hybrid form with $t$. Second, and this is the point of the theorem, the powers of $\log qT$ that appear in Theorem 11.10 are removed. Gallagher achieved this by replacing Lemma 11.9 near $\sigma=1$ by Turán's power sum method, which detects a zero close to $1$ through a single large value of a short sum $\sum_{n}\Lambda(n)\chi(n)n^{-s}$, and by counting zeros with $1-\sigma\le\frac1{\log qT}$ directly. When $1-\sigma$ is of size $\frac1{\log qT}$, the right side is bounded, while a factor $(\log qT)^B$ would be unbounded, and the argument of <a href="#t-linnik">Theorem 7.13</a> needs a bound of size $O(1)$ for such $\sigma$. This is why the logarithms must go.</p>
+</div></details></div>
+
+<div class="box thm" id="t-dh"><div class="bar"><span class="hd"><b>Theorem 7.12</b> (The Deuring–Heilbronn phenomenon, Linnik 1944)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 18]</a><a class="cite" href="#b-hb92">[HB92]</a></span></div><div class="bd">
+<p>There are absolute constants $c_3,c_4\gt0$ with the following property. Suppose that a real character $\chi_1$ modulo $q$ has an exceptional zero $\beta_1=1-\delta$ in the sense of <a href="#t-lzfr">Theorem 7.4</a>. Then every other zero $\rho=\beta+i\gamma$ of every $L(s,\chi)$ with $\chi$ modulo $q$ and $|\gamma|\le T$, with $T\ge1$, satisfies
+$$\beta\le1-c_3\,\frac{\log\bigl(c_4/(\delta\log qT)\bigr)}{\log qT}.$$</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> An exceptional zero makes $\chi_1(p)=-1$ for most primes up to a large height, so $\chi_1$ imitates the Möbius function, and a second zero near $1$ would then contradict a positivity that always holds.</p><div class="flow"><span>$\beta_1=1-\delta$</span><span>$L(1,\chi_1)$ tiny</span><span>$\chi_1(p)=-1$ for most $p$</span><span>positive coefficients</span><span>power sums for $F'/F$</span><span class=goal>$\rho$ pushed left</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$L(1,\chi_1)=L(1,\chi_1)-L(\beta_1,\chi_1)\ll\delta\log^2q$</td><td>mean value theorem, with $L'(\sigma,\chi_1)\ll\log^2q$</td></tr><tr><td>2</td><td>The coefficients $\Lambda(n)\bigl(1+\chi_1(n)\bigr)\bigl(1+\operatorname{Re}\chi(n)n^{-i\gamma}\bigr)$ of $-\operatorname{Re}F'/F$, with $F=\zeta L(\cdot,\chi_1)L(\cdot,\chi)L(\cdot,\chi\chi_1)$, are non-negative, because each bracket is at least $0$</td><td>positivity, as in <a href="#t-page">Theorem 7.5</a></td></tr><tr><td>3</td><td>Because $L(1,\chi_1)$ is tiny, the primes with $1+\chi_1(p)\ne0$ carry little weight up to a height of size $\delta^{-c}$</td><td>partial summation</td></tr><tr><td>4</td><td>A zero $\rho$ near $1$ makes some high derivative of $F'/F$ at $1+\lambda$ large, by a lower bound for power sums of $1/(1+\lambda-\rho')$</td><td>Turán's power sum inequality, <a href="#t-turan">Theorem 7.14</a></td></tr><tr><td>5</td><td>Step 3 bounds the same derivative from above, and comparing the two gives the factor $\log\frac{c_4}{\delta\log qT}$</td><td>comparison</td></tr></table><p class="idea"><b>Full proof.</b> [IK04, Theorem 18.10 and §18.2] proves a sharp version, and [HB92, §§10–11] gives explicit constants.</p></div>
+<p>Consider the Dirichlet series $F(s)=\zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi\chi_1)$, the analogue of the product used for <a href="#t-page">Theorem 7.5</a>. Its coefficients are non-negative, and they vanish unless $\chi_1(n)=1$ on most prime factors, because $\sum_{d\mid n}\chi_1(d)$ is small when $\chi_1(p)=-1$ often. The exceptional zero makes $L(1,\chi_1)$ tiny, of size about $\delta\log q$ by the mean value theorem, and therefore the primes with $\chi_1(p)=-1$ must carry most of the weight up to a large height. This forces the sums $\sum_p\chi(p)p^{-1-it}\log p$ over short ranges to be governed by those of the principal character, and a zero $\rho$ close to $1$ would contradict this. The quantitative argument uses Turán's power sum inequality, applied to the derivatives of $F'/F$ at a point to the right of $\rho$, and it gives the logarithmic factor $\log\frac1{\delta\log qT}$. The name honours Deuring (1933) and Heilbronn (1934), who observed that a counterexample to the Riemann hypothesis for $\zeta$ would yield the class number bound $h(-d)\to\infty$, so that an exceptional zero repels the other zeros.</p>
+</div></details></div>
+
+<div class="box thm" id="t-linnik"><div class="bar"><span class="hd"><b>Theorem 7.13</b> (Linnik's theorem, 1944)</span><span class="src"><a class="cite" href="#b-lin44">[Lin44]</a><a class="cite" href="#b-ik04">[IK04, Ch. 18]</a><a class="cite" href="#b-hb92">[HB92]</a></span></div><div class="bd">
+<p>There are absolute constants $L$ and $q_0$ such that, for every $q\ge q_0$ and every $a$ with $(a,q)=1$,
+$$P(q,a)\le q^{L}.$$</p></div>
+<details><summary>Proof, assuming Theorems 7.11 and 7.12</summary><div>
+<p><i>Step 1. A smoothed count.</i> Let $x=q^L$ with $L$ large, to be chosen, and let $w$ be a fixed smooth non-negative function supported on $[1,2]$ with $\int w=1$. By the orthogonality of characters, <a href="module-05.html#c-dorth">Corollary 5.5</a>,
+$$S:=\sum_{n\equiv a\,(q)}\Lambda(n)\,w\Bigl(\frac nx\Bigr)=\frac1{\varphi(q)}\sum_{\chi\bmod q}\bar\chi(a)\sum_n\Lambda(n)\chi(n)\,w\Bigl(\frac nx\Bigr).$$
+If $S$ exceeds the contribution of prime powers $p^k$ with $k\ge2$, which is $\ll x^{1/2}\log x$, then there is a prime $p\equiv a$ in $[x,2x]$, and $P(q,a)\le2q^L$. Replacing $L$ by $L+1$ then gives the theorem.</p>
+<p><i>Step 2. The explicit formula.</i> Let $W(s)=\int_0^\infty w(u)u^{s-1}du$ be the Mellin transform of $w$, which is entire and satisfies $|W(s)|\ll_k(1+|s|)^{-k}$ for $0\le\sigma\le1$ and every $k$. Shifting the Mellin integral for the inner sum to the left, as in the proof of <a href="module-04.html#t-explicit">Theorem 4.18</a> but with no truncation error because $W$ decays rapidly, gives
+$$\sum_n\Lambda(n)\chi(n)w\Bigl(\frac nx\Bigr)=\delta_\chi\,x-\sum_{\rho}W(\rho)\,x^{\rho}+O\bigl(x^{1/2}\log q\bigr),$$
+where $\delta_\chi$ is $1$ for the principal character and $0$ otherwise, and $\rho$ runs over the zeros of $L(s,\chi)$ with $0\le\beta\le1$. Hence
+$$\frac{\varphi(q)}x\,S=1-\sum_\chi\bar\chi(a)\sum_\rho W(\rho)x^{\rho-1}+O\bigl(q\,x^{-1/2}\log q\bigr).$$
+The error term is tiny once $L\ge3$.</p>
+<p><i>Step 3. Zeros far from $1$, by density.</i> Write $\mathcal L=\log q$, so that $\log x=L\mathcal L$. Because $W$ decays rapidly, zeros with $|\gamma|\gt q$ contribute $\ll q^{-1}$ in total, since $|W(\rho)|\ll|\gamma|^{-4}$ and each $L(s,\chi)$ has $O(\log(q|\gamma|))$ zeros in each unit window. For the others, $|W(\rho)|\ll1$, and the sum of $|x^{\rho-1}|=x^{\beta-1}$ over all zeros with $|\gamma|\le q$, other than a possible exceptional zero, is a Stieltjes integral against the counting function of <a href="#t-logfree">Theorem 7.11</a>. Writing $u=1-\beta$ and $\mathcal N(u)=\sum_\chi N(1-u,q,\chi)\ll q^{2c_2u}$, and letting $\eta$ be the smallest value of $1-\beta$ among these zeros, integration by parts gives
+$$\sum x^{\beta-1}=\int_{\eta}^{1}e^{-uL\mathcal L}\,d\mathcal N(u)\le\mathcal N(1)\,x^{-1}+L\mathcal L\int_\eta^1e^{-uL\mathcal L}\,q^{2c_2u}\,du\ll\frac{L}{L-2c_2}\,e^{-(L-2c_2)\eta\mathcal L}.$$</p>
+<p><i>Step 4. No exceptional zero.</i> If there is no exceptional zero, <a href="#t-lzfr">Theorem 7.4</a> gives $\eta\ge\frac{c}{\log(q(q+2))}\ge\frac{c}{3\mathcal L}$ for the zeros with $|\gamma|\le q$, so the sum in Step 3 is $\ll e^{-(L-2c_2)c/3}$, which is less than $\frac12$ once $L$ is large. Step 2 then gives $\frac{\varphi(q)}xS\ge\frac12-o(1)$, and Step 1 finishes the proof.</p>
+<p><i>Step 5. An exceptional zero.</i> If $\chi_1$ has an exceptional zero $\beta_1=1-\delta$, its term in Step 2 is $-\bar\chi_1(a)W(\beta_1)x^{-\delta}$, and $W(\beta_1)=W(1)+O(\delta)=1+O(\delta)$. Since $\bar\chi_1(a)=\pm1$, the worst case gives
+$$1-W(\beta_1)x^{-\delta}\ge1-e^{-\delta L\mathcal L}-O(\delta)\gg\min(1,\delta L\mathcal L),$$
+using $1-e^{-y}\ge\frac12\min(1,y)$ and assuming, as we may, that $\delta\mathcal L$ is small. <a href="#t-dh">Theorem 7.12</a> now gives, for all the other zeros, $\eta\ge c_3\frac{\log(c_4/(2\delta\mathcal L))}{2\mathcal L}$, so the sum in Step 3 is
+$$\ll\exp\Bigl(-\tfrac12c_3(L-2c_2)\log\frac{c_4}{2\delta\mathcal L}\Bigr)\ll(\delta\mathcal L)^{\frac12c_3(L-2c_2)}.$$
+Once $\frac12c_3(L-2c_2)\ge2$, this is $\ll(\delta\mathcal L)^2$, which is smaller than $\frac14\delta L\mathcal L$ when $\delta\mathcal L$ is small. So the main term survives in this case too, and $S\gg\frac{x}{\varphi(q)}\min(1,\delta L\mathcal L)$. Dirichlet's class number formula, Theorem 34.8, with class number at least $1$, gives $L(1,\chi_1)\gg q^{-1/2}$, and the mean value theorem with $L'(\sigma,\chi_1)\ll\mathcal L^2$ for $1-\delta\le\sigma\le1$ gives $L(1,\chi_1)\le\delta\cdot O(\mathcal L^2)$, so $\delta\gg q^{-1/2}\mathcal L^{-2}$, so this lower bound beats the prime-power term $x^{1/2}\log x$ when $L\ge4$. Choosing $L$ large enough for Steps 4 and 5 completes the proof.<span class="qed">∎</span></p>
+</div></details></div>
+
+<figure class="viz" data-title="The least prime in a progression"><canvas id="lpCv" height="300" aria-label="the largest least prime in a progression modulo q"></canvas>
+<div class="ctl"><label>Largest modulus $q$ <input type="range" id="lpQ" min="20" max="400" step="1" value="200"></label><button class="pri" id="lpPlay">Grow</button><span class="out" id="lpOut"></span></div>
+<figcaption><b>Figure 3.</b> For each modulus $q$, the dot shows $\max_aP(q,a)$, the worst least prime over all reduced classes, computed in the page with a sieve. The curves are $q^2$, in grey, and $\varphi(q)\log^2q$, in red. Every dot lies far below $q^2$, the data scatter around $\varphi(q)\log^2q$, in line with the conjecture of Li, Pratt and Shakan, and the readout reports the largest value of $\max_aP(q,a)/q^2$ found for $q\ge10$. Linnik's exponent, now $L=5$, is far from what the data suggest.</figcaption></figure>
+
+<div class="box thm" id="rem-linnikL"><div class="bar"><span class="hd"><b>Remark</b> (The value of Linnik's constant)</span><span class="src"><a class="cite" href="#b-hb92">[HB92]</a><a class="cite" href="#b-xyl11">[Xyl11]</a></span></div><div class="bd">
+<p>Linnik did not compute $L$. The first numerical values were large, $L=10000$ by Pan Chengdong (1957) and $L=777$ by Chen Jingrun (1965). Graham (1977) reached $L=20$, Wang Wei (1991) reached $L=8$, and Heath-Brown (1992), in a long paper that sharpened all three principles, reached $L=5.5$. Xylouris (2011) obtained $L=5.18$ and then $L=5$ by refining Heath-Brown's numerical work. Under the generalised Riemann hypothesis the argument of Step 3 can use $\beta=\frac12$ for every zero, giving $P(q,a)\ll(\varphi(q)\log q)^2$, and Bombieri–Vinogradov, Theorem 9.6, gives $P(q,a)\ll q^{2+\varepsilon}$ for almost all $q$.</p></div></div>
+<div class="box thm" id="t-turan"><div class="bar"><span class="hd"><b>Theorem 7.14</b> (Turán's power sum inequality, Turán 1953, Sós and Turán 1955)</span><span class="src"><a class="cite" href="#b-mon94">[Mon94, Ch. 5]</a><a class="cite" href="#b-tur84">[Tur84]</a></span></div><div class="bd">
+<p>Let $b_1,\dots,b_n$ and $z_1,\dots,z_n$ be complex numbers with $1=|z_1|\ge|z_2|\ge\dots\ge|z_n|$. Then for every integer $M\ge0$ and every $N\ge n$,
+$$\max_{M\lt\nu\le M+N}\Bigl|\sum_{j=1}^nb_jz_j^\nu\Bigr|\ge\Bigl(\frac N{8e(M+N)}\Bigr)^{N}\min_{1\le h\le n}\Bigl|\sum_{j=1}^hb_j\Bigr|.$$</p>
+<p>In words, a sum of $n$ geometric progressions cannot be small at $N$ consecutive exponents, unless the coefficients themselves nearly cancel. The bound does not depend on how the $z_j$ are spread, which is what makes it useful for zeros of $L$-functions, whose positions we do not control.</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> If the sums $s_\nu=\sum b_jz_j^\nu$ were all tiny for $M\lt\nu\le M+N$, then any polynomial combination $\sum_\nu c_\nu s_\nu$ would be tiny too, and one can build a combination that picks out $b_1+\dots+b_h$ with coefficients that are not too large.</p>
+<div class="flow"><span>tiny $s_\nu$ on a window</span><span>polynomial $Q(z)=\sum_{\nu}c_\nu z^\nu$</span><span>$\sum_\nu c_\nu s_\nu=\sum_jb_jQ(z_j)$</span><span>$Q\approx1$ on the large $z_j$, $\approx0$ on the small ones</span><span class="goal">lower bound</span></div>
+<table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr>
+<tr><td>1</td><td>For any coefficients $c_\nu$, $\sum_{M\lt\nu\le M+N}c_\nu s_\nu=\sum_jb_jQ(z_j)$ with $Q(z)=\sum c_\nu z^\nu$</td><td>linearity</td></tr>
+<tr><td>2</td><td>Group the $z_j$ by size and choose $h$ where there is a gap in the moduli $|z_j|$</td><td>pigeonhole principle</td></tr>
+<tr><td>3</td><td>Build $Q$ with $Q(z_j)=1$ for $j\le h$ and $|Q(z_j)|$ small for $j\gt h$, from a polynomial vanishing at the outer points times $z^{M+1}$</td><td>interpolation</td></tr>
+<tr><td>4</td><td>The coefficients satisfy $\sum|c_\nu|\le(8e(M+N)/N)^N$</td><td>Cauchy's estimate on a circle, binomial bounds</td></tr>
+<tr><td>5</td><td>Comparing Steps 1 and 4 gives the inequality</td><td>triangle inequality</td></tr></table>
+<p class="idea"><b>Full proof.</b> [Mon94, Ch. 5] proves this form in about three pages, and [Tur84] develops the whole method with many variants.</p></div>
+<p><i>How it is used.</i> In Theorems 7.11 and 7.12 one takes $z_j=\frac1{1+\lambda-\rho_j}$ normalised by the largest, where $\rho_j$ runs over zeros near the point $1+\lambda+i\gamma$, so that $\sum_jz_j^{\nu}$ is, up to a factor, the $(\nu-1)$-th derivative of $L'/L$ there. A zero very close to $1$ makes $|z_1|$ large, <a href="#t-turan">Theorem 7.14</a> says some derivative in a window is large, and an upper bound from the Dirichlet series side then gives the contradiction.</p>
+</div></details></div>
+
+<figure class="viz" data-title="Power sums cannot stay small"><canvas id="tuCv" height="300" aria-label="power sums of random points and their window maxima"></canvas>
+<div class="ctl"><label>Points $n$ <input type="range" id="tuN" min="2" max="10" value="5"></label><button id="tuNew">New points</button><button class="pri" id="tuPlay">Animate</button><span class="out" id="tuOut"></span></div>
+<figcaption><b>Figure 4.</b> For $n$ random points $z_j$ in the unit disc with $|z_1|=1$ and $b_j=1$, the grey bars are $|s_\nu|=|\sum_jz_j^\nu|$ for $1\le\nu\le120$, and the blue curve is the maximum of $|s_\nu|$ over the window $M\lt\nu\le M+n$, plotted against $M$. Single values of $|s_\nu|$ can come close to $0$, but the window maximum never does, which is the content of <a href="#t-turan">Theorem 7.14</a> with $N=n$. Its proven lower bound is far smaller than what the picture shows, because it must hold for every configuration.</figcaption></figure>
+
+<div class="box rem" id="ex-7-5-1"><div class="bar"><span class="hd"><b>Example</b> (Least primes in progressions)</span></div><div class="bd"><p>The largest least prime $P(q,a)$ over admissible $a$ equals $19$ for $q=10$ (class $9$), $103$ for $q=13$ (class $12$), $487$ for $q=100$ (class $87$), $2143$ for $q=101$ (class $22$) and $13921$ for $q=1000$ (class $921$). The exponents $\log P/\log q$ for $q=101$ and $q=1000$ are $1.66$ and $1.38$, far below Linnik's $L=5$.</p></div></div>
+<div class="box rem" id="ex-7-5-2"><div class="bar"><span class="hd"><b>Example</b> (Turán's inequality with two terms)</span></div><div class="bd"><p>Take $n=2$, $b=(1,1)$, $z=(1,-1)$, $M=0$ and $N=2$. The power sums are $1+(-1)^\nu$, equal to $0$ at $\nu=1$ and $2$ at $\nu=2$, so the maximum is $2$. <a href="#t-turan">Theorem 7.14</a> guarantees at least $(1/(8e))^2\min(1,2)=0.00211$, true with plenty of room.</p></div></div>
+<div class="box exr" id="sx-7-5-1"><div class="bar"><span class="hd"><b>Exercise 7.5.1</b></span></div><div class="bd"><p>Show that $P(q,a)\gt q$ can happen, and find an example with $q=13$.</p></div>
+<details><summary>Solution</summary><div><p>$P(13,12)=103$, since $12,25,38,51,64,77,90$ are all composite and $103$ is prime.</p></div></details></div>
+<div class="box exr" id="sx-7-5-2"><div class="bar"><span class="hd"><b>Exercise 7.5.2</b></span></div><div class="bd"><p>Why does <a href="#t-logfree">Theorem 7.11</a> count zeros without a factor $\log(qT)$?</p></div>
+<details><summary>Solution</summary><div><p>Standard density estimates read $\ll(qT)^{c(1-\sigma)}\log^C(qT)$. For $\sigma$ very near $1$ the power is close to $1$ and the logarithm would dominate. Linnik's argument needs the count to be $O(1)$ when $1-\sigma\ll1/\log(qT)$, which only the log-free form gives.</p></div></details></div>
+<div class="box exr" id="sx-7-5-3"><div class="bar"><span class="hd"><b>Exercise 7.5.3</b></span></div><div class="bd"><p>In <a href="#t-dh">Theorem 7.12</a>, what happens when $\delta$ is very small?</p></div>
+<details><summary>Solution</summary><div><p>The zeros of the other $L$-functions are repelled from $1$ by an amount $c_3\log(1/(\delta\log qT))/\log qT$, which grows as $\delta\to0$. An extremely close exceptional zero therefore forces a wide zero-free region for all other characters modulo $q$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2><span class="num">7.6</span>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\zeta(\sigma)\lt 0$ for $0\lt \sigma\lt 1$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\sigma>1$, subtracting $2\cdot2^{-\sigma}\zeta(\sigma)$, which is twice the sum over even $n$, from $\zeta(\sigma)$ gives
+$$(1-2^{1-\sigma})\,\zeta(\sigma)=\sum_{n\ge1}\frac{(-1)^{n-1}}{n^{\sigma}}=\eta(\sigma).$$
+The alternating series converges for $\sigma>0$, uniformly on compact sets, by <a href="module-06.html#l-tail">Lemma 6.2</a> applied to the periodic function $(-1)^{n-1}$, so both sides are analytic for $\sigma>0$ and the identity persists there. Grouping the terms in pairs, $\eta(\sigma)=\sum_{k\ge1}\bigl((2k-1)^{-\sigma}-(2k)^{-\sigma}\bigr)>0$. For $0\lt \sigma\lt 1$ the factor $1-2^{1-\sigma}$ is negative, so $\zeta(\sigma)\lt 0$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Deduce from <a href="#t-sw">Theorem 7.10</a> that, uniformly for $q\le(\log x)^A$ and $(a,q)=1$,
+$$\pi(x;q,a)=\frac{\operatorname{li}(x)}{\varphi(q)}+O_A\bigl(xe^{-c\sqrt{\log x}}\bigr).$$</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $\theta(x;q,a)=\sum_{p\le x,\ p\equiv a}\log p$. The prime powers $p^k$ with $k\ge2$ contribute $O(\sqrt x\log^2x)$ to $\psi(x;q,a)$, so $\theta(x;q,a)=\frac{x}{\varphi(q)}+R(x)$ with $R(x)\ll_A xe^{-c\sqrt{\log x}}$. By Abel summation, <a href="module-01.html#t-abel">Theorem 1.9</a>,
+$$\pi(x;q,a)=\frac{\theta(x;q,a)}{\log x}+\int_2^x\frac{\theta(t;q,a)}{t\log^2t}\,dt.$$
+The main terms give $\frac1{\varphi(q)}\bigl(\frac{x}{\log x}+\int_2^x\frac{dt}{\log^2t}\bigr)=\frac{\operatorname{li}(x)}{\varphi(q)}+O(1)$, after integrating by parts. The error terms give $\frac{R(x)}{\log x}+\int_2^x\frac{|R(t)|}{t\log^2t}dt$. Splitting the integral at $\sqrt x$, the range $t\le\sqrt x$ contributes $O(\sqrt x)$, and for $t>\sqrt x$ the condition $q\le(\log x)^A\le2^A(\log t)^A$ lets us apply <a href="#t-sw">Theorem 7.10</a> with $A+1$ in place of $A$ (for large $x$), giving $\ll x e^{-c\sqrt{\log x}/\sqrt2}$. Replacing $c$ by $c/\sqrt2$ gives the claim.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $\chi$ be primitive modulo $q>1$ and $T\ge2$. Show that the number of zeros of $L(s,\chi)$ with $0\le\gamma\le T$ is $O(T\log(qT))$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Cover $[0,T]$ by the intervals $[k-1,k+1]$ with $k=1,2,\dots,\lceil T\rceil$. By <a href="#l-llocal">Lemma 7.3</a>, each contains $O(\log(q(k+2)))=O(\log(qT))$ ordinates $\gamma$. There are $O(T)$ intervals.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Let $\chi_1$ and $\chi_2$ be distinct real primitive characters modulo $q_1$ and $q_2$, with real zeros $\beta_1$ and $\beta_2$. Show that $\min(\beta_1,\beta_2)\le1-\frac{c}{\log(q_1q_2)}$ for an absolute constant $c>0$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Regard $\chi_1$, $\chi_2$ and $\chi_1\chi_2$ as characters modulo $Q=q_1q_2$. They are real, and non-principal, by Step 1 of the proof of <a href="#l-estermann">Lemma 7.7</a>, and $\chi_1\ne\chi_2$ as characters modulo $Q$, since the primitive characters inducing them differ. The zeros $\beta_i$ are zeros of $L(s,\chi_i)$ modulo $Q$, by <a href="module-06.html#t-lbasic">Theorem 6.3</a>(iv). <a href="#t-page">Theorem 7.5</a> applied with modulus $Q$ shows that one of them is at most $1-\frac{c_1}{\log 2Q}$, and $\log2Q\le2\log Q$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Check <a href="#l-estermann">Lemma 7.7</a>(i) for $\chi_1=\chi_{-4}$, the non-principal character modulo $4$, and $\chi_2=\chi_{-3}$, the non-principal character modulo $3$, by describing the Euler factors of $F$. Find $a_n$ for $n\le40$.</p></div>
+<details><summary>Solution</summary><div>
+<p>At a prime $p$ the Euler factor of $F$ is $(1-p^{-s})^{-1}(1-\chi_1(p)p^{-s})^{-1}(1-\chi_2(p)p^{-s})^{-1}(1-\chi_1\chi_2(p)p^{-s})^{-1}$. If $\chi_1(p)=\chi_2(p)=1$ it is $(1-p^{-s})^{-4}$. If exactly one of them is $-1$, it is $(1-p^{-s})^{-2}(1+p^{-s})^{-2}=(1-p^{-2s})^{-2}$. If both are $-1$, it is $(1-p^{-2s})^{-2}$ again. If $p$ divides a modulus, say $p=2$ with $\chi_2(2)=-1$, it is $(1-2^{-s})^{-1}(1+2^{-s})^{-1}=(1-4^{-s})^{-1}$, and for $p=3$ it is $(1-9^{-s})^{-1}$. Every factor has non-negative coefficients, so $a_n\ge0$. For $n\le40$ the nonzero values are
+$$a_1=a_4=a_9=a_{16}=a_{36}=1,\quad a_{25}=2,\quad a_{13}=a_{37}=4,$$
+coming from $13\equiv37\equiv1\pmod{12}$ and $5\equiv5\pmod{12}$. In particular $a_n=0$ for most $n$, but $a_1=1$ and $a_n\ge0$ are all that the proof of <a href="#t-siegel">Theorem 7.8</a> uses.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>For real primitive $\chi_{-d}$ with $d\gt4$ one has $L(1,\chi_{-d})=\frac{\pi h(-d)}{\sqrt d}$, where $h(-d)$ is the class number. Compute $L(1,\chi_{-d})$ for $d=19,43,67,163$, which have $h=1$, and compare with <a href="#t-l1upper">Theorem 7.6</a> and with the size $q^{-\varepsilon}$ allowed by <a href="#t-siegel">Theorem 7.8</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The values are $\frac{\pi}{\sqrt{19}}\approx0.721$, $\frac{\pi}{\sqrt{43}}\approx0.479$, $\frac\pi{\sqrt{67}}\approx0.384$ and $\frac\pi{\sqrt{163}}\approx0.246$. The upper bound $\log q+3$ of <a href="#t-l1upper">Theorem 7.6</a> is between $5.9$ and $8.1$ here, so it is far from sharp, as expected since $L(1,\chi)\ll\log\log q$ is true in practice. The values with $h=1$ are small because $L(1,\chi)$ is small exactly when $\chi(p)=-1$ for all small $p$, which is what makes $h$ small. For $d=163$ one checks $\chi_{-163}(p)=-1$ for all $p\le37$. Since $h(-d)\ge1$, the formula gives $L(1,\chi_{-d})\ge\pi/\sqrt d$, which is much weaker than <a href="#t-siegel">Theorem 7.8</a>. Siegel's theorem is equivalent to $h(-d)\gg_\varepsilon d^{1/2-\varepsilon}$, and its ineffectivity is why the list of $d$ with $h(-d)=1$ could not be completed from it.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Show how <a href="#c-siegelzero">Corollary 7.9</a> controls the exceptional term in <a href="#t-sw">Theorem 7.10</a>. If $\chi_1$ modulo $q$ has a real zero $\beta_1$, the explicit formula contains the term $-\chi_1(a)\frac{x^{\beta_1}}{\varphi(q)\beta_1}$. Prove that this term is $O_A\bigl(\frac x{\varphi(q)}e^{-c\sqrt{\log x}}\bigr)$ for $q\le(\log x)^A$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#c-siegelzero">Corollary 7.9</a> with $\varepsilon=\frac1{2A}$, we have $1-\beta_1\ge c(\varepsilon)q^{-\varepsilon}\ge c(\varepsilon)(\log x)^{-1/2}$ when $q\le(\log x)^A$. Hence
+$$\frac{x^{\beta_1}}{\varphi(q)}=\frac{x}{\varphi(q)}e^{-(1-\beta_1)\log x}\le\frac{x}{\varphi(q)}e^{-c(\varepsilon)\sqrt{\log x}}.$$
+The constant $c(\varepsilon)$ cannot be computed, which is why the implied constant in <a href="#t-sw">Theorem 7.10</a> is ineffective. If $q$ were as large as $(\log x)^{A}$ with $A$ not fixed, say $q=e^{\sqrt{\log x}}$, the same argument would need $1-\beta_1\gg q^{-\varepsilon}$ with $\varepsilon\to0$, and the bound breaks down. This is the reason for the restriction $q\le(\log x)^A$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Explain the term log-free in <a href="#t-logfree">Theorem 7.11</a> by showing that, for every fixed $\lambda\gt0$, the number of zeros of all $L(s,\chi)$ modulo $q$ with $\beta\ge1-\frac\lambda{\log qT}$ and $|\gamma|\le T$ is bounded independently of $q$ and $T$. Compare with what <a href="#l-llocal">Lemma 7.3</a> gives.</p></div>
+<details><summary>Solution</summary><div>
+<p>Put $\sigma=1-\frac\lambda{\log qT}$ in <a href="#t-logfree">Theorem 7.11</a>. Then $(qT)^{c_2(1-\sigma)}=e^{c_2\lambda}$, so the number of such zeros is $O(e^{c_2\lambda})$, a bound independent of $q$ and $T$. <a href="#l-llocal">Lemma 7.3</a> counts all zeros with $|\gamma-t|\le1$ as $O(\log q(|t|+2))$, so summing over $\varphi(q)$ characters and over $2T$ unit windows gives only $O(\varphi(q)T\log qT)$, with no saving at all near $\sigma=1$. A density bound of the form $(qT)^{c(1-\sigma)}(\log qT)^B$ would also not suffice, because at $\sigma=1-\frac\lambda{\log qT}$ it is still unbounded. The absence of the logarithmic factor is what allows the proof of <a href="#t-linnik">Theorem 7.13</a> to take $x=q^L$ with $L$ fixed.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Suppose that $\chi_1$ modulo $q$ has an exceptional zero $\beta_1=1-\delta$ with $\delta=(\log q)^{-2}$. Using <a href="#t-dh">Theorem 7.12</a> with $T=1$, find a zero-free region for all other zeros, and compare with <a href="#t-lzfr">Theorem 7.4</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $T=1$ we have $\delta\log qT=(\log q)^{-1}$, so <a href="#t-dh">Theorem 7.12</a> gives
+$$\beta\le1-c_3\frac{\log(c_4\log q)}{\log q}$$
+for every other zero with $|\gamma|\le1$. <a href="#t-lzfr">Theorem 7.4</a> gives only $\beta\le1-\frac{c}{\log q}$. The new region is wider by the factor $\log\log q$, which tends to infinity. In general, the closer $\beta_1$ is to $1$, the further the other zeros are pushed away. If $\delta\le\frac{c_4}{\log q}e^{-K/c_3}$, the other zeros satisfy $\beta\le1-\frac{K}{\log q}$, with $K$ as large as we like. This repulsion is what makes Linnik's argument work in the case where an exceptional zero exists, since the main term $1-\chi_1(a)\frac{x^{\beta_1-1}}{\beta_1}$ is then small but positive, and the remaining zeros are far away.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Let $P(q,a)$ be the least prime $\equiv a\pmod q$ and $P(q)=\max_aP(q,a)$. For $3\le q\le1000$ one finds $P(q)\lt q^2$ throughout, with the largest values of $\frac{\log P(q)}{\log q}$ at $q=5$ ($P=19$), $q=13$ ($P=103$) and $q=47$ ($P=967$). Compare with <a href="#t-linnik">Theorem 7.13</a> and the Remark on $L$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The exponents are $\frac{\log19}{\log5}\approx1.83$, $\frac{\log103}{\log13}\approx1.81$ and $\frac{\log967}{\log47}\approx1.79$, while for larger $q$ they are smaller, for example $1.54$ at $q=997$, where $P(997)=41521$. The data suggest $P(q)\ll q^{1+\varepsilon}$, and it is conjectured that $P(q)\ll\varphi(q)\log^2q$. The Generalised Riemann Hypothesis gives $P(q)\ll(\varphi(q)\log q)^2$, while the best unconditional exponent in <a href="#t-linnik">Theorem 7.13</a> is $L=5$. A lower bound $P(q)\ge(1+o(1))\varphi(q)\log q$ holds for some $a$, since the first $\varphi(q)$ primes not dividing $q$ cannot cover all classes before $\varphi(q)$ primes have appeared, so $P(q)\ge p_{\varphi(q)}$. So the true exponent is $1$, and <a href="#t-linnik">Theorem 7.13</a> is far from the truth, although it is the only unconditional result of this kind.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>Show that the condition $N\ge n$ in <a href="#t-turan">Theorem 7.14</a> cannot be dropped, and that $\min_h\bigl|\sum_{j\le h}b_j\bigr|$ cannot be replaced by $|b_1|$. Then evaluate the bound for $n=2$, $z=(1,-1)$, $b=(1,1)$, $M=0$, $N=2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $n=2$, $N=1$, take $z=(1,-1)$, $b=(1,1)$ and $M=0$. The only exponent is $\nu=1$, where $1+(-1)=0$, but every partial sum $\sum_{j\le h}b_j$ is $1$ or $2$. So the theorem fails with $N\lt n$. In general $N$ consecutive values cannot control $n\gt N$ free coefficients, since one can solve a linear system to make them vanish.</p><p>For the second claim take $z_1=z_2=1$ and $b=(1,-1)$. Then $\sum_jb_jz_j^\nu=0$ for all $\nu$, while $|b_1|=1$. Here $\min_h|\sum_{j\le h}b_j|=0$, so <a href="#t-turan">Theorem 7.14</a> is consistent.</p><p>In the example with $N=2$, the sum $1+(-1)^\nu$ takes the values $0$ and $2$ at $\nu=1,2$, so the maximum is $2$. The bound is $\bigl(\frac2{8e\cdot2}\bigr)^2\cdot1=\frac1{64e^2}\approx0.0021$. The constant is poor, but the bound depends only on $N$ and $M$ and not on how close $z_2$ is to $z_1$. This uniformity is what is needed when the $z_j$ are $x^{\rho-1}$ for zeros $\rho$ whose positions are unknown.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-ban26">[Ban26] W. D. Banks, On the OpenAI proof that Landau–Siegel zeros do not exist, preprint, 2026. <a href="https://arxiv.org/abs/2610.15483">arXiv:2610.15483</a>. Unrefereed.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Springer GTM 74, 2000. <a href="https://doi.org/10.1007/978-1-4757-5927-3">doi:10.1007/978-1-4757-5927-3</a>.</li>
+<li id="b-est48">[Est48] T. Estermann, On Dirichlet's L functions, <i>J. London Math. Soc.</i> 23 (1948), 275–279.</li>
+<li id="b-gal70">[Gal70] P. X. Gallagher, A large sieve density estimate near σ = 1, <i>Invent. Math.</i> 11 (1970), 329–339.</li>
+<li id="b-hb92">[HB92] D. R. Heath-Brown, Zero-free regions for Dirichlet L-functions, and the least prime in an arithmetic progression, <i>Proc. London Math. Soc.</i> (3) 64 (1992), 265–338.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-lin44">[Lin44] U. V. Linnik, On the least prime in an arithmetic progression I, II, <i>Rec. Math. [Mat. Sbornik]</i> N.S. 15 (57) (1944), 139–178 and 347–368.</li>
+<li id="b-mon71">[Mon71] H. L. Montgomery, <i>Topics in Multiplicative Number Theory</i>, Lecture Notes in Mathematics 227, Springer, 1971.</li>
+<li id="b-mon94">[Mon94] H. L. Montgomery, <i>Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis</i>, CBMS Regional Conference Series 84, AMS, 1994.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge University Press, 2007. <a href="https://doi.org/10.1017/CBO9780511618314">doi:10.1017/CBO9780511618314</a>.</li>
+<li id="b-oai26a">[OAI26a] OpenAI, manuscripts on a zero-free half-plane for Dirichlet $L$-functions and on Landau–Siegel zeros, <a href="https://github.com/openai/math">openai/math repository</a>, 30 September to 1 October 2026. Unrefereed.</li>
+<li id="b-pag35">[Pag35] A. Page, On the number of primes in an arithmetic progression, <i>Proc. London Math. Soc.</i> (2) 39 (1935), 116–141.</li>
+<li id="b-sie35">[Sie35] C. L. Siegel, Über die Classenzahl quadratischer Zahlkörper, <i>Acta Arith.</i> 1 (1935), 83–86.</li>
+<li id="b-tat51">[Tat51] T. Tatuzawa, On a theorem of Siegel, <i>Jap. J. Math.</i> 21 (1951), 163–178.</li>
+<li id="b-tur84">[Tur84] P. Turán, <i>On a New Method of Analysis and its Applications</i>, Wiley, New York, 1984.</li>
+<li id="b-wal36">[Wal36] A. Walfisz, Zur additiven Zahlentheorie II, <i>Math. Z.</i> 40 (1936), 592–607.</li>
+<li id="b-xyl11">[Xyl11] T. Xylouris, On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions, <i>Acta Arith.</i> 150 (2011), 65–91.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const powmod=(b,e,m)=>{let r=1;b%=m;while(e>0){if(e&1)r=r*b%m;b=b*b%m;e>>=1}return r};
+const leg=(a,p)=>{a=((a%p)+p)%p;if(a===0)return 0;return powmod(a,(p-1)/2,p)===1?1:-1};
+/* complex helpers: [re,im] */
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const cexp=z=>{const r=Math.exp(z[0]);return[r*Math.cos(z[1]),r*Math.sin(z[1])]};
+const cexpm1=z=>{if(Math.abs(z[0])+Math.abs(z[1])<1e-5)return[z[0]+(z[0]*z[0]-z[1]*z[1])/2,z[1]+z[0]*z[1]];const e=cexp(z);return[e[0]-1,e[1]]};
+const BE=[1/6,-1/30,1/42,-1/30,5/66,-691/2730],FA=[2,24,720,40320,3628800,479001600];
+/* L(s,chi) for chi given as array of complex values on 0..q-1, sum chi = 0 */
+function Lval(s,chi){const q=chi.length;const N=12+Math.ceil(Math.abs(s[1])/2);let S=[0,0];
+  for(let a=1;a<q;a++){const c=chi[a];if(c[0]===0&&c[1]===0)continue;const al=a/q;let Z=[0,0];
+    for(let n=0;n<N;n++){const lw=Math.log(n+al);const e=cexp([-s[0]*lw,-s[1]*lw]);Z[0]+=e[0];Z[1]+=e[1]}
+    const w=N+al,lw=Math.log(w);const ws=cexp([-s[0]*lw,-s[1]*lw]);
+    const t1=(Math.abs(s[0]-1)+Math.abs(s[1])<1e-12)?[-lw,0]:cd(cexpm1([(1-s[0])*lw,-s[1]*lw]),[s[0]-1,s[1]]);Z[0]+=t1[0]+ws[0]/2;Z[1]+=t1[1]+ws[1]/2;
+    let po=[s[0],s[1]],wp=cd(ws,[w,0]);
+    for(let k=0;k<6;k++){const tm=cm(po,wp);Z[0]+=BE[k]/FA[k]*tm[0];Z[1]+=BE[k]/FA[k]*tm[1];
+      po=cm(po,[s[0]+2*k+1,s[1]]);po=cm(po,[s[0]+2*k+2,s[1]]);wp=cd(wp,[w*w,0])}
+    const v=cm(c,Z);S[0]+=v[0];S[1]+=v[1]}
+  const lq=Math.log(q);return cm(S,cexp([-s[0]*lq,-s[1]*lq]))}
+const realChi=f=>q=>Array.from({length:q},(_,n)=>[f(n),0]);
+/* ---------- 1. zeros on the critical line ---------- */
+{
+  const get=canvas('lzCv');
+  const CH=[['mod 3, odd',realChi(n=>leg(n,3))(3)],['mod 4, odd',realChi(n=>[0,1,0,-1][n])(4)],['mod 5, even, real',realChi(n=>leg(n,5))(5)],
+    ['mod 5, complex',[[0,0],[1,0],[0,1],[0,-1],[-1,0]]],['mod 7, odd, real',realChi(n=>leg(n,7))(7)],['mod 8, even, real',realChi(n=>[0,1,0,-1,0,-1,0,1][n])(8)],['mod 8, odd, real',realChi(n=>[0,1,0,1,0,-1,0,-1][n])(8)]];
+  $('lzC').innerHTML=CH.map((c,i)=>`<option value="${i}"${i===1?' selected':''}>${c[0]}</option>`).join('');
+  const cache={};const TM=40,NP=1200;
+  const data=i=>{if(cache[i])return cache[i];const chi=CH[i][1];const ab=t=>{const v=Lval([0.5,t],chi);return Math.hypot(v[0],v[1])};
+    const ts=[],vs=[];for(let k=0;k<=NP;k++){const t=TM*k/NP;ts.push(t);vs.push(ab(t))}
+    const zs=[];for(let k=1;k<NP;k++)if(vs[k]<=vs[k-1]&&vs[k]<=vs[k+1]){let a=ts[k-1],b=ts[k+1];for(let j=0;j<40;j++){const m1=a+(b-a)*0.382,m2=a+(b-a)*0.618;if(ab(m1)<ab(m2))b=m2;else a=m1}const z=(a+b)/2;if(ab(z)<2e-3&&z>0.05)zs.push(z)}
+    return cache[i]={ts,vs,zs,q:chi.length}};
+  const w=widget('lzCv',t=>{const i=+$('lzC').value;const D=data(i);const [x,W,H]=get();const L=40,R=W-12,T=12,B=H-26;
+    const mx=Math.max(...D.vs)*1.05;const PX=xmap(L,R,0,TM),PY=xmap(B,T,0,mx);
+    axes(x,L,R,T,B,[0,10,20,30,40].map(v=>[PX(v),String(v)]),[0,Math.round(mx)].map(v=>[PY(v),String(v)]));
+    const K=Math.round(t*NP);const pts=[];for(let k=0;k<=K;k++)pts.push([PX(D.ts[k]),PY(D.vs[k])]);line(x,pts,C.thm,2);
+    const tc=TM*t;x.fillStyle=C.def;let n=0;for(const z of D.zs)if(z<=tc){n++;x.beginPath();x.arc(PX(z),PY(0),4.5,0,7);x.fill()}
+    const mt=tc>1?tc/(2*Math.PI)*Math.log(D.q*tc/(2*Math.PI*Math.E)):0;
+    $('lzOut').textContent=`${n} zeros with 0 < t ≤ ${tc.toFixed(0)}`+(D.zs.length?`; first at t = ${D.zs[0].toFixed(4)}`:'')+`; main term (T/2π) log(qT/2πe) = ${mt.toFixed(1)}`;
+  });
+  const play=()=>anim('lz',5000,t=>{w.t=t;w.draw(t)});$('lzPlay').onclick=play;$('lzC').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. L(sigma, chi_{-d}) ---------- */
+{
+  const get=canvas('sgCv');const DS=[3,4,7,8,11,19,23,43,47,67,163];
+  $('sgD').innerHTML=DS.map(d=>`<option${d===163?' selected':''}>${d}</option>`).join('');
+  const chiD=d=>d===4?realChi(n=>[0,1,0,-1][n])(4):d===8?realChi(n=>[0,1,0,1,0,-1,0,-1][n])(8):realChi(n=>leg(n,d))(d);
+  const cache={};const S0=0.02,S1=2,NP=300;
+  const data=d=>{if(cache[d])return cache[d];const chi=chiD(d);const ss=[],vs=[];for(let k=0;k<=NP;k++){const s=S0+(S1-S0)*k/NP;ss.push(s);vs.push(Lval([s,0],chi)[0])}
+    return cache[d]={ss,vs,L1:Lval([1,0],chi)[0]}};
+  const w=widget('sgCv',t=>{const d=+$('sgD').value;const D=data(d);const [x,W,H]=get();const L=44,R=W-12,T=12,B=H-26;
+    const top=Math.max(1.6,...D.vs)*1.05;const PX=xmap(L,R,0,S1),PY=xmap(B,T,-0.2,top);
+    axes(x,L,R,T,B,[0,0.5,1,1.5,2].map(v=>[PX(v),String(v)]),[0,1].map(v=>[PY(v),String(v)]));
+    x.strokeStyle=C.line;x.beginPath();x.moveTo(L,PY(0));x.lineTo(R,PY(0));x.stroke();line(x,[[PX(1),T],[PX(1),B]],C.mute,1,[4,4]);
+    const K=Math.round(t*NP);const pts=[];for(let k=0;k<=K;k++)pts.push([PX(D.ss[k]),PY(D.vs[k])]);line(x,pts,C.thm,2.2);
+    if(t>0.5){x.fillStyle=C.def;x.beginPath();x.arc(PX(1),PY(D.L1),5,0,7);x.fill()}
+    const wv=d===3?6:d===4?4:2;const h=wv*Math.sqrt(d)*D.L1/(2*Math.PI);
+    $('sgOut').textContent=`L(1, χ) = ${D.L1.toFixed(5)}; w√d L(1, χ)/2π = ${h.toFixed(4)}, so h(−${d}) = ${Math.round(h)}`;
+  });
+  const play=()=>anim('sg',4000,t=>{w.t=t;w.draw(t)});$('sgPlay').onclick=play;$('sgD').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+
+/* ---------- 3. least primes in progressions ---------- */
+{
+  const get=canvas('lpCv');const QM=400,LIM=2000000;let D=null;
+  const data=()=>{if(D)return D;const sv=new Uint8Array(LIM+1);const pr=[];for(let i=2;i<=LIM;i++){if(!sv[i]){pr.push(i);for(let j=i*i;j<=LIM;j+=i)sv[j]=1}}
+    D=[];const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+    for(let q=3;q<=QM;q++){const seen=new Map();let need=0;for(let a=1;a<q;a++)if(gcd(a,q)===1)need++;let mx=0,arg=0;
+      for(const p of pr){if(q%p===0)continue;const r=p%q;if(!seen.has(r)){seen.set(r,p);mx=p;arg=r;if(seen.size===need)break}}
+      D.push({q,phi:need,P:mx,a:arg})}return D};
+  const w=widget('lpCv',()=>{const Z=data();const Q=+$('lpQ').value;const [x,W,H]=get();const L0=52,R=W-12,Tp=12,B0=H-28;
+    const PX=xmap(L0,R,0,Q);const ymax=Math.log10(Q*Q*1.2),PY=xmap(B0,Tp,0,ymax);
+    const yt=[];for(let k=0;k<=Math.floor(ymax);k++)yt.push([PY(k),'1e'+k]);
+    axes(x,L0,R,Tp,B0,[0,Q/4,Q/2,3*Q/4,Q].map(v=>[PX(v),String(Math.round(v))]),yt);
+    const c1=[],c2=[];for(const d of Z){if(d.q>Q)break;c1.push([PX(d.q),PY(Math.log10(d.q*d.q))]);c2.push([PX(d.q),PY(Math.log10(d.phi*Math.log(d.q)**2))])}
+    line(x,c1,C.mute,1.5);
+    x.fillStyle=C.def;let best=0,bq=0;for(const d of Z){if(d.q>Q)break;x.fillRect(PX(d.q)-1.5,PY(Math.log10(d.P))-1.5,3,3);const r=d.P/(d.q*d.q);if(d.q>=10&&r>best){best=r;bq=d.q}}
+    line(x,c2,C.thm,1.8);
+    const d=Z[Q-3];
+    $('lpOut').textContent=`q = ${Q}, worst class a = ${d.a}, max P(q,a) = ${d.P}, ratio to φ(q)log²q = ${(d.P/(d.phi*Math.log(Q)**2)).toFixed(3)}, largest max P/q² for 10 ≤ q ≤ ${Q} is ${best.toFixed(3)} at q = ${bq}`;
+  });
+  $('lpQ').oninput=()=>w.draw();
+  const play=()=>anim('lp',6000,t=>{$('lpQ').value=String(Math.round(20+380*t));w.draw()});$('lpPlay').onclick=play;w.autoplay=play;
+}
+
+/* ---------- 4. Turán power sums ---------- */
+{
+  const get=canvas('tuCv');let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  let Z=null;const pick=n=>{Z=[];for(let j=0;j<n;j++){const r=j===0?1:Math.sqrt(0.35+0.65*rnd()),a=2*Math.PI*rnd();Z.push([r*Math.cos(a),r*Math.sin(a)])}};
+  const NV=120;
+  const w=widget('tuCv',function(t){const n=+$('tuN').value;if(!Z||Z.length!==n)pick(n);const [x,W,H]=get();const L0=44,R=W-12,Tp=12,B0=H-28;
+    const s=[];const p=Z.map(z=>[1,0]);for(let v=1;v<=NV;v++){let re=0,im=0;for(let j=0;j<n;j++){const [a,b]=p[j],[c,d]=Z[j];p[j]=[a*c-b*d,a*d+b*c];re+=p[j][0];im+=p[j][1]}s.push(Math.hypot(re,im))}
+    const ym=Math.max(n,...s)*1.05;const PX=xmap(L0,R,0,NV),PY=xmap(B0,Tp,0,ym);
+    axes(x,L0,R,Tp,B0,[0,30,60,90,120].map(v=>[PX(v),String(v)]),[0,ym/2,ym].map(v=>[PY(v),v.toFixed(1)]));
+    const K=Math.max(1,Math.round(t*NV));x.fillStyle=C.mute;x.globalAlpha=.45;for(let v=1;v<=K;v++){const X=PX(v);x.fillRect(X-1.5,PY(s[v-1]),3,B0-PY(s[v-1]))}x.globalAlpha=1;
+    const mx=[];let lo=1e9,lm=0;for(let M=0;M+n<=K;M++){let m=0;for(let v=M+1;v<=M+n;v++)m=Math.max(m,s[v-1]);mx.push([PX(M+1),PY(m)]);if(m<lo){lo=m;lm=M}}
+    line(x,mx,C.def,2.2);let mn=1e9;for(let v=0;v<K;v++)mn=Math.min(mn,s[v]);
+    x.textAlign='left';x.fillStyle=C.ink;x.font='13px Inter,sans-serif';x.fillText('window maximum',L0+8,Tp+14);
+    $('tuOut').textContent=`smallest single |s_ν| = ${mn.toFixed(3)}, smallest window maximum = ${lo<1e9?lo.toFixed(3):'n/a'} (at M = ${lm})`;
+  });
+  $('tuN').oninput=()=>{w.t=1;w.draw(1)};$('tuNew').onclick=()=>{pick(+$('tuN').value);w.t=1;w.draw(1)};
+  const play=()=>anim('tu',5000,t=>{w.t=t;w.draw(t)});$('tuPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

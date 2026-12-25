@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 36</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 36: binary quadratic forms and the average class number, counting quadratic, cubic, quartic and quintic fields, the Davenport-Heilbronn theorems, Malle's conjecture, genus theory and the Cohen-Lenstra heuristics, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md on"><a href="module-36.html#start"><b>36</b>Counting fields and class groups</a><ol id="toc"></ol></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 36</p>
+<h1>Counting Fields and Class Groups</h1>
+
+</div>
+<p class="lede">Arithmetic statistics asks how invariants of number fields are distributed when the fields are ordered by discriminant. The individual class number of a quadratic field is erratic, as Figure 1 of Chapter 34 shows, but its average is governed by a volume, as Gauss observed and Lipschitz and Mertens proved. The number of fields of a given degree with bounded discriminant is likewise a volume of a space of forms, through parametrisations found by Delone and Faddeev for cubic fields and by Bhargava for quartic and quintic fields. For the finer structure of class groups, Cohen and Lenstra proposed in 1984 that a finite abelian $p$-group occurs with probability inversely proportional to the size of its automorphism group.</p>
+<p>We prove the asymptotic formula for the average class number of binary quadratic forms, with the exact evaluation of the volume, and the count of quadratic fields. The theorems on cubic, quartic and quintic fields are stated with their sources and the structure of their proofs.</p>
+<p><i>Prerequisites.</i> Chapter 34, and the Möbius function from Chapter 1.</p>
+</section>
+
+<!-- 36.1 -->
+<section class="sec" id="forms" data-t="Average class numbers">
+<h2><span class="num">36.1</span>Binary quadratic forms and the average class number</h2>
+
+<div class="box def" id="d-forms"><div class="bar"><span class="hd"><b>Definition 36.1</b> (Binary quadratic forms)</span><span class="src"><a class="cite" href="#b-cox13">[Cox13, §2]</a><a class="cite" href="#b-bv07">[BV07, Ch. 5]</a></span></div><div class="bd">
+<p>A <b>binary quadratic form</b> is $f(x,y)=ax^2+bxy+cy^2$ with $a,b,c\in\mathbb Z$, written $(a,b,c)$. Its <b>discriminant</b> is $b^2-4ac$, and it is <b>primitive</b> if $\gcd(a,b,c)=1$. The group $\mathrm{SL}_2(\mathbb Z)$ acts on forms by linear substitution of the variables, preserving the discriminant and primitivity. For $d>0$ with $d\equiv0$ or $3\pmod4$, the <b>form class number</b> $h(-d)$ is the number of orbits of primitive positive definite forms of discriminant $-d$. A positive definite form is <b>reduced</b> if
+$$|b|\le a\le c,\qquad\text{and }b\ge0\text{ whenever }|b|=a\text{ or }a=c.$$</p></div></div>
+
+<div class="box thm" id="t-red"><div class="bar"><span class="hd"><b>Theorem 36.2</b> (Reduction theory, Lagrange, Gauss)</span><span class="src"><a class="cite" href="#b-cox13">[Cox13, Thm. 2.8]</a><a class="cite" href="#b-bv07">[BV07, Ch. 5]</a></span></div><div class="bd">
+<p>Every positive definite form is equivalent under $\mathrm{SL}_2(\mathbb Z)$ to exactly one reduced form. For a fundamental discriminant $D\lt 0$, the form class number $h(D)$ equals the class number of $\mathbb Q(\sqrt D)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Existence. Among the forms equivalent to $f$, choose one with $a$ minimal, which exists because $a=f(1,0)$ is a positive integer represented by $f$. The substitution $x\mapsto x+ky$ changes $b$ by $2ak$, so we can arrange $|b|\le a$, and minimality of $a$ forces $a\le c=f(0,1)$. The two boundary cases are adjusted by $x\mapsto x+y$ when $b=-a$ and by $(x,y)\mapsto(-y,x)$ when $a=c$ and $b\lt 0$. Uniqueness follows from the observation that, for a reduced form, $a$ and $c$ are the two smallest values taken by $f$ at primitive vectors, as one sees from $f(x,y)\ge(a-|b|+c)\min(x^2,y^2)$. The correspondence with ideal classes sends a form to the ideal $\mathbb Z a+\mathbb Z\frac{-b+\sqrt D}2$. See [Cox13, §2 and §7]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Reduction theory turns the class number into a count of lattice points, those $(a,b,c)\in\mathbb Z^3$ satisfying the inequalities of <a href="#d-forms">Definition 36.1</a> with $4ac-b^2=d$. Summing over $d\le X$ counts the lattice points in a region of $\mathbb R^3$, and Gauss announced in the <i>Disquisitiones</i> the asymptotic formula that follows.</p>
+
+<div class="box thm" id="t-glm"><div class="bar"><span class="hd"><b>Theorem 36.3</b> (The average class number, Gauss, Lipschitz, Mertens)</span><span class="src"><a class="cite" href="#b-mer74">[Mer74]</a><a class="cite" href="#b-bv07">[BV07, Ch. 5]</a></span></div><div class="bd">
+<p>As $X\to\infty$,
+$$\sum_{0\lt d\le X}h(-d)=\frac{\pi}{18\,\zeta(3)}X^{3/2}+O(X\log X),$$
+where the sum runs over $d\equiv0,3\pmod4$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. All reduced forms.</i> Let $N(X)$ be the number of reduced forms $(a,b,c)$, primitive or not, with $0\lt 4ac-b^2\le X$. For fixed $a\ge1$ and $|b|\le a$, the admissible $c$ are the integers with $a\le c\le\frac{X+b^2}{4a}$, whose number is $g_a(b)+O(1)$, where $g_a(b)=\bigl(\frac{X+b^2}{4a}-a\bigr)_+$, with $u_+=\max(u,0)$. The boundary conventions change the count by $O(1)$ for each $(a,b)$. Since $4ac-b^2\ge3a^2$, only $a\le\sqrt{X/3}$ occur. The function $g_a$ is monotone in $|b|$ and at most $\frac X{2a}$, so replacing the sum over $b$ by an integral costs $O(\frac Xa+a)$, and summing over $a$ costs $O(X\log X)$. Similarly the resulting function of $a$ is bounded by $O(X)$ and piecewise monotone, so replacing the sum over $a$ by an integral costs $O(X)$. Hence
+$$N(X)=V(X)+O(X\log X),\qquad V(X)=\int_0^\infty\!\!\int_{-a}^a\Bigl(\frac{X+b^2}{4a}-a\Bigr)_+\,db\,da.$$</p>
+<p><i>Step 2. The volume.</i> Substituting $a=\sqrt X\alpha$ and $b=\sqrt X\beta$ gives $V(X)=X^{3/2}V_1$, where, after exchanging the order of integration, $V_1=2\int_0^\infty I(\beta)\,d\beta$ with
+$$I(\beta)=\int_\beta^\infty\Bigl(\frac{1+\beta^2}{4\alpha}-\alpha\Bigr)_+d\alpha.$$
+The integrand is positive exactly when $\alpha\lt \frac12\sqrt{1+\beta^2}$, and the interval $\beta\lt \alpha\lt \frac12\sqrt{1+\beta^2}$ is nonempty exactly when $\beta\lt \frac1{\sqrt3}$. For such $\beta$,
+$$I(\beta)=\frac{1+\beta^2}4\log\frac{\sqrt{1+\beta^2}}{2\beta}-\frac{1-3\beta^2}8.$$
+Let $F(\beta)=\frac14(\beta+\frac{\beta^3}3)$, an antiderivative of $\frac{1+\beta^2}4$. Integrating the first term by parts, the boundary terms vanish, since the logarithm vanishes at $\beta=\frac1{\sqrt3}$ and $F(\beta)\log\beta\to0$ as $\beta\to0$. The derivative of the logarithm is $\frac\beta{1+\beta^2}-\frac1\beta$, and
+$$F(\beta)\Bigl(\frac1\beta-\frac\beta{1+\beta^2}\Bigr)=\frac14\cdot\frac{1+\beta^2/3}{1+\beta^2}=\frac1{12}+\frac16\cdot\frac1{1+\beta^2}.$$
+Hence
+$$\begin{aligned}\int_0^{1/\sqrt3}I(\beta)\,d\beta&=\int_0^{1/\sqrt3}\Bigl(\frac1{12}+\frac1{6(1+\beta^2)}\Bigr)d\beta-\frac18\Bigl[\beta-\beta^3\Bigr]_0^{1/\sqrt3}\\&=\frac1{12\sqrt3}+\frac16\cdot\frac\pi6-\frac1{12\sqrt3}=\frac\pi{36},\end{aligned}$$
+and $V_1=\frac\pi{18}$.</p>
+<p><i>Step 3. Primitive forms.</i> A reduced form of discriminant $-d$ is uniquely $g$ times a primitive reduced form of discriminant $-d/g^2$, where $g=\gcd(a,b,c)$. So $N(X)=\sum_{g\ge1}N^*(X/g^2)$, where $N^*(X)=\sum_{d\le X}h(-d)$ by <a href="#t-red">Theorem 36.2</a>. Möbius inversion gives
+$$N^*(X)=\sum_{g\le\sqrt X}\mu(g)N\Bigl(\frac X{g^2}\Bigr)=\frac\pi{18}X^{3/2}\sum_{g\le\sqrt X}\frac{\mu(g)}{g^3}+O\Bigl(\sum_{g\le\sqrt X}\frac X{g^2}\log X\Bigr),$$
+and since $\sum_g\mu(g)g^{-3}=\zeta(3)^{-1}$ with tail $O(X^{-1})$, the main term is $\frac\pi{18\zeta(3)}X^{3/2}+O(X)$, and the error is $O(X\log X)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Since the number of $d\le X$ is about $\frac X2$, the average of $h(-d)$ is about $\frac{\pi}{9\zeta(3)}\sqrt X$, of the order of $\sqrt d$, in line with the class number formula, <a href="module-34.html#t-cnf">Theorem 34.8</a>. Figure 1 shows the convergence.</p>
+
+<figure class="viz" data-title="The average class number"><canvas id="avCv" height="300" aria-label="Normalised sums of class numbers against the constants of Gauss, Lipschitz and Mertens"></canvas>
+<div class="ctl"><button class="pri" id="avPlay">Count forms</button><span class="out" id="avOut"></span></div>
+<figcaption><b>Figure 1.</b> The normalised counts $X^{-3/2}N(X)$ of all reduced forms (green) and $X^{-3/2}\sum_{d\le X}h(-d)$ of primitive reduced forms (blue), for $X\le10^5$, against the constants $\frac\pi{18}\approx0.17453$ and $\frac\pi{18\zeta(3)}\approx0.14520$ of <a href="#t-glm">Theorem 36.3</a> (dashed). The relative error decays like $X^{-1/2}\log X$, as the theorem predicts.</figcaption></figure>
+
+<div class="box rem" id="ex-36-1-1"><div class="bar"><span class="hd"><b>Example</b> (Reduced forms of discriminant $-20$)</span></div><div class="bd"><p>A reduced form has $|b|\le a\le c$, with $b\ge0$ if $|b|=a$ or $a=c$, and $a\le\sqrt{|D|/3}$. For $D=-20$ this gives $a\le2$, and the reduced forms are $(1,0,5)$ and $(2,2,3)$. So $h(-20)=2$, the class number of $\mathbb Q(\sqrt{-5})$ found with Minkowski's bound in Chapter 34.</p></div></div>
+<div class="box rem" id="ex-36-1-2"><div class="bar"><span class="hd"><b>Example</b> (The average class number up to $10^4$)</span></div><div class="bd"><p>Summing $h(-d)$, the number of classes of primitive forms, over $3\le d\le10^4$ with $d\equiv0,3\pmod4$ gives $143715$. <a href="#t-glm">Theorem 36.3</a> gives the main term $\frac{\pi}{18\zeta(3)}10^6=145195$, which is within $1\%$.</p></div></div>
+<div class="box exr" id="sx-36-1-1"><div class="bar"><span class="hd"><b>Exercise 36.1.1</b></span></div><div class="bd"><p>Find the reduced forms of discriminant $-23$ and $-84$.</p></div>
+<details><summary>Solution</summary><div><p>For $D=-23$, $a\le2$, giving $(1,1,6)$, $(2,1,3)$ and $(2,-1,3)$, so $h(-23)=3$. For $D=-84$, $a\le5$, giving $(1,0,21)$, $(3,0,7)$, $(2,2,11)$ and $(5,4,5)$, so $h(-84)=4$.</p></div></details></div>
+<div class="box exr" id="sx-36-1-2"><div class="bar"><span class="hd"><b>Exercise 36.1.2</b></span></div><div class="bd"><p>Show that the form $(a,b,c)$ is equivalent to $(c,-b,a)$ and to $(a,b+2a,a+b+c)$.</p></div>
+<details><summary>Solution</summary><div><p>The substitutions $(x,y)\mapsto(-y,x)$ and $(x,y)\mapsto(x+y,y)$ lie in $\mathrm{SL}_2(\mathbb Z)$. The first gives $ay^2-bxy+cx^2$, the second gives $a(x+y)^2+b(x+y)y+cy^2=ax^2+(2a+b)xy+(a+b+c)y^2$.</p></div></details></div>
+<div class="box exr" id="sx-36-1-3"><div class="bar"><span class="hd"><b>Exercise 36.1.3</b></span></div><div class="bd"><p>Why is $a\le\sqrt{|D|/3}$ for a reduced form?</p></div>
+<details><summary>Solution</summary><div><p>From $|b|\le a\le c$, $|D|=4ac-b^2\ge4a^2-a^2=3a^2$.</p></div></details></div>
+</section>
+<!-- 36.2 -->
+<section class="sec" id="fields" data-t="Counting fields">
+<h2><span class="num">36.2</span>Counting number fields</h2>
+
+<p>For a degree $n$ and a sign, let $N_n^\pm(X)$ be the number of isomorphism classes of number fields of degree $n$ with $0\lt \pm d_K\le X$. Hermite proved in 1857 that $N_n^\pm(X)$ is finite, a consequence of Minkowski's bound in <a href="module-34.html#t-minkb">Theorem 34.5</a> combined with a bound for the size of a generator. The asymptotic behaviour is known only for $n\le5$.</p>
+
+<div class="box thm" id="t-quad"><div class="bar"><span class="hd"><b>Theorem 36.4</b> (Counting quadratic fields)</span><span class="src"><a class="cite" href="#b-coh93">[Coh93, Ch. 5]</a><a class="cite" href="#b-bv07">[BV07, Ch. 5]</a></span></div><div class="bd">
+<p>As $X\to\infty$,
+$$N_2^+(X)=\frac3{\pi^2}X+O(\sqrt X),\qquad N_2^-(X)=\frac3{\pi^2}X+O(\sqrt X).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>The quadratic fields correspond bijectively to the fundamental discriminants $D\ne1$, which are the integers $D\equiv1\pmod4$ that are squarefree, and the integers $D=4m$ with $m\equiv2,3\pmod4$ squarefree. We count the positive ones, and the negative ones are counted in the same way.</p>
+<p><i>Step 1. Squarefree odd numbers in a class modulo $4$.</i> Let $r\in\{1,3\}$ and $Q_r(Y)=\#\{n\le Y\mid n\text{ squarefree},\ n\equiv r\ (4)\}$. Since $\sum_{d^2\mid n}\mu(d)$ is $1$ when $n$ is squarefree and $0$ otherwise, and since every $d$ with $d^2\mid n$ is odd when $n$ is odd,
+$$Q_r(Y)=\sum_{\substack{d\le\sqrt Y\\d\text{ odd}}}\mu(d)\,\#\{m\le Y/d^2\mid d^2m\equiv r\ (4)\}.$$
+For odd $d$, $d^2\equiv1\pmod4$, so the condition is $m\equiv r\pmod 4$, and the inner count is $\frac Y{4d^2}+O(1)$. Hence
+$$Q_r(Y)=\frac Y4\sum_{d\text{ odd}}\frac{\mu(d)}{d^2}+O(\sqrt Y)=\frac Y4\cdot\frac6{\pi^2}\cdot\frac43+O(\sqrt Y)=\frac{2Y}{\pi^2}+O(\sqrt Y),$$
+using $\sum_{d\text{ odd}}\mu(d)d^{-2}=\prod_{p>2}(1-p^{-2})=\frac{1}{\zeta(2)}(1-\frac14)^{-1}$ and the tail bound $\sum_{d>\sqrt Y}d^{-2}\ll Y^{-1/2}$.</p>
+<p><i>Step 2. Assembling.</i> The discriminants $D\equiv1\pmod 4$ up to $X$ contribute $Q_1(X)=\frac{2X}{\pi^2}+O(\sqrt X)$. Those with $m\equiv3\pmod4$ contribute $Q_3(X/4)=\frac X{2\pi^2}+O(\sqrt X)$. Those with $m\equiv2\pmod 4$ are $m=2m'$ with $m'$ odd and squarefree, $m'\le X/8$, and contribute $Q_1(X/8)+Q_3(X/8)=\frac X{2\pi^2}+O(\sqrt X)$. The total is $\frac{3X}{\pi^2}+O(\sqrt X)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-dh"><div class="bar"><span class="hd"><b>Theorem 36.5</b> (Cubic fields, Davenport–Heilbronn, 1971)</span><span class="src"><a class="cite" href="#b-dh71">[DH71]</a><a class="cite" href="#b-bst13">[BST13]</a></span></div><div class="bd">
+<p>As $X\to\infty$,
+$$N_3^+(X)\sim\frac1{12\,\zeta(3)}X,\qquad N_3^-(X)\sim\frac1{4\,\zeta(3)}X.$$
+Bhargava, Shankar and Tsimerman, and independently Taniguchi and Thorne, proved in 2013 that there is a secondary term of order $X^{5/6}$, with error $O(X^{5/6-\delta})$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By the correspondence of Delone and Faddeev, cubic rings up to isomorphism correspond to $\mathrm{GL}_2(\mathbb Z)$-orbits of integral binary cubic forms $ax^3+bx^2y+cxy^2+dy^3$, with the discriminant of the ring equal to that of the form. Counting orbits of forms of bounded discriminant is a lattice point count in a fundamental domain of $\mathrm{GL}_2(\mathbb Z)$ acting on $\mathbb R^4$, as in <a href="#t-glm">Theorem 36.3</a>, with the difficulty that the domain has cusps, handled by Davenport in 1951. The maximal orders among these rings, which correspond to cubic fields, are cut out by congruence conditions modulo $p^2$ at each prime $p$, and a uniformity estimate for the tail of this sieve gives the product of local densities, which multiplies to $\frac1{\zeta(3)}$ times the archimedean volume. See [DH71] and [BST13]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-dh3"><div class="bar"><span class="hd"><b>Theorem 36.6</b> (The average $3$-torsion of class groups, Davenport–Heilbronn)</span><span class="src"><a class="cite" href="#b-dh71">[DH71]</a><a class="cite" href="#b-bst13">[BST13]</a></span></div><div class="bd">
+<p>When quadratic fields are ordered by $|D|$, the average of $|\mathrm{Cl}(D)[3]|$ is $2$ over imaginary quadratic fields and $\frac43$ over real quadratic fields.</p></div>
+<details><summary>Proof</summary><div>
+<p>By class field theory, the subgroups of index $3$ of $\mathrm{Cl}(D)$ correspond to the unramified cyclic cubic extensions of $\mathbb Q(\sqrt D)$, and each of these is the Galois closure of a cubic field of discriminant $D$, so that the number of cubic fields of discriminant exactly $D$ is $\frac12(|\mathrm{Cl}(D)[3]|-1)$. Hence, by <a href="#t-quad">Theorem 36.4</a>, the theorem is equivalent to the statement that the number of cubic fields with fundamental discriminant $D$ in $[-X,0)$ is asymptotic to $\frac12\cdot\frac3{\pi^2}X$, and the number with fundamental discriminant in $(0,X]$ to $\frac16\cdot\frac3{\pi^2}X$, since $\frac12(2-1)=\frac12$ and $\frac12(\frac43-1)=\frac16$. Davenport and Heilbronn prove these counts by the method of <a href="#t-dh">Theorem 36.5</a>, with the local conditions at each prime that make the discriminant fundamental. See [DH71, §1]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-bhar"><div class="bar"><span class="hd"><b>Theorem 36.7</b> (Quartic and quintic fields, Bhargava, 2005 and 2010)</span><span class="src"><a class="cite" href="#b-bha05">[Bha05]</a><a class="cite" href="#b-bha10">[Bha10]</a></span></div><div class="bd">
+<p>The number of quartic fields with Galois group $S_4$ and $|d_K|\le X$, and the number of quintic fields with $|d_K|\le X$, are asymptotic to
+$$\frac5{24}\prod_p\bigl(1+p^{-2}-p^{-3}-p^{-4}\bigr)X\qquad\text{and}\qquad\frac{13}{120}\prod_p\bigl(1+p^{-2}-p^{-4}-p^{-5}\bigr)X$$
+respectively.</p></div>
+<details><summary>Proof</summary><div>
+<p>Bhargava discovered that quartic rings, together with their cubic resolvent rings, are parametrised by orbits of $\mathrm{GL}_2(\mathbb Z)\times\mathrm{GL}_3(\mathbb Z)$ on pairs of integral ternary quadratic forms, and that quintic rings with their sextic resolvents are parametrised by orbits of $\mathrm{GL}_4(\mathbb Z)\times\mathrm{GL}_5(\mathbb Z)$ on quadruples of alternating $5\times5$ matrices. He counted the integral orbits by averaging over a continuous family of fundamental domains, which overcomes the difficulty of the cusps, and sieved to maximal orders as in <a href="#t-dh">Theorem 36.5</a>. See [Bha05, Bha10]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-malle"><div class="bar"><span class="hd"><b>Conjecture 36.8</b> (Malle's conjecture, 2004)</span><span class="src"><a class="cite" href="#b-mal04">[Mal04]</a></span></div><div class="bd">
+<p>Let $G$ be a transitive permutation group of degree $n$. For $g\in G$ let $\operatorname{ind}(g)=n-\#\{\text{orbits of }g\}$, let $a(G)=\min_{g\ne1}\operatorname{ind}(g)$, and let $b(G)$ be the number of orbits of $\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)$, acting through the cyclotomic character, on the conjugacy classes of $G$ of minimal index. Then the number of degree $n$ fields with Galois group $G$ and $|d_K|\le X$ is asymptotic to $c(G)X^{1/a(G)}(\log X)^{b(G)-1}$ for some $c(G)>0$.</p></div></div>
+
+<p>The conjecture is known for abelian groups, by Mäki and Wright, for $S_3,S_4,S_5$ by the theorems above, and for many other groups, and the weak form $X^{1/a(G)}\le N\le X^{1/a(G)+\varepsilon}$ is known for nilpotent groups. Klüners showed in 2005 that the exponent $b(G)$ can be wrong, for a group of order $12$ in degree $6$, so the logarithmic exponent needs a correction, and Türkelli proposed one. The inverse Galois problem, whether every finite group occurs at all, is open.</p>
+
+<div class="box rem" id="ex-36-2-1"><div class="bar"><span class="hd"><b>Example</b> (Imaginary quadratic fields up to $10^4$)</span></div><div class="bd"><p>There are $3043$ fundamental discriminants $D$ with $-10^4\le D\lt0$, against $\frac3{\pi^2}10^4=3039.6$ from <a href="#t-quad">Theorem 36.4</a>.</p></div></div>
+<div class="box rem" id="ex-36-2-2"><div class="bar"><span class="hd"><b>Example</b> (Constants in Bhargava's theorem)</span></div><div class="bd"><p>The constant for $S_4$-quartic fields in <a href="#t-bhar">Theorem 36.7</a> is $\frac5{24}\prod_p(1+p^{-2}-p^{-3}-p^{-4})=0.2535$, and for quintic fields it is $\frac{13}{120}\prod_p(1+p^{-2}-p^{-4}-p^{-5})=0.1497$. For cubic fields, <a href="#t-dh">Theorem 36.5</a> gives $\frac1{12\zeta(3)}=0.0693$ and $\frac1{4\zeta(3)}=0.2080$.</p></div></div>
+<div class="box exr" id="sx-36-2-1"><div class="bar"><span class="hd"><b>Exercise 36.2.1</b></span></div><div class="bd"><p>Compute $a(G)$ and $b(G)$ in Conjecture 36.8 for $G=S_3$ and $G=C_3$ acting on three points, and compare with known results.</p></div>
+<details><summary>Solution</summary><div><p>For $S_3$, a transposition has two orbits, so $\operatorname{ind}=1$ and $a=1$, with one class, $b=1$. This matches <a href="#t-dh">Theorem 36.5</a>. For $C_3$, the $3$-cycles have $\operatorname{ind}=2$, so $a=2$. The two classes $g,g^2$ are exchanged by the cyclotomic action, so $b=1$ and the prediction is $cX^{1/2}$, which is Cohn's theorem for cyclic cubic fields.</p></div></details></div>
+<div class="box exr" id="sx-36-2-2"><div class="bar"><span class="hd"><b>Exercise 36.2.2</b></span></div><div class="bd"><p>Explain the density $\frac3{\pi^2}$ in <a href="#t-quad">Theorem 36.4</a> from squarefree numbers.</p></div>
+<details><summary>Solution</summary><div><p>Take $D\lt0$. Either $D\equiv1\pmod4$ with $|D|$ squarefree, or $D=-4m$ with $m$ squarefree and $m\equiv1,2\pmod4$. Odd squarefree numbers have density $\frac6{\pi^2}\cdot\frac23=\frac4{\pi^2}$, split evenly between the classes $1,3\pmod4$, and even squarefree numbers have density $\frac2{\pi^2}$. The first family contributes $\frac2{\pi^2}X$, the second $\frac{4}{\pi^2}\cdot\frac X4=\frac1{\pi^2}X$, in total $\frac3{\pi^2}X$.</p></div></details></div>
+<div class="box exr" id="sx-36-2-3"><div class="bar"><span class="hd"><b>Exercise 36.2.3</b></span></div><div class="bd"><p>What does <a href="#t-dh3">Theorem 36.6</a> predict for the number of $3$-torsion elements, averaged over imaginary fields?</p></div>
+<details><summary>Solution</summary><div><p>The average of $|\mathrm{Cl}(D)[3]|$ is $2$, so on average there is one nontrivial $3$-torsion element per field, counting $x$ and $x^{-1}$ separately, each pair forming the nontrivial elements of a subgroup of order $3$.</p></div></details></div>
+</section>
+
+<!-- 36.3 -->
+<section class="sec" id="cohenlenstra" data-t="Cohen–Lenstra">
+<h2><span class="num">36.3</span>The structure of class groups</h2>
+
+<div class="box thm" id="t-genus"><div class="bar"><span class="hd"><b>Theorem 36.9</b> (Gauss's genus theory)</span><span class="src"><a class="cite" href="#b-cox13">[Cox13, §3, §6]</a></span></div><div class="bd">
+<p>Let $D\lt 0$ be a fundamental discriminant with $\omega(D)$ distinct prime factors. Then $\mathrm{Cl}(D)[2]\cong(\mathbb Z/2\mathbb Z)^{\omega(D)-1}$. In particular $h(D)$ is odd if and only if $D=-4$, $D=-8$, or $|D|$ is a prime.</p></div>
+<details><summary>Proof</summary><div>
+<p>Each prime $p\mid D$ ramifies, $p\mathcal O_K=\mathfrak p^2$, so the class of $\mathfrak p$ has order dividing $2$. The relations among these $\omega(D)$ classes come from the principal ideal $(\sqrt D)$, which is the product of all of them, and Gauss showed, through his theory of genera, that this is the only relation, and that every class of order $2$ is a product of ramified primes. Hence the classes of ramified primes generate a group of order $2^{\omega(D)-1}$, which is all of $\mathrm{Cl}(D)[2]$. See [Cox13, §3 and Thm. 6.1]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Genus theory determines the $2$-rank exactly, so the $2$-part of the class group is not random. For odd primes no such structure is visible, and Cohen and Lenstra made a precise guess.</p>
+
+<div class="box thm" id="c-cl"><div class="bar"><span class="hd"><b>Conjecture 36.10</b> (The Cohen–Lenstra heuristics, 1984)</span><span class="src"><a class="cite" href="#b-cl84">[CL84]</a></span></div><div class="bd">
+<p>Let $p$ be an odd prime and $A$ a finite abelian $p$-group. As imaginary quadratic fields are ordered by $|D|$, the proportion of fields with $\mathrm{Cl}(D)[p^\infty]\cong A$ tends to
+$$\frac{\prod_{i\ge1}(1-p^{-i})}{|\operatorname{Aut}A|}.$$
+For real quadratic fields, the proportion tends to $\frac{\prod_{i\ge2}(1-p^{-i})}{|A|\,|\operatorname{Aut}A|}$. In particular, the proportion of imaginary quadratic fields with $p\mid h(D)$ is $1-\prod_{i\ge1}(1-p^{-i})$, which is about $0.4399$ for $p=3$ and $0.2397$ for $p=5$, and the average of $|\mathrm{Cl}(D)[p]|$ is $2$.</p></div></div>
+
+<p>The average $2$ for $p=3$ is <a href="#t-dh3">Theorem 36.6</a>, the only case of the conjecture proved over $\mathbb Q$. Ellenberg, Venkatesh and Westerland proved an analogue for function fields over $\mathbb F_q$ as $q\to\infty$ in 2016, using the homological stability of Hurwitz spaces, and Smith determined in 2017 the distribution of the $2^\infty$-parts of class groups of imaginary quadratic fields, which follow the extension of the heuristics by Gerth that accounts for genus theory [Smi17]. For individual fields, the best bound for the $3$-torsion is the following.</p>
+
+<div class="box thm" id="t-ev"><div class="bar"><span class="hd"><b>Theorem 36.11</b> (Bounds for $3$-torsion, Ellenberg–Venkatesh, 2007)</span><span class="src"><a class="cite" href="#b-ev07">[EV07]</a></span></div><div class="bd">
+<p>For every $\varepsilon>0$ and every quadratic field of discriminant $D$, $|\mathrm{Cl}(D)[3]|\ll_\varepsilon|D|^{1/3+\varepsilon}$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $\mathfrak a$ be an ideal whose class has order $3$, so that $\mathfrak a^3=(\alpha)$. Ellenberg and Venkatesh show that if there are many small prime ideals, which holds for all $D$ by the prime ideal theorem in a weak form, then distinct classes of order $3$ give elements $\alpha$ that are well separated in the geometry of numbers, and counting the elements of bounded height in the lattice $\mathcal O_K$ gives the bound. Pierce and, independently, Helfgott and Venkatesh had obtained exponents below $\frac12$ before. The trivial bound is $h(D)\ll|D|^{1/2}\log|D|$, from <a href="module-34.html#t-hup">Theorem 34.9</a>. See [EV07]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Figure 2 compares the proportion of imaginary quadratic fields with $p\mid h(D)$ against Conjecture 36.10. The convergence is slow, because of the secondary term of <a href="#t-dh">Theorem 36.5</a>, which for $p=3$ is negative and of relative size $X^{-1/6}$.</p>
+
+<figure class="viz" data-title="Cohen–Lenstra"><canvas id="clCv" height="300" aria-label="Proportions of imaginary quadratic fields whose class number is divisible by 3, 5 and 7, against the Cohen-Lenstra predictions"></canvas>
+<div class="ctl"><button class="pri" id="clPlay">Count</button><span class="out" id="clOut"></span></div>
+<figcaption><b>Figure 2.</b> For imaginary quadratic fields with $|D|\le X$, the proportion of those with $3\mid h(D)$ (magenta), $5\mid h(D)$ (blue) and $7\mid h(D)$ (green), as $X$ grows to $10^5$, against the predictions $0.4399$, $0.2397$ and $0.1632$ of Conjecture 36.10 (dashed). At $X=10^5$ the proportions for $5$ and $7$ are within about ten percent of their limits, while the proportion for $3$ lies about fourteen percent below, as the negative secondary term in the theory of Davenport and Heilbronn predicts.</figcaption></figure>
+
+<div class="box rem" id="ex-36-3-1"><div class="bar"><span class="hd"><b>Example</b> (Genus theory in examples)</span></div><div class="bd"><p>$D=-84=-4\cdot3\cdot7$ has $\omega(D)=3$, so <a href="#t-genus">Theorem 36.9</a> gives $\mathrm{Cl}(D)[2]\cong(\mathbb Z/2)^2$, and $h(-84)=4$ is divisible by $4$. For $D=-23$, a prime, $h=3$ is odd, and $D=-15=-3\cdot5$ gives $h(-15)=2$.</p></div></div>
+<div class="box rem" id="ex-36-3-2"><div class="bar"><span class="hd"><b>Example</b> (Cohen–Lenstra in numbers)</span></div><div class="bd"><p>Among the fundamental discriminants $-20000\le D\lt0$, the proportion with $3\mid h(D)$ is $0.356$ and with $5\mid h(D)$ is $0.212$. Conjecture 36.10 predicts limits $0.4399$ and $0.2397$, and the convergence is known to be slow. The proportion with $h(D)$ odd is $0.187$, which tends to $0$ by <a href="#t-genus">Theorem 36.9</a>.</p></div></div>
+<div class="box exr" id="sx-36-3-1"><div class="bar"><span class="hd"><b>Exercise 36.3.1</b></span></div><div class="bd"><p>Use <a href="#t-genus">Theorem 36.9</a> to show that $h(D)$ is even for $D=-15$, $-20$, $-24$.</p></div>
+<details><summary>Solution</summary><div><p>$-15=-3\cdot5$, $-20=-4\cdot5$, $-24=-8\cdot3$ each have $\omega(D)=2$, so $\mathrm{Cl}(D)[2]\cong\mathbb Z/2$ and $h(D)$ is even. Indeed $h=2$ in all three cases.</p></div></details></div>
+<div class="box exr" id="sx-36-3-2"><div class="bar"><span class="hd"><b>Exercise 36.3.2</b></span></div><div class="bd"><p>Compute the Cohen–Lenstra probability that $\mathrm{Cl}(D)[3^\infty]$ is trivial for imaginary quadratic fields.</p></div>
+<details><summary>Solution</summary><div><p>For $A=0$, $|\operatorname{Aut}A|=1$, so the probability is $\prod_{i\ge1}(1-3^{-i})=0.5601$, and its complement $0.4399$ is the chance that $3\mid h$.</p></div></details></div>
+<div class="box exr" id="sx-36-3-3"><div class="bar"><span class="hd"><b>Exercise 36.3.3</b></span></div><div class="bd"><p>Compare the bound of <a href="#t-ev">Theorem 36.11</a> with the trivial bound at $|D|=10^6$.</p></div>
+<details><summary>Solution</summary><div><p>The trivial bound is $|\mathrm{Cl}(D)[3]|\le h(D)\ll|D|^{1/2}\log|D|$, about $1.4\cdot10^4$. <a href="#t-ev">Theorem 36.11</a> gives $|D|^{1/3+\varepsilon}$, about $100$ up to the factor $|D|^\varepsilon$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Gauss stated the average order of the class number in Article 302 of the <i>Disquisitiones</i> in 1801, without proof, together with the conjecture that $h(D)\to\infty$, and his genus theory determined the $2$-rank of class groups. Lipschitz proved the average formula in 1865 and Mertens gave a complete account in 1874 [Mer74]. Davenport and Heilbronn counted cubic fields in 1971, building on Davenport's earlier count of binary cubic forms, and Delone and Faddeev's parametrisation of 1940.</p>
+<p>Cohen and Lenstra proposed their heuristics in 1984 from tables of class numbers [CL84], and Cohen and Martinet extended them to other families. Bhargava's composition laws of 2004 generalised Gauss composition to new spaces of forms, and led to the counts of quartic and quintic fields [Bha05, Bha10], for which he received the Fields Medal in 2014, and to the work of Bhargava and Shankar on average ranks of elliptic curves, Chapter 37.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>List the reduced forms of discriminant $-23$, and conclude that $h(-23)=3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We need $|b|\le a\le c$ and $4ac-b^2=23$, so $b$ is odd and $3a^2\le23$, giving $a\le2$. For $a=1$, $b=\pm1$, $c=6$, and the convention $b\ge0$ when $|b|=a$ leaves $(1,1,6)$. For $a=2$, $b=\pm1$, $c=3$, and both $(2,1,3)$ and $(2,-1,3)$ are reduced. So $h(-23)=3$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Use <a href="#t-genus">Theorem 36.9</a> to show that $h(D)$ is even for $D=-84$, and find the $2$-rank.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $-84=-4\cdot21$, with $m=-21\equiv3\pmod4$, so $D$ is fundamental and its prime divisors are $2,3,7$. So $\omega(D)=3$, and $\mathrm{Cl}(D)[2]\cong(\mathbb Z/2)^2$, so $4\mid h(-84)$. In fact $h(-84)=4$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Using Conjecture 36.10 for imaginary quadratic fields, show that the conjectured probability that $\mathrm{Cl}(D)[p^\infty]$ is cyclic of order $p$ is $\frac{\prod_{i\ge1}(1-p^{-i})}{p-1}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The automorphism group of $\mathbb Z/p\mathbb Z$ is $(\mathbb Z/p\mathbb Z)^\times$, of order $p-1$, so the formula of Conjecture 36.10 gives the stated value. For $p=3$ it is about $0.2800$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Counting reduced forms gives $\sum_{0\lt d\le X}h(-d)=143715$ for $X=10^4$ and $1155521$ for $X=4\cdot10^4$. Compare with <a href="#t-glm">Theorem 36.3</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The main term $\frac\pi{18\zeta(3)}X^{3/2}$, with $\zeta(3)\approx1.2020569$, is about $145195$ for $X=10^4$ and $1161562$ for $X=4\cdot10^4$. The differences, $-1480$ and $-6041$, are of the order $X\log X$ allowed by the theorem, namely $9.2\cdot10^4$ and $4.2\cdot10^5$, and in fact much smaller, about $0.15X$. The relative errors $1.0\%$ and $0.5\%$ decrease like $X^{-1/2}$. The proof counts lattice points $(a,b,c)$ in the region of reduced forms, a three dimensional region of volume proportional to $X^{3/2}$, and the factor $\frac1{\zeta(3)}$ removes the imprimitive forms.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Find the reduced forms of discriminant $-56$, and use <a href="#t-genus">Theorem 36.9</a> to determine the structure of $\mathrm{Cl}(-56)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Reduced forms satisfy $|b|\le a\le c$ and $4ac-b^2=56$, so $3a^2\le56$ and $a\le4$, with $b$ even. For $a=1$, $b=0$, $c=14$. For $a=2$, $b=0$ gives $c=7$, and $b=2$ gives $c=\frac{60}8$, not an integer. For $a=3$, $b=\pm2$ gives $c=5$, and $b=0$ gives $c=\frac{56}{12}$. For $a=4$, $b=0,\pm2,4$ give $c=\frac{56}{16},\frac{60}{16},\frac{72}{16}$, none integral. So the reduced forms are $(1,0,14)$, $(2,0,7)$, $(3,2,5)$, $(3,-2,5)$, and $h(-56)=4$. Here $\omega(-56)=2$, from the primes $2$ and $7$, so by <a href="#t-genus">Theorem 36.9</a> the $2$-torsion has order $2$. A group of order $4$ with exactly one element of order $2$ is cyclic, so $\mathrm{Cl}(-56)\cong\mathbb Z/4\mathbb Z$, generated by the class of $(3,2,5)$, whose inverse is $(3,-2,5)$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Use <a href="#t-genus">Theorem 36.9</a> to show that $\mathrm{Cl}(-420)$ is an elementary abelian $2$-group, given that $h(-420)=8$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $420=4\cdot3\cdot5\cdot7$, and $-420=-4\cdot105$ is a fundamental discriminant since $105$ is squarefree and $105\equiv1\pmod4$. The primes dividing $D$ are $2,3,5,7$, so $\omega(D)=4$ and $\mathrm{Cl}(D)[2]\cong(\mathbb Z/2\mathbb Z)^3$, of order $8$. Since $h=8$, the whole class group is $2$-torsion, $\mathrm{Cl}(-420)\cong(\mathbb Z/2\mathbb Z)^3$. Each genus then contains a single class, so whether $p$ is represented by $x^2+105y^2$ is decided by congruence conditions alone. Euler called such $n=105$ idoneal numbers.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>There are $3043$ fundamental discriminants $-10^4\lt D\lt0$. Compare with <a href="#t-quad">Theorem 36.4</a>, and explain the constant $\frac3{\pi^2}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The prediction is $\frac3{\pi^2}\cdot10^4\approx3039.6$, within $3.4$ of the true count, well inside $O(\sqrt X)=O(100)$. A negative fundamental discriminant is either $D=-m$ with $m\equiv3\pmod4$ squarefree, or $D=-4m$ with $m\equiv1,2\pmod4$ squarefree. Squarefree numbers have density $\frac6{\pi^2}$, and they are equidistributed among the classes $1,2,3\pmod4$ with relative weights $\frac13$ each, since none is divisible by $4$. The first type contributes $\frac6{\pi^2}\cdot\frac13X$ and the second $\frac6{\pi^2}\cdot\frac23\cdot\frac X4$, totalling $\frac6{\pi^2}(\frac13+\frac16)X=\frac3{\pi^2}X$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Among imaginary quadratic fields with $|D|\le4\cdot10^4$, about $36.4\%$ have $3\mid h(D)$. Compare with Conjecture 36.10 and comment.</p></div>
+<details><summary>Solution</summary><div>
+<p>The Cohen–Lenstra prediction is $1-\prod_{i\ge1}(1-3^{-i})\approx0.4399$. The observed $0.364$ is noticeably smaller. This is a known phenomenon. By the theorem of Bhargava, Shankar and Tsimerman mentioned after <a href="#t-dh">Theorem 36.5</a>, the count of cubic fields has a secondary term of order $X^{5/6}$, and since $3$-torsion in class groups corresponds to cubic fields, the average of $|\mathrm{Cl}(D)[3]|$ converges to the value $2$ of <a href="#t-dh3">Theorem 36.6</a> with a negative error of relative size $X^{-1/6}$. For $X=4\cdot10^4$ this is about $0.17$, large enough to explain the gap. The heuristics are statements about the limit, and numerical checks need $|D|$ far larger, or a correction for the secondary term.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Compute $a(G)$ and $b(G)$ of Conjecture 36.8 for $G=S_3$ and $G=C_3$ in their degree $3$ actions, and compare with what is known about cubic fields.</p></div>
+<details><summary>Solution</summary><div>
+<p>In $S_3$ acting on $3$ points, a transposition has $2$ orbits and index $1$, and a $3$-cycle has $1$ orbit and index $2$. So $a(S_3)=1$, the minimal index is attained by the single class of transpositions, and $b(S_3)=1$. Malle predicts $\asymp X$ fields, in agreement with <a href="#t-dh">Theorem 36.5</a>. For $C_3$ only the two $3$-cycles are nontrivial, so $a(C_3)=2$. Their two conjugacy classes $\{g\}$ and $\{g^{-1}\}$ are exchanged by the cyclotomic action, since $\mathbb Q$ does not contain a primitive cube root of unity, so $b(C_3)=1$. Malle predicts $\asymp X^{1/2}$ cyclic cubic fields of discriminant at most $X$, which agrees with Cohn's theorem, since the discriminant of a cyclic cubic field is the square of its conductor. So almost all cubic fields have Galois group $S_3$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bha05">[Bha05] M. Bhargava, The density of discriminants of quartic rings and fields, <i>Ann. of Math.</i> 162 (2005), 1031–1063.</li>
+<li id="b-bha10">[Bha10] M. Bhargava, The density of discriminants of quintic rings and fields, <i>Ann. of Math.</i> 172 (2010), 1559–1591.</li>
+<li id="b-bst13">[BST13] M. Bhargava, A. Shankar, J. Tsimerman, On the Davenport–Heilbronn theorems and second order terms, <i>Invent. Math.</i> 193 (2013), 439–499.</li>
+<li id="b-bv07">[BV07] J. Buchmann, U. Vollmer, <i>Binary Quadratic Forms. An Algorithmic Approach</i>, Algorithms and Computation in Mathematics 20, Springer, 2007.</li>
+<li id="b-cl84">[CL84] H. Cohen, H. W. Lenstra Jr., Heuristics on class groups of number fields, in <i>Number Theory, Noordwijkerhout 1983</i>, Lecture Notes in Mathematics 1068, Springer, 1984, 33–62.</li>
+<li id="b-coh93">[Coh93] H. Cohen, <i>A Course in Computational Algebraic Number Theory</i>, Graduate Texts in Mathematics 138, Springer, 1993.</li>
+<li id="b-cox13">[Cox13] D. A. Cox, <i>Primes of the Form x²+ny²</i>, 2nd ed., Wiley, 2013.</li>
+<li id="b-dh71">[DH71] H. Davenport, H. Heilbronn, On the density of discriminants of cubic fields. II, <i>Proc. Roy. Soc. London Ser. A</i> 322 (1971), 405–420.</li>
+<li id="b-ev07">[EV07] J. S. Ellenberg, A. Venkatesh, Reflection principles and bounds for class group torsion, <i>Int. Math. Res. Not.</i> 2007, Art. rnm002.</li>
+<li id="b-mal04">[Mal04] G. Malle, On the distribution of Galois groups. II, <i>Experiment. Math.</i> 13 (2004), 129–135.</li>
+<li id="b-mer74">[Mer74] F. Mertens, Über einige asymptotische Gesetze der Zahlentheorie, <i>J. Reine Angew. Math.</i> 77 (1874), 289–338.</li>
+<li id="b-smi17">[Smi17] A. Smith, 2<sup>∞</sup>-Selmer groups, 2<sup>∞</sup>-class groups, and Goldfeld's conjecture, preprint, arXiv:1702.02325, 2017.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- shared: class numbers of forms ---------- */
+const HX=100000;let HD=null;
+function hdata(){if(HD)return HD;const hp=new Int32Array(HX+1),ha=new Int32Array(HX+1);const g=(a,b)=>{a=Math.abs(a);while(b){[a,b]=[b,a%b]}return a};
+  for(let a=1;3*a*a<=HX;a++)for(let b=-a+1;b<=a;b++){const gab=g(a,b);for(let c=a;;c++){const d=4*a*c-b*b;if(d>HX)break;if(a===c&&b<0)continue;ha[d]++;if(gab===1||g(gab,c)===1)hp[d]++}}
+  const sqf=n=>{for(let p=2;p*p<=n;p++)if(n%(p*p)===0)return false;return true};const F=new Uint8Array(HX+1);for(let d=3;d<=HX;d++){if(d%4===3)F[d]=sqf(d)?1:0;else if(d%4===0){const m=d/4;F[d]=((m%4===1||m%4===2)&&sqf(m))?1:0}}
+  return HD={hp,ha,F}}
+/* ---------- 1. average class number ---------- */
+{
+  const get=canvas('avCv');let S=null;
+  const data=()=>{if(S)return S;const {hp,ha}=hdata();const pts=[];let sp=0,sa=0;for(let d=1;d<=HX;d++){sp+=hp[d];sa+=ha[d];if(d%250===0&&d>=2000)pts.push([d,sp/d**1.5,sa/d**1.5])}return S=pts};
+  const w=widget('avCv',t=>{const P=data();const [x,W,H]=get();const L=56,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0,HX),PY=xmap(B,Tp,0.13,0.185);
+    axes(x,L,R,Tp,B,[0,25000,50000,75000,100000].map(v=>[PX(v),String(v)]),[0.13,0.145,0.16,0.175].map(v=>[PY(v),v.toFixed(3)]));
+    const c1=Math.PI/18,c2=c1/1.2020569031595942;line(x,[[L,PY(c1)],[R,PY(c1)]],C.lem,1.2,[6,5]);line(x,[[L,PY(c2)],[R,PY(c2)]],C.def,1.2,[6,5]);
+    const K=Math.max(1,Math.round(t*P.length));line(x,P.slice(0,K).map(p=>[PX(p[0]),PY(p[2])]),C.lem,1.8);line(x,P.slice(0,K).map(p=>[PX(p[0]),PY(p[1])]),C.def,1.8);
+    const q=P[K-1];$('avOut').textContent=`X = ${q[0]}, primitive ${q[1].toFixed(5)} against π/(18ζ(3)) = ${c2.toFixed(5)}, all forms ${q[2].toFixed(5)} against π/18 = ${c1.toFixed(5)}`;
+  });
+  const play=()=>anim('av',5000,t=>{w.t=t;w.draw(t)});$('avPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- 2. Cohen-Lenstra ---------- */
+{
+  const get=canvas('clCv');let S=null;const PR=[3,5,7];const cl=p=>{let r=1;for(let i=1;i<60;i++)r*=1-Math.pow(p,-i);return 1-r};const E=PR.map(cl);const COL=[C.thm,C.def,C.lem];
+  const data=()=>{if(S)return S;const {hp,F}=hdata();const pts=[];let n=0;const c=[0,0,0];for(let d=3;d<=HX;d++){if(F[d]){n++;PR.forEach((p,i)=>{if(hp[d]%p===0)c[i]++})}if(d%250===0&&n>50)pts.push([d,n,c.map(v=>v/n)])}return S=pts};
+  const w=widget('clCv',t=>{const P=data();const [x,W,H]=get();const L=48,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0,HX),PY=xmap(B,Tp,0,0.5);
+    axes(x,L,R,Tp,B,[0,25000,50000,75000,100000].map(v=>[PX(v),String(v)]),[0,0.1,0.2,0.3,0.4,0.5].map(v=>[PY(v),v.toFixed(1)]));
+    E.forEach((e,i)=>line(x,[[L,PY(e)],[R,PY(e)]],COL[i],1.2,[6,5]));const K=Math.max(1,Math.round(t*P.length));
+    PR.forEach((p,i)=>line(x,P.slice(0,K).map(q=>[PX(q[0]),PY(q[2][i])]),COL[i],1.8));
+    const q=P[K-1];$('clOut').textContent=`|D| ≤ ${q[0]}, ${q[1]} fields, proportions with p | h are `+PR.map((p,i)=>`${p}: ${q[2][i].toFixed(4)} (CL ${E[i].toFixed(4)})`).join(', ');
+  });
+  const play=()=>anim('cl',5000,t=>{w.t=t;w.draw(t)});$('clPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

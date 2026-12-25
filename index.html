@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica</title>
+<meta name="claude:search" content="The home page of an online handbook of analytic number theory in 46 modules across 10 parts, from arithmetic functions to automorphic forms. Readers browse a grid of module cards and open the finished modules, each a scrolling page of proofs, citations and live animated figures, with a shared sidebar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mc{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:600 15px/1.35 Inter,sans-serif;color:var(--mute);text-decoration:none;min-height:110px}
+.mc small{font-weight:700;font-size:12px;color:var(--mute)}
+.mc em{margin-top:auto;font-style:normal;font-size:12px;font-weight:600}
+.mc.on{color:var(--ink);border-color:color-mix(in srgb,var(--def) 35%,transparent);box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.mc.on em{color:var(--def)}.mc.on small{color:var(--thm)}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-expanded="false" aria-controls="side">Contents</button><a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button></header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search contents" aria-label="Filter contents"><ol id="toc" hidden></ol><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Cover">
+<div class="cover"><canvas id="cover-cv" aria-hidden="true"></canvas>
+<div class="cv-txt">
+<p class="cv-k">A handbook of analytic number theory</p>
+<h1 class="cv-t">Analytica<br>Arithmetica</h1>
+<div class="cv-f">$$\sum_{n\ge1}\frac1{n^s}=\prod_p\Bigl(1-\frac1{p^s}\Bigr)^{-1}$$</div>
+<p class="cv-m">46 chapters in 10 parts, from Chebyshev's estimates to the research frontier, with full proofs, step-by-step ideas and live figures.</p>
+<div class="cv-b"><a href="module-01.html">Start reading</a><a href="#preface">Preface</a><a href="#contents">Contents</a></div>
+</div>
+<p class="cv-cap">The primes up to 3000 on the Sacks spiral, where $n$ sits at radius $\sqrt n$ and angle $2\pi\sqrt n$</p>
+</div>
+</section>
+<section class="sec" id="preface" data-t="Preface">
+<h2>Preface</h2>
+<p>This book develops analytic number theory from first principles. It begins with arithmetic functions and the first estimates for primes, builds the analytic tools needed for the Riemann zeta function and Dirichlet $L$-functions, and then follows the subject outward, through sieve methods, exponential sums, multiplicative functions, automorphic forms and arithmetic statistics, up to results announced in the last few years.</p>
+<p>The guiding rule is that every result is stated with its hypotheses in full and proved. Where a textbook proof exists, it is written out completely, in the simplest form we know, with each step justified by an earlier numbered result. A small number of theorems are research results whose published proofs run to dozens or hundreds of pages, such as the Green–Tao theorem, the Friedlander–Iwaniec theorem or the Guth–Maynard zero density estimate. For these the book gives an <i>idea of proof, step by step</i>, a one-sentence summary, a chain showing how the argument moves, and a table naming the tool used at each step and where in the book that tool is proved. Each such result is clearly marked, and the original paper is cited.</p>
+<p>Every statement carries a tag naming the monograph or paper it follows, so the treatment here can be compared with the literature. Historical notes record where the main ideas came from, and interactive figures accompany results whose content is best seen numerically or geometrically, such as the zeros of $\zeta(s)$, the distribution of primes in progressions, or the spectrum of the Laplacian.</p>
+<h3>How the book is organised</h3>
+<p>The 46 chapters fall into 10 parts. Parts I and II are the common core, and later parts can be read in almost any order once they are done.</p>
+<table class="parts"><tr><th>Part</th><th>Subject and chapters</th></tr><tr><td>Part I</td><td><b>Foundations</b><br><span style="color:var(--mute)">Chapters A, 1–4. Complex and Fourier analysis from scratch; Arithmetic functions and the first counts of primes; The analyst&#x27;s toolkit; Dirichlet series and the Riemann zeta function; The explicit formula and the Prime Number Theorem.</span></td></tr><tr><td>Part II</td><td><b>Primes in arithmetic progressions</b><br><span style="color:var(--mute)">Chapters 5–9. Characters and Gauss sums; Dirichlet L-functions; Zeros of L-functions and Siegel zeros; The large sieve and character sums; Bombieri–Vinogradov and beyond.</span></td></tr><tr><td>Part III</td><td><b>Zeta and L-functions in depth</b><br><span style="color:var(--mute)">Chapters 10–15. Exponential sums; Mean values and zero density; Moments and the critical line; Random matrix theory; Value distribution; Lattice points.</span></td></tr><tr><td>Part IV</td><td><b>Sieves and additive problems</b><br><span style="color:var(--mute)">Chapters 16–21. Classical sieves; The linear sieve and parity; Gaps between primes; The circle method; Additive combinatorics; Additive bases and sum-product.</span></td></tr><tr><td>Part V</td><td><b>Multiplicative functions and probability</b><br><span style="color:var(--mute)">Chapters 22–26. Pretentious number theory; Multiplicative functions in short intervals; Probabilistic number theory; Smooth numbers; Uniform distribution.</span></td></tr><tr><td>Part VI</td><td><b>Automorphic forms</b><br><span style="color:var(--mute)">Chapters 27–33. Modular forms on SL₂(ℤ); Hecke theory; Maass forms and the trace formula; Kloosterman sums; Rankin–Selberg and subconvexity; Higher rank; Trace functions.</span></td></tr><tr><td>Part VII</td><td><b>Number fields and arithmetic statistics</b><br><span style="color:var(--mute)">Chapters 34–38. Number fields; Adèles and p-adic L-functions; Counting fields and class groups; Elliptic curves; Function fields.</span></td></tr><tr><td>Part VIII</td><td><b>Diophantine questions</b><br><span style="color:var(--mute)">Chapters 39–41. Diophantine approximation; Transcendence and heights; Rational points.</span></td></tr><tr><td>Part IX</td><td><b>Special sequences</b><br><span style="color:var(--mute)">Chapters 42–43. Partitions; Primes in thin sets.</span></td></tr><tr><td>Part X</td><td><b>Computation, formalization and the frontier</b><br><span style="color:var(--mute)">Chapters 44–46. Explicit and computational ANT; Formalized number theory and recent claims; Atlas of open problems.</span></td></tr></table>
+<div class="flowp"><span>Arithmetic functions</span><span>$\zeta(s)$ and the PNT</span><span>$L$-functions and progressions</span><span>Large sieve and Bombieri–Vinogradov</span><span>Sieves, circle method, automorphic forms</span><span>The frontier</span></div>
+<h3>How to read it</h3>
+<p>Proofs are folded away, so a first reading can move from statement to statement and open only the proofs of interest. The sidebar lists every chapter. Pointing at a chapter, or clicking it, shows its sections without leaving the page, and clicking it again rolls the list back. The search box finds sections in every chapter. The theme button in the header offers light, dark, sepia and midnight colour schemes.</p>
+<p>The prerequisites are undergraduate real and complex analysis and a first course in algebra. Appendix A collects the facts from complex and Fourier analysis that are used, with proofs, and the master bibliography at the end lists every source cited.</p>
+</section>
+<section class="sec" id="conventions" data-t="Conventions">
+<h2>Conventions</h2>
+<p>Theorems, lemmas, definitions and exercises are numbered consecutively within each chapter, so Theorem 2.8 is the eighth numbered statement of Chapter 2. References in square brackets, such as [MV07, App. C], point to the bibliography at the end of each chapter. The letter $p$ always denotes a prime, $e(x)=e^{2\pi ix}$, and $f\ll g$ means $|f|\le Cg$ for a constant $C$ whose dependence is stated.</p>
+<p>To cite a result, give the chapter and number together with the original source, for example, <i>Analytica Arithmetica, Chapter 2, Theorem 2.8 (Stirling's formula); see also [MV07, App. C].</i></p>
+</section>
+<section class="sec" id="map" data-t="Map of the book"><h2>Map of the book</h2><p>Each chapter lists the earlier chapters it relies on. Point at a chapter, or tap it, to see the chapters it needs in gold and the chapters that build on it in blue, with lines to its direct prerequisites. The panel below the map gives a reading path.</p><div class="dmap" id="dmap"><svg id="dmsvg" aria-hidden="true"></svg><div class="dmr"><p>Part I<br><span>Foundations</span></p><div><a class="dm" data-n="A" href="appendix-a.html"><b>A</b>Complex and Fourier analysis from scratch</a><a class="dm" data-n="1" href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a><a class="dm" data-n="2" href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a><a class="dm" data-n="3" href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a><a class="dm" data-n="4" href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></div></div><div class="dmr"><p>Part II<br><span>Primes in arithmetic progressions</span></p><div><a class="dm" data-n="5" href="module-05.html"><b>5</b>Characters and Gauss sums</a><a class="dm" data-n="6" href="module-06.html"><b>6</b>Dirichlet L-functions</a><a class="dm" data-n="7" href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a><a class="dm" data-n="8" href="module-08.html"><b>8</b>The large sieve and character sums</a><a class="dm" data-n="9" href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></div></div><div class="dmr"><p>Part III<br><span>Zeta and L-functions in depth</span></p><div><a class="dm" data-n="10" href="module-10.html"><b>10</b>Exponential sums</a><a class="dm" data-n="11" href="module-11.html"><b>11</b>Mean values and zero density</a><a class="dm" data-n="12" href="module-12.html"><b>12</b>Moments and the critical line</a><a class="dm" data-n="13" href="module-13.html"><b>13</b>Random matrix theory</a><a class="dm" data-n="14" href="module-14.html"><b>14</b>Value distribution</a><a class="dm" data-n="15" href="module-15.html"><b>15</b>Lattice points</a></div></div><div class="dmr"><p>Part IV<br><span>Sieves and additive problems</span></p><div><a class="dm" data-n="16" href="module-16.html"><b>16</b>Classical sieves</a><a class="dm" data-n="17" href="module-17.html"><b>17</b>The linear sieve and parity</a><a class="dm" data-n="18" href="module-18.html"><b>18</b>Gaps between primes</a><a class="dm" data-n="19" href="module-19.html"><b>19</b>The circle method</a><a class="dm" data-n="20" href="module-20.html"><b>20</b>Additive combinatorics</a><a class="dm" data-n="21" href="module-21.html"><b>21</b>Additive bases and sum-product</a></div></div><div class="dmr"><p>Part V<br><span>Multiplicative functions and probability</span></p><div><a class="dm" data-n="22" href="module-22.html"><b>22</b>Pretentious number theory</a><a class="dm" data-n="23" href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a><a class="dm" data-n="24" href="module-24.html"><b>24</b>Probabilistic number theory</a><a class="dm" data-n="25" href="module-25.html"><b>25</b>Smooth numbers</a><a class="dm" data-n="26" href="module-26.html"><b>26</b>Uniform distribution</a></div></div><div class="dmr"><p>Part VI<br><span>Automorphic forms</span></p><div><a class="dm" data-n="27" href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a><a class="dm" data-n="28" href="module-28.html"><b>28</b>Hecke theory</a><a class="dm" data-n="29" href="module-29.html"><b>29</b>Maass forms and the trace formula</a><a class="dm" data-n="30" href="module-30.html"><b>30</b>Kloosterman sums</a><a class="dm" data-n="31" href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a><a class="dm" data-n="32" href="module-32.html"><b>32</b>Higher rank</a><a class="dm" data-n="33" href="module-33.html"><b>33</b>Trace functions</a></div></div><div class="dmr"><p>Part VII<br><span>Number fields and arithmetic statistics</span></p><div><a class="dm" data-n="34" href="module-34.html"><b>34</b>Number fields</a><a class="dm" data-n="35" href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a><a class="dm" data-n="36" href="module-36.html"><b>36</b>Counting fields and class groups</a><a class="dm" data-n="37" href="module-37.html"><b>37</b>Elliptic curves</a><a class="dm" data-n="38" href="module-38.html"><b>38</b>Function fields</a></div></div><div class="dmr"><p>Part VIII<br><span>Diophantine questions</span></p><div><a class="dm" data-n="39" href="module-39.html"><b>39</b>Diophantine approximation</a><a class="dm" data-n="40" href="module-40.html"><b>40</b>Transcendence and heights</a><a class="dm" data-n="41" href="module-41.html"><b>41</b>Rational points</a></div></div><div class="dmr"><p>Part IX<br><span>Special sequences</span></p><div><a class="dm" data-n="42" href="module-42.html"><b>42</b>Partitions</a><a class="dm" data-n="43" href="module-43.html"><b>43</b>Primes in thin sets</a></div></div><div class="dmr"><p>Part X<br><span>Computation, formalization and the frontier</span></p><div><a class="dm" data-n="44" href="module-44.html"><b>44</b>Explicit and computational ANT</a><a class="dm" data-n="45" href="module-45.html"><b>45</b>Formalized number theory and recent claims</a><a class="dm" data-n="46" href="module-46.html"><b>46</b>Atlas of open problems</a></div></div></div><div class="dmp" id="dmp">Choose a chapter to see its reading path.</div></section>
+<section class="sec" id="contents" data-t="Contents">
+<h2>Contents</h2>
+<ol class="toc-book"><li class="pt">Part I. Foundations</li><li class="ch"><b>Appendix A.</b><a href="appendix-a.html">Complex and Fourier analysis from scratch</a></li><li class="ch"><b>1.</b><a href="module-01.html">Arithmetic functions and the first counts of primes</a></li><li class="ch"><b>2.</b><a href="module-02.html">The analyst&#x27;s toolkit</a></li><li class="ch"><b>3.</b><a href="module-03.html">Dirichlet series and the Riemann zeta function</a></li><li class="ch"><b>4.</b><a href="module-04.html">The explicit formula and the Prime Number Theorem</a></li><li class="pt">Part II. Primes in arithmetic progressions</li><li class="ch"><b>5.</b><a href="module-05.html">Characters and Gauss sums</a></li><li class="ch"><b>6.</b><a href="module-06.html">Dirichlet L-functions</a></li><li class="ch"><b>7.</b><a href="module-07.html">Zeros of L-functions and Siegel zeros</a></li><li class="ch"><b>8.</b><a href="module-08.html">The large sieve and character sums</a></li><li class="ch"><b>9.</b><a href="module-09.html">Bombieri–Vinogradov and beyond</a></li><li class="pt">Part III. Zeta and L-functions in depth</li><li class="ch"><b>10.</b><a href="module-10.html">Exponential sums</a></li><li class="ch"><b>11.</b><a href="module-11.html">Mean values and zero density</a></li><li class="ch"><b>12.</b><a href="module-12.html">Moments and the critical line</a></li><li class="ch"><b>13.</b><a href="module-13.html">Random matrix theory</a></li><li class="ch"><b>14.</b><a href="module-14.html">Value distribution</a></li><li class="ch"><b>15.</b><a href="module-15.html">Lattice points</a></li><li class="pt">Part IV. Sieves and additive problems</li><li class="ch"><b>16.</b><a href="module-16.html">Classical sieves</a></li><li class="ch"><b>17.</b><a href="module-17.html">The linear sieve and parity</a></li><li class="ch"><b>18.</b><a href="module-18.html">Gaps between primes</a></li><li class="ch"><b>19.</b><a href="module-19.html">The circle method</a></li><li class="ch"><b>20.</b><a href="module-20.html">Additive combinatorics</a></li><li class="ch"><b>21.</b><a href="module-21.html">Additive bases and sum-product</a></li><li class="pt">Part V. Multiplicative functions and probability</li><li class="ch"><b>22.</b><a href="module-22.html">Pretentious number theory</a></li><li class="ch"><b>23.</b><a href="module-23.html">Multiplicative functions in short intervals</a></li><li class="ch"><b>24.</b><a href="module-24.html">Probabilistic number theory</a></li><li class="ch"><b>25.</b><a href="module-25.html">Smooth numbers</a></li><li class="ch"><b>26.</b><a href="module-26.html">Uniform distribution</a></li><li class="pt">Part VI. Automorphic forms</li><li class="ch"><b>27.</b><a href="module-27.html">Modular forms on SL₂(ℤ)</a></li><li class="ch"><b>28.</b><a href="module-28.html">Hecke theory</a></li><li class="ch"><b>29.</b><a href="module-29.html">Maass forms and the trace formula</a></li><li class="ch"><b>30.</b><a href="module-30.html">Kloosterman sums</a></li><li class="ch"><b>31.</b><a href="module-31.html">Rankin–Selberg and subconvexity</a></li><li class="ch"><b>32.</b><a href="module-32.html">Higher rank</a></li><li class="ch"><b>33.</b><a href="module-33.html">Trace functions</a></li><li class="pt">Part VII. Number fields and arithmetic statistics</li><li class="ch"><b>34.</b><a href="module-34.html">Number fields</a></li><li class="ch"><b>35.</b><a href="module-35.html">Adèles and p-adic L-functions</a></li><li class="ch"><b>36.</b><a href="module-36.html">Counting fields and class groups</a></li><li class="ch"><b>37.</b><a href="module-37.html">Elliptic curves</a></li><li class="ch"><b>38.</b><a href="module-38.html">Function fields</a></li><li class="pt">Part VIII. Diophantine questions</li><li class="ch"><b>39.</b><a href="module-39.html">Diophantine approximation</a></li><li class="ch"><b>40.</b><a href="module-40.html">Transcendence and heights</a></li><li class="ch"><b>41.</b><a href="module-41.html">Rational points</a></li><li class="pt">Part IX. Special sequences</li><li class="ch"><b>42.</b><a href="module-42.html">Partitions</a></li><li class="ch"><b>43.</b><a href="module-43.html">Primes in thin sets</a></li><li class="pt">Part X. Computation, formalization and the frontier</li><li class="ch"><b>44.</b><a href="module-44.html">Explicit and computational ANT</a></li><li class="ch"><b>45.</b><a href="module-45.html">Formalized number theory and recent claims</a></li><li class="ch"><b>46.</b><a href="module-46.html">Atlas of open problems</a></li><li class="pt">Back matter</li><li class="ch"><b>B.</b><a href="bibliography.html">Master bibliography and index</a></li></ol>
+</section>
+</main></div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<span>${txt}</span><em>Click to expand</em>`;
+  d.addEventListener('toggle',()=>{sm.querySelector('em').textContent=d.open?'Click to collapse':'Click to expand'})});
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#side .md').forEach(li=>li.hidden=!!q&&!li.textContent.toLowerCase().includes(q))});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+<script>
+(()=>{const c=document.getElementById('cover-cv');if(!c)return;const x=c.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=3000,comp=new Uint8Array(N+1);for(let i=2;i*i<=N;i++)if(!comp[i])for(let j=i*i;j<=N;j+=i)comp[j]=1;
+let w=0,h=0,dpr=1,vis=true,t0=performance.now(),last=0;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)};size();addEventListener('resize',()=>{size();if(RM)draw(0)});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!RM)requestAnimationFrame(loop)}).observe(c);
+function draw(t){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  const small=w<760,cx=small?w/2:w*.28,cy=small?170:h/2,R=small?Math.min(w*.46,160):Math.min(w*.3,h*.47),k=R/Math.sqrt(N),rot=t*.02;
+  x.strokeStyle='rgba(150,175,230,.08)';x.lineWidth=1;for(let r=R/4;r<=R*1.05;r+=R/4){x.beginPath();x.arc(cx,cy,r,0,7);x.stroke()}
+  x.fillStyle='rgba(150,175,230,.16)';
+  for(let n=2;n<=N;n++){if(!comp[n])continue;const r=k*Math.sqrt(n),a=2*Math.PI*Math.sqrt(n)+rot;x.fillRect(cx+r*Math.cos(a)-.7,cy+r*Math.sin(a)-.7,1.4,1.4)}
+  for(let n=2;n<=N;n++){if(comp[n])continue;const r=k*Math.sqrt(n),a=2*Math.PI*Math.sqrt(n)+rot,tw=.6+.4*Math.sin(t*1.4+n*1.7);
+    x.fillStyle=`rgba(255,${180+Math.round(40*tw)},${80+Math.round(40*tw)},${.45+.5*tw*(1-.45*r/R)})`;x.beginPath();x.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),1.3+1.1*(1-r/R),0,7);x.fill()}
+  const g=x.createRadialGradient(cx,cy,0,cx,cy,R*.35);g.addColorStop(0,'rgba(255,196,92,.22)');g.addColorStop(1,'rgba(255,196,92,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R*.35,0,7);x.fill()}
+function loop(now){if(!vis)return;if(now-last>33){last=now;draw((now-t0)/1000)}requestAnimationFrame(loop)}
+if(RM)draw(0);else requestAnimationFrame(loop)})();
+</script>
+<script>window.AA_DEPS={"1": [], "2": [1], "3": [1, 2], "4": [1, 2, 3], "5": [1], "6": [1, 2, 3, 5], "7": [4, 6], "8": [1, 5], "9": [5, 7, 8], "10": [1, 2, 3], "11": [2, 3, 4, 10], "12": [2, 3, 10, 11], "13": [3, 5, 12], "14": [3, 12], "15": [1, 2, 10], "16": [1, 8], "17": [9, 16], "18": [1, 9, 16, 17], "19": [7, 9, 10], "20": [], "21": [16], "22": [1, 4], "23": [4, 22], "24": [1], "25": [1, 4, 5], "26": [10, 19], "27": [], "28": [3, 27], "29": [2, 27], "30": [5, 28], "31": [2, 28, 29], "32": [27, 28, 29, 30, 31], "33": [5, 30], "34": [4, 7, 32], "35": [2, 3, 34], "36": [1, 34], "37": [27, 28, 32, 33], "38": [4, 5, 33, 37], "39": [26], "40": [4, 35, 39], "41": [1, 15, 37, 40], "42": [19, 27], "43": [10, 16, 17, 18], "44": [1, 4, 11], "45": [4, 11, 20, 37], "46": []};</script><script>
+(()=>{const M=document.getElementById('dmap');if(!M)return;const D=window.AA_DEPS||{},svg=document.getElementById('dmsvg'),P=document.getElementById('dmp');
+const chips={};M.querySelectorAll('.dm').forEach(c=>chips[c.dataset.n]=c);
+const kids={};Object.entries(D).forEach(([n,ds])=>ds.forEach(d=>{(kids[d]=kids[d]||[]).push(+n)}));
+const close=(n,G)=>{const out=new Set,st=[...(G[n]||[])];while(st.length){const x=st.pop();if(out.has(x))continue;out.add(x);(G[x]||[]).forEach(y=>st.push(y))}return out};
+let sel=null;
+const lines=n=>{svg.innerHTML='';if(n==null)return;const r0=M.getBoundingClientRect(),c=chips[n];if(!c)return;const a=c.getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${r0.width} ${r0.height}`);
+  (D[n]||[]).forEach(d=>{const b=chips[d]&&chips[d].getBoundingClientRect();if(!b)return;const x1=a.left-r0.left+a.width/2,y1=a.top-r0.top+a.height/2,x2=b.left-r0.left+b.width/2,y2=b.top-r0.top+b.height/2,my=(y1+y2)/2;
+    svg.insertAdjacentHTML('beforeend',`<path d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}"/>`)})};
+const show=n=>{sel=n;const anc=close(n,D),des=close(n,kids);
+  Object.entries(chips).forEach(([k,c])=>{c.classList.toggle('sel',k==n);c.classList.toggle('anc',anc.has(+k));c.classList.toggle('des',des.has(+k));c.classList.toggle('dim',n!=null&&k!=n&&!anc.has(+k)&&!des.has(+k))});
+  lines(n);if(n==null){P.textContent='Choose a chapter to see its reading path.';return}
+  const nm=k=>chips[k]?chips[k].textContent.replace(/^\d+/,''):'',ln=k=>`<a href="${chips[k].getAttribute('href')}">${k}</a>`;
+  const path=[...anc].sort((a,b)=>a-b);
+  P.innerHTML=`<b>Chapter ${n}. ${nm(n)}</b><br>`+(path.length?`Read first, in this order: ${path.map(ln).join(' \u2192 ')} \u2192 <b>${n}</b>.`:'This chapter needs nothing earlier.')+
+    (des.size?`<br>Chapters that build on it: ${[...des].sort((a,b)=>a-b).map(ln).join(', ')}.`:'')+`<br><a class="go" href="${chips[n].getAttribute('href')}">Open Chapter ${n} \u2192</a>`};
+const HOV=matchMedia('(hover:hover)').matches;
+Object.entries(chips).forEach(([k,c])=>{if(k==='A')return;
+  if(HOV){c.addEventListener('mouseenter',()=>show(+k));}
+  c.addEventListener('click',e=>{if(sel!==+k||!HOV){e.preventDefault();show(+k)}})});
+M.addEventListener('mouseleave',()=>{});addEventListener('resize',()=>lines(sel));
+})();
+</script>
+</body>
+</html>

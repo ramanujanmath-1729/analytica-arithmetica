@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 25</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 25: smooth numbers, the Dickman function, Buchstab's identity, Dickman's theorem, Rankin's method, Hildebrand's theorem, the least quadratic nonresidue and factoring, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md on"><a href="module-25.html#start"><b>25</b>Smooth numbers</a><ol id="toc"></ol></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 25</p>
+<h1>Smooth Numbers</h1>
+
+</div>
+<p class="lede">An integer is $y$-smooth, or $y$-friable, if all its prime factors are at most $y$. Smooth numbers are the complement of the integers that a sieve keeps, and they appear wherever multiplicative structure is exploited, in Vinogradov's bound for the least quadratic nonresidue, in the analysis of the fastest factoring algorithms, and in the circle method and the theory of exponential sums.</p>
+<p>Their count $\Psi(x,y)$ is governed, in the range $y=x^{1/u}$ with $u$ fixed, by a function discovered by the actuary Karl Dickman in 1930. We prove Dickman's theorem from Buchstab's identity and the Prime Number Theorem, prove the uniform upper bound of Rankin, and apply both to quadratic nonresidues. We then compute the Laplace transform of $\rho$, determine $\log\rho(u)$ up to $O(u)$, and show that Rankin's method with the optimal exponent, together with a simple lower bound, determines $\log\Psi(x,y)$ even when $y$ is a power of $\log x$.</p>
+<p><i>Prerequisites.</i> The Prime Number Theorem and Mertens' theorems, and the Pólya–Vinogradov inequality (<a href="module-05.html#t-pv">Theorem 5.14</a>).</p>
+</section>
+
+<!-- 25.1 -->
+<section class="sec" id="dickman" data-t="The Dickman function">
+<h2><span class="num">25.1</span>The Dickman function</h2>
+
+<div class="box def" id="d-psi"><div class="bar"><span class="hd"><b>Definition 25.1</b> (Smooth numbers)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a><a class="cite" href="#b-gra08">[Gra08]</a></span></div><div class="bd">
+<p>For $y\ge2$, a positive integer $n$ is <b>$y$-smooth</b> if every prime factor of $n$ is at most $y$, and $1$ is $y$-smooth for every $y$. For $x\ge1$, $\Psi(x,y)$ denotes the number of $y$-smooth integers $n\le x$. Throughout, $u=\log x/\log y$, so that $y=x^{1/u}$.</p></div></div>
+
+<div class="box def" id="d-rho"><div class="bar"><span class="hd"><b>Definition 25.2</b> (The Dickman function)</span><span class="src"><a class="cite" href="#b-dic30">[Dic30]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a></span></div><div class="bd">
+<p>The <b>Dickman function</b> is the unique continuous function $\rho\colon[0,\infty)\to\mathbb R$ that equals $1$ on $[0,1]$ and is differentiable on $(1,\infty)$ with
+$$u\rho'(u)=-\rho(u-1)\qquad(u\gt1).$$</p></div></div>
+
+<p>Existence and uniqueness are clear by integrating step by step, since on $[k,k+1]$ the equation reads $\rho(u)=\rho(k)-\int_k^u\rho(v-1)\frac{dv}v$ with $\rho$ already known on $[k-1,k]$. On $[1,2]$ this gives $\rho(u)=1-\log u$, and in general
+$$\rho(u)=1-\int_1^u\rho(v-1)\frac{dv}v\qquad(u\ge1).\tag{25.1}$$</p>
+
+<div class="box lem" id="l-rho"><div class="bar"><span class="hd"><b>Lemma 25.3</b> (Properties of $\rho$)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a><a class="cite" href="#b-mv07">[MV07, Ch. 7]</a></span></div><div class="bd">
+<p>The function $\rho$ is positive and nonincreasing on $[0,\infty)$, and satisfies
+$$u\rho(u)=\int_{u-1}^u\rho(t)\,dt\quad(u\ge1),\qquad\rho(u)\le\frac1{\Gamma(\lfloor u\rfloor+1)}\quad(u\ge0).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The integral equation.</i> Both sides of $u\rho(u)=\int_{u-1}^u\rho(t)\,dt$ are continuous on $[1,\infty)$ and equal $1$ at $u=1$. For $u\gt1$ their derivatives are $\rho(u)+u\rho'(u)=\rho(u)-\rho(u-1)$ and $\rho(u)-\rho(u-1)$, so they agree everywhere.</p>
+<p><i>Step 2. Positivity.</i> Suppose $\rho$ has a zero, and let $u_0\gt1$ be the least one. Then $\rho\gt0$ on $[u_0-1,u_0)$, so the integral equation gives $u_0\rho(u_0)=\int_{u_0-1}^{u_0}\rho\gt0$, a contradiction. So $\rho\gt0$, and then $\rho'(u)=-\rho(u-1)/u\lt0$ for $u\gt1$, so $\rho$ is decreasing on $[1,\infty)$ and constant on $[0,1]$.</p>
+<p><i>Step 3. The bound.</i> Since $\rho$ is nonincreasing, the integral equation gives $u\rho(u)\le\rho(u-1)$ for $u\ge1$. Iterating $k=\lfloor u\rfloor$ times,
+$$\rho(u)\le\frac{\rho(u-k)}{u(u-1)\cdots(u-k+1)}\le\frac1{k!},$$
+because $\rho(u-k)=1$ and $u-j\ge k-j$ for each $j$. <span class="qed">∎</span></p></div></details></div>
+
+<p>So $\rho$ decays faster than exponentially. De Bruijn showed that $\rho(u)=\exp\bigl(-u(\log u+\log\log u-1+o(1))\bigr)$, and a few values are $\rho(2)=1-\log2\approx0.3069$, $\rho(3)\approx0.04861$, $\rho(4)\approx0.004910$ and $\rho(5)\approx0.0003547$.</p>
+
+<div class="box lem" id="l-buch"><div class="bar"><span class="hd"><b>Lemma 25.4</b> (Buchstab's identity for smooth numbers)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a></span></div><div class="bd">
+<p>For $x\ge1$ and $2\le y\le z$,
+$$\Psi(x,y)=\Psi(x,z)-\sum_{y\lt p\le z}\Psi\Bigl(\frac xp,p\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>A $z$-smooth integer $n\le x$ that is not $y$-smooth has a largest prime factor $p\in(y,z]$, and can be written uniquely as $n=pm$ with $m\le x/p$ and $m$ being $p$-smooth. Conversely each such pair $(p,m)$ gives such an $n$. Counting these $n$ gives $\Psi(x,z)-\Psi(x,y)=\sum_{y\lt p\le z}\Psi(x/p,p)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-dickman"><div class="bar"><span class="hd"><b>Theorem 25.5</b> (Dickman's theorem, 1930)</span><span class="src"><a class="cite" href="#b-dic30">[Dic30]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a><a class="cite" href="#b-mv07">[MV07, Ch. 7]</a></span></div><div class="bd">
+<p>For every $U\ge1$,
+$$\Psi\bigl(x,x^{1/u}\bigr)=\rho(u)\,x+o(x)\qquad(x\to\infty),$$
+uniformly for $0\le u\le U$, where we interpret $x^{1/0}$ as $\infty$.</p></div>
+<details><summary>Proof</summary><div>
+<p>We prove by induction on $k\ge1$ that the statement holds uniformly for $0\le u\le k$.</p>
+<p><i>Step 1. The case $k=1$.</i> For $u\le1$ every $n\le x$ is $x^{1/u}$-smooth, so $\Psi=\lfloor x\rfloor=x+O(1)$, and $\rho(u)=1$.</p>
+<p><i>Step 2. The inductive step.</i> Assume the claim for $u\le k$, and let $k\lt u\le k+1$, with $y=x^{1/u}$. Buchstab's identity with $z=x$ gives
+$$\Psi(x,y)=\lfloor x\rfloor-\sum_{y\lt p\le x}\Psi\Bigl(\frac xp,p\Bigr).$$
+For a prime $p=x^{1/v}$ with $1\le v\lt u$, we have $x/p=p^{v-1}$, so $\Psi(x/p,p)=\Psi\bigl(x/p,(x/p)^{1/(v-1)}\bigr)$ with $v-1\lt u-1\le k$. By the induction hypothesis, applied with $x/p$ in place of $x$,
+$$\Psi\Bigl(\frac xp,p\Bigr)=\rho(v-1)\frac xp+\varepsilon\Bigl(\frac xp\Bigr)\frac xp,$$
+where $\varepsilon(X)\to0$ as $X\to\infty$, uniformly in $v$, and $|\varepsilon|\le2$ always.</p>
+<p><i>Step 3. The error.</i> Fix $\delta\gt0$ and choose $X_0$ with $|\varepsilon(X)|\le\delta$ for $X\ge X_0$. The primes with $x/p\lt X_0$ contribute at most $2x\sum_{x/X_0\lt p\le x}\frac1p=o(x)$, by Mertens' theorem. The other primes contribute at most $\delta x\sum_{y\lt p\le x}\frac1p=\delta x(\log u+o(1))$. Since $\delta$ is arbitrary and $u\le k+1$, the total error is $o(x)$, uniformly in $u$.</p>
+<p><i>Step 4. The main term.</i> It remains to evaluate $x\sum_{y\lt p\le x}\rho(v_p-1)/p$, where $v_p=\log x/\log p$. By the Prime Number Theorem in the form $\sum_{p\le t}\frac1p=\log\log t+B+O(1/\log t)$ and partial summation, for any continuous function $g$ of bounded variation on $[1,u]$,
+$$\sum_{y\lt p\le x}\frac{g(v_p)}p=\int_y^x\frac{g(\log x/\log t)}{t\log t}\,dt+o(1)=\int_1^ug(v)\frac{dv}v+o(1),$$
+using the substitution $t=x^{1/v}$, for which $\frac{dt}{t\log t}=-\frac{dv}v$. With $g(v)=\rho(v-1)$, which is continuous and monotone, this gives
+$$\Psi(x,y)=x-x\int_1^u\rho(v-1)\frac{dv}v+o(x)=\rho(u)x+o(x),$$
+by (25.1). The $o(1)$ terms are uniform in $u\in[k,k+1]$ because $\rho$ is uniformly continuous and bounded by $1$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="The Dickman function">
+<canvas id="dkCv" height="310" aria-label="The Dickman function rho and the proportion of smooth numbers"></canvas>
+<div class="ctl">$x=$ <select id="dkX"><option value="10000">10⁴</option><option value="100000">10⁵</option><option value="1000000" selected>10⁶</option></select> scale <select id="dkS"><option value="lin" selected>linear</option><option value="log">logarithmic</option></select><button class="pri" id="dkPlay">Animate</button><span class="out" id="dkOut"></span></div>
+<figcaption><b>Figure 1.</b> The Dickman function $\rho(u)$ (curve), computed from the delay differential equation of <a href="#d-rho">Definition 25.2</a>, and the observed proportion $\Psi(x,x^{1/u})/x$ (dots) for the chosen $x$. On the logarithmic scale the superexponential decay of $\rho$ is visible, together with the systematic excess of the data over $\rho(u)$ for larger $u$, which reflects the secondary term in Hildebrand's asymptotic and the slow convergence for small $y$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-25-1-1"><div class="bar"><span class="hd"><b>Example</b> (Dickman's theorem at u equals two)</span></div><div class="bd"><p>For $1\le u\le2$ the delay equation gives $\rho(u)=1-\log u$, so $\rho(2)=1-\log2\approx0.30685$. <a href="#t-dickman">Theorem 25.5</a> predicts about $306853$ numbers up to $10^6$ that are $1000$-smooth. The actual count is $\Psi(10^6,10^3)=344299$, about $12\%$ more, the excess being a secondary term of relative size $\log(u+1)/\log y$ as in Hildebrand's theorem.</p></div></div>
+<div class="box rem" id="ex-25-1-2"><div class="bar"><span class="hd"><b>Example</b> (Rapid decay)</span></div><div class="bd"><p>Solving the delay equation piece by piece gives
+$$\rho(3)\approx0.048608,\quad\rho(4)\approx0.0049109,\quad\rho(5)\approx3.5472\times10^{-4},\quad\rho(6)\approx1.9650\times10^{-5}.$$
+For $x=10^6$, $y=100$ ($u=3$) one gets $\rho(3)x\approx48608$ against $\Psi(10^6,100)=72271$, a larger relative error, since $\log y$ is now smaller.</p></div></div>
+<div class="box exr" id="sx-25-1-1"><div class="bar"><span class="hd"><b>Exercise 25.1.1</b></span></div><div class="bd"><p>Derive $\rho(u)=1-\log u$ for $1\le u\le2$ from <a href="#d-rho">Definition 25.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>For $1\lt u\le2$, $u-1\in(0,1]$, so $\rho(u-1)=1$ and $\rho'(u)=-\frac1u$. Integrating from $1$ with $\rho(1)=1$ gives $\rho(u)=1-\log u$.</p></div></details></div>
+<div class="box exr" id="sx-25-1-2"><div class="bar"><span class="hd"><b>Exercise 25.1.2</b></span></div><div class="bd"><p>Verify Buchstab's identity of <a href="#l-buch">Lemma 25.4</a> for $x=100$, $y=5$, $z=7$.</p></div>
+<details><summary>Solution</summary><div><p>The only prime in $(5,7]$ is $7$, so the identity reads $\Psi(100,5)=\Psi(100,7)-\Psi(100/7,7)$. A count gives $\Psi(100,7)=46$, and $\Psi(14.28,7)=12$, the $7$-smooth numbers up to $14$ being all of $1,\dots,10,12,14$. So $\Psi(100,5)=34$, which a direct count confirms.</p></div></details></div>
+<div class="box exr" id="sx-25-1-3"><div class="bar"><span class="hd"><b>Exercise 25.1.3</b></span></div><div class="bd"><p>Check the integral identity of <a href="#l-rho">Lemma 25.3</a> at $u=2$ and compare the bound $\rho(u)\le1/\Gamma(\lfloor u\rfloor+1)$ with the truth at $u=3$.</p></div>
+<details><summary>Solution</summary><div><p>At $u=2$, $\int_1^2(1-\log t)\,dt=1-(2\log2-1)=2-2\log2=2\rho(2)$. At $u=3$ the bound is $\frac1{3!}\approx0.167$, while $\rho(3)\approx0.0486$.</p></div></details></div>
+</section>
+
+<!-- 25.2 -->
+<section class="sec" id="rankin" data-t="Rankin's method">
+<h2><span class="num">25.2</span>Rankin's method and uniform estimates</h2>
+
+<p><a href="#t-dickman">Theorem 25.5</a> is an asymptotic for fixed $u$. Many applications need bounds that hold uniformly as $u$ grows with $x$, and the simplest is obtained by Rankin's device of comparing the indicator of $n\le x$ with $(x/n)^\sigma$.</p>
+
+<div class="box thm" id="t-rankin"><div class="bar"><span class="hd"><b>Theorem 25.6</b> (Rankin's upper bound, 1938)</span><span class="src"><a class="cite" href="#b-ran38">[Ran38]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a><a class="cite" href="#b-gra08">[Gra08, §1]</a></span></div><div class="bd">
+<p>Uniformly for $2\le y\le x$,
+$$\Psi(x,y)\ll x\log y\cdot e^{-u/2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Rankin's inequality.</i> For any $0\lt\sigma\le1$, every $y$-smooth $n\le x$ satisfies $(x/n)^\sigma\ge1$, so
+$$\Psi(x,y)\le\sum_{n\ y\text{-smooth}}\Bigl(\frac xn\Bigr)^\sigma=x^\sigma\prod_{p\le y}\Bigl(1-\frac1{p^\sigma}\Bigr)^{-1},$$
+where the Euler product is a finite product of convergent geometric series.</p>
+<p><i>Step 2. The choice of $\sigma$.</i> Take $\sigma=1-\eta$ with $\eta=\frac1{2\log y}$, so that $\sigma\ge1-\frac1{2\log2}\gt\frac14$ and $x^\sigma=xe^{-\eta\log x}=xe^{-u/2}$.</p>
+<p><i>Step 3. The product.</i> For $p\le y$ we have $p^{\eta}\le e^{\eta\log y}=e^{1/2}$, and so $p^\eta-1\le e^{1/2}\eta\log p$ by the mean value theorem. Therefore
+$$\sum_{p\le y}\frac1{p^\sigma}=\sum_{p\le y}\frac{p^\eta}p\le\sum_{p\le y}\frac1p+e^{1/2}\eta\sum_{p\le y}\frac{\log p}p=\log\log y+O(1),$$
+by Mertens' theorems, since $\eta\sum_{p\le y}\frac{\log p}p=\eta(\log y+O(1))=O(1)$. Next, $\log\prod_{p\le y}(1-p^{-\sigma})^{-1}=\sum_{p\le y}\sum_{k\ge1}\frac1{kp^{k\sigma}}$, and the terms with $k\ge2$ total at most
+$$\sum_{p\le y}\frac{p^{-2\sigma}}{1-p^{-\sigma}}\le\frac e{1-2^{-1/4}}\sum_p\frac1{p^2}\ll1,$$
+because $p^{-2\sigma}=p^{-2}p^{2\eta}\le e\,p^{-2}$ for $p\le y$, and $p^{-\sigma}\le2^{-1/4}$. Hence $\prod_{p\le y}(1-p^{-\sigma})^{-1}\ll\exp(\log\log y)=\log y$, and the theorem follows. <span class="qed">∎</span></p></div></details></div>
+
+<p>Choosing $\sigma=1-\frac{\log(u\log u)}{\log y}$ instead, the same argument gives $\Psi(x,y)\le x\exp\bigl(-u\log u+O(u\log\log u)\bigr)$ in a wide range, which matches the size of $\rho(u)$. The definitive asymptotic is due to Hildebrand.</p>
+
+<div class="box thm" id="r-hild"><div class="bar"><span class="hd"><b>Remark</b> (Hildebrand's theorem and the saddle point method)</span><span class="src"><a class="cite" href="#b-hil86">[Hil86]</a><a class="cite" href="#b-ht86">[HT86]</a><a class="cite" href="#b-gra08">[Gra08]</a></span></div><div class="bd">
+<p>Hildebrand proved in 1986 that, for any fixed $\varepsilon\gt0$,
+$$\Psi(x,y)=x\rho(u)\Bigl(1+O\Bigl(\frac{\log(u+1)}{\log y}\Bigr)\Bigr)\qquad\bigl(\exp((\log\log x)^{5/3+\varepsilon})\le y\le x\bigr),$$
+and that extending the range to $y\ge(\log x)^{2+\varepsilon}$ is equivalent to a quasi-Riemann Hypothesis. For smaller $y$, in particular $y$ a power of $\log x$, the asymptotic of Hildebrand and Tenenbaum by the saddle point method expresses $\Psi(x,y)$ through the solution $\alpha$ of $\sum_{p\le y}\frac{\log p}{p^\alpha-1}=\log x$, and is valid uniformly for $2\le y\le x$.</p></div></div>
+
+<div class="box rem" id="ex-25-2-1"><div class="bar"><span class="hd"><b>Example</b> (Rankin's bound at a moderate height)</span></div><div class="bd"><p>For $x=10^6$, $y=10$, $u=6$, <a href="#t-rankin">Theorem 25.6</a> without its constant gives $x\log y\,e^{-3}\approx114639$, whereas $\Psi(10^6,10)=1273$. The bound is weak at this height. Optimizing Rankin's inequality $\Psi(x,y)\le x^\sigma\prod_{p\le y}(1-p^{-\sigma})^{-1}$ directly over $\sigma$ gives $\sigma\approx0.245$ and the bound $6480$, within a factor $5$ of the truth.</p></div></div>
+<div class="box rem" id="ex-25-2-2"><div class="bar"><span class="hd"><b>Example</b> (Numbers of the form two to the a three to the b)</span></div><div class="bd"><p>The $3$-smooth numbers up to $x$ correspond to lattice points $(a,b)$ with $a\log2+b\log3\le\log x$, a triangle of area $\frac{(\log x)^2}{2\log2\log3}$. For $x=10^6$ this is $\approx125.3$, while $\Psi(10^6,3)=142$, the difference coming from lattice points on the boundary.</p></div></div>
+<div class="box exr" id="sx-25-2-1"><div class="bar"><span class="hd"><b>Exercise 25.2.1</b></span></div><div class="bd"><p>Prove Rankin's inequality $\Psi(x,y)\le x^\sigma\prod_{p\le y}(1-p^{-\sigma})^{-1}$ for $\sigma\gt0$.</p></div>
+<details><summary>Solution</summary><div><p>For each $y$-smooth $n\le x$, $(x/n)^\sigma\ge1$. Hence $\Psi(x,y)\le\sum_{n\ y\text{-smooth}}(x/n)^\sigma=x^\sigma\sum_{n\ y\text{-smooth}}n^{-\sigma}=x^\sigma\prod_{p\le y}(1-p^{-\sigma})^{-1}$.</p></div></details></div>
+<div class="box exr" id="sx-25-2-2"><div class="bar"><span class="hd"><b>Exercise 25.2.2</b></span></div><div class="bd"><p>Show that $\Psi(x,2)=\lfloor\log x/\log2\rfloor+1$.</p></div>
+<details><summary>Solution</summary><div><p>The $2$-smooth numbers are $1,2,4,\dots$, and $2^a\le x$ if and only if $a\le\log x/\log2$. There are $\lfloor\log x/\log2\rfloor+1$ such $a\ge0$.</p></div></details></div>
+<div class="box exr" id="sx-25-2-3"><div class="bar"><span class="hd"><b>Exercise 25.2.3</b></span></div><div class="bd"><p>Use <a href="#t-rankin">Theorem 25.6</a> to show that $\Psi(x,y)=o(x)$ whenever $u/\log\log y\to\infty$.</p></div>
+<details><summary>Solution</summary><div><p>The bound $x\log y\,e^{-u/2}=x\exp(\log\log y-\frac u2)$, and the exponent tends to $-\infty$ under the hypothesis. For fixed $u$, <a href="#t-dickman">Theorem 25.5</a> gives the sharper $\Psi\sim\rho(u)x$.</p></div></details></div>
+</section>
+
+<!-- 25.3 -->
+<section class="sec" id="nonres" data-t="The least quadratic nonresidue">
+<h2><span class="num">25.3</span>The least quadratic nonresidue</h2>
+
+<p>For an odd prime $p$, let $n_2(p)$ be the least positive integer that is not a square modulo $p$. Since the Legendre symbol $\bigl(\frac\cdot p\bigr)$ is completely multiplicative, if every $n\le y$ is a square modulo $p$ then so is every $y$-smooth integer. Vinogradov saw that this, together with a bound for character sums, forces $n_2(p)$ to be small.</p>
+
+<div class="box thm" id="t-vino"><div class="bar"><span class="hd"><b>Theorem 25.7</b> (Vinogradov's bound for the least nonresidue, 1927)</span><span class="src"><a class="cite" href="#b-vin27">[Vin27]</a><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a></span></div><div class="bd">
+<p>For every $\varepsilon\gt0$ and every sufficiently large prime $p$,
+$$n_2(p)\le p^{\frac1{2\sqrt e}+\varepsilon}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $\chi=\bigl(\frac\cdot p\bigr)$, let $x=\sqrt p\,(\log p)^2$, and suppose that $n_2(p)\gt y=x^{1/u}$ with $u=\sqrt e-\delta$ for some small $\delta\gt0$, where $1\lt u\lt2$.</p>
+<p><i>Step 1. A lower bound for the character sum.</i> Every $y$-smooth $n\le x$ has $\chi(n)=1$, by complete multiplicativity, and every other $n\le x$ has $\chi(n)\ge-1$, since $x\lt p$. Hence
+$$\sum_{n\le x}\chi(n)\ge\Psi(x,y)-\bigl(\lfloor x\rfloor-\Psi(x,y)\bigr)=2\Psi(x,y)-\lfloor x\rfloor.$$</p>
+<p><i>Step 2. Dickman.</i> By <a href="#t-dickman">Theorem 25.5</a>, or directly from Mertens' theorem since $1\lt u\lt2$, $\Psi(x,y)=(1-\log u)x+o(x)$. As $u\lt\sqrt e$, $1-\log u\gt\frac12$, so $2\Psi(x,y)-\lfloor x\rfloor\ge c(\delta)x$ for large $p$, with $c(\delta)\gt0$.</p>
+<p><i>Step 3. Pólya–Vinogradov.</i> By <a href="module-05.html#t-pv">Theorem 5.14</a>, $\bigl|\sum_{n\le x}\chi(n)\bigr|\ll\sqrt p\log p=o(x)$. This contradicts Step 2 for large $p$. Hence $n_2(p)\le x^{1/(\sqrt e-\delta)}$, and since $x=p^{1/2+o(1)}$ and $\delta$ is arbitrary, the theorem follows. <span class="qed">∎</span></p></div></details></div>
+
+<p>Burgess proved in 1957 that $\sum_{M\lt n\le M+N}\chi(n)=o(N)$ for $N\ge p^{1/4+\varepsilon}$, and the same argument then gives $n_2(p)\ll p^{\frac1{4\sqrt e}+\varepsilon}$, which is still the best unconditional bound. Under the Generalised Riemann Hypothesis, Ankeny proved $n_2(p)\ll(\log p)^2$, and Bach made it explicit as $n_2(p)\le2(\log p)^2$. Linnik showed unconditionally, with the large sieve, that $n_2(p)\le p^\varepsilon$ for all but $O_\varepsilon(\log\log x)$ primes $p\le x$.</p>
+
+<figure class="viz" data-title="Least quadratic nonresidues">
+<canvas id="nrCv" height="310" aria-label="The least quadratic nonresidue of each prime compared with bounds"></canvas>
+<div class="ctl">primes up to <select id="nrP"><option value="10000">10⁴</option><option value="100000" selected>10⁵</option><option value="1000000">10⁶</option></select><button class="pri" id="nrPlay">Animate</button><span class="out" id="nrOut"></span></div>
+<figcaption><b>Figure 2.</b> The least quadratic nonresidue $n_2(p)$ for every odd prime $p$ in the range (dots, on a logarithmic horizontal axis), with the records marked. The magenta curve is Bach's bound $2(\log p)^2$ under the Generalised Riemann Hypothesis, and the dashed curve is $p^{1/(4\sqrt e)}$, the exponent of the Burgess–Vinogradov bound without its constant. The values are always prime, about half the primes have $n_2(p)=2$, and the records grow roughly like $\log p\cdot\log\log p$, far below both curves.</figcaption>
+</figure>
+
+<div class="box thm" id="r-factor"><div class="bar"><span class="hd"><b>Remark</b> (Smooth numbers and factoring)</span><span class="src"><a class="cite" href="#b-pom96">[Pom96]</a><a class="cite" href="#b-cp05">[CP05, Ch. 6]</a></span></div><div class="bd">
+<p>The quadratic sieve and the number field sieve factor $N$ by collecting many smooth values of a polynomial and combining them, by linear algebra modulo $2$, into a congruence of squares $a^2\equiv b^2\pmod N$. Assuming that the polynomial values are as likely to be smooth as random integers of the same size, <a href="#t-dickman">Theorem 25.5</a> and its uniform versions predict the running time. With $L(N)=\exp\bigl(\sqrt{\log N\log\log N}\bigr)$, the optimal smoothness bound $y=L(N)^{1/2}$ gives a running time $L(N)^{1+o(1)}$ for the quadratic sieve, and the number field sieve achieves $\exp\bigl((c+o(1))(\log N)^{1/3}(\log\log N)^{2/3}\bigr)$ with $c=(64/9)^{1/3}$.</p></div></div>
+
+<div class="box rem" id="ex-25-3-1"><div class="bar"><span class="hd"><b>Example</b> (The least nonresidue in practice)</span></div><div class="bd"><p>For primes $p\lt10^6$ the largest least quadratic nonresidue is $n_2(366791)=43$, while $p^{1/(2\sqrt e)}$ is about $48.7$ for this $p$. The least nonresidue is usually $2$ or $3$. Under the generalized Riemann hypothesis $n_2(p)\ll\log^2p$, far below <a href="#t-vino">Theorem 25.7</a>, and $n_2(p)\gg\log p\log\log p$ for infinitely many $p$.</p></div></div>
+<div class="box rem" id="ex-25-3-2"><div class="bar"><span class="hd"><b>Example</b> (Where the exponent comes from)</span></div><div class="bd"><p>If every $n\le y$ is a quadratic residue, so is every $y$-smooth number. With $y=p^{1/u}$, <a href="#t-dickman">Theorem 25.5</a> gives about $\rho(u)p$ residues among $1,\dots,p-1$, which is impossible once $\rho(u)\gt\frac12$. Since $\rho(u)=1-\log u$ for $u\le2$, this happens for $u\lt\sqrt e$, giving $n_2(p)\le p^{1/\sqrt e+\varepsilon}$. Burgess-type bounds for the short sum then halve the exponent.</p></div></div>
+<div class="box exr" id="sx-25-3-1"><div class="bar"><span class="hd"><b>Exercise 25.3.1</b></span></div><div class="bd"><p>Show that $n_2(p)$ is always prime.</p></div>
+<details><summary>Solution</summary><div><p>If $n_2(p)=ab$ with $1\lt a,b\lt n_2(p)$, then $a,b$ are residues by minimality, and so is $ab$ by multiplicativity of the Legendre symbol, a contradiction.</p></div></details></div>
+<div class="box exr" id="sx-25-3-2"><div class="bar"><span class="hd"><b>Exercise 25.3.2</b></span></div><div class="bd"><p>Show that $n_2(p)=2$ when $p\equiv\pm3\pmod8$.</p></div>
+<details><summary>Solution</summary><div><p>By the second supplement to quadratic reciprocity, $(\frac2p)=(-1)^{(p^2-1)/8}$, which is $-1$ exactly when $p\equiv\pm3\pmod8$.</p></div></details></div>
+<div class="box exr" id="sx-25-3-3"><div class="bar"><span class="hd"><b>Exercise 25.3.3</b></span></div><div class="bd"><p>Solve $\rho(u)=\frac12$ and explain its role in Vinogradov's argument.</p></div>
+<details><summary>Solution</summary><div><p>On $[1,2]$, $1-\log u=\frac12$ gives $u=\sqrt e\approx1.6487$. For $u$ slightly less than $\sqrt e$ the smooth numbers up to $p$ with $y=p^{1/u}$ exceed half of all residues, which forces a nonresidue below $y$.</p></div></details></div>
+</section>
+
+<!-- 25.4 -->
+<section class="sec" id="rhosize" data-t="The size of the Dickman function">
+<h2><span class="num">25.4</span>The Laplace transform and the size of $\rho$</h2>
+
+<p>The delay differential equation of <a href="#d-rho">Definition 25.2</a> becomes an ordinary differential equation after a Laplace transform, which can be solved explicitly. The resulting formula determines the integral of $\rho$, and, combined with the monotonicity of $\rho$, gives upper and lower bounds that pin down $\log\rho(u)$ to within $O(u)$.</p>
+
+<div class="box thm" id="t-laplace"><div class="bar"><span class="hd"><b>Theorem 25.8</b> (The Laplace transform of $\rho$)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a><a class="cite" href="#b-mv07">[MV07, Ch. 7]</a></span></div><div class="bd">
+<p>The Laplace transform $\hat\rho(s)=\int_0^\infty e^{-su}\rho(u)\,du$ is an entire function of $s$, and for every complex $s$,
+$$\hat\rho(s)=\exp\Bigl(\gamma+\int_0^s\frac{e^{-t}-1}t\,dt\Bigr).$$
+In particular $\int_0^\infty\rho(u)\,du=e^\gamma$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Convergence.</i> By <a href="#l-rho">Lemma 25.3</a>, $0\lt\rho(u)\le1/\Gamma(\lfloor u\rfloor+1)$, which decays faster than any exponential. Hence the integral converges absolutely and locally uniformly in $s\in\mathbb C$, and $\hat\rho$ is entire, with derivatives obtained by differentiating under the integral sign.</p>
+<p><i>Step 2. The differential equation.</i> The function $\rho$ is continuous, constant on $[0,1]$, and continuously differentiable on $(1,\infty)$ with bounded derivative. Integrating by parts, $\int_0^\infty e^{-su}\rho'(u)\,du=-1+s\hat\rho(s)$, and differentiating in $s$,
+$$\int_0^\infty e^{-su}u\rho'(u)\,du=-\frac d{ds}\bigl(s\hat\rho(s)\bigr)=-\hat\rho(s)-s\hat\rho'(s).$$
+On the other hand $u\rho'(u)=-\rho(u-1)$ for $u\gt1$ and $\rho'=0$ on $(0,1)$, so the same integral equals $-\int_1^\infty e^{-su}\rho(u-1)\,du=-e^{-s}\hat\rho(s)$. Therefore
+$$s\hat\rho'(s)=-(1-e^{-s})\hat\rho(s)\qquad(s\in\mathbb C).$$</p>
+<p><i>Step 3. Solving.</i> Let $E(s)=\exp\bigl(\int_0^s\frac{e^{-t}-1}t\,dt\bigr)$, an entire function without zeros, since the integrand is entire. It satisfies $E'(s)=-\frac{1-e^{-s}}sE(s)$, so for $s\ne0$ the derivative of $\hat\rho/E$ is $(\hat\rho'E-\hat\rho E')/E^2=0$. Hence $\hat\rho=CE$ for a constant $C$.</p>
+<p><i>Step 4. The constant.</i> Let $s\to+\infty$ along the reals. Since $\rho=1$ on $[0,1]$ and $\rho\le1$, we have $\hat\rho(s)=\frac{1-e^{-s}}s+O\bigl(\frac{e^{-s}}s\bigr)$, so $s\hat\rho(s)\to1$. On the other hand, the classical formula $\gamma=\int_0^1\frac{1-e^{-t}}t\,dt-\int_1^\infty\frac{e^{-t}}t\,dt$ gives
+$$\int_0^s\frac{1-e^{-t}}t\,dt=\log s+\gamma+\int_s^\infty\frac{e^{-t}}t\,dt=\log s+\gamma+o(1),$$
+so $sE(s)\to e^{-\gamma}$. Hence $C=e^\gamma$. Taking $s=0$ gives $\int_0^\infty\rho=\hat\rho(0)=e^\gamma$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The value $e^\gamma\approx1.781$ is consistent with Mertens' theorem. The sum of $1/n$ over all $y$-smooth $n$ is $\prod_{p\le y}(1-\frac1p)^{-1}\sim e^\gamma\log y$, while the heuristic $\Psi(t,y)\approx t\rho(\log t/\log y)$ predicts $\int_1^\infty\rho(\log t/\log y)\frac{dt}t=\log y\int_0^\infty\rho(u)\,du$. For the size of $\rho(u)$ the relevant quantity is the solution $\xi=\xi(u)$ of $e^\xi=u\xi$ with $\xi\ge1$, which exists and is unique for $u\ge e$ because $e^\xi/\xi$ increases from $e$ to $\infty$ on $[1,\infty)$. Taking logarithms, $\xi=\log u+\log\xi$, so that $\xi=\log u+\log\log u+O\bigl(\frac{\log\log u}{\log u}\bigr)$.</p>
+
+<div class="box thm" id="t-debruijn"><div class="bar"><span class="hd"><b>Theorem 25.9</b> (The decay of $\rho$, de Bruijn type bounds)</span><span class="src"><a class="cite" href="#b-dbr51">[dBr51]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a></span></div><div class="bd">
+<p>For $u\ge e^2$,
+$$\rho(u)\ge\exp\bigl(-u(\log u+\log\log u+3)\bigr),$$
+and for all sufficiently large $u$,
+$$\rho(u)\le\exp\Bigl(-u\Bigl(\log u+\log\log u-1-\frac7{\log u}\Bigr)\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The lower bound.</i> Let $u\ge1$ and $0\lt\delta\lt1$. Since $\rho$ is nonincreasing, the identity of <a href="#l-rho">Lemma 25.3</a> gives
+$$u\rho(u)=\int_{u-1}^u\rho(t)\,dt\ge\int_{u-1}^{u-1+\delta}\rho(t)\,dt\ge\delta\rho(u-1+\delta).$$
+So $\rho(u)\ge\frac\delta u\rho(u-s)$ with $s=1-\delta$. Applying this at $u,u-s,u-2s,\ldots$ as long as the argument is at least $1$, which takes $k$ steps with $k\le\frac{u-1}s+1\le\frac us$, and using $\rho=1$ on $[0,1]$ and $u-js\le u$, we get $\rho(u)\ge(\delta/u)^{u/s}$. Take $\delta=1/\log u\le\frac12$, so that $\frac1s\le1+\frac2{\log u}$. Then
+$$\log\frac1{\rho(u)}\le u\Bigl(1+\frac2{\log u}\Bigr)(\log u+\log\log u)\le u(\log u+\log\log u+3),$$
+since $2\log\log u/\log u\le1$.</p>
+<p><i>Step 2. An exponential moment.</i> Let $\xi\gt0$. Since $\rho$ is nonincreasing,
+$$\rho(u)\frac{e^{\xi u}-1}\xi=\rho(u)\int_0^ue^{\xi v}dv\le\int_0^\infty e^{\xi v}\rho(v)\,dv=\hat\rho(-\xi)=e^{\gamma+I(\xi)},$$
+by <a href="#t-laplace">Theorem 25.8</a> with $s=-\xi$ and the substitution $t=-\tau$, where $I(\xi)=\int_0^\xi\frac{e^\tau-1}\tau d\tau$. When $e^{\xi u}\ge2$ this gives $\rho(u)\le2\xi\exp(\gamma-\xi u+I(\xi))$.</p>
+<p><i>Step 3. Bounding $I(\xi)$.</i> On $[0,1]$ the integrand is at most $e-1\le2$. On $[1,\xi]$, integration by parts gives $\int_1^\xi\frac{e^\tau}\tau d\tau\le\frac{e^\xi}\xi+\int_1^\xi\frac{e^\tau}{\tau^2}d\tau$, and splitting the last integral at $\xi/2$ bounds it by $e^{\xi/2}+4e^\xi/\xi^2$. For $\xi\ge10$ we have $e^{\xi/2}+2\le2e^\xi/\xi^2$, so
+$$I(\xi)\le\frac{e^\xi}\xi\Bigl(1+\frac6\xi\Bigr)\qquad(\xi\ge10).$$</p>
+<p><i>Step 4. The upper bound.</i> Take $\xi=\xi(u)$, so that $e^\xi/\xi=u$ and $I(\xi)\le u+6u/\xi$. For large $u$, $\xi\ge10$ and $e^{\xi u}\ge2$. Since $\xi=\log u+\log\xi$ and $\xi\ge\log u$, we have $\xi\ge\log u+\log\log u$. Moreover $\xi\le2\log u$, because $\xi\gt u$ would give $e^\xi=u\xi\lt\xi^2$, which is impossible, and $\xi\le u$ gives $\log\xi\le\log u$. Step 2 now gives
+$$\log\rho(u)\le-u(\log u+\log\log u)+u+\frac{6u}{\log u}+\log\bigl(4e^\gamma\log u\bigr),$$
+and the last term is at most $u/\log u$ for large $u$. <span class="qed">∎</span></p></div></details></div>
+
+<p>De Bruijn proved in 1951 the sharper statement $\rho(u)=\exp\bigl(-u(\log u+\log\log u-1+o(1))\bigr)$, so the upper bound of <a href="#t-debruijn">Theorem 25.9</a> is the truth up to the error term, and the constant $3$ in the lower bound can be replaced by $-1+o(1)$. He also obtained an asymptotic formula for $\rho(u)$ itself, by applying the saddle point method to the inversion formula $\rho(u)=\frac1{2\pi i}\int\hat\rho(s)e^{us}ds$ with $\hat\rho$ given by <a href="#t-laplace">Theorem 25.8</a>. The saddle point lies at $s=-\xi_0$, where $e^{\xi_0}=1+u\xi_0$, which is very close to the point $-\xi(u)$ at which Step 2 above evaluates $\hat\rho$ [dBr51], [Ten15, Ch. III.5].</p>
+
+<div class="box rem" id="ex-25-4-1"><div class="bar"><span class="hd"><b>Example</b> (The integral of rho)</span></div><div class="bd"><p><a href="#t-laplace">Theorem 25.8</a> at $s=0$ gives $\int_0^\infty\rho(u)\,du=e^\gamma\approx1.781072$. Integrating the numerically computed $\rho$ over $[0,11]$ gives $1.78107$, the tail beyond $11$ being below $10^{-12}$.</p></div></div>
+<div class="box rem" id="ex-25-4-2"><div class="bar"><span class="hd"><b>Example</b> (Bracketing rho of ten)</span></div><div class="bd"><p>The true value is $\rho(10)\approx2.7702\times10^{-11}$. The lower bound of <a href="#t-debruijn">Theorem 25.9</a> gives $\exp(-10(\log10+\log\log10+3))\approx2.2\times10^{-27}$, valid but very weak. The upper bound is stated only for sufficiently large $u$, and at $u=10$ its exponent $-u(\log u+\log\log u-1-7/\log u)$ is even positive, so it says nothing yet.</p></div></div>
+<div class="box exr" id="sx-25-4-1"><div class="bar"><span class="hd"><b>Exercise 25.4.1</b></span></div><div class="bd"><p>Derive the differential equation $s\hat\rho'(s)=(e^{-s}-1)\hat\rho(s)$ from <a href="#d-rho">Definition 25.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>The relation $u\rho'(u)=-\rho(u-1)\mathbf 1_{u\gt1}$ holds for all $u\gt0$, with both sides $0$ for $u\lt1$. The Laplace transform of $\rho'$ is $s\hat\rho-1$, and multiplication by $u$ becomes $-\frac d{ds}$, so the left side transforms to $-\hat\rho-s\hat\rho'$. The right side transforms to $-e^{-s}\hat\rho$. Equating gives $s\hat\rho'=(e^{-s}-1)\hat\rho$.</p></div></details></div>
+<div class="box exr" id="sx-25-4-2"><div class="bar"><span class="hd"><b>Exercise 25.4.2</b></span></div><div class="bd"><p>Integrate the equation of Exercise 25.4.1 to recover the formula of <a href="#t-laplace">Theorem 25.8</a> up to a constant.</p></div>
+<details><summary>Solution</summary><div><p>Dividing, $\frac{\hat\rho'}{\hat\rho}=\frac{e^{-s}-1}s$, which is entire. So $\hat\rho(s)=C\exp\bigl(\int_0^s\frac{e^{-t}-1}t\,dt\bigr)$. The constant $C=\hat\rho(0)=e^\gamma$ comes from the behaviour as $s\to+\infty$, where $\hat\rho(s)\sim\frac1s$.</p></div></details></div>
+<div class="box exr" id="sx-25-4-3"><div class="bar"><span class="hd"><b>Exercise 25.4.3</b></span></div><div class="bd"><p>Deduce from <a href="#t-debruijn">Theorem 25.9</a> that $\rho(u)=u^{-u(1+o(1))}$.</p></div>
+<details><summary>Solution</summary><div><p>Both bounds have the form $\exp(-u\log u(1+O(\frac{\log\log u}{\log u})))$, and $\exp(-u\log u)=u^{-u}$.</p></div></details></div>
+</section>
+
+<!-- 25.5 -->
+<section class="sec" id="uniform" data-t="Uniform bounds for Psi(x,y)">
+<h2><span class="num">25.5</span>Uniform bounds for $\Psi(x,y)$ when $y$ is small</h2>
+
+<p>When $y$ is a power of $\log x$, <a href="#t-dickman">Theorem 25.5</a> says nothing, and Hildebrand's asymptotic of the remark in Section 25.2 is not known. Rankin's method with the optimal choice of $\sigma$, and a simple count of products of primes, still determine $\log\Psi(x,y)$ quite precisely.</p>
+
+<div class="box thm" id="t-rankin2"><div class="bar"><span class="hd"><b>Theorem 25.10</b> (Rankin's method with the optimal exponent)</span><span class="src"><a class="cite" href="#b-ran38">[Ran38]</a><a class="cite" href="#b-gra08">[Gra08, §1]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a></span></div><div class="bd">
+<p>Uniformly for large $x$ and $(\log x)^4\le y\le x$ with $u\ge3$,
+$$\Psi(x,y)\le x\log y\cdot\exp\bigl(-u\log u-u\log\log u+O(u)\bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The exponent.</i> Let $\sigma=1-\eta$ with $\eta=\log(u\log u)/\log y$. Since $u\le\log x/(4\log\log x)\le\log x$, we have $u\log u\le\log x\log\log x\le y^{1/3}$ for large $x$, so $0\lt\eta\le\frac13$. As in the proof of <a href="#t-rankin">Theorem 25.6</a>,
+$$\Psi(x,y)\le x^\sigma\prod_{p\le y}\Bigl(1-\frac1{p^\sigma}\Bigr)^{-1},\qquad x^\sigma=x\,e^{-\eta\log x}=x\exp(-u\log u-u\log\log u).$$</p>
+<p><i>Step 2. The Euler product.</i> Since $\sigma\ge\frac23$, the terms with $k\ge2$ in $\log\prod_{p\le y}(1-p^{-\sigma})^{-1}=\sum_{p\le y}\sum_{k\ge1}\frac1{kp^{k\sigma}}$ total $O(\sum_pp^{-4/3})=O(1)$. For the terms with $k=1$,
+$$\sum_{p\le y}\frac1{p^\sigma}=\sum_{p\le y}\frac1p+R,\qquad R=\sum_{p\le y}\frac{p^\eta-1}p,$$
+and the first sum is $\log\log y+O(1)$.</p>
+<p><i>Step 3. The sum $R$.</i> Group the primes into the ranges $e^{k-1}\lt p\le e^k$, $1\le k\le K=\lceil\log y\rceil$, on which $p^\eta-1\le e^{\eta k}-1$ and $\sum\frac1p\le\frac{c_1}k$ by Mertens' theorem. The function $t\mapsto(e^{\eta t}-1)/t$ is increasing, so its value at $k$ is at most its integral over $[k,k+1]$, and
+$$R\le c_1\sum_{k=1}^K\frac{e^{\eta k}-1}k\le c_1\int_0^{K+1}\frac{e^{\eta t}-1}t\,dt=c_1I\bigl(\eta(K+1)\bigr),$$
+in the notation of the proof of <a href="#t-debruijn">Theorem 25.9</a>. Here $\eta(K+1)\le\eta\log y+2\eta\le\xi_1=\log(u\log u)+1$, and $I$ is increasing, so by Step 3 of that proof $R\le c_1I(\xi_1)\ll e^{\xi_1}/\xi_1\le e\,u\log u/\log u\ll u$, when $\xi_1\ge10$, while $R=O(1)$ otherwise.</p>
+<p><i>Step 4. Conclusion.</i> Combining the steps, $\log\prod_{p\le y}(1-p^{-\sigma})^{-1}\le\log\log y+O(u)$, and the theorem follows from Step 1. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box prop" id="p-psilower"><div class="bar"><span class="hd"><b>Proposition 25.11</b> (A lower bound by counting products of primes)</span><span class="src"><a class="cite" href="#b-gra08">[Gra08, §1]</a><a class="cite" href="#b-rs62">[RS62]</a></span></div><div class="bd">
+<p>For $17\le y\le x$,
+$$\Psi(x,y)\ge\frac xy\exp(-u\log u-u\log\log y).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $k=\lfloor u\rfloor\ge1$. A product of $k$ primes $p\le y$, repetitions allowed, is a $y$-smooth integer at most $y^k\le x$, and by unique factorisation different multisets of primes give different integers. The number of multisets of size $k$ from a set of $\pi(y)$ elements is $\binom{\pi(y)+k-1}k\ge\frac{\pi(y)^k}{k!}\ge\bigl(\frac{\pi(y)}k\bigr)^k$. By the inequality $\pi(y)\gt y/\log y$ of Rosser and Schoenfeld for $y\ge17$ [RS62],
+$$\log\Psi(x,y)\ge k\log y-k(\log\log y+\log k).$$
+Since $k\ge u-1$, the first term is at least $\log x-\log y$, and since $k\le u$ and $\log\log y\gt0$, the second is at most $u(\log\log y+\log u)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $y=(\log x)^A$ with a fixed $A\gt4$, we have $u=\frac{\log x}{A\log\log x}$, so $u\log u=(\frac1A+o(1))\log x$ while $u\log\log u$, $u\log\log y$ and $\log y$ are $o(\log x)$. <a href="#t-rankin2">Theorem 25.10</a> and <a href="#p-psilower">Proposition 25.11</a> then give
+$$\Psi\bigl(x,(\log x)^A\bigr)=x^{1-\frac1A+o(1)},$$
+and $x\rho(u)=x^{1-\frac1A+o(1)}$ as well, by <a href="#t-debruijn">Theorem 25.9</a>. The two agree to this crude precision, and the remark below describes the much finer information that the saddle point method provides in this range.</p>
+
+<div class="box thm" id="r-saddle"><div class="bar"><span class="hd"><b>Remark</b> (The saddle point method of Hildebrand and Tenenbaum)</span><span class="src"><a class="cite" href="#b-ht86">[HT86, Thm. 1]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.5]</a></span></div><div class="bd">
+<p>Rankin's bound $\Psi(x,y)\le x^\sigma\zeta(\sigma,y)$, with $\zeta(s,y)=\prod_{p\le y}(1-p^{-s})^{-1}$, is optimised at the saddle point $\sigma=\alpha(x,y)$, the solution of $\sum_{p\le y}\frac{\log p}{p^\alpha-1}=\log x$. Hildebrand and Tenenbaum showed in 1986 that Rankin's bound at this point is sharp up to an explicit factor, namely
+$$\Psi(x,y)=\frac{x^\alpha\zeta(\alpha,y)}{\alpha\sqrt{2\pi\phi_2(\alpha,y)}}\Bigl(1+O\Bigl(\frac1u+\frac{\log y}y\Bigr)\Bigr)$$
+uniformly for $2\le y\le x$, where $\phi_2(s,y)=\frac{d^2}{ds^2}\log\zeta(s,y)$, which is of order $\log x\log y$ when $y\ge\log x$. The choice $\eta=\log(u\log u)/\log y$ in <a href="#t-rankin2">Theorem 25.10</a> is an approximation to $1-\alpha$.</p></div></div>
+
+<div class="box hist" id="h-smooth"><div class="bar"><span class="hd"><b>Historical note</b> (An actuary's function)</span></div><div class="bd">
+<p>Karl Dickman, a Swedish actuary, published his theorem in 1930 in a paper on the frequency of numbers containing large prime factors, with a heuristic argument that was made rigorous later. Vinogradov had already used smooth numbers in 1927 for the least nonresidue, and Rankin introduced his method in 1938 in his work on large gaps between primes, where smooth numbers appear in the construction of long runs of composite numbers (<a href="module-18.html#t-rankin">Theorem 18.2</a>). Buchstab found his identity in 1938, and de Bruijn determined in 1951 the asymptotic behaviour of $\rho$ and established the first uniform estimates. Hildebrand's 1986 theorem and the saddle point method of Hildebrand and Tenenbaum completed the classical picture. The application to factoring came with Pomerance's quadratic sieve in 1981 and the number field sieve of Pollard, Lenstra and others around 1990.</p></div></div>
+
+<div class="box rem" id="ex-25-5-1"><div class="bar"><span class="hd"><b>Example</b> (Rankin at the saddle point)</span></div><div class="bd"><p>For $x=10^9$ and $y=30$, the optimal $\sigma$ in $x^\sigma\zeta(\sigma,y)$ is about $0.328$, giving the bound $\Psi(10^9,30)\le1.51\times10^6$. The true count is $\Psi(10^9,30)=193571$. Rankin's bound at the saddle point is off by a factor about $8$, which the Hildebrand–Tenenbaum saddle point method corrects.</p></div></div>
+<div class="box rem" id="ex-25-5-2"><div class="bar"><span class="hd"><b>Example</b> (Polylogarithmic smoothness)</span></div><div class="bd"><p>Take $y=(\log x)^A$ with $A\gt1$. Then $u=\frac{\log x}{A\log\log x}$ and $u\log u=\frac{\log x}A(1+o(1))$. <a href="#t-rankin2">Theorem 25.10</a> and <a href="#p-psilower">Proposition 25.11</a> together give
+$$\Psi\bigl(x,(\log x)^A\bigr)=x^{1-1/A+o(1)}.$$
+For $A=2$ about $\sqrt x$ numbers up to $x$ are $(\log x)^2$-smooth.</p></div></div>
+<div class="box exr" id="sx-25-5-1"><div class="bar"><span class="hd"><b>Exercise 25.5.1</b></span></div><div class="bd"><p>Show that $\Psi(x,y)\ge\binom{\pi(y)}k$ for $k=\lfloor u\rfloor$.</p></div>
+<details><summary>Solution</summary><div><p>Any product of $k$ distinct primes $p\le y$ is at most $y^k\le y^u=x$ and is $y$-smooth. Distinct sets of primes give distinct products.</p></div></details></div>
+<div class="box exr" id="sx-25-5-2"><div class="bar"><span class="hd"><b>Exercise 25.5.2</b></span></div><div class="bd"><p>Show that the factor $\log y$ in <a href="#t-rankin2">Theorem 25.10</a> can be absorbed into $e^{O(u)}$ whenever $u\ge\log\log x$.</p></div>
+<details><summary>Solution</summary><div><p>Since $y\le x$, $\log y\le\log x=e^{\log\log x}\le e^u$. So $x\log y\exp(-u\log u-u\log\log u+O(u))=x\exp(-u\log u-u\log\log u+O(u))$ in this range.</p></div></details></div>
+<div class="box exr" id="sx-25-5-3"><div class="bar"><span class="hd"><b>Exercise 25.5.3</b></span></div><div class="bd"><p>Use <a href="#t-rankin2">Theorem 25.10</a> to show that the proportion of $n\le x$ that are $x^{1/\log\log x}$-smooth tends to $0$ faster than any power of $\log x$.</p></div>
+<details><summary>Solution</summary><div><p>Here $u=\log\log x$, so the bound is $x\log y\exp(-u\log u-u\log\log u+O(u))$. The exponent is $-\log\log x\cdot\log\log\log x(1+o(1))$, which beats $-A\log\log x$ for every $A$, while $\log y\le\log x$. So the proportion is $(\log x)^{-\log\log\log x(1+o(1))}$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show directly from Mertens' theorem that $\Psi(x,\sqrt x)\sim(1-\log2)x$, so that about $30.7\%$ of integers have no prime factor exceeding their square root.</p></div>
+<details><summary>Solution</summary><div>
+<p>An integer $n\le x$ that is not $\sqrt x$-smooth has exactly one prime factor $p\gt\sqrt x$, so $\lfloor x\rfloor-\Psi(x,\sqrt x)=\sum_{\sqrt x\lt p\le x}\lfloor x/p\rfloor=x\sum_{\sqrt x\lt p\le x}\frac1p+O(\pi(x))$. Mertens' theorem gives $\sum_{\sqrt x\lt p\le x}\frac1p=\log2+o(1)$, and $\pi(x)=o(x)$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $\int_0^\infty\rho(u)\,du=e^\gamma$, given that the Laplace transform of $\rho$ is $\hat\rho(s)=\exp\bigl(\gamma+\int_0^s\frac{e^{-t}-1}t\,dt\bigr)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The integral of $\rho$ is $\hat\rho(0)$, and the formula gives $\hat\rho(0)=e^{\gamma+0}=e^\gamma\approx1.781$. The Laplace transform formula follows by transforming $u\rho'(u)=-\rho(u-1)$, which gives the differential equation $s\hat\rho'(s)=-(1-e^{-s})\hat\rho(s)$ after using $\rho(0)=1$, and the constant $e^\gamma$ is fixed by the behaviour as $s\to\infty$. <a href="#t-laplace">Theorem 25.8</a> carries out this argument in full.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that $n_2(p)$ is always a prime.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $n=n_2(p)=ab$ with $1\lt a,b\lt n$, then $a$ and $b$ are squares modulo $p$ by minimality, and so is their product, because the Legendre symbol is multiplicative. This contradicts the choice of $n$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Show that $\Psi\bigl(x,(\log x)^5\bigr)=x^{4/5+o(1)}$, so that about $x^{4/5}$ of the integers up to $x$ have all their prime factors below $(\log x)^5$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $y=(\log x)^5$ and $u=\frac{\log x}{5\log\log x}$, so $\log u=\log\log x-\log(5\log\log x)=(1+o(1))\log\log x$ and $u\log u=(\frac15+o(1))\log x$. Also $u\log\log u$, $u\log\log y$ and $\log y$ are all $O(\log x\cdot\frac{\log\log\log x}{\log\log x})=o(\log x)$. <a href="#t-rankin2">Theorem 25.10</a> gives $\Psi\le x^{1-\frac15+o(1)}$, and <a href="#p-psilower">Proposition 25.11</a> gives $\Psi\ge x^{1-\frac15-o(1)}$.</p>
+<p>The same computation gives $\Psi(x,(\log x)^A)=x^{1-1/A+o(1)}$ for every fixed $A\gt4$, and the saddle point method extends it to every $A\gt1$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Solve the delay equation of <a href="#d-rho">Definition 25.2</a> on $[1,2]$ and on $[2,3]$, compute $\rho(2)$ and $\rho(3)$, and check the bound of <a href="#l-rho">Lemma 25.3</a> at $u=2,3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>On $(1,2]$ we have $u-1\in(0,1]$, so $\rho'(u)=-\frac1u$ and $\rho(u)=1-\log u$, giving $\rho(2)=1-\log2\approx0.30685$. On $(2,3]$, $\rho(u-1)=1-\log(u-1)$, so
+$$\rho(u)=\rho(2)-\int_2^u\frac{1-\log(t-1)}t\,dt=1-\log u+\int_2^u\frac{\log(t-1)}t\,dt.$$
+Numerically $\rho(3)=1-\log3+\int_2^3\frac{\log(t-1)}t\,dt\approx0.048608$. <a href="#l-rho">Lemma 25.3</a> gives $\rho(2)\le\frac1{2!}=0.5$ and $\rho(3)\le\frac1{3!}\approx0.1667$, both true with room to spare. By <a href="#t-dickman">Theorem 25.5</a> about $4.86\%$ of integers up to $x$ are $x^{1/3}$-smooth.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Verify <a href="#l-buch">Lemma 25.4</a> for $x=100$, $y=5$, $z=7$ by counting.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $z=7$ the only prime in $(5,7]$ is $7$, so the identity reads $\Psi(100,5)=\Psi(100,7)-\Psi(\frac{100}7,7)$. The $7$-smooth numbers up to $14$ are $1,\ldots,10,12,14$, so $\Psi(\frac{100}7,7)=12$. A direct count gives $\Psi(100,7)=46$ and $\Psi(100,5)=34$, and indeed $46-12=34$. The subtracted term counts the $n\le100$ whose largest prime factor is $7$, namely $n=7m$ with $m\le14$ being $7$-smooth.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Explain where the exponent $\frac1{2\sqrt e}\approx0.3033$ in <a href="#t-vino">Theorem 25.7</a> comes from.</p></div>
+<details><summary>Solution</summary><div>
+<p>Every prime below $n_2(p)$ is a quadratic residue, so every $y$-smooth number with $y\lt n_2(p)$ is a residue, being a product of residues. The proof compares this with Pólya–Vinogradov, which forces roughly half the integers in $[1,N]$ to be nonresidues once $N\ge p^{1/2+\varepsilon}$. So one needs $\Psi(N,y)\le(\frac12+o(1))N$. By <a href="#t-dickman">Theorem 25.5</a> and Exercise 5, $\rho(u)=1-\log u$ for $1\le u\le2$, which equals $\frac12$ exactly when $u=\sqrt e$. Thus with $N=p^{1/2+\varepsilon}$ and $y=N^{1/\sqrt e}$ the smooth numbers make up about half of $[1,N]$, and the extra nonresidues coming from larger primes give a contradiction unless $n_2(p)\le y=p^{\frac1{2\sqrt e}+O(\varepsilon)}$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>From <a href="#t-laplace">Theorem 25.8</a> show that $\int_0^\infty u\,\rho(u)\,du=e^\gamma$, so that $\rho/e^\gamma$ is a probability density with mean $1$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Differentiating the formula of <a href="#t-laplace">Theorem 25.8</a>,
+$$\frac{\hat\rho'(s)}{\hat\rho(s)}=\frac{e^{-s}-1}s\longrightarrow-1\qquad(s\to0).$$
+Hence $\hat\rho'(0)=-\hat\rho(0)=-e^\gamma$, using Exercise 2. Differentiating under the integral sign, which is allowed since $\rho$ decays faster than any exponential (<a href="#t-debruijn">Theorem 25.9</a>), gives $\hat\rho'(0)=-\int_0^\infty u\rho(u)\,du$. Hence $\int_0^\infty u\rho(u)\,du=e^\gamma$. Solving the delay equation numerically, $\int_0^6\rho\approx1.78107$ and $\int_0^6u\rho\approx1.78103$, both close to $e^\gamma\approx1.78107$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>For $x=10^{10}$ and $y=100$ (so $u=5$), the exact count is $\Psi(x,y)=8800084$. Compare it with the Dickman approximation $\rho(5)x$, with Rankin's bound of <a href="#t-rankin">Theorem 25.6</a>, and with the lower bound of <a href="#p-psilower">Proposition 25.11</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Solving the delay equation numerically gives $\rho(5)\approx3.547\cdot10^{-4}$, so $\rho(5)x\approx3.55\cdot10^6$, which is too small by a factor $2.5$. This is the size of the correction in Hildebrand's theorem, $1+O(\frac{\log(u+1)}{\log y})$, with $\frac{\log6}{\log100}\approx0.39$, so for $y=100$ the convergence in <a href="#t-dickman">Theorem 25.5</a> is still poor. <a href="#t-rankin">Theorem 25.6</a> gives $x\log y\,e^{-u/2}\approx3.78\cdot10^9$, valid but weak since $e^{-u/2}$ is much larger than $\rho(u)\approx u^{-u}$. <a href="#p-psilower">Proposition 25.11</a> gives
+$$\frac xy\exp(-5\log5-5\log\log100)\approx10^8e^{-15.68}\approx15.4,$$
+also valid but very weak for small $u$. The bounds of Theorems 25.10 and <a href="#p-psilower">Proposition 25.11</a> are designed for $u\to\infty$, where they agree in the leading term $-u\log u$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Show that $\Psi(x,3)=\frac{(\log x)^2}{2\log2\log3}+O(\log x)$, and compare with $\Psi(10^6,3)=142$. Why does <a href="#t-rankin">Theorem 25.6</a> give a poor result here?</p></div>
+<details><summary>Solution</summary><div>
+<p>The $3$-smooth numbers are $2^a3^b$, and $2^a3^b\le x$ means that $(a,b)$ is a lattice point with $a,b\ge0$ in the triangle $a\log2+b\log3\le\log x$. Its area is $\frac{(\log x)^2}{2\log2\log3}$, and the number of lattice points differs from the area by $O(\log x)$, the length of the boundary. For $x=10^6$ the area is about $125.3$. Adding half the lattice points on the two legs, $\frac12(\frac{\log x}{\log2}+\frac{\log x}{\log3})\approx16.3$, gives $141.6$, close to the true value $142$.</p><p><a href="#t-rankin">Theorem 25.6</a> gives $x\log3\cdot e^{-u/2}$ with $u=\frac{\log x}{\log3}$, that is $x^{1-1/(2\log3)}\log3\approx x^{0.545}$, a power of $x$ rather than a power of $\log x$. Rankin's method with $\sigma$ fixed at $1-\frac1{2\log y}$ is far from optimal when $y$ is bounded, where the best choice of $\sigma$ tends to $0$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-cp05">[CP05] R. Crandall, C. Pomerance, <i>Prime Numbers. A Computational Perspective</i>, 2nd ed., Springer, 2005.</li>
+<li id="b-dbr51">[dBr51] N. G. de Bruijn, On the number of positive integers $\le x$ and free of prime factors $\gt y$, <i>Indag. Math.</i> 13 (1951), 50–60.</li>
+<li id="b-dic30">[Dic30] K. Dickman, On the frequency of numbers containing prime factors of a certain relative magnitude, <i>Ark. Mat. Astr. Fys.</i> 22A (1930), 1–14.</li>
+<li id="b-gra08">[Gra08] A. Granville, Smooth numbers. Computational number theory and beyond, in <i>Algorithmic Number Theory</i>, MSRI Publications 44, Cambridge University Press, 2008, 267–323.</li>
+<li id="b-hil86">[Hil86] A. Hildebrand, On the number of positive integers $\le x$ and free of prime factors $\gt y$, <i>J. Number Theory</i> 22 (1986), 289–307.</li>
+<li id="b-ht86">[HT86] A. Hildebrand, G. Tenenbaum, On integers free of large prime factors, <i>Trans. Amer. Math. Soc.</i> 296 (1986), 265–290.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge University Press, 2007.</li>
+<li id="b-pom96">[Pom96] C. Pomerance, A tale of two sieves, <i>Notices Amer. Math. Soc.</i> 43 (1996), 1473–1485.</li>
+<li id="b-ran38">[Ran38] R. A. Rankin, The difference between consecutive prime numbers, <i>J. London Math. Soc.</i> 13 (1938), 242–247.</li>
+<li id="b-rs62">[RS62] J. B. Rosser, L. Schoenfeld, Approximate formulas for some functions of prime numbers, <i>Illinois J. Math.</i> 6 (1962), 64–94.</li>
+<li id="b-ten15">[Ten15] G. Tenenbaum, <i>Introduction to Analytic and Probabilistic Number Theory</i>, 3rd ed., Graduate Studies in Mathematics 163, American Mathematical Society, 2015.</li>
+<li id="b-vin27">[Vin27] I. M. Vinogradov, On a bound for the least $n$-th power non-residue, <i>Trans. Amer. Math. Soc.</i> 29 (1927), 218–226.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- 1. Dickman ---------- */
+{
+  const get=canvas('dkCv');const h=0.001,UM=6;const n=Math.round(UM/h);const R=new Float64Array(n+1);
+  for(let i=0;i<=n;i++){const u=i*h;if(u<=1){R[i]=1;continue}const j=i-1;const f0=R[j-1000]/(u-h),f1=R[i-1000]/u;R[i]=R[j]-h*(f0+f1)/2}
+  const rho=u=>u<=0?1:R[Math.min(n,Math.round(u/h))];
+  const cache={};const US=Array.from({length:21},(_,i)=>1+i*0.25);
+  const data=X=>{if(cache[X])return cache[X];const P=new Int32Array(X+1);for(let i=2;i<=X;i++)if(!P[i])for(let j=i;j<=X;j+=i)P[j]=i;P[1]=1;
+    return cache[X]=US.map(u=>{const y=Math.pow(X,1/u);let c=0;for(let m=1;m<=X;m++)if(P[m]<=y)c++;return[u,c/X]})};
+  const w=widget('dkCv',t=>{const X=+$('dkX').value,lg=$('dkS').value==='log';const D=data(X);const [x,W,H]=get();const L=48,Rr=W-12,Tp=12,B=H-28;
+    const PX=xmap(L,Rr,0,UM);const PY=lg?(v=>xmap(B,Tp,-5,0)(Math.log10(Math.max(v,1e-5)))):xmap(B,Tp,0,1.05);
+    axes(x,L,Rr,Tp,B,[0,1,2,3,4,5,6].map(v=>[PX(v),String(v)]),lg?[-5,-4,-3,-2,-1,0].map(v=>[PY(10**v),'10^'+v]):[0,0.5,1].map(v=>[PY(v),String(v)]));
+    const um=t*UM;const pts=[];for(let u=0;u<=um;u+=0.01)pts.push([PX(u),PY(rho(u))]);line(x,pts,C.def,2.2);
+    let last=null;for(const d of D){if(d[0]>um)break;last=d;if(d[1]>0){x.fillStyle=C.thm;x.beginPath();x.arc(PX(d[0]),PY(d[1]),4,0,7);x.fill()}}
+    $('dkOut').textContent=last?`u = ${last[0].toFixed(2)}, Ψ(x, x^{1/u})/x = ${last[1].toPrecision(4)}, ρ(u) = ${rho(last[0]).toPrecision(4)}`:'';
+  });
+  const play=()=>anim('dk',5000,t=>{w.t=t;w.draw(t)});$('dkPlay').onclick=play;for(const id of['dkX','dkS'])$(id).addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. least nonresidues ---------- */
+{
+  const get=canvas('nrCv');const cache={};
+  const pw=(b,e,m)=>{let r=1;b%=m;while(e>0){if(e&1)r=(r*b)%m;b=(b*b)%m;e=Math.floor(e/2)}return r};
+  const data=P=>{if(cache[P])return cache[P];const s=new Uint8Array(P+1);const ps=[];for(let i=2;i<=P;i++)if(!s[i]){ps.push(i);for(let j=i*i;j<=P;j+=i)s[j]=1}
+    const out=[];for(const p of ps){if(p===2)continue;let q=0;for(const r of ps){if(pw(r,(p-1)/2,p)===p-1){q=r;break}}out.push([p,q])}return cache[P]=out};
+  const w=widget('nrCv',t=>{const P=+$('nrP').value;const D=data(P);const [x,W,H]=get();const L=44,R=W-12,Tp=12,B=H-28;const lx=Math.log10(P);let mx=0;for(const d of D)mx=Math.max(mx,d[1]);
+    const ym=Math.max(mx*1.15,2*Math.log(P)**2*0.5);const PX=xmap(L,R,0.4,lx),PY=xmap(B,Tp,0,ym);
+    axes(x,L,R,Tp,B,Array.from({length:Math.floor(lx)},(_,i)=>[PX(i+1),'10^'+(i+1)]),[0,Math.round(ym/2),Math.round(ym)].map(v=>[PY(v),String(v)]));
+    const g=[],b=[];for(let i=0;i<=200;i++){const u=0.4+(lx-0.4)*i/200,p=10**u;g.push([PX(u),PY(2*Math.log(p)**2)]);b.push([PX(u),PY(p**(1/(4*Math.sqrt(Math.E))))])}line(x,g,C.thm,1.8);line(x,b,C.ink,1.2,[6,5]);
+    const K=Math.round(t*D.length);let rec=0,rp=3;for(let i=0;i<K;i++){const d=D[i];const X=PX(Math.log10(d[0])),Y=PY(d[1]);if(d[1]>rec){rec=d[1];rp=d[0];x.fillStyle=C.lem;x.beginPath();x.arc(X,Y,4,0,7);x.fill()}else{x.fillStyle=alpha(C.def,0.35);x.fillRect(X-1,Y-1,2,2)}}
+    $('nrOut').textContent=`largest n₂(p) so far ${rec}, at p = ${rp}; 2(log p)² there is ${(2*Math.log(rp)**2).toFixed(0)}`;
+  });
+  const play=()=>anim('nr',5000,t=>{w.t=t;w.draw(t)});$('nrPlay').onclick=play;$('nrP').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

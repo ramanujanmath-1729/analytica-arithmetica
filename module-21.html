@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 21</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 21: additive bases, Schnirelmann density, Lagrange's four squares theorem, Schnirelmann's theorem on sums of primes, thin bases, the crossing lemma, the Szemerédi-Trotter theorem and the sum-product problem, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md on"><a href="module-21.html#start"><b>21</b>Additive bases and sum-product</a><ol id="toc"></ol></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 21</p>
+<h1>Additive Bases and the Sum-Product Phenomenon</h1>
+
+</div>
+<p class="lede">A set $A$ of nonnegative integers is an additive basis if every natural number is a sum of a bounded number of elements of $A$. The squares form a basis of order four, and the primes, together with $0$ and $1$, form a basis of some finite order. The first half of this chapter proves both facts, the second with Schnirelmann's density method, which turns a lower bound for the number of integers that are sums of two primes into a statement about all integers.</p>
+<p>The second half concerns a finite set $A$ of real numbers and the two sets $A+A$ and $A\cdot A$. Arithmetic progressions have small sumsets and geometric progressions have small product sets, and Erdős and Szemerédi conjectured that no set can have both small. We prove the bound of Elekes, which follows from the Szemerédi–Trotter theorem on incidences between points and lines, and we prove that theorem by Székely's crossing number argument.</p>
+<p><i>Prerequisites.</i> Chapter 16 for the sieve upper bound used in Theorem 21.6, and basic graph theory, Euler's formula for planar graphs in particular.</p>
+</section>
+
+<!-- 21.1 -->
+<section class="sec" id="schnirelmann" data-t="Schnirelmann density">
+<h2><span class="num">21.1</span>Schnirelmann density</h2>
+
+<p>Throughout this section, $A$, $B$ denote sets of nonnegative integers containing $0$, and $A+B=\{a+b\colon a\in A,\ b\in B\}$. For $n\ge1$ we write $A(n)$ for the number of elements $a$ of $A$ with $1\le a\le n$, so that $0$ is not counted.</p>
+
+<div class="box def" id="d-basis"><div class="bar"><span class="hd"><b>Definition 21.1</b> (Bases and Schnirelmann density)</span><span class="src"><a class="cite" href="#b-nat96">[Nat96, Ch. 7]</a></span></div><div class="bd">
+<p>The set $A$ is a <b>basis of order $h$</b> if $hA=A+\cdots+A$, with $h$ summands, is the set of all nonnegative integers. The <b>Schnirelmann density</b> of $A$ is the number
+$$\sigma(A)=\inf_{n\ge1}\frac{A(n)}n,$$
+which lies in $[0,1]$. Since the infimum runs over all $n$, $\sigma(A)\gt0$ forces $1\in A$, and $\sigma(A)=1$ holds exactly when $A$ contains every positive integer.</p></div></div>
+
+<p>Schnirelmann density is crude, because a single missing small element can make it small, but it has the decisive advantage that it is superadditive in the following sense.</p>
+
+<div class="box thm" id="t-schin"><div class="bar"><span class="hd"><b>Theorem 21.2</b> (Schnirelmann's inequality, 1930)</span><span class="src"><a class="cite" href="#b-sch30">[Sch30]</a><a class="cite" href="#b-nat96">[Nat96, Ch. 7]</a></span></div><div class="bd">
+<p>If $0\in A$ and $0\in B$, then
+$$\sigma(A+B)\ge\sigma(A)+\sigma(B)-\sigma(A)\sigma(B).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $\alpha=\sigma(A)$ and $\beta=\sigma(B)$, fix $n\ge1$, and let $1\le a_1\lt a_2\lt\cdots\lt a_k\le n$ be the elements of $A$ in $[1,n]$, so that $k=A(n)$. Every $a_i$ lies in $A+B$, because $0\in B$.</p>
+<p><i>Step 1. The gaps.</i> The integers in $[1,n]$ that are not in $A$ fall into the $k+1$ blocks
+$$[1,a_1-1],\quad[a_i+1,a_{i+1}-1]\ (1\le i\lt k),\quad[a_k+1,n],$$
+some of which may be empty. Let $\ell_0,\ell_1,\ldots,\ell_k$ be their lengths, so that $\ell_0+\cdots+\ell_k=n-k$.</p>
+<p><i>Step 2. Counting inside a gap.</i> In the first block, every $b\in B$ with $1\le b\le\ell_0$ lies in $A+B$, since $0\in A$, and there are $B(\ell_0)\ge\beta\ell_0$ of them. In the block following $a_i$, every number $a_i+b$ with $b\in B$ and $1\le b\le\ell_i$ lies in $A+B$, and there are $B(\ell_i)\ge\beta\ell_i$ of them. These numbers are distinct from one another and from the $a_i$, because the blocks are disjoint and avoid $A$.</p>
+<p><i>Step 3. Summing.</i> Adding up, we find
+$$\begin{aligned}(A+B)(n)&\ge k+\beta(\ell_0+\cdots+\ell_k)=k+\beta(n-k)\\&=k(1-\beta)+\beta n\ge\alpha n(1-\beta)+\beta n,\end{aligned}$$
+where the last step uses $k\ge\alpha n$ and $1-\beta\ge0$. Dividing by $n$, and taking the infimum over $n$, gives the inequality. <span class="qed">∎</span></p></div></details></div>
+
+<p>Rewritten as $1-\sigma(A+B)\le(1-\sigma(A))(1-\sigma(B))$, the inequality iterates at once. If $\sigma(A)=\alpha\gt0$, then
+$$1-\sigma(hA)\le(1-\alpha)^h,\tag{21.1}$$
+so the density of $hA$ tends to $1$. The next lemma shows that density $\frac12$ is already enough.</p>
+
+<div class="box lem" id="l-half"><div class="bar"><span class="hd"><b>Lemma 21.3</b> (Density one half)</span><span class="src"><a class="cite" href="#b-nat96">[Nat96, Ch. 7]</a></span></div><div class="bd">
+<p>If $0\in A$, $0\in B$ and $\sigma(A)+\sigma(B)\ge1$, then $A+B$ contains every nonnegative integer.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $n\ge1$. If $n\in A$ or $n\in B$, then $n\in A+B$, because both sets contain $0$. Otherwise, $A(n-1)=A(n)\ge\sigma(A)n$ and $B(n-1)=B(n)\ge\sigma(B)n$, so
+$$A(n-1)+B(n-1)\ge n\gt n-1.$$
+The two sets $\{a\in A\colon1\le a\le n-1\}$ and $\{n-b\colon b\in B,\ 1\le b\le n-1\}$ lie in $[1,n-1]$, and their sizes add up to more than $n-1$, so by the pigeonhole principle they share an element $a=n-b$. Hence $n=a+b\in A+B$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-finord"><div class="bar"><span class="hd"><b>Corollary 21.4</b> (Positive density gives a basis)</span><span class="src"><a class="cite" href="#b-nat96">[Nat96, Ch. 7]</a></span></div><div class="bd">
+<p>If $0\in A$ and $\sigma(A)=\alpha\gt0$, then $A$ is a basis of order at most $2h$, where $h$ is the least integer with $(1-\alpha)^h\le\frac12$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By (21.1), $\sigma(hA)\ge1-(1-\alpha)^h\ge\frac12$. Applying <a href="#l-half">Lemma 21.3</a> with both sets equal to $hA$ shows that $2hA=hA+hA$ contains every nonnegative integer. <span class="qed">∎</span></p></div></details></div>
+
+<p>As a first example, the squares have Schnirelmann density zero, so <a href="#c-finord">Corollary 21.4</a> does not apply to them directly. The classical theorem about squares is proved by a different, arithmetic argument.</p>
+
+<div class="box thm" id="t-lagrange"><div class="bar"><span class="hd"><b>Theorem 21.5</b> (Lagrange's four squares theorem, 1770)</span><span class="src"><a class="cite" href="#b-nat96">[Nat96, Ch. 1]</a><a class="cite" href="#b-hw08">[HW08, Thm. 369]</a></span></div><div class="bd">
+<p>Every nonnegative integer is a sum of four squares of integers. In other words, the squares form a basis of order four.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Euler's identity.</i> Direct expansion shows that
+$$\begin{aligned}&(x_1^2+x_2^2+x_3^2+x_4^2)(y_1^2+y_2^2+y_3^2+y_4^2)\\&\quad=(x_1y_1+x_2y_2+x_3y_3+x_4y_4)^2+(x_1y_2-x_2y_1+x_3y_4-x_4y_3)^2\\&\qquad+(x_1y_3-x_3y_1+x_4y_2-x_2y_4)^2+(x_1y_4-x_4y_1+x_2y_3-x_3y_2)^2,\end{aligned}$$
+which is the multiplicativity of the norm on the quaternions. Hence the set of sums of four squares is closed under multiplication, and since $0=0^2+0^2+0^2+0^2$, $1=1^2$ and $2=1^2+1^2$, it suffices to treat odd primes $p$.</p>
+<p><i>Step 2. A multiple of $p$.</i> As $x$ runs over $0,1,\ldots,\frac{p-1}2$, the residues $x^2$ are distinct modulo $p$, and so are the residues $-1-y^2$ as $y$ runs over the same range. These are two sets of $\frac{p+1}2$ residues each, so they share an element, giving $x^2+y^2+1\equiv0\pmod p$. Since $x^2+y^2+1\lt1+2\cdot\frac{p^2}4\lt p^2$, we have $mp=x^2+y^2+1^2+0^2$ for some integer $m$ with $1\le m\lt p$.</p>
+<p><i>Step 3. Descent.</i> Let $m$ be the least positive integer such that $mp=x_1^2+x_2^2+x_3^2+x_4^2$ for some integers $x_i$. By Step 2, $m\lt p$. Suppose that $m\gt1$, and we derive a contradiction.</p>
+<p>If $m$ is even, then an even number of the $x_i$ are odd, so after renumbering $x_1\equiv x_2$ and $x_3\equiv x_4\pmod2$, and
+$$\frac m2p=\Bigl(\frac{x_1+x_2}2\Bigr)^2+\Bigl(\frac{x_1-x_2}2\Bigr)^2+\Bigl(\frac{x_3+x_4}2\Bigr)^2+\Bigl(\frac{x_3-x_4}2\Bigr)^2,$$
+which contradicts the minimality of $m$.</p>
+<p>If $m$ is odd and $m\ge3$, choose $y_i\equiv x_i\pmod m$ with $|y_i|\lt\frac m2$. Then $\sum y_i^2\equiv\sum x_i^2\equiv0\pmod m$, so $\sum y_i^2=mr$ with $0\le r\lt m$. If $r=0$, then every $y_i$ vanishes, so $m$ divides every $x_i$, and $m^2$ divides $mp$, which forces $m\mid p$, impossible since $1\lt m\lt p$. Hence $1\le r\lt m$. Now Euler's identity writes $m^2rp=(mp)(mr)$ as $z_1^2+z_2^2+z_3^2+z_4^2$, where
+$$z_1=\sum x_iy_i\equiv\sum x_i^2\equiv0\pmod m,$$
+and each of $z_2,z_3,z_4$ is congruent modulo $m$ to an expression such as $x_1x_2-x_2x_1+x_3x_4-x_4x_3=0$. So every $z_i$ is divisible by $m$, and $rp=\sum(z_i/m)^2$ with $1\le r\lt m$, contradicting minimality. Therefore $m=1$, and $p$ is a sum of four squares. <span class="qed">∎</span></p></div></details></div>
+
+<p>The integer $7$ shows that three squares do not suffice. Legendre and Gauss proved that $n$ is a sum of three squares if and only if $n$ is not of the form $4^a(8b+7)$, which is a deeper theorem resting on the theory of ternary quadratic forms.</p>
+
+<div class="box rem" id="ex-21-1-1"><div class="bar"><span class="hd"><b>Example</b> (Density zero but a basis)</span></div><div class="bd"><p>Let $Q=\{0,1,4,9,\dots\}$. Then $Q(n)=\lfloor\sqrt n\rfloor$ and $Q(n)/n\to0$, so $\sigma(Q)=0$. Yet $Q$ is a basis of order $4$ by <a href="#t-lagrange">Theorem 21.5</a>. Schnirelmann density is a sufficient tool, not a necessary one, and the squares need Lagrange's arithmetic instead.</p></div></div>
+<div class="box rem" id="ex-21-1-2"><div class="bar"><span class="hd"><b>Example</b> (The odd numbers)</span></div><div class="bd"><p>Let $A=\{0\}\cup\{1,3,5,\dots\}$. Then $A(n)=\lceil n/2\rceil$, so $A(n)/n\ge\frac12$ with equality at even $n$, and $\sigma(A)=\frac12$. <a href="#l-half">Lemma 21.3</a> with $B=A$ says $A+A$ contains every nonnegative integer, and indeed odd plus odd gives the even numbers while odd plus $0$ gives the odd ones.</p></div></div>
+<div class="box exr" id="sx-21-1-1"><div class="bar"><span class="hd"><b>Exercise 21.1.1</b></span></div><div class="bd"><p>Show that $\sigma(A)=1$ if and only if $A$ contains every positive integer.</p></div>
+<details><summary>Solution</summary><div><p>If $A\supseteq\{1,2,\dots\}$ then $A(n)=n$ for all $n$. Conversely, if $m\notin A$ for some $m\ge1$, then $A(m)\le m-1$ and $\sigma(A)\le\frac{m-1}m\lt1$.</p></div></details></div>
+<div class="box exr" id="sx-21-1-2"><div class="bar"><span class="hd"><b>Exercise 21.1.2</b></span></div><div class="bd"><p>Let $A=\{0\}\cup\{n\ge1\colon n\equiv1\pmod3\}$. Compute $\sigma(A)$ and $\sigma(A+A)$, and compare with <a href="#t-schin">Theorem 21.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>$A(n)=\lfloor(n+2)/3\rfloor$, and the infimum of $A(n)/n$ is $\frac13$, attained at $n=3$. The sumset $A+A$ consists of $0$ and all $n\ge1$ with $n\equiv1$ or $2\pmod3$, so $(A+A)(n)=n-\lfloor n/3\rfloor$ and $\sigma(A+A)=\frac23$. <a href="#t-schin">Theorem 21.2</a> guarantees $\frac13+\frac13-\frac19=\frac59\le\frac23$.</p></div></details></div>
+<div class="box exr" id="sx-21-1-3"><div class="bar"><span class="hd"><b>Exercise 21.1.3</b></span></div><div class="bd"><p>Apply <a href="#c-finord">Corollary 21.4</a> to the set of Exercise 21.1.2, and compare with the truth.</p></div>
+<details><summary>Solution</summary><div><p>With $\alpha=\frac13$, $(\frac23)^h\le\frac12$ first holds at $h=2$, so $A$ is a basis of order at most $4$. In fact every multiple $n\ge3$ of $3$ equals $1+1+(n-2)$ with $n-2\equiv1\pmod3$, so $3A$ contains every nonnegative integer, while $A+A$ misses the positive multiples of $3$. So $A$ is a basis of order exactly $3$.</p></div></details></div>
+</section>
+
+<!-- 21.2 -->
+<section class="sec" id="primes" data-t="Primes as a basis">
+<h2><span class="num">21.2</span>The primes as an additive basis</h2>
+
+<p>Let $\mathcal P$ be the set of primes, and let $r(n)$ denote the number of ordered pairs of primes $(p,q)$ with $p+q=n$. Goldbach's conjecture asserts that $r(n)\gt0$ for every even $n\ge4$, and it remains open. Schnirelmann's idea was that an upper bound for $r(n)$ of the correct order, which a sieve does provide, already forces the set of sums of two primes to have positive density.</p>
+
+<div class="box lem" id="l-rup"><div class="bar"><span class="hd"><b>Lemma 21.6</b> (The sieve bound for $r(n)$)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 3]</a><a class="cite" href="#b-nat96">[Nat96, Ch. 7]</a></span></div><div class="bd">
+<p>There is an absolute constant $c_1$ such that, for all $n\ge2$,
+$$r(n)\le c_1\frac n{(\log n)^2}\prod_{p\mid n}\Bigl(1+\frac1p\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>If $n$ is odd, one of $p,q$ must be $2$, so $r(n)\le2$, and we may assume that $n$ is even. This is the Selberg sieve of <a href="module-16.html#t-selberg">Theorem 16.6</a> applied to the sequence $\{m(n-m)\colon1\le m\le n\}$, sifted by the primes $p\le z=n^{1/8}$, exactly as in the proof of the Brun–Titchmarsh inequality (<a href="module-16.html#c-bt">Corollary 16.7</a>). For $p\nmid n$ the sifted density is $\omega(p)=2$, and for $p\mid n$ it is $\omega(p)=1$. The main term of the sieve is $n\prod_{p\le z}(1-\omega(p)/p)$, which is
+$$n\prod_{\substack{p\le z\\p\nmid n}}\Bigl(1-\frac2p\Bigr)\prod_{\substack{p\le z\\p\mid n}}\Bigl(1-\frac1p\Bigr)\ll\frac n{(\log z)^2}\prod_{p\mid n}\Bigl(1+\frac1p\Bigr),$$
+by Mertens' theorem (<a href="module-01.html#t-mertens">Theorem 1.16</a>), while the remainder terms total $O(z^2(\log z)^2)=O(n^{1/3})$. Pairs with $p\le z$ or $q\le z$ number at most $2z$, which is absorbed. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-schprimes"><div class="bar"><span class="hd"><b>Theorem 21.7</b> (Schnirelmann's theorem, 1930)</span><span class="src"><a class="cite" href="#b-sch30">[Sch30]</a><a class="cite" href="#b-nat96">[Nat96, Ch. 7]</a></span></div><div class="bd">
+<p>There is an integer $h$ such that every integer $n\ge2$ is a sum of at most $h$ primes.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Many sums of two primes.</i> Let $N\ge4$ and let $S$ be the set of $n\le N$ with $r(n)\gt0$. By the Cauchy–Schwarz inequality,
+$$\Bigl(\sum_{n\le N}r(n)\Bigr)^2\le|S|\sum_{n\le N}r(n)^2.$$
+The left side counts pairs $p+q\le N$, which include all pairs with $p,q\le N/2$, so $\sum r(n)\ge\pi(N/2)^2\gg N^2/(\log N)^2$ by Chebyshev's bound (<a href="module-01.html#t-cheb">Theorem 1.15</a>).</p>
+<p><i>Step 2. The second moment.</i> By <a href="#l-rup">Lemma 21.6</a>,
+$$\sum_{n\le N}r(n)^2\ll\frac{N^2}{(\log N)^4}\sum_{n\le N}g(n),\qquad g(n)=\prod_{p\mid n}\Bigl(1+\frac1p\Bigr)^2,$$
+where we used that $n/\log n$ is increasing for $n\ge3$. Now $g(n)\le\prod_{p\mid n}(1+3/p)=\sum_{d\mid n}h(d)$, where $h$ is the multiplicative function supported on squarefree $d$ with $h(p)=3/p$. Hence
+$$\sum_{n\le N}g(n)\le\sum_{d\le N}h(d)\frac Nd\le N\prod_p\Bigl(1+\frac3{p^2}\Bigr)\ll N.$$
+So $\sum r(n)^2\ll N^3/(\log N)^4$.</p>
+<p><i>Step 3. Positive density.</i> Combining Steps 1 and 2 gives $|S|\ge c_2N$ for all $N\ge4$, with an absolute constant $c_2\gt0$. Let $A=\{0,1\}\cup\{p+q\colon p,q\in\mathcal P\}$. Then $A(N)\ge c_2N$ for $N\ge4$, and $A(N)\ge1$ for $N\le3$, so $\sigma(A)\ge\min(c_2,\frac13)\gt0$.</p>
+<p><i>Step 4. Conclusion.</i> By <a href="#c-finord">Corollary 21.4</a>, there is $k$ such that every $m\ge0$ is a sum of at most $k$ elements of $A$. Given $n\ge2$, write $n-2$ in this way, as a sum of at most $k$ terms, each of which is $0$, $1$, or a sum of two primes. If $j$ of the terms equal $1$, then $n$ is a sum of at most $2k$ primes plus the integer $j+2$. Every integer $t\ge2$ is a sum of at most $t/2$ primes, using copies of $2$ and at most one $3$, and $j+2\le k+2$. Hence $n$ is a sum of at most $2k+\frac{k+2}2$ primes. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="The Goldbach comet">
+<canvas id="gbCv" height="320" aria-label="The number of representations of even n as a sum of two primes"></canvas>
+<div class="ctl">$N=$ <select id="gbN"><option value="5000">5000</option><option value="20000" selected>20000</option><option value="60000">60000</option></select><button class="pri" id="gbPlay">Animate</button><span class="out" id="gbOut"></span></div>
+<figcaption><b>Figure 1.</b> The values of $r(n)$ for even $n\le N$ (magenta), which form the bands of the Goldbach comet, together with the Hardy–Littlewood prediction $2C_2\frac n{(\log n)^2}\prod_{p\mid n,\,p\gt2}\frac{p-1}{p-2}$ evaluated at the same $n$ (blue), where $C_2=\prod_{p\gt2}\bigl(1-\frac1{(p-1)^2}\bigr)$. The bands correspond to the size of the arithmetic factor, which is largest for $n$ divisible by $3$, $5$ and $7$. The observed values exceed the prediction by roughly a quarter at this height, because $n/(\log n)^2$ is a crude form of the integral $\int_2^{n-2}\frac{dt}{\log t\,\log(n-t)}$, and the ratio tends to $1$ only slowly. <a href="#l-rup">Lemma 21.6</a> is an upper bound of exactly this shape, and the proof of <a href="#t-schprimes">Theorem 21.7</a> uses nothing more.</figcaption>
+</figure>
+
+<div class="box thm" id="r-ramare"><div class="bar"><span class="hd"><b>Remark</b> (The best constants)</span><span class="src"><a class="cite" href="#b-ram95">[Ram95]</a><a class="cite" href="#b-hel13">[Hel13]</a></span></div><div class="bd">
+<p>Schnirelmann's argument gave a very large value of $h$. Ramaré showed in 1995 that every even integer is a sum of at most six primes. Helfgott's proof of the ternary Goldbach conjecture in 2013, which completes Vinogradov's <a href="module-19.html#t-ternary">Theorem 19.8</a> by an explicit treatment of all $n$, shows that every odd $n\ge7$ is a sum of three primes, and hence every $n\ge2$ is a sum of at most four primes. Goldbach's conjecture itself would reduce this to three.</p></div></div>
+
+<div class="box rem" id="ex-21-2-1"><div class="bar"><span class="hd"><b>Example</b> (Goldbach counts)</span></div><div class="bd"><p>With $r(n)$ the number of ordered pairs of primes summing to $n$, one finds $r(100)=12$ and $r(10^4)=254$. <a href="#l-rup">Lemma 21.6</a> gives $r(n)\ll\frac n{\log^2n}\prod_{p\mid n}(1+\frac1p)$, and at $n=10^4$, $\frac n{\log^2n}\approx118$ and $\prod_{p\mid n}(1+\frac1p)=\frac32\cdot\frac65=1.8$, so the bound has the right order of magnitude.</p></div></div>
+<div class="box rem" id="ex-21-2-2"><div class="bar"><span class="hd"><b>Example</b> (Schnirelmann density of sums of two primes)</span></div><div class="bd"><p>Let $A=\{0,1\}\cup\{p+q\}$. Up to $2\times10^4$ the smallest value of $A(n)/n$ is $\frac13$, attained at $n=3$, since $2,3\notin A$. Schnirelmann's proof shows that $\sigma(A)\gt0$ in general, without the numerical value, and <a href="#c-finord">Corollary 21.4</a> then makes $A$ a basis.</p></div></div>
+<div class="box exr" id="sx-21-2-1"><div class="bar"><span class="hd"><b>Exercise 21.2.1</b></span></div><div class="bd"><p>Show how <a href="#l-rup">Lemma 21.6</a> and Cauchy–Schwarz give $\#\{n\le N\colon r(n)\gt0\}\gg N$.</p></div>
+<details><summary>Solution</summary><div><p>On one hand $\sum_{n\le N}r(n)\ge\pi(N/2)^2\gg N^2/\log^2N$. On the other, <a href="#l-rup">Lemma 21.6</a> gives $\sum_{n\le N}r(n)^2\ll\frac{N^2}{\log^4N}\sum_{n\le N}\prod_{p\mid n}(1+\frac1p)^2\ll\frac{N^3}{\log^4N}$. Cauchy–Schwarz gives $(\sum r)^2\le\#\{r\gt0\}\sum r^2$, so $\#\{r\gt0\}\gg\frac{N^4/\log^4N}{N^3/\log^4N}=N$.</p></div></details></div>
+<div class="box exr" id="sx-21-2-2"><div class="bar"><span class="hd"><b>Exercise 21.2.2</b></span></div><div class="bd"><p>Show that $\sum_{n\le N}\prod_{p\mid n}(1+\frac1p)^2\ll N$.</p></div>
+<details><summary>Solution</summary><div><p>The function $g(n)=\prod_{p\mid n}(1+\frac1p)^2$ is multiplicative with $g(p^k)=1+\frac2p+\frac1{p^2}$. Write $g=1*h$ with $h(p)=\frac2p+\frac1{p^2}$, $h(p^k)=0$ for $k\ge2$. Then $\sum_{n\le N}g(n)\le N\sum_d\frac{h(d)}d=N\prod_p(1+\frac2{p^2}+\frac1{p^3})\ll N$.</p></div></details></div>
+<div class="box exr" id="sx-21-2-3"><div class="bar"><span class="hd"><b>Exercise 21.2.3</b></span></div><div class="bd"><p>Assuming Helfgott's theorem that every odd $n\ge7$ is a sum of three primes, show that <a href="#t-schprimes">Theorem 21.7</a> holds with $h=4$.</p></div>
+<details><summary>Solution</summary><div><p>Odd $n\ge7$ is a sum of three primes. Even $n\ge8$ gives $n-2$ odd and at least $7$, so $n=2+p_1+p_2+p_3$. The remaining cases are $2$, $3$, $4=2+2$, $5=2+3$, $6=3+3$.</p></div></details></div>
+</section>
+
+<!-- 21.3 -->
+<section class="sec" id="thin" data-t="Thin bases">
+<h2><span class="num">21.3</span>Thin bases and representation functions</h2>
+
+<p>For a set $A$ of nonnegative integers, let $r_A(n)$ be the number of pairs $(a,b)\in A\times A$ with $a+b=n$. If $A$ is a basis of order $2$, then $r_A(n)\ge1$ for all $n$, and since $\sum_{n\le N}r_A(n)\le A(N)^2$ this needs $A(N)\ge\sqrt N$. The squares are too thin, and the question is how small $r_A(n)$ can be for a basis of order two.</p>
+
+<div class="box lem" id="l-chernoff"><div class="bar"><span class="hd"><b>Lemma 21.14</b> (Chernoff bounds and the Borel–Cantelli lemma)</span><span class="src"><a class="cite" href="#b-as16">[AS16, App. A and Ch. 8]</a></span></div><div class="bd">
+<p>(a) Let $X=\xi_1+\cdots+\xi_k$ be a sum of independent random variables with values in $\{0,1\}$, and let $\mu=\mathbb EX$. Then
+$$\mathbb P(X\ge2\mu)\le e^{-\mu/3},\qquad \mathbb P\bigl(X\le\tfrac12\mu\bigr)\le e^{-\mu/7}.$$</p>
+<p>(b) If $E_1,E_2,\dots$ are events with $\sum_n\mathbb P(E_n)\lt\infty$, then with probability $1$ only finitely many of them occur.</p></div>
+<details><summary>Proof</summary><div>
+<p>(a) Let $p_i=\mathbb P(\xi_i=1)$. For real $t$, independence and $1+x\le e^x$ give
+$$\mathbb Ee^{tX}=\prod_{i=1}^k\bigl(1+p_i(e^t-1)\bigr)\le\exp\bigl(\mu(e^t-1)\bigr).$$
+With $t=\log2$ and Markov's inequality, $\mathbb P(X\ge2\mu)\le e^{-2\mu t}\,\mathbb Ee^{tX}\le e^{\mu(1-2\log2)}$, and $2\log2-1=0.386\ldots\gt\frac13$. With $t=-\log2$, $\mathbb P(X\le\frac12\mu)\le e^{\mu\log2/2}\,\mathbb Ee^{-X\log2}\le e^{\mu(\log2-1)/2}$, and $\frac12(1-\log2)=0.153\ldots\gt\frac17$.</p>
+<p>(b) The event that infinitely many $E_n$ occur is contained in $\bigcup_{n\ge N}E_n$ for every $N$, whose probability is at most $\sum_{n\ge N}\mathbb P(E_n)$, and this tends to $0$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-erdos"><div class="bar"><span class="hd"><b>Theorem 21.8</b> (Erdős's thin basis, 1956)</span><span class="src"><a class="cite" href="#b-hr83">[HR83, Ch. 3]</a><a class="cite" href="#b-as16">[AS16, Ch. 8]</a></span></div><div class="bd">
+<p>There is a set $A$ of nonnegative integers and constants $0\lt c_3\lt c_4$ such that $c_3\log n\le r_A(n)\le c_4\log n$ for all sufficiently large $n$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The random set.</i> Let $K=10$, let $p_m=\min\bigl(1,K\sqrt{\log m/m}\bigr)$ for $m\ge1$, and let $(\xi_m)_{m\ge1}$ be independent random variables with $\mathbb P(\xi_m=1)=p_m$ and $\mathbb P(\xi_m=0)=1-p_m$. Let $A=\{m\ge1\,:\,\xi_m=1\}$. For $n\ge3$ put
+$$X_n=\sum_{1\le a\lt n/2}\xi_a\xi_{n-a},\qquad \mu_n=\mathbb EX_n=\sum_{1\le a\lt n/2}p_ap_{n-a}.$$
+Counting ordered pairs, $2X_n\le r_A(n)\le2X_n+1$, the extra term coming from $a=b=n/2$. The pairs $\{a,n-a\}$ with $a\lt n/2$ are disjoint, so $X_n$ is a sum of independent $\{0,1\}$-valued variables.</p>
+<p><i>Step 2. The mean.</i> For $a\lt n/2$ we have $p_a\le K\sqrt{\log n/a}$ and $p_{n-a}\le K\sqrt{2\log n/n}$, and $\sum_{a\le x}a^{-1/2}\le2\sqrt x$, so
+$$\mu_n\le K^2\sqrt2\,\frac{\log n}{\sqrt n}\cdot2\sqrt{n/2}=2K^2\log n.$$
+For the lower bound, let $n$ be so large that $n\ge64$ and $K\sqrt{\log n}\le n^{1/4}$. For $\sqrt n\le a\lt n/2$, both $K\sqrt{\log a/a}$ and $K\sqrt{\log(n-a)/(n-a)}$ are at most $1$, so the minima defining $p_a$ and $p_{n-a}$ are attained by the second entry, and since $\log a\ge\frac12\log n$ and $\log(n-a)\ge\log(n/2)\ge\frac12\log n$,
+$$p_ap_{n-a}\ge\frac{K^2\log n}{2\sqrt{a\,n}}\ge\frac{K^2\log n}{\sqrt2\,n}.$$
+There are at least $\frac n2-\sqrt n-1\ge\frac n4$ such $a$, so $\mu_n\ge\frac{K^2\log n}{4\sqrt2}\ge\frac{K^2}6\log n$.</p>
+<p><i>Step 3. Concentration.</i> Let $E_n$ be the event that $X_n\lt\frac12\mu_n$ or $X_n\gt2\mu_n$. By <a href="#l-chernoff">Lemma 21.14</a>(a) and Step 2, for large $n$,
+$$\mathbb P(E_n)\le2e^{-\mu_n/7}\le2\exp\Bigl(-\frac{K^2}{42}\log n\Bigr)=2n^{-100/42}\le2n^{-2}.$$
+Since $\sum n^{-2}$ converges, <a href="#l-chernoff">Lemma 21.14</a>(b) shows that with probability $1$ only finitely many $E_n$ occur. In particular there is a set $A$, a value of the random set, for which $\frac12\mu_n\le X_n\le2\mu_n$ for all large $n$.</p>
+<p><i>Step 4. Conclusion.</i> For this $A$ and all large $n$, Steps 1 and 2 give
+$$r_A(n)\ge2X_n\ge\mu_n\ge\frac{K^2}6\log n,\qquad r_A(n)\le4\mu_n+1\le8K^2\log n+1\le9K^2\log n.$$
+So the theorem holds with $c_3=\frac{100}6$ and $c_4=900$. <span class="qed">∎</span></p>
+<p>A more careful computation shows that $\mu_n\sim\frac\pi2K^2\log n$, by comparison with $\int_0^{1/2}(t(1-t))^{-1/2}\,dt=\frac\pi2$, and the same argument with the Chernoff bound $\mathbb P(|X-\mu|\ge\varepsilon\mu)\le2e^{-\varepsilon^2\mu/3}$ shows that, for every $\varepsilon\gt0$ and every $K$ large in terms of $\varepsilon$, almost surely $(1-\varepsilon)\pi K^2\log n\le r_A(n)\le(1+\varepsilon)\pi K^2\log n$ for all large $n$.</p></div></details></div>
+
+<div class="box def" id="c-et"><div class="bar"><span class="hd"><b>Conjecture 21.9</b> (Erdős and Turán, 1941)</span><span class="src"><a class="cite" href="#b-hr83">[HR83, Ch. 3]</a></span></div><div class="bd">
+<p>If $A$ is a basis of order two, then $r_A(n)$ is unbounded. The stronger form asserts that $\limsup r_A(n)/\log n\gt0$.</p></div></div>
+
+<p>The conjecture is open. Erdős and Fuchs proved in 1956 that $r_A$ cannot be too regular on average, namely that $\sum_{n\le N}r_A(n)=cN+o(N^{1/4}(\log N)^{-1/2})$ is impossible for $c\gt0$. Grekos, Haddad, Helou and Pihko proved in 2003 that a basis of order two must have $r_A(n)\ge6$ for infinitely many $n$, and this constant has since been raised only slightly.</p>
+
+<div class="box rem" id="ex-21-3-1"><div class="bar"><span class="hd"><b>Example</b> (Chernoff bounds in numbers)</span></div><div class="bd"><p>For a sum of independent indicators with mean $\mu=30$, <a href="#l-chernoff">Lemma 21.14</a>(a) gives $\mathbb P(X\ge60)\le e^{-10}\approx4.5\times10^{-5}$ and $\mathbb P(X\le15)\le e^{-30/7}\approx0.0138$. For $\mu=c\log n$ the bounds are $n^{-c/3}$ and $n^{-c/7}$, summable over $n$ when $c\gt7$.</p></div></div>
+<div class="box rem" id="ex-21-3-2"><div class="bar"><span class="hd"><b>Example</b> (The expected representation number)</span></div><div class="bd"><p>In Erdős's construction, $n\in A$ with probability $p_n=C\sqrt{\log n/n}$ for large $n$. The expected number of representations $n=a+b$ is about
+$$\sum_{a+b=n}p_ap_b\approx C^2\log n\int_0^1\frac{dt}{\sqrt{t(1-t)}}=\pi C^2\log n.$$
+This is why $r_A(n)$ is of exact order $\log n$ in <a href="#t-erdos">Theorem 21.8</a>.</p></div></div>
+<div class="box exr" id="sx-21-3-1"><div class="bar"><span class="hd"><b>Exercise 21.3.1</b></span></div><div class="bd"><p>Show that $\int_0^1\frac{dt}{\sqrt{t(1-t)}}=\pi$.</p></div>
+<details><summary>Solution</summary><div><p>Substitute $t=\sin^2\theta$, $dt=2\sin\theta\cos\theta\,d\theta$, and $\sqrt{t(1-t)}=\sin\theta\cos\theta$. The integral becomes $\int_0^{\pi/2}2\,d\theta=\pi$.</p></div></details></div>
+<div class="box exr" id="sx-21-3-2"><div class="bar"><span class="hd"><b>Exercise 21.3.2</b></span></div><div class="bd"><p>How large must $C$ be for the Borel–Cantelli argument to work?</p></div>
+<details><summary>Solution</summary><div><p>With $\mu_n\approx\pi C^2\log n$, the lower tail bound $e^{-\mu_n/7}=n^{-\pi C^2/7}$ is summable when $\pi C^2\gt7$, that is $C\gt\sqrt{7/\pi}\approx1.49$. Then almost surely $r_A(n)\ge\frac12\mu_n$ for all large $n$, and similarly $r_A(n)\le2\mu_n$.</p></div></details></div>
+<div class="box exr" id="sx-21-3-3"><div class="bar"><span class="hd"><b>Exercise 21.3.3</b></span></div><div class="bd"><p>Show that the squares have unbounded representation function but are not a basis of order two, so Conjecture 21.9 needs the basis hypothesis.</p></div>
+<details><summary>Solution</summary><div><p>The number of ways to write $5^k$ as $a^2+b^2$ with $a,b\ge0$ grows with $k$, since $5^k$ has $k+1$ divisors $\equiv1\pmod4$. But $3$ is not a sum of two squares, so the squares are not a basis of order two. The conjecture asserts that being a basis forces unbounded $r_A$.</p></div></details></div>
+</section>
+
+<!-- 21.4 -->
+<section class="sec" id="sumproduct" data-t="The sum-product problem">
+<h2><span class="num">21.4</span>The sum-product problem</h2>
+
+<p>For a finite set $A$ of real numbers we write $A+A=\{a+b\}$ and $A\cdot A=\{ab\}$, with $a,b\in A$. If $A=\{1,\ldots,n\}$, then $|A+A|=2n-1$ while $|A\cdot A|$ is $n^{2-o(1)}$ by the multiplication table theorem of Ford. If $A=\{2,4,\ldots,2^n\}$, the roles are exchanged. Erdős and Szemerédi showed in 1983 that $\max(|A+A|,|A\cdot A|)\ge c|A|^{1+\delta}$ for some $\delta\gt0$, and conjectured more.</p>
+
+<div class="box def" id="c-es"><div class="bar"><span class="hd"><b>Conjecture 21.10</b> (Erdős and Szemerédi, 1983)</span><span class="src"><a class="cite" href="#b-es83">[ES83]</a><a class="cite" href="#b-tv06">[TV06, Ch. 8]</a></span></div><div class="bd">
+<p>For every $\varepsilon\gt0$ there is $c(\varepsilon)\gt0$ such that every finite set $A$ of integers satisfies
+$$\max(|A+A|,|A\cdot A|)\ge c(\varepsilon)|A|^{2-\varepsilon}.$$</p></div></div>
+
+<p>The route to the best known bounds is geometric. A point $P$ and a line $\ell$ in $\mathbb R^2$ are <b>incident</b> if $P\in\ell$, and for a finite set $\mathcal P$ of points and a finite set $\mathcal L$ of lines we write $I(\mathcal P,\mathcal L)$ for the number of incident pairs. The bound we need comes from graph drawing.</p>
+
+<div class="box lem" id="l-cross"><div class="bar"><span class="hd"><b>Lemma 21.11</b> (The crossing lemma, Ajtai, Chvátal, Newborn, Szemerédi, Leighton, 1982)</span><span class="src"><a class="cite" href="#b-tv06">[TV06, Ch. 8]</a><a class="cite" href="#b-as16">[AS16, Ch. 15]</a></span></div><div class="bd">
+<p>Let $G$ be a simple graph with $v$ vertices and $e\ge4v$ edges, drawn in the plane with edges as curves. Then the drawing has at least $e^3/(64v^2)$ crossings, where a crossing is a pair of edges meeting at a point other than a common endpoint.</p></div>
+<details><summary>Proof</summary><div>
+<p>We may assume that the drawing has the least number $\mathrm{cr}$ of crossings among all drawings of $G$. In such a drawing two edges with a common endpoint do not cross, and two edges cross at most once, since otherwise a local exchange of the two curves reduces the number of crossings.</p>
+<p><i>Step 1. A weak bound.</i> A simple planar graph with $v\ge3$ vertices has at most $3v-6$ edges, by Euler's formula $v-e+f=2$ and the fact that every face is bounded by at least three edges, so that $2e\ge3f$. Deleting one edge from each crossing leaves a planar drawing with at least $e-\mathrm{cr}$ edges, so $e-\mathrm{cr}\le3v$, that is,
+$$\mathrm{cr}\ge e-3v.\tag{21.2}$$
+This holds for every graph, including those with fewer than three vertices.</p>
+<p><i>Step 2. Random sampling.</i> Let $0\lt p\le1$, and keep each vertex independently with probability $p$, together with the edges and crossings among the kept vertices. A kept edge requires its two endpoints, and a kept crossing requires the four distinct endpoints of its two edges. Applying (21.2) to the induced drawing and taking expectations,
+$$p^4\,\mathrm{cr}\ge p^2e-3pv.$$</p>
+<p><i>Step 3. Optimising.</i> Take $p=4v/e$, which is at most $1$ by hypothesis. Then
+$$\mathrm{cr}\ge\frac e{p^2}-\frac{3v}{p^3}=\frac{e^3}{16v^2}-\frac{3e^3}{64v^2}=\frac{e^3}{64v^2}.$$
+<span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-st"><div class="bar"><span class="hd"><b>Theorem 21.12</b> (Szemerédi–Trotter, 1983)</span><span class="src"><a class="cite" href="#b-st83">[ST83]</a><a class="cite" href="#b-sze97">[Szé97]</a><a class="cite" href="#b-tv06">[TV06, Ch. 8]</a></span></div><div class="bd">
+<p>For a finite set $\mathcal P$ of points and a finite set $\mathcal L$ of lines in $\mathbb R^2$,
+$$I(\mathcal P,\mathcal L)\le4|\mathcal P|^{2/3}|\mathcal L|^{2/3}+4|\mathcal P|+|\mathcal L|.$$</p></div>
+<details><summary>Proof (Székely, 1997)</summary><div>
+<p><i>Step 1. The graph.</i> For a line $\ell\in\mathcal L$ let $k_\ell=|\ell\cap\mathcal P|$, so that $I=\sum_\ell k_\ell$. Form a graph $G$ on the vertex set $\mathcal P$ by joining two points when they are consecutive points of $\mathcal P$ on some line of $\mathcal L$, and draw each edge as the segment between them. A line with $k_\ell\ge1$ contributes $k_\ell-1$ edges, and two distinct points lie on only one line, so $G$ is simple and
+$$e=\sum_{k_\ell\ge1}(k_\ell-1)\ge I-|\mathcal L|.$$</p>
+<p><i>Step 2. Few crossings.</i> Two edges can cross only where their two lines meet, and two distinct lines meet at most once, so the drawing has at most $|\mathcal L|^2$ crossings.</p>
+<p><i>Step 3. Two cases.</i> If $e\lt4|\mathcal P|$, then $I\le e+|\mathcal L|\lt4|\mathcal P|+|\mathcal L|$, and we are done. Otherwise <a href="#l-cross">Lemma 21.11</a> applies, and
+$$|\mathcal L|^2\ge\mathrm{cr}\ge\frac{e^3}{64|\mathcal P|^2},$$
+so that $e\le4|\mathcal P|^{2/3}|\mathcal L|^{2/3}$, and $I\le e+|\mathcal L|$ gives the bound. <span class="qed">∎</span></p></div></details></div>
+
+<p>The exponent $\frac23$ is sharp. For the grid $\mathcal P=[1,k]\times[1,2k^2]$ and the $k^3$ lines $y=ax+b$ with $1\le a\le k$ and $1\le b\le k^2$, each line meets the grid in $k$ points, which gives $k^4$ incidences against $|\mathcal P|^{2/3}|\mathcal L|^{2/3}\asymp k^4$.</p>
+
+<div class="box thm" id="t-elekes"><div class="bar"><span class="hd"><b>Theorem 21.13</b> (Elekes, 1997)</span><span class="src"><a class="cite" href="#b-ele97">[Ele97]</a><a class="cite" href="#b-tv06">[TV06, Ch. 8]</a></span></div><div class="bd">
+<p>If $A$ is a finite set of nonzero real numbers with $|A|\ge4$, then
+$$|A+A|\,|A\cdot A|\ge\frac{|A|^{5/2}}{42},\qquad\text{so}\qquad\max(|A+A|,|A\cdot A|)\ge\frac{|A|^{5/4}}7.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Points and lines.</i> Let $n=|A|$, let $\mathcal P=(A+A)\times(A\cdot A)$, and let $\mathcal L$ consist of the lines
+$$\ell_{a,c}=\{(x,y)\colon y=a(x-c)\},\qquad a,c\in A.$$
+The line $\ell_{a,c}$ has slope $a$ and passes through $(c,0)$, and since $a\ne0$ different pairs give different lines, so $|\mathcal L|=n^2$.</p>
+<p><i>Step 2. Incidences.</i> For each $b\in A$, the point $(b+c,ab)$ lies on $\ell_{a,c}$ and belongs to $\mathcal P$. These $n$ points are distinct, so each line carries at least $n$ points of $\mathcal P$, and $I(\mathcal P,\mathcal L)\ge n^3$.</p>
+<p><i>Step 3. Applying <a href="#t-st">Theorem 21.12</a>.</i> Let $X=|A+A|\,|A\cdot A|=|\mathcal P|$. Then
+$$n^3\le4X^{2/3}n^{4/3}+4X+n^2,$$
+so one of the three terms is at least $n^3/3$. The last term is less than $n^3/3$ since $n\ge4$. If $4X\ge n^3/3$, then $X\ge n^3/12\ge n^{5/2}/42$. If $4X^{2/3}n^{4/3}\ge n^3/3$, then $X^{2/3}\ge n^{5/3}/12$, and so $X\ge n^{5/2}/12^{3/2}\ge n^{5/2}/42$. In both cases the larger of the two factors of $X$ is at least $\sqrt X\ge n^{5/4}/7$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Sums against products">
+<canvas id="spCv" height="320" aria-label="The sizes of A plus A and A times A for progressions and random sets"></canvas>
+<div class="ctl">$|A|=$ <select id="spN"><option value="20">20</option><option value="40" selected>40</option><option value="80">80</option></select><button class="pri" id="spPlay">Sample sets</button><span class="out" id="spOut"></span></div>
+<figcaption><b>Figure 2.</b> Each dot is a set $A$ of the chosen size, placed at $(\log|A+A|/\log|A|,\ \log|A\cdot A|/\log|A|)$. Arithmetic progressions (blue) sit near the left edge, geometric progressions (green) near the bottom edge, and random subsets of $[1,|A|^2]$ (magenta) near the top right corner. The shaded corner is excluded by Elekes's <a href="#t-elekes">Theorem 21.13</a> up to its constant, and the dashed lines mark Solymosi's exponent $\frac43$. The conjecture asserts that both coordinates cannot stay much below $2$ at once.</figcaption>
+</figure>
+
+<div class="box thm" id="r-sol"><div class="bar"><span class="hd"><b>Open problem</b> (Solymosi and beyond)</span><span class="src"><a class="cite" href="#b-sol09">[Sol09]</a><a class="cite" href="#b-rs22">[RS22]</a></span></div><div class="bd">
+<p>Solymosi proved in 2009, by an elementary argument on the slopes of lines through the origin and points of $A\times A$, that $\max(|A+A|,|A\cdot A|)\gg|A|^{4/3}(\log|A|)^{-1/3}$ for finite $A\subset\mathbb R$. Konyagin and Shkredov improved the exponent to $\frac43+c$ for a tiny $c\gt0$ in 2015, and Rudnev and Stevens obtained $\frac43+\frac2{1167}$, up to logarithmic factors. The conjectured exponent $2$ remains far away. Over finite fields, Bourgain, Katz and Tao proved in 2004 that $\max(|A+A|,|A\cdot A|)\ge|A|^{1+\delta}$ for $p^\varepsilon\lt|A|\lt p^{1-\varepsilon}$, which underlies the exponential sum estimates of Bourgain over small multiplicative subgroups.</p></div></div>
+
+<div class="box hist" id="h-bases"><div class="bar"><span class="hd"><b>Historical note</b> (From Diophantus to incidence geometry)</span></div><div class="bd">
+<p>Diophantus appears to have known that every integer is a sum of four squares, and Bachet stated it explicitly in 1621. Fermat claimed a proof by descent but did not publish it, and Euler found his product identity in 1748 while working toward a proof. Lagrange completed the proof in 1770, and Jacobi found the exact count $8\sum_{4\nmid d\mid n}d$ of representations in 1834. Waring asserted in the same year as Lagrange's proof that every integer is a sum of nine cubes and nineteen fourth powers, and Hilbert proved in 1909 that the $k$-th powers form a basis of finite order for every $k$ (Chapter 19). Lev Schnirelmann introduced his density in 1930 in Moscow, giving the first unconditional result toward Goldbach's conjecture, and Mann proved in 1942 the $\alpha+\beta$ theorem $\sigma(A+B)\ge\min(1,\sigma(A)+\sigma(B))$ conjectured by Landau and Schnirelmann. The sum-product problem was posed by Erdős and Szemerédi in 1983, and the link with incidence geometry found by Elekes in 1997 turned it into a central topic of combinatorics.</p></div></div>
+
+<div class="box rem" id="ex-21-4-1"><div class="bar"><span class="hd"><b>Example</b> (The integers up to one hundred)</span></div><div class="bd"><p>For $A=\{1,\dots,100\}$, $|A+A|=199$ while $|A\cdot A|=2906$. The product set is large, about $29|A|$, illustrating that an arithmetic progression has small sumset but large product set. Elekes's bound requires $|A+A||A\cdot A|\ge10^5/42\approx2381$, while the actual product is $578294$.</p></div></div>
+<div class="box rem" id="ex-21-4-2"><div class="bar"><span class="hd"><b>Example</b> (A geometric progression)</span></div><div class="bd"><p>For $A=\{1,2,4,\dots,2^{n-1}\}$, $|A\cdot A|=2n-1$, while all sums $2^i+2^j$, $i\le j$, are distinct, so $|A+A|=\binom n2+n=\frac{n(n+1)}2$. Here the roles are reversed, and $\max(|A+A|,|A\cdot A|)\asymp|A|^2$, consistent with Conjecture 21.10.</p></div></div>
+<div class="box exr" id="sx-21-4-1"><div class="bar"><span class="hd"><b>Exercise 21.4.1</b></span></div><div class="bd"><p>Deduce the second inequality of <a href="#t-elekes">Theorem 21.13</a> from the first.</p></div>
+<details><summary>Solution</summary><div><p>$\max(x,y)\ge\sqrt{xy}$, so $\max(|A+A|,|A\cdot A|)\ge\sqrt{|A|^{5/2}/42}=|A|^{5/4}/\sqrt{42}$, and $\sqrt{42}\approx6.48\lt7$.</p></div></details></div>
+<div class="box exr" id="sx-21-4-2"><div class="bar"><span class="hd"><b>Exercise 21.4.2</b></span></div><div class="bd"><p>Compare the Szemerédi–Trotter bound with the trivial bound when $|\mathcal P|=|\mathcal L|=N$.</p></div>
+<details><summary>Solution</summary><div><p><a href="#t-st">Theorem 21.12</a> gives $I\le4N^{4/3}+5N$. Trivially, two lines meet in at most one point, which gives $I\le N\sqrt N+N$ by Cauchy–Schwarz, and $I\le N^2$ without it. For $N=10^6$, $4N^{4/3}=4\times10^8$ against $N^{3/2}=10^9$.</p></div></details></div>
+<div class="box exr" id="sx-21-4-3"><div class="bar"><span class="hd"><b>Exercise 21.4.3</b></span></div><div class="bd"><p>Apply <a href="#l-cross">Lemma 21.11</a> to the complete graph $K_n$ drawn in the plane.</p></div>
+<details><summary>Solution</summary><div><p>Here $v=n$ and $e=\binom n2$, and $e\ge4v$ for $n\ge9$. The lemma gives at least $\frac{\binom n2^3}{64n^2}\approx\frac{n^4}{512}$ crossings, the correct order $n^4$, the crossing number of $K_n$ being conjecturally about $\frac{n^4}{64}$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that if $0\in A$ and $\sigma(A)=\alpha\gt0$, then $A$ is a basis of order at most $2\lceil(\log2)/\alpha\rceil$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $h=\lceil(\log2)/\alpha\rceil$. Since $1-\alpha\le e^{-\alpha}$, we have $(1-\alpha)^h\le e^{-\alpha h}\le\frac12$, and <a href="#c-finord">Corollary 21.4</a> gives the order $2h$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $n=4^a(8b+7)$ is not a sum of three squares.</p></div>
+<details><summary>Solution</summary><div>
+<p>Squares are congruent to $0$, $1$ or $4$ modulo $8$, so a sum of three squares is never $7\pmod8$. If $4m=x^2+y^2+z^2$, then all of $x,y,z$ are even, since squares are $0$ or $1$ modulo $4$ and a sum of three of them is divisible by $4$ only when all are $0$. Hence $m=(x/2)^2+(y/2)^2+(z/2)^2$, and induction on $a$ finishes the proof.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that $n$ points and $n$ lines in the plane have $O(n^{4/3})$ incidences, and that this bound is attained, up to the constant, for infinitely many $n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $|\mathcal P|=|\mathcal L|=n$, <a href="#t-st">Theorem 21.12</a> gives $I\le4n^{4/3}+5n=O(n^{4/3})$. For the lower bound take the grid and lines of the remark after <a href="#t-st">Theorem 21.12</a> with $k^3\asymp n$. The grid has $2k^3$ points, the family has $k^3$ lines, and there are $k^4\asymp n^{4/3}$ incidences.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Let $A$ consist of $0$ and the odd positive integers. Compute $\sigma(A)$, and check <a href="#l-half">Lemma 21.3</a> and <a href="#t-schin">Theorem 21.2</a> for $A+A$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $A(n)=\lceil n/2\rceil$, so $\frac{A(n)}n$ is $1$ for odd $n$ and $\frac12$ for even $n$, and $\sigma(A)=\frac12$, attained at $n=2$. Since $\sigma(A)+\sigma(A)=1$, <a href="#l-half">Lemma 21.3</a> says that $A+A$ contains every nonnegative integer. Directly, an odd $n$ is $n+0$ and an even $n\ge2$ is $1+(n-1)$. So $\sigma(A+A)=1$, which is more than the lower bound $\frac12+\frac12-\frac14=\frac34$ of <a href="#t-schin">Theorem 21.2</a>.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Let $A=\{0\}\cup\{2,3,4,\ldots\}$. Show that $\sigma(A)=0$ although $A$ has asymptotic density $1$, and that $A$ is not a basis of any order. What does this say about the role of the integer $1$?</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $1\notin A$, $A(1)=0$, and the infimum in <a href="#d-basis">Definition 21.1</a> is $0$. Every element of $hA$ is $0$ or at least $2$, so $1\notin hA$ for every $h$, and $A$ is not a basis. Schnirelmann density is designed to detect bases, and a basis must contain $1$, since $1$ can only be written as $1+0+\cdots+0$. In applications one adds $0$ and $1$ to a set by hand, as for the primes in <a href="#t-schprimes">Theorem 21.7</a>, where $n\ge2$ is required and the set $\{0,1\}\cup\{p+q\}$ is used.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Using <a href="#l-rup">Lemma 21.6</a> and Cauchy–Schwarz, show that the set of $n\le N$ which are sums of two primes has at least $cN$ elements for large $N$, the key step in <a href="#t-schprimes">Theorem 21.7</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $r(n)$ count pairs of primes $(p,q)$ with $p+q=n$, and let $Z$ be the number of $n\le N$ with $r(n)\gt0$. Then $\sum_{n\le N}r(n)\ge\pi(N/2)^2\gg\frac{N^2}{(\log N)^2}$. By <a href="#l-rup">Lemma 21.6</a>,
+$$\sum_{n\le N}r(n)^2\ll\frac{N^2}{(\log N)^4}\sum_{n\le N}\prod_{p\mid n}\Bigl(1+\frac1p\Bigr)^2\ll\frac{N^3}{(\log N)^4},$$
+since $\prod_{p\mid n}(1+\frac1p)^2\le\prod_{p\mid n}(1+\frac3p)=\sum_{d\mid n}\mu(d)^2\frac{3^{\omega(d)}}d$, and $\sum_{n\le N}\sum_{d\mid n}\mu(d)^2\frac{3^{\omega(d)}}d\le N\sum_d\frac{3^{\omega(d)}}{d^2}\ll N$. Cauchy–Schwarz gives
+$$Z\ge\frac{\bigl(\sum r(n)\bigr)^2}{\sum r(n)^2}\gg\frac{N^4/(\log N)^4}{N^3/(\log N)^4}=N.$$
+So the sums of two primes have positive lower density, and after adjoining $0$ and $1$, positive Schnirelmann density, and <a href="#c-finord">Corollary 21.4</a> finishes the proof.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>For $A=\{1,\ldots,100\}$ one has $|A+A|=199$ and $|A\cdot A|=2906$, and for $A=\{2^0,\ldots,2^{99}\}$ one has $|A+A|=5050$ and $|A\cdot A|=199$. Check <a href="#t-elekes">Theorem 21.13</a> in both cases, and explain why these two examples motivate Conjecture 21.10.</p></div>
+<details><summary>Solution</summary><div>
+<p>For the interval, $|A+A|\,|A\cdot A|=199\cdot2906=578294$, and $\frac{|A|^{5/2}}{42}=\frac{10^5}{42}\approx2381$, so Elekes's bound holds easily, as does $\max=2906\ge\frac{100^{5/4}}7\approx45.2$. For the geometric progression the roles are reversed. Products $2^{i+j}$ take only $199$ values, while sums $2^i+2^j$ with $i\le j$ are all distinct by uniqueness of binary expansions, giving $\binom{100}2+100=5050$. Each example makes one of the two sets small, but then the other is close to $|A|^2$. Conjecture 21.10 says that no set can make both small, and the exponent $2-\varepsilon$ reflects that $|A\cdot A|$ for an interval is $|A|^{2-o(1)}$ but not $\gg|A|^2$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Apply <a href="#l-cross">Lemma 21.11</a> to the complete graph $K_n$, and compare with the known crossing numbers.</p></div>
+<details><summary>Solution</summary><div>
+<p>The graph $K_n$ has $v=n$ and $e=\binom n2$, and $e\ge4v$ holds for $n\ge9$. The lemma gives at least
+$$\frac{e^3}{64v^2}=\frac{n^3(n-1)^3}{8\cdot64n^2}=\frac{n(n-1)^3}{512}$$
+crossings. For $n=9$ this is $9$, while the true crossing number of $K_9$ is $36$. Asymptotically the bound is $\frac{n^4}{512}$, and the conjectured value $\frac14\lfloor\frac n2\rfloor\lfloor\frac{n-1}2\rfloor\lfloor\frac{n-2}2\rfloor\lfloor\frac{n-3}2\rfloor\sim\frac{n^4}{64}$ shows that the lemma is correct up to a constant factor $8$. That the order $e^3/v^2$ is right is what makes the proof of <a href="#t-st">Theorem 21.12</a> work.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>In the probabilistic proof of <a href="#t-erdos">Theorem 21.8</a>, each $k$ is put in $A$ independently with probability $p_k=C\sqrt{\log k/k}$ for large $k$. Show that $\mathbb Er_A(n)\sim\pi C^2\log n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Ignoring the boundedly many small $k$, $\mathbb Er_A(n)=\sum_{k+l=n}p_kp_l$, up to the terms $k=l$ which contribute $O(p_{n/2})$. With $k=xn$,
+$$\sum_{k\lt n}p_kp_{n-k}\approx C^2\sum_{k\lt n}\sqrt{\frac{\log k\log(n-k)}{k(n-k)}}\sim C^2\log n\int_0^1\frac{dx}{\sqrt{x(1-x)}},$$
+since $\log k\sim\log n$ for all but a negligible part of the range. The integral equals $\pi$, by the substitution $x=\sin^2\theta$, which turns it into $\int_0^{\pi/2}2\,d\theta$. Hence $\mathbb Er_A(n)\sim\pi C^2\log n$. Choosing $C$ large makes $\mu=\mathbb Er_A(n)\ge21\log n$, so that $e^{-\mu/7}\le n^{-3}$ is summable and <a href="#l-chernoff">Lemma 21.14</a> gives $\frac12\mu\le r_A(n)\le2\mu$ for all large $n$, almost surely. <a href="#l-chernoff">Lemma 21.14</a>(a) applies because, up to a factor $2$ and the term $k=\frac n2$, $r_A(n)$ is a sum of the independent indicators $\xi_k\xi_{n-k}$ with $k\lt\frac n2$, which involve disjoint pairs of variables.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-as16">[AS16] N. Alon, J. H. Spencer, <i>The Probabilistic Method</i>, 4th ed., Wiley, 2016.</li>
+<li id="b-ele97">[Ele97] Gy. Elekes, On the number of sums and products, <i>Acta Arith.</i> 81 (1997), 365–367.</li>
+<li id="b-es83">[ES83] P. Erdős, E. Szemerédi, On sums and products of integers, in <i>Studies in Pure Mathematics</i>, Birkhäuser, 1983, 213–218.</li>
+<li id="b-hel13">[Hel13] H. A. Helfgott, The ternary Goldbach conjecture is true, preprint, arXiv 1312.7748, 2013.</li>
+<li id="b-hr74">[HR74] H. Halberstam, H.-E. Richert, <i>Sieve Methods</i>, Academic Press, 1974.</li>
+<li id="b-hr83">[HR83] H. Halberstam, K. F. Roth, <i>Sequences</i>, 2nd ed., Springer, 1983.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., revised by D. R. Heath-Brown and J. H. Silverman, Oxford University Press, 2008.</li>
+<li id="b-nat96">[Nat96] M. B. Nathanson, <i>Additive Number Theory. The Classical Bases</i>, Graduate Texts in Mathematics 164, Springer, 1996.</li>
+<li id="b-ram95">[Ram95] O. Ramaré, On Šnirel'man's constant, <i>Ann. Scuola Norm. Sup. Pisa</i> 22 (1995), 645–706.</li>
+<li id="b-rs22">[RS22] M. Rudnev, S. Stevens, An update on the sum-product problem, <i>Math. Proc. Cambridge Philos. Soc.</i> 173 (2022), 411–430.</li>
+<li id="b-sch30">[Sch30] L. Schnirelmann, Über additive Eigenschaften von Zahlen, <i>Ann. Inst. Polytechn. Novočerkassk</i> 14 (1930), 3–28.</li>
+<li id="b-sol09">[Sol09] J. Solymosi, Bounding multiplicative energy by the sumset, <i>Adv. Math.</i> 222 (2009), 402–408.</li>
+<li id="b-st83">[ST83] E. Szemerédi, W. T. Trotter, Extremal problems in discrete geometry, <i>Combinatorica</i> 3 (1983), 381–392.</li>
+<li id="b-sze97">[Szé97] L. A. Székely, Crossing numbers and hard Erdős problems in discrete geometry, <i>Combin. Probab. Comput.</i> 6 (1997), 353–358.</li>
+<li id="b-tv06">[TV06] T. Tao, V. Vu, <i>Additive Combinatorics</i>, Cambridge Studies in Advanced Mathematics 105, Cambridge University Press, 2006.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- 1. Goldbach comet ---------- */
+{
+  const get=canvas('gbCv');const cache={};
+  const data=N=>{if(cache[N])return cache[N];const s=new Uint8Array(N+1);s[0]=s[1]=1;const ps=[];for(let p=2;p<=N;p++)if(!s[p]){ps.push(p);for(let j=p*p;j<=N;j+=p)s[j]=1}
+    let C2=1;for(const p of ps)if(p>2)C2*=1-1/((p-1)*(p-1));
+    const out=[];for(let n=6;n<=N;n+=2){let r=0;for(const p of ps){if(p>=n)break;if(!s[n-p])r++}
+      let f=1,m=n;while(m%2===0)m/=2;for(const p of ps){if(p*p>m)break;if(m%p===0){f*=(p-1)/(p-2);while(m%p===0)m/=p}}if(m>2)f*=(m-1)/(m-2);
+      const L=Math.log(n);out.push([n,r,2*C2*n/(L*L)*f])}return cache[N]=out};
+  const w=widget('gbCv',t=>{const N=+$('gbN').value;const D=data(N);const [x,W,H]=get();const L=48,R=W-12,Tp=12,B=H-28;let mx=0;for(const d of D)mx=Math.max(mx,d[1],d[2]);
+    const PX=xmap(L,R,0,N),PY=xmap(B,Tp,0,mx*1.05);
+    axes(x,L,R,Tp,B,[0,N/2,N].map(v=>[PX(v),String(v)]),[0,Math.round(mx/2),Math.round(mx)].map(v=>[PY(v),String(v)]));
+    const K=Math.round(t*D.length);let sr=0,sp=0;for(let i=0;i<K;i++){const d=D[i];x.fillStyle=alpha(C.thm,0.55);x.fillRect(PX(d[0])-1,PY(d[1])-1,2,2);x.fillStyle=alpha(C.def,0.5);x.fillRect(PX(d[0])-0.7,PY(d[2])-0.7,1.4,1.4);sr+=d[1];sp+=d[2]}
+    const l=D[Math.max(0,K-1)];let mn=Infinity;for(let i=0;i<K;i++)mn=Math.min(mn,D[i][1]);
+    $('gbOut').textContent=`n = ${l[0]}, r(n) = ${l[1]}, prediction ${l[2].toFixed(0)}, total ratio ${(sr/Math.max(sp,1)).toFixed(3)}, least r(n) so far ${mn}`;
+  });
+  const play=()=>anim('gb',5000,t=>{w.t=t;w.draw(t)});$('gbPlay').onclick=play;$('gbN').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+
+/* ---------- 1. sums against products ---------- */
+{
+  const get=canvas('spCv');let pts=[];
+  const sizeS=(A,op)=>{const s=new Set();for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++)s.add(op(A[i],A[j]).toString());return s.size};
+  const sample=()=>{const n=+$('spN').value;const out=[];const lg=Math.log(n);
+    const add=(A,k)=>{const a=sizeS(A,(x,y)=>x+y),m=sizeS(A,(x,y)=>x*y);out.push({k,x:Math.log(a)/lg,y:Math.log(m)/lg,a,m})};
+    for(let r=0;r<6;r++){const a0=1+Math.floor(Math.random()*50),d=1+Math.floor(Math.random()*9);add(Array.from({length:n},(_,i)=>BigInt(a0+i*d)),'ap')}
+    for(let r=0;r<6;r++){const a0=BigInt(1+Math.floor(Math.random()*9)),q=BigInt(2+Math.floor(Math.random()*4));let c=a0;const A=[];for(let i=0;i<n;i++){A.push(c);c*=q}add(A,'gp')}
+    for(let r=0;r<12;r++){const S=new Set();while(S.size<n)S.add(1+Math.floor(Math.random()*n*n));add([...S].map(BigInt),'rd')}
+    pts=out};
+  const col={ap:()=>C.def,gp:()=>C.lem,rd:()=>C.thm};
+  const w=widget('spCv',t=>{if(!pts.length)sample();const [x,W,H]=get();const L=44,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0.9,2.05),PY=xmap(B,Tp,0.9,2.05);
+    x.fillStyle=alpha(C.mute,0.18);x.beginPath();x.moveTo(PX(0.9),PY(0.9));x.lineTo(PX(1.6),PY(0.9));x.lineTo(PX(0.9),PY(1.6));x.closePath();x.fill();
+    axes(x,L,R,Tp,B,[1,1.25,1.5,1.75,2].map(v=>[PX(v),String(v)]),[1,1.25,1.5,1.75,2].map(v=>[PY(v),String(v)]));
+    line(x,[[PX(4/3),PY(0.9)],[PX(4/3),PY(4/3)],[PX(0.9),PY(4/3)]],C.ink,1,[6,5]);
+    const K=Math.round(t*pts.length);for(let i=0;i<K;i++){const p=pts[i];x.fillStyle=col[p.k]();x.beginPath();x.arc(PX(p.x),PY(p.y),4.5,0,7);x.fill()}
+    const p=pts[Math.max(0,K-1)];const nm={ap:'arithmetic progression',gp:'geometric progression',rd:'random set'}[p.k];
+    $('spOut').textContent=`latest, ${nm} with |A+A| = ${p.a} and |A·A| = ${p.m}`;
+  });
+  const play=()=>anim('sp',3500,t=>{w.t=t;w.draw(t)});$('spPlay').onclick=()=>{sample();play()};$('spN').addEventListener('change',()=>{sample();play()});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 30</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 30: Kloosterman sums, twisted multiplicativity, Kloosterman's fourth moment bound, the Weil bound, the Sato-Tate law of Katz, the Petersson and Kuznetsov formulas and sums of Kloosterman sums, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md on"><a href="module-30.html#start"><b>30</b>Kloosterman sums</a><ol id="toc"></ol></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 30</p>
+<h1>Kloosterman Sums</h1>
+
+</div>
+<p class="lede">Kloosterman sums are exponential sums over the multiplicative group modulo $c$ twisted by inversion. They arise whenever the circle method is refined by splitting Farey arcs, and they are the Fourier coefficients, in the level aspect, of the Poincaré series that span spaces of modular forms. Their size controls the error terms in the distribution of quadratic forms, the spectral gap for congruence subgroups, and moments of $L$-functions.</p>
+<p>We prove the elementary properties, Kloosterman's bound $p^{3/4}$ by the fourth moment, and Weil's square root bound for one variable sums by Stepanov's elementary method in a special case, and then prove the formulas of Petersson and Kuznetsov that tie Kloosterman sums to automorphic forms.</p>
+<p><i>Prerequisites.</i> Chapters 5 and 28. For an integer $x$ coprime to $c$, $\bar x$ denotes an inverse of $x$ modulo $c$.</p>
+</section>
+
+<!-- 30.1 -->
+<section class="sec" id="basic" data-t="Elementary properties">
+<h2><span class="num">30.1</span>Elementary properties</h2>
+
+<div class="box def" id="d-kl"><div class="bar"><span class="hd"><b>Definition 30.1</b> (Kloosterman sums)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, §1.6]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 4]</a></span></div><div class="bd">
+<p>For integers $m,n$ and $c\ge1$, the <b>Kloosterman sum</b> is the complex number
+$$S(m,n;c)=\sum_{\substack{x\bmod c\\\gcd(x,c)=1}}e\Bigl(\frac{mx+n\bar x}c\Bigr).$$</p></div></div>
+
+<div class="box lem" id="l-prop"><div class="bar"><span class="hd"><b>Lemma 30.2</b> (Basic properties)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, §1.6]</a></span></div><div class="bd">
+<p>(a) $S(m,n;c)$ is real, and $S(m,n;c)=S(n,m;c)$.</p>
+<p>(b) If $\gcd(a,c)=1$, then $S(ma,n;c)=S(m,na;c)$. In particular $S(m,n;c)=S(1,mn;c)$ when $\gcd(m,c)=1$.</p>
+<p>(c) $S(m,0;c)=c_c(m)$ is a Ramanujan sum, and $S(0,0;c)=\varphi(c)$.</p>
+<p>(d) Twisted multiplicativity. If $c=c_1c_2$ with $\gcd(c_1,c_2)=1$, then
+$$S(m,n;c)=S(m\bar c_2,n\bar c_2;c_1)\,S(m\bar c_1,n\bar c_1;c_2),$$
+where $\bar c_2$ is an inverse of $c_2$ modulo $c_1$ and $\bar c_1$ an inverse of $c_1$ modulo $c_2$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>(a)</i> Replacing $x$ by $-x$ conjugates each term, so the sum equals its conjugate. Replacing $x$ by $\bar x$ exchanges $m$ and $n$.</p>
+<p><i>(b)</i> Replace $x$ by $\bar ax$, which permutes the reduced residues and sends $\bar x$ to $a\bar x$.</p>
+<p><i>(c)</i> With $n=0$ the sum is $\sum_{(x,c)=1}e(mx/c)$, which is the definition of $c_c(m)$.</p>
+<p><i>(d)</i> By the Chinese remainder theorem, every reduced residue modulo $c$ is uniquely $x=x_1c_2+x_2c_1$ with $x_1$ a reduced residue modulo $c_1$ and $x_2$ modulo $c_2$. Its inverse modulo $c$ is $\bar x=\bar x_1\bar c_2^{\,2}c_2+\bar x_2\bar c_1^{\,2}c_1$, as one checks by reducing modulo $c_1$ and $c_2$. Then
+$$\frac{mx+n\bar x}c=\frac{mx_1+n\bar x_1\bar c_2^{\,2}}{c_1}+\frac{mx_2+n\bar x_2\bar c_1^{\,2}}{c_2},$$
+so the sum factors as $S(m,n\bar c_2^{\,2};c_1)S(m,n\bar c_1^{\,2};c_2)$, and by (b) with $a=\bar c_2$, $S(m,n\bar c_2^{\,2};c_1)=S(m\bar c_2,n\bar c_2;c_1)$, and similarly for the other factor. <span class="qed">∎</span></p></div></details></div>
+
+<p>Twisted multiplicativity reduces the study of $S(m,n;c)$ to prime powers. For $c=p^\alpha$ with $\alpha\ge2$ the sums can be evaluated by stationary phase, and they satisfy $|S(m,n;p^\alpha)|\le2p^{\alpha/2}$ when $p\nmid mn$ and $p$ is odd. The essential case is $c=p$ prime.</p>
+
+<div class="box rem" id="ex-30-1-1"><div class="bar"><span class="hd"><b>Example</b> (The smallest prime modulus)</span></div><div class="bd"><p>Modulo $3$ the reduced residues $1,2$ are their own inverses, so
+$$S(1,1;3)=e\bigl(\tfrac23\bigr)+e\bigl(\tfrac43\bigr)=2\cos\tfrac{4\pi}3=-1.$$
+By <a href="#l-prop">Lemma 30.2</a>(b) every $S(m,n;3)$ with $3\nmid mn$ equals $S(1,mn;3)$, so it is $-1$ when $mn\equiv1$ and $S(1,2;3)=e(\frac03)+e(\frac63)=2$ when $mn\equiv2\pmod 3$.</p></div></div>
+<div class="box rem" id="ex-30-1-2"><div class="bar"><span class="hd"><b>Example</b> (Twisted multiplicativity at work)</span></div><div class="bd"><p>Take $c=15=3\cdot5$. Here $\bar5\equiv2\pmod3$ and $\bar3\equiv2\pmod5$, so <a href="#l-prop">Lemma 30.2</a>(d) gives
+$$S(1,1;15)=S(2,2;3)\,S(2,2;5)=S(1,4;3)\,S(1,4;5).$$
+Now $S(1,4;3)=S(1,1;3)=-1$ and a direct sum gives $S(1,4;5)=\frac{3+\sqrt5}2$, so $S(1,1;15)=-\frac{3+\sqrt5}2\approx-2.618$, which agrees with summing the eight terms modulo $15$ directly.</p></div></div>
+<div class="box exr" id="sx-30-1-1"><div class="bar"><span class="hd"><b>Exercise 30.1.1</b></span></div><div class="bd"><p>Show that $S(m,n;2)=(-1)^{m+n}$ for all integers $m,n$.</p></div>
+<details><summary>Solution</summary><div><p>The only reduced residue modulo $2$ is $x=1$, with $\bar x=1$. Hence $S(m,n;2)=e\bigl(\frac{m+n}2\bigr)=e^{\pi i(m+n)}=(-1)^{m+n}$.</p></div></details></div>
+<div class="box exr" id="sx-30-1-2"><div class="bar"><span class="hd"><b>Exercise 30.1.2</b></span></div><div class="bd"><p>Let $p$ be prime. Use <a href="#l-prop">Lemma 30.2</a>(c) to find $S(m,0;p)$ for every $m$.</p></div>
+<details><summary>Solution</summary><div><p>By (c), $S(m,0;p)$ is the Ramanujan sum $c_p(m)=\sum_{x=1}^{p-1}e(mx/p)$. If $p\mid m$ every term is $1$ and the sum is $p-1$. If $p\nmid m$ the full sum over $x\bmod p$ vanishes, so dropping $x=0$ leaves $-1$. Thus $S(m,0;p)=p-1$ or $-1$.</p></div></details></div>
+<div class="box exr" id="sx-30-1-3"><div class="bar"><span class="hd"><b>Exercise 30.1.3</b></span></div><div class="bd"><p>Show that $\sum_{n\bmod c}S(m,n;c)=0$ for every $c\ge2$ and every $m$.</p></div>
+<details><summary>Solution</summary><div><p>Exchanging the sums,
+$$\sum_{n\bmod c}S(m,n;c)=\sum_{\gcd(x,c)=1}e\Bigl(\frac{mx}c\Bigr)\sum_{n\bmod c}e\Bigl(\frac{n\bar x}c\Bigr).$$
+Since $\gcd(\bar x,c)=1$ and $c\ge2$, $\bar x\not\equiv0\pmod c$, so the inner sum of a nontrivial additive character over a full period is $0$.</p></div></details></div>
+</section>
+
+<!-- 30.2 -->
+<section class="sec" id="bounds" data-t="Bounds">
+<h2><span class="num">30.2</span>The bounds of Kloosterman and Weil</h2>
+
+<div class="box thm" id="t-kloost"><div class="bar"><span class="hd"><b>Theorem 30.3</b> (Kloosterman's bound, 1926)</span><span class="src"><a class="cite" href="#b-klo26">[Klo26]</a><a class="cite" href="#b-iwa97">[Iwa97, §4.3]</a></span></div><div class="bd">
+<p>For a prime $p$ and integers $m,n$ with $p\nmid mn$,
+$$|S(m,n;p)|\le3^{1/4}p^{3/4}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The fourth moment.</i> Expanding the fourth power and summing over all $m,n$ modulo $p$, orthogonality of additive characters gives
+$$\sum_{m,n\bmod p}|S(m,n;p)|^4=p^2N,$$
+where $N$ is the number of $(x_1,x_2,x_3,x_4)\in(\mathbb F_p^\times)^4$ with $x_1+x_2=x_3+x_4$ and $\bar x_1+\bar x_2=\bar x_3+\bar x_4$.</p>
+<p><i>Step 2. Counting.</i> Let $s=x_1+x_2=x_3+x_4$. If $s=0$, then $x_2=-x_1$ and $x_4=-x_3$, and the second equation holds automatically, which gives $(p-1)^2$ solutions. If $s\ne0$, then $\bar x_1+\bar x_2=s\,\overline{x_1x_2}$ and $\bar x_3+\bar x_4=s\,\overline{x_3x_4}$, so the second equation gives $x_1x_2=x_3x_4$. The pairs $\{x_1,x_2\}$ and $\{x_3,x_4\}$ then have the same sum and product, so they are the roots of the same quadratic, and $(x_3,x_4)$ is $(x_1,x_2)$ or $(x_2,x_1)$. This gives at most $2(p-1)^2$ solutions. So $N\le3(p-1)^2$.</p>
+<p><i>Step 3. Isolating one sum.</i> By <a href="#l-prop">Lemma 30.2</a>(b), for $p\nmid mn$ the value $|S(m,n;p)|$ depends only on $a=mn\bmod p$, and each $a\in\mathbb F_p^\times$ arises from $p-1$ pairs $(m,n)$. Dropping the terms with $p\mid mn$, which are nonnegative,
+$$(p-1)\sum_{a\in\mathbb F_p^\times}|S(1,a;p)|^4\le3p^2(p-1)^2.$$
+Hence each single term satisfies $|S(1,a;p)|^4\le3p^2(p-1)\lt3p^3$, which is the claim. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-weil"><div class="bar"><span class="hd"><b>Theorem 30.4</b> (The Weil bound, 1948)</span><span class="src"><a class="cite" href="#b-wei48">[Wei48]</a><a class="cite" href="#b-ik04">[IK04, Ch. 11]</a></span></div><div class="bd">
+<p>For a prime $p$ and $p\nmid mn$, $|S(m,n;p)|\le2\sqrt p$. Consequently, for all $m,n$ and $c\ge1$,
+$$|S(m,n;c)|\le\tau(c)\gcd(m,n,c)^{1/2}c^{1/2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>The proof has three parts, of which only the second uses a deep input.</p>
+<p><i>Step 1. Rationality.</i> Fix $a\in\mathbb F_p^\times$ and, for $r\ge1$, let $K_r(a)=\sum_{x\in\mathbb F_{p^r}^\times}e\bigl(\operatorname{Tr}(x+a/x)/p\bigr)$, where $\operatorname{Tr}$ is the trace from $\mathbb F_{p^r}$ to $\mathbb F_p$, so that $K_1(a)=S(1,a;p)$. By <a href="#t-rat">Theorem 30.8</a> there are $\alpha_a,\beta_a\in\mathbb C$ with $\alpha_a\beta_a=p$ and $K_r(a)=-(\alpha_a^r+\beta_a^r)$ for every $r\ge1$.</p>
+<p><i>Step 2. The Kloosterman curve.</i> Let $C_a$ be the affine curve $y^p-y=x+a/x$, $x\ne0$, over $\mathbb F_p$, and $q=p^r$. The map $y\mapsto y^p-y$ on $\mathbb F_q$ is $\mathbb F_p$-linear with kernel $\mathbb F_p$, and its image lies in the kernel of $\operatorname{Tr}$, which has the same size $q/p$. So the equation $y^p-y=t$ has $p$ solutions if $\operatorname{Tr}t=0$ and none otherwise, that is, $\sum_{u\in\mathbb F_p}e(u\operatorname{Tr}t/p)$ solutions. Summing over $x$ and replacing $x$ by $x/u$ for $u\ne0$,
+$$\#C_a(\mathbb F_q)=q-1+\sum_{u\in\mathbb F_p^\times}K_r(u^2a)=q-1-\sum_{u\in\mathbb F_p^\times}\bigl(\alpha_{u^2a}^r+\beta_{u^2a}^r\bigr).$$
+The affine curve is smooth, since the derivative of $y^p-y$ in $y$ is $-1$. Let $\overline C_a$ be its smooth projective model. The function $x+a/x$ has simple poles at $x=0$ and $x=\infty$, and if $\mathfrak P$ is a place above one of them with ramification index $e$, then $p\,v_{\mathfrak P}(y)=v_{\mathfrak P}(y^p-y)=-e$, so $e=p$. Hence there is exactly one point above each of $0$ and $\infty$, rational over $\mathbb F_p$, and $\#\overline C_a(\mathbb F_q)=\#C_a(\mathbb F_q)+2$. Weil's Riemann Hypothesis for curves over finite fields [Wei48], [IK04, Ch. 11] gives complex numbers $\omega_1,\ldots,\omega_{2\mathrm g}$ of absolute value $\sqrt p$ with $\#\overline C_a(\mathbb F_q)=q+1-\sum_i\omega_i^r$ for all $r$. Comparing,
+$$\sum_{u\in\mathbb F_p^\times}\bigl(\alpha_{u^2a}^r+\beta_{u^2a}^r\bigr)=\sum_{i=1}^{2\mathrm g}\omega_i^r\qquad(r\ge1).$$
+Multiplying by $T^r$ and summing, both sides become sums of $\frac{\theta T}{1-\theta T}$ over the respective multisets of nonzero numbers $\theta$. The poles of these rational functions, with their residues, determine the multisets, so the two multisets coincide. In particular $|\alpha_a|=|\beta_a|=\sqrt p$, and $|S(1,a;p)|=|\alpha_a+\beta_a|\le2\sqrt p$. For $p\nmid mn$, <a href="#l-prop">Lemma 30.2</a>(b) gives $S(m,n;p)=S(1,mn;p)$.</p>
+<p><i>Step 3. General moduli.</i> The bound for arbitrary $c$ follows from the prime case by <a href="#c-weilgen">Corollary 30.7</a>. <span class="qed">∎</span></p></div></details></div>
+
+<p>The factorisation $S(1,a;p)=-(\alpha+\beta)$ with $\alpha\beta=p$ and $|\alpha|=|\beta|=\sqrt p$ lets us write $S(1,a;p)=2\sqrt p\cos\theta_{p,a}$ with an angle $\theta_{p,a}\in[0,\pi]$. Katz proved in 1988, using Deligne's equidistribution theorem, that for fixed large $p$ the angles $\theta_{p,a}$, $a\in\mathbb F_p^\times$, are distributed approximately with the Sato–Tate density $\frac2\pi\sin^2\theta$, with an error $O(p^{-1/2})$. Whether the angles $\theta_{p,1}$ are Sato–Tate distributed as $p$ varies is an open problem.</p>
+
+<figure class="viz" data-title="The Sato–Tate law for Kloosterman sums">
+<canvas id="stCv" height="310" aria-label="Histogram of normalised Kloosterman sums with the semicircle density"></canvas>
+<div class="ctl">$p=$ <select id="stP"><option value="1009">1009</option><option value="10007" selected>10007</option><option value="100003">100003</option></select><button class="pri" id="stPlay">Sample</button><span class="out" id="stOut"></span></div>
+<figcaption><b>Figure 1.</b> The normalised sums $S(1,a;p)/(2\sqrt p)=\cos\theta_{p,a}$ for $a=1,\ldots,p-1$, accumulated in a histogram and compared with the semicircle density $\frac2\pi\sqrt{1-x^2}$. All values lie in $[-1,1]$, as the Weil bound requires, and for large $p$ the histogram approaches the semicircle, as Katz's theorem predicts. The readout gives the largest value of $|S(1,a;p)|/\sqrt p$ found, which never exceeds $2$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-30-2-1"><div class="bar"><span class="hd"><b>Example</b> (The two bounds side by side)</span></div><div class="bd"><p>For $p=101$ a computation of all $100$ sums gives $\max_{p\nmid a}|S(1,a;101)|\approx19.29$. Kloosterman's bound, <a href="#t-kloost">Theorem 30.3</a>, allows $3^{1/4}\cdot101^{3/4}\approx41.93$, while Weil's bound, <a href="#t-weil">Theorem 30.4</a>, allows $2\sqrt{101}\approx20.10$. The Weil bound is within $5\%$ of the truth here, and the exponent $\frac34$ loses a factor of more than $2$ already at this small prime.</p></div></div>
+<div class="box rem" id="ex-30-2-2"><div class="bar"><span class="hd"><b>Example</b> (The bound for a composite modulus)</span></div><div class="bd"><p>Take $m=6$, $n=10$, $c=12$. Then $\tau(12)=6$ and $\gcd(6,10,12)=2$, so <a href="#t-weil">Theorem 30.4</a> gives
+$$|S(6,10;12)|\le6\sqrt2\sqrt{12}\approx29.39.$$
+The actual value is $S(6,10;12)=-2$. Bounds of this shape are designed for averages over $c$, where the divisor function is harmless, and are far from sharp for an individual small modulus.</p></div></div>
+<div class="box exr" id="sx-30-2-1"><div class="bar"><span class="hd"><b>Exercise 30.2.1</b></span></div><div class="bd"><p>Show that $\sum_{a\bmod p}S(1,a;p)^2=p(p-1)$, and hence $\sum_{a=1}^{p-1}S(1,a;p)^2=p^2-p-1$.</p></div>
+<details><summary>Solution</summary><div><p>Expanding the square,
+$$\sum_{a\bmod p}S(1,a;p)^2=\sum_{x,y\ne0}e\Bigl(\frac{x+y}p\Bigr)\sum_{a\bmod p}e\Bigl(\frac{a(\bar x+\bar y)}p\Bigr).$$
+The inner sum is $p$ if $\bar y\equiv-\bar x$, that is $y\equiv-x$, and $0$ otherwise. For $y=-x$ the outer phase is $1$, so the total is $p(p-1)$. The term $a=0$ is $S(1,0;p)^2=(-1)^2=1$, which leaves $p^2-p-1$. For $p=5,7,11$ this gives $19,41,109$, as a direct computation confirms.</p></div></details></div>
+<div class="box exr" id="sx-30-2-2"><div class="bar"><span class="hd"><b>Exercise 30.2.2</b></span></div><div class="bd"><p>Deduce from Exercise 30.2.1 that the exponent $\frac12$ in the Weil bound cannot be lowered.</p></div>
+<details><summary>Solution</summary><div><p>The $p-1$ numbers $S(1,a;p)^2$, $1\le a\le p-1$, have mean $\frac{p^2-p-1}{p-1}=p-\frac1{p-1}$. So some $a$ has $|S(1,a;p)|\ge\sqrt{p-1/(p-1)}\gt\sqrt p-1$. A bound $|S(1,a;p)|\le Cp^{\theta}$ with $\theta\lt\frac12$ would contradict this for large $p$.</p></div></details></div>
+<div class="box exr" id="sx-30-2-3"><div class="bar"><span class="hd"><b>Exercise 30.2.3</b></span></div><div class="bd"><p>Why does Kloosterman's argument need $p\nmid mn$, and what is $S(m,n;p)$ when $p\mid m$ and $p\mid n$?</p></div>
+<details><summary>Solution</summary><div><p>Step 3 of the proof of <a href="#t-kloost">Theorem 30.3</a> isolates one sum by using that $|S(m,n;p)|$ is constant on the $p-1$ pairs with $mn\equiv a$. That requires $a\ne0$. When $p\mid m$ and $p\mid n$ every term is $1$ and $S(m,n;p)=p-1$, which is larger than $3^{1/4}p^{3/4}$ for $p\ge7$. So the hypothesis cannot be dropped.</p></div></details></div>
+</section>
+
+<!-- 30.3 -->
+<section class="sec" id="petersson" data-t="The Petersson formula">
+<h2><span class="num">30.3</span>The Petersson and Kuznetsov formulas</h2>
+
+<p>Kloosterman sums enter the theory of modular forms through Poincaré series. For $m\ge1$ and even $k\ge4$, the <b>Poincaré series</b> is the function
+$$P_m(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}(cz+d)^{-k}e(m\gamma z),$$
+which converges absolutely and is a cusp form of weight $k$. Unfolding the Petersson inner product shows that $\langle f,P_m\rangle=\frac{\Gamma(k-1)}{(4\pi m)^{k-1}}a_f(m)$ for every $f\in S_k$, so the $P_m$ span $S_k$. Computing the Fourier coefficients of $P_m$ directly, by Poisson summation over the translates in each double coset $\Gamma_\infty\gamma\Gamma_\infty$, produces Kloosterman sums.</p>
+
+<div class="box thm" id="t-pet"><div class="bar"><span class="hd"><b>Theorem 30.5</b> (The Petersson formula, 1932)</span><span class="src"><a class="cite" href="#b-iwa97">[Iwa97, Ch. 3]</a><a class="cite" href="#b-ik04">[IK04, Ch. 14]</a></span></div><div class="bd">
+<p>Let $\mathcal B_k$ be an orthogonal basis of $S_k$ consisting of Hecke eigenforms, and for $f\in\mathcal B_k$ put $\omega_f=\frac{\Gamma(k-1)}{(4\pi)^{k-1}\langle f,f\rangle}$. Then, for $m,n\ge1$,
+$$\sum_{f\in\mathcal B_k}\omega_f\,\overline{a_f(m)}a_f(n)\,(mn)^{-\frac{k-1}2}=\delta_{m,n}+2\pi i^{-k}\sum_{c\ge1}\frac{S(m,n;c)}cJ_{k-1}\Bigl(\frac{4\pi\sqrt{mn}}c\Bigr),$$
+where $J_{k-1}$ is the $J$-Bessel function.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Unfolding.</i> Write $j(\gamma,z)=cz+d$ and $\Gamma_\infty=\{\pm\begin{pmatrix}1&b\\0&1\end{pmatrix}\}$. The series $P_m$ converges absolutely and locally uniformly for $k\ge4$, because $|e(m\gamma z)|\le1$ and $\sum_{(c,d)\ne0}|cz+d|^{-k}\lt\infty$ for $k\gt2$, so $P_m$ is holomorphic, and it satisfies $P_m|_k\gamma=P_m$ because right multiplication permutes the cosets. For $f\in S_k$ we have $f(z)\overline{j(\gamma,z)^{-k}}y^k=f(\gamma z)\operatorname{Im}(\gamma z)^k$, since $f(\gamma z)=j(\gamma,z)^kf(z)$ and $\operatorname{Im}\gamma z=y|j(\gamma,z)|^{-2}$. The translates $\gamma\mathcal F$, $\gamma\in\Gamma_\infty\backslash\Gamma$, tile the strip $0\le x\le1$, $y\gt0$, up to boundaries, so
+$$\langle f,P_m\rangle=\int_0^\infty\!\!\int_0^1f(z)\,\overline{e(mz)}\,y^{k-2}\,dx\,dy=a_f(m)\int_0^\infty e^{-4\pi my}y^{k-2}\,dy=\frac{\Gamma(k-1)}{(4\pi m)^{k-1}}\,a_f(m).$$</p>
+<p><i>Step 2. The Fourier coefficients of $P_m$.</i> The identity coset contributes $e(mz)$. The other cosets $\Gamma_\infty\gamma$ correspond to the coprime pairs $\pm(c,d)$ with $c\ne0$, and we choose $c\ge1$. Group them by $c$ and by $d$ modulo $c$, writing $d+cj$ with $j\in\mathbb Z$. For $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ one has $\gamma z=\frac ac-\frac1{c(cz+d)}$, where $a\equiv\bar d\pmod c$, and replacing $d$ by $d+cj$ replaces $z$ by $z+j$. Hence
+$$P_m(z)=e(mz)+\sum_{c\ge1}\sum_{\substack{d\bmod c\\(d,c)=1}}e\Bigl(\frac{m\bar d}c\Bigr)\sum_{j\in\mathbb Z}F_{c,d}(z+j),\qquad F_{c,d}(w)=\frac{e\bigl(-\frac m{c(cw+d)}\bigr)}{(cw+d)^k}.$$
+The inner sum is a smooth function of period $1$, and its $n$-th Fourier coefficient, computed by unfolding the sum over $j$, is $e^{2\pi ny}\int_{\mathbb R}F_{c,d}(x+iy)e(-nx)\,dx=\int_{\operatorname{Im}w=y}F_{c,d}(w)e(-nw)\,dw$. The substitution $cw+d=c\xi$ gives
+$$\int_{\operatorname{Im}w=y}F_{c,d}(w)e(-nw)\,dw=c^{-k}e\Bigl(\frac{nd}c\Bigr)I_c,\qquad I_c=\int_{\operatorname{Im}\xi=y}\xi^{-k}e\Bigl(-n\xi-\frac m{c^2\xi}\Bigr)\,d\xi.$$
+The sum over $d$ of $e\bigl(\frac{m\bar d+nd}c\bigr)$ is $S(m,n;c)$. All rearrangements are justified by the absolute convergence of $\sum_{c,d}|cz+d|^{-k}$.</p>
+<p><i>Step 3. The Bessel integral.</i> Let $n\ge1$. Expanding $e(-m/(c^2\xi))=\sum_{l\ge0}\frac1{l!}\bigl(\frac{-2\pi im}{c^2}\bigr)^l\xi^{-l}$, which converges uniformly on $\operatorname{Im}\xi=y$ with the integrable majorant $|\xi|^{-k}e^{2\pi m/(c^2y)}$, we need $\int_{\operatorname{Im}\xi=y}\xi^{-k-l}e(-n\xi)\,d\xi$. Closing the contour in the lower half plane, where $e(-n\xi)$ decays, and picking up the residue at $\xi=0$ with the clockwise orientation, this equals $-2\pi i\frac{(-2\pi in)^{k+l-1}}{(k+l-1)!}$. Hence, with $x=\frac{4\pi\sqrt{mn}}c$,
+$$\begin{aligned}I_c&=-2\pi i\,(-2\pi in)^{k-1}\sum_{l\ge0}\frac{(-1)^l(4\pi^2mn/c^2)^l}{l!\,(l+k-1)!}\\&=(2\pi)^ki^{-k}n^{k-1}\Bigl(\frac x2\Bigr)^{1-k}J_{k-1}(x)=2\pi i^{-k}c^{k-1}\Bigl(\frac nm\Bigr)^{\frac{k-1}2}J_{k-1}(x),\end{aligned}$$
+by the power series $J_\nu(x)=\sum_{l\ge0}\frac{(-1)^l(x/2)^{2l+\nu}}{l!\,\Gamma(l+\nu+1)}$. For $n\le0$ the integrand of $I_c$ is holomorphic and bounded by $|\xi|^{-k}$ in the upper half plane, and closing the contour upwards gives $I_c=0$. So $P_m\in S_k$, and its $n$-th coefficient is
+$$p_m(n)=\delta_{m,n}+2\pi i^{-k}\Bigl(\frac nm\Bigr)^{\frac{k-1}2}\sum_{c\ge1}\frac{S(m,n;c)}cJ_{k-1}\Bigl(\frac{4\pi\sqrt{mn}}c\Bigr).$$</p>
+<p><i>Step 4. The spectral side.</i> Since $P_m\in S_k$ and $\mathcal B_k$ is an orthogonal basis, $P_m=\sum_f\frac{\langle P_m,f\rangle}{\langle f,f\rangle}f$, and $\langle P_m,f\rangle=\overline{\langle f,P_m\rangle}=\frac{\Gamma(k-1)}{(4\pi m)^{k-1}}\overline{a_f(m)}$ by Step 1. Comparing $n$-th coefficients,
+$$\sum_{f\in\mathcal B_k}\frac{\Gamma(k-1)}{(4\pi)^{k-1}\langle f,f\rangle}\,m^{1-k}\,\overline{a_f(m)}a_f(n)=p_m(n).$$
+Multiplying by $(m/n)^{(k-1)/2}$ gives the formula. <span class="qed">∎</span></p></div></details></div>
+
+<p>Since $J_{k-1}(x)\ll x^{k-1}$ for small $x$, the series over $c$ converges rapidly, and with the Weil bound the right side is $\delta_{m,n}+O_k\bigl((mn)^{1/4+\varepsilon}\bigr)$. As $k\to\infty$ this gives the orthogonality of the coefficients of Hecke eigenforms on average, the starting point of the study of families of $L$-functions.</p>
+
+<p>Kuznetsov proved in 1980 the analogue of <a href="#t-pet">Theorem 30.5</a> for Maass forms, which includes the continuous spectrum through the Eisenstein series of Chapter 29. It is <a href="#t-kuz">Theorem 30.13</a> of Section 30.8, where it is proved by the method of <a href="#t-pet">Theorem 30.5</a>, and its use for sums of Kloosterman sums is discussed there.</p>
+
+<p>Kloosterman's own application, in 1926, was the representation of integers by positive quaternary quadratic forms $ax^2+by^2+cz^2+dt^2$. He refined the circle method by choosing the Farey dissection adapted to each point, and the error terms became sums of the sums now named after him, so that his bound $p^{3/4}$ produced an asymptotic formula for the number of representations, with a power saving. This “Kloosterman refinement” remains a standard technique, used in the work of Heath-Brown on quadratic forms in four or more variables.</p>
+
+<figure class="viz" data-title="Kloosterman paths">
+<canvas id="kpCv" height="330" aria-label="The partial sums of a Kloosterman sum plotted in the complex plane"></canvas>
+<div class="ctl">$p=$ <select id="kpP"><option value="1009">1009</option><option value="10007" selected>10007</option><option value="100003">100003</option></select> $a=$ <select id="kpA"><option value="1" selected>1</option><option value="2">2</option><option value="r">random</option></select><button class="pri" id="kpPlay">Draw path</button><span class="out" id="kpOut"></span></div>
+<figcaption><b>Figure 2.</b> The polygonal path joining the partial sums $\sum_{1\le x\le j}e\bigl(\frac{x+a\bar x}p\bigr)$ for $j=1,\ldots,p-1$, scaled by $\frac1{\sqrt p}$. The path is symmetric about the vertical line through its midpoint, since replacing $x$ by $p-x$ conjugates the terms, and it ends on the real axis at $S(1,a;p)/\sqrt p\in[-2,2]$. Kowalski and Sawin proved in 2016 that, as $p\to\infty$ with $a$ random, these paths converge in law to a random Fourier series built from independent Sato–Tate variables.</figcaption>
+</figure>
+
+<div class="box hist" id="h-kloost"><div class="bar"><span class="hd"><b>Historical note</b> (From quaternary forms to the Weil conjectures)</span></div><div class="bd">
+<p>Poincaré introduced the series $P_m$ in the 1880s, and Kloosterman defined his sums in 1926 in his Hamburg thesis on quaternary forms, proving the bound $p^{3/4}$ by the fourth moment argument given here. Salié and Davenport improved the exponent to $\frac23$ in 1932 and 1933 using higher moments. Petersson found his formula in 1932, connecting the sums with Fourier coefficients of modular forms. Weil deduced the bound $2\sqrt p$ in 1948 from his proof of the Riemann Hypothesis for curves over finite fields, a striking application that helped motivate the Weil conjectures. Stepanov gave an elementary proof in 1969, Kuznetsov his trace formula in 1980, and Katz proved the vertical Sato–Tate law in 1988 in his book “Gauss Sums, Kloosterman Sums, and Monodromy Groups”.</p></div></div>
+
+<div class="box rem" id="ex-30-3-1"><div class="bar"><span class="hd"><b>Example</b> (Recovering the Petersson norm of Delta)</span></div><div class="bd"><p>For $k=12$ the space $S_{12}$ is spanned by $\Delta$ with $a_\Delta(1)=1$. <a href="#t-pet">Theorem 30.5</a> with $m=n=1$ says $\omega_\Delta=1+2\pi\sum_cS(1,1;c)c^{-1}J_{11}(4\pi/c)$. Summing $c\lt400$ gives $\omega_\Delta\approx2.840287$, and then
+$$\langle\Delta,\Delta\rangle=\frac{\Gamma(11)}{(4\pi)^{11}\omega_\Delta}\approx1.035362\times10^{-6},$$
+the classical value of the Petersson norm of $\Delta$.</p></div></div>
+<div class="box rem" id="ex-30-3-2"><div class="bar"><span class="hd"><b>Example</b> (Empty spaces force an identity)</span></div><div class="bd"><p>For $k=4,6,8,10$ the space $S_k$ is zero, so the left side of <a href="#t-pet">Theorem 30.5</a> vanishes. With $m=n=1$ this gives the identity
+$$2\pi i^{-k}\sum_{c\ge1}\frac{S(1,1;c)}cJ_{k-1}\Bigl(\frac{4\pi}c\Bigr)=-1.$$
+Numerically the partial sums over $c\lt200$ equal $-0.999995$, $-1.0000000002$, $-0.99999999999999$ and $-1.0$ to $15$ digits for $k=4,6,8,10$, the convergence improving with $k$ because $J_{k-1}(x)\approx(x/2)^{k-1}/\Gamma(k)$ for small $x$.</p></div></div>
+<div class="box exr" id="sx-30-3-1"><div class="bar"><span class="hd"><b>Exercise 30.3.1</b></span></div><div class="bd"><p>Use <a href="#t-pet">Theorem 30.5</a> with $(m,n)=(1,1)$ and $(1,2)$, $k=12$, to express $\tau(2)$ through Kloosterman sums, and check the value numerically.</p></div>
+<details><summary>Solution</summary><div><p>Since $\mathcal B_{12}=\{\Delta\}$ and $a_\Delta(1)=1$, the two formulas read $\omega_\Delta=1+R_{11}$ and $\omega_\Delta\tau(2)2^{-11/2}=R_{12}$, where $R_{mn}=2\pi\sum_cS(m,n;c)c^{-1}J_{11}(4\pi\sqrt{mn}/c)$. Dividing,
+$$\tau(2)=2^{11/2}\frac{R_{12}}{1+R_{11}}.$$
+Numerically $1+R_{11}\approx2.840287$ and $R_{12}\approx-1.506290$, which give $\tau(2)=-24.000$.</p></div></details></div>
+<div class="box exr" id="sx-30-3-2"><div class="bar"><span class="hd"><b>Exercise 30.3.2</b></span></div><div class="bd"><p>Show that the $c$-sum in <a href="#t-pet">Theorem 30.5</a> converges absolutely for every $k\ge2$, using only the trivial bound $|S(m,n;c)|\le c$ and $|J_\nu(x)|\le(x/2)^\nu/\Gamma(\nu+1)$ for $x\gt0$, $\nu\ge0$, together with <a href="#t-weil">Theorem 30.4</a> when $k=2$.</p></div>
+<details><summary>Solution</summary><div><p>The $c$-th term is at most $\frac{|S(m,n;c)|}c\cdot\frac{(2\pi\sqrt{mn}/c)^{k-1}}{\Gamma(k)}$. With $|S|\le c$ this is $\ll c^{1-k}$, summable for $k\ge3$. For $k=2$ the trivial bound gives $c^{-1}$, which diverges, but <a href="#t-weil">Theorem 30.4</a> gives $|S(m,n;c)|\ll c^{1/2+\varepsilon}$ and the term is $\ll c^{-3/2+\varepsilon}$.</p></div></details></div>
+<div class="box exr" id="sx-30-3-3"><div class="bar"><span class="hd"><b>Exercise 30.3.3</b></span></div><div class="bd"><p>Fix $m=n$. Show that $\sum_f\omega_f|a_f(n)|^2n^{1-k}\to1$ as $k\to\infty$ through even values.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-pet">Theorem 30.5</a> the sum equals $1+2\pi i^{-k}\sum_cS(n,n;c)c^{-1}J_{k-1}(4\pi n/c)$. With $|S|\le c$ and the bound of Exercise 30.3.2, the error is at most
+$$2\pi\frac{(2\pi n)^{k-1}}{\Gamma(k)}\sum_{c\ge1}c^{1-k}\le2\pi\zeta(2)\frac{(2\pi n)^{k-1}}{\Gamma(k)}$$
+for $k\ge3$, and $\Gamma(k)$ grows faster than any exponential. So the weighted coefficients become orthonormal in the limit.</p></div></details></div>
+</section>
+
+<!-- 30.4 -->
+<section class="sec" id="primepowers" data-t="Prime power moduli">
+<h2><span class="num">30.4</span>Prime power moduli and the general Weil bound</h2>
+
+<p>By twisted multiplicativity, <a href="#l-prop">Lemma 30.2</a>(d), it remains to understand $S(m,n;p^\alpha)$ for $\alpha\ge2$. Here no algebraic geometry is needed. Writing $x=y+p^\beta z$ and expanding $\bar x$ as a geometric series in $p^\beta z$, the sum over $z$ becomes a complete linear or quadratic exponential sum, which is evaluated exactly. This is the $p$-adic form of the method of stationary phase.</p>
+
+<div class="box thm" id="t-ppow"><div class="bar"><span class="hd"><b>Theorem 30.6</b> (Kloosterman sums to prime power moduli)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 4]</a></span></div><div class="bd">
+<p>Let $p$ be a prime and $\alpha\ge2$.</p>
+<p>(a) If $p\nmid m$ and $p\mid n$, then $S(m,n;p^\alpha)=0$.</p>
+<p>(b) If $p\mid m$ and $p\mid n$, then $S(m,n;p^\alpha)=p\,S(m/p,n/p;p^{\alpha-1})$.</p>
+<p>(c) If $p\nmid mn$ and $\alpha=2\beta$ is even, then
+$$S(m,n;p^{2\beta})=p^\beta\sum_{\substack{y\bmod p^\beta\\y^2\equiv n\bar m\ (p^\beta)}}e\Bigl(\frac{my+n\bar y}{p^{2\beta}}\Bigr),$$
+where each summand depends only on $y$ modulo $p^\beta$. In particular, for $p$ odd, $S(1,n;p^{2\beta})=p^\beta\sum_{y\bmod p^{2\beta},\,y^2\equiv n}e(2y/p^{2\beta})$, which is $0$ if $n$ is not a square modulo $p$ and $2p^\beta\cos(4\pi y_0/p^{2\beta})$ if $y_0^2\equiv n\pmod{p^{2\beta}}$.</p>
+<p>(d) If $p\nmid mn$, let $\nu$ be the number of solutions of $y^2\equiv n\bar m$ modulo $p^{\lfloor\alpha/2\rfloor}$, so that $\nu\le2$ for odd $p$ and $\nu\le4$ for $p=2$. Then $|S(m,n;p^\alpha)|\le\nu\,p^{\alpha/2}$ for odd $p$, and $|S(m,n;2^\alpha)|\le\sqrt2\,\nu\,2^{\alpha/2}$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Even exponent.</i> Let $\alpha=2\beta$. Every reduced residue $x$ modulo $p^{2\beta}$ is uniquely $x=y+p^\beta z$ with $y$ in a fixed set of reduced residues modulo $p^\beta$ and $z$ modulo $p^\beta$, since both sides have $\varphi(p^{2\beta})$ elements. With $\bar y$ the inverse of $y$ modulo $p^{2\beta}$, we have $(y+p^\beta z)(\bar y-\bar y^2p^\beta z)=1-\bar y^2p^{2\beta}z^2$, so $\bar x\equiv\bar y-\bar y^2p^\beta z$ and
+$$mx+n\bar x\equiv my+n\bar y+p^\beta z\,(m-n\bar y^2)\pmod{p^{2\beta}}.$$
+Summing over $z$ modulo $p^\beta$ gives $p^\beta$ if $p^\beta\mid m-n\bar y^2$ and $0$ otherwise, which proves the formula of (c). If $y$ is replaced by $y+p^\beta t$, the phase changes by $p^\beta t(m-n\bar y^2)\equiv0\pmod{p^{2\beta}}$ when $y^2\equiv n\bar m\pmod{p^\beta}$, so the summand depends only on $y$ modulo $p^\beta$. If $p\nmid m$ and $p\mid n$, the condition $p^\beta\mid m-n\bar y^2$ is never satisfied, which proves (a) for even $\alpha$. For $m=1$ and $p$ odd, the square roots of $n$ modulo $p^\beta$ lift uniquely to square roots $\pm y_0$ modulo $p^{2\beta}$ by Hensel's lemma, and for these $n\bar y_0\equiv y_0$, which gives the special case.</p>
+<p><i>Odd exponent.</i> Let $\alpha=2\beta+1$ with $\beta\ge1$, and write $x=y+p^\beta z$ with $y$ as before and $z$ modulo $p^{\beta+1}$. Now $(y+p^\beta z)(\bar y-\bar y^2p^\beta z+\bar y^3p^{2\beta}z^2)=1+\bar y^3p^{3\beta}z^3$, and $3\beta\ge\alpha$, so
+$$mx+n\bar x\equiv my+n\bar y+p^\beta z\,A_y+p^{2\beta}n\bar y^3z^2\pmod{p^\alpha},\qquad A_y=m-n\bar y^2.$$
+Write $z=z_0+pz_1$ with $z_0$ modulo $p$ and $z_1$ modulo $p^\beta$. Since $p^{2\beta}z^2\equiv p^{2\beta}z_0^2\pmod{p^\alpha}$, the sum over $z_1$ is $p^\beta$ if $p^\beta\mid A_y$ and $0$ otherwise. When $A_y=p^\beta B_y$, the remaining sum over $z_0$ is $\sum_{z_0\bmod p}e\bigl((B_yz_0+n\bar y^3z_0^2)/p\bigr)$. This proves (a) for odd $\alpha$ exactly as before. If $p\nmid n$ and $p$ is odd, completing the square shows that this sum has absolute value $\sqrt p$, and for $p=2$ it has absolute value at most $2$. Hence $|S(m,n;p^\alpha)|\le p^\beta\cdot\nu\cdot\sqrt p=\nu p^{\alpha/2}$ for odd $p$, and the even case gives $|S|\le\nu p^{\alpha/2}$ directly. For $p=2$ the odd case gives $|S|\le2^{\beta+1}\nu$, which is at most $\nu\,2^{\alpha/2}\cdot\sqrt2$, and we record this weaker form for use below.</p>
+<p><i>(b) and the count.</i> If $p\mid m$ and $p\mid n$, the summand $e\bigl(\frac{(m/p)x+(n/p)\bar x}{p^{\alpha-1}}\bigr)$ depends only on $x$ modulo $p^{\alpha-1}$, and each reduced residue modulo $p^{\alpha-1}$ has exactly $p$ lifts, all reduced. Finally the units modulo $p^\beta$ form a cyclic group for odd $p$, so $y^2\equiv a$ has at most $2$ solutions, while for $p=2$ the unit group is $\{\pm1\}$ times a cyclic group and there are at most $4$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box cor" id="c-weilgen"><div class="bar"><span class="hd"><b>Corollary 30.7</b> (The Weil bound for every modulus)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 11]</a></span></div><div class="bd">
+<p>Assume the prime case $|S(m,n;p)|\le2\sqrt p$ for $p\nmid mn$ of <a href="#t-weil">Theorem 30.4</a>. Then for all integers $m,n$ and $c\ge1$,
+$$|S(m,n;c)|\le\tau(c)\gcd(m,n,c)^{1/2}c^{1/2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Both sides are multiplicative in $c$ in the following sense. By <a href="#l-prop">Lemma 30.2</a>(d), $|S(m,n;c_1c_2)|=|S(m\bar c_2,n\bar c_2;c_1)|\,|S(m\bar c_1,n\bar c_1;c_2)|$ for coprime $c_1,c_2$, and $\gcd(m\bar c_2,n\bar c_2,c_1)=\gcd(m,n,c_1)$. So it suffices to prove $|S(m,n;p^\alpha)|\le(\alpha+1)\gcd(m,n,p^\alpha)^{1/2}p^{\alpha/2}$, by induction on $\alpha$.</p>
+<p>For $\alpha=1$, the case $p\nmid mn$ is the hypothesis. If $p$ divides exactly one of $m,n$, then $S(m,n;p)$ is a Ramanujan sum $c_p(\cdot)=-1$, and if $p$ divides both, $S=p-1\le2p$, which is the bound since then $\gcd(m,n,p)=p$.</p>
+<p>Let $\alpha\ge2$. If $p$ divides exactly one of $m,n$, then $S=0$ by <a href="#t-ppow">Theorem 30.6</a>(a) and the symmetry $S(m,n;c)=S(n,m;c)$. If $p$ divides both, <a href="#t-ppow">Theorem 30.6</a>(b) and induction give
+$$|S(m,n;p^\alpha)|\le p\cdot\alpha\gcd\Bigl(\frac mp,\frac np,p^{\alpha-1}\Bigr)^{1/2}p^{\frac{\alpha-1}2}=\alpha\gcd(m,n,p^\alpha)^{1/2}p^{\alpha/2}.$$
+If $p\nmid mn$ and $p$ is odd, <a href="#t-ppow">Theorem 30.6</a>(d) gives $|S|\le2p^{\alpha/2}\le(\alpha+1)p^{\alpha/2}$. If $p=2$ and $2\nmid mn$, <a href="#t-ppow">Theorem 30.6</a>(d) and its proof give $|S|\le4\sqrt2\cdot2^{\alpha/2}$, which is at most $(\alpha+1)2^{\alpha/2}$ for $\alpha\ge5$. For $2\le\alpha\le4$ the trivial bound $|S|\le\varphi(2^\alpha)=2^{\alpha-1}$ suffices, since $2^{\alpha/2-1}\le\alpha+1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-30-4-1"><div class="bar"><span class="hd"><b>Example</b> (A square prime power modulus)</span></div><div class="bd"><p>For $p=5$, $\beta=1$, $n=1$, <a href="#t-ppow">Theorem 30.6</a>(c) says $S(1,1;25)=5\sum_{y^2\equiv1}e(2y/25)$ over $y\equiv\pm1\pmod{25}$, so
+$$S(1,1;25)=10\cos\tfrac{4\pi}{25}\approx8.7631,$$
+in agreement with the direct sum over the $20$ reduced residues. For $n=2$, a nonresidue modulo $5$, the theorem gives $S(1,2;25)=0$, again confirmed directly.</p></div></div>
+<div class="box rem" id="ex-30-4-2"><div class="bar"><span class="hd"><b>Example</b> (Common factors of m and n)</span></div><div class="bd"><p><a href="#t-ppow">Theorem 30.6</a>(a) gives $S(1,5;25)=0$, and part (b) gives $S(5,5;25)=5\,S(1,1;5)=5\cdot\frac{3-\sqrt5}2\approx1.9098$. Both values agree with direct computation. In the second case the bound of <a href="#c-weilgen">Corollary 30.7</a> reads $\tau(25)\sqrt5\sqrt{25}=15\sqrt5\approx33.5$, the factor $\gcd(m,n,c)^{1/2}=\sqrt5$ accounting for the common factor.</p></div></div>
+<div class="box exr" id="sx-30-4-1"><div class="bar"><span class="hd"><b>Exercise 30.4.1</b></span></div><div class="bd"><p>Compute $S(p,p^2;p^3)$ for an odd prime $p$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-ppow">Theorem 30.6</a>(b) with $\alpha=3$, $S(p,p^2;p^3)=p\,S(1,p;p^2)$. In $S(1,p;p^2)$ we have $p\nmid1$ and $p\mid p$, so part (a) with $\alpha=2$ gives $0$. Hence $S(p,p^2;p^3)=0$.</p></div></details></div>
+<div class="box exr" id="sx-30-4-2"><div class="bar"><span class="hd"><b>Exercise 30.4.2</b></span></div><div class="bd"><p>Show that the ratio $|S(1,1;p^2)|/(2p)$ tends to $1$, so the bound $2p^{\alpha/2}$ at even prime powers is essentially sharp.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-ppow">Theorem 30.6</a>(c), $S(1,1;p^2)=p\bigl(e(2/p^2)+e(-2/p^2)\bigr)=2p\cos(4\pi/p^2)$, and $\cos(4\pi/p^2)\to1$. Numerically the ratio is $0.9999992$ for $p=101$ and $0.99999999992$ for $p=1009$. <a href="#c-weilgen">Corollary 30.7</a> gives the weaker $\tau(p^2)p=3p$.</p></div></details></div>
+<div class="box exr" id="sx-30-4-3"><div class="bar"><span class="hd"><b>Exercise 30.4.3</b></span></div><div class="bd"><p>Compute $S(1,1;35)$ via twisted multiplicativity and compare it with <a href="#c-weilgen">Corollary 30.7</a>.</p></div>
+<details><summary>Solution</summary><div><p>Here $\bar7\equiv3\pmod5$ and $\bar5\equiv3\pmod7$, so <a href="#l-prop">Lemma 30.2</a>(d) gives $S(1,1;35)=S(3,3;5)S(3,3;7)=S(1,9;5)S(1,9;7)=S(1,4;5)S(1,2;7)$. Numerically $S(1,4;5)\approx2.618$ and $S(1,2;7)\approx-2.357$, so $S(1,1;35)\approx-6.170$, well inside $\tau(35)\sqrt{35}=4\sqrt{35}\approx23.66$.</p></div></details></div>
+</section>
+
+<!-- 30.5 -->
+<section class="sec" id="rationality" data-t="The Kloosterman L-function">
+<h2><span class="num">30.5</span>The $L$-function of a Kloosterman sum</h2>
+
+<p>The algebraic input to Weil's bound has two parts. One is the Riemann Hypothesis for curves, which we quote. The other is the statement that the Kloosterman sums over all extensions $\mathbb F_{p^r}$ are power sums of just two numbers, which is elementary and which we now prove completely. It is the reason why a single Kloosterman sum carries an angle $\theta_{p,a}$.</p>
+
+<div class="box thm" id="t-rat"><div class="bar"><span class="hd"><b>Theorem 30.8</b> (Rationality of the Kloosterman $L$-function)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 11]</a><a class="cite" href="#b-kat88">[Kat88]</a></span></div><div class="bd">
+<p>Let $p$ be prime, $a\in\mathbb F_p^\times$, $\psi(t)=e(t/p)$ on $\mathbb F_p$, and for $r\ge1$ let
+$$K_r(a)=\sum_{x\in\mathbb F_{p^r}^\times}\psi\bigl(\operatorname{Tr}_{\mathbb F_{p^r}/\mathbb F_p}(x+a/x)\bigr).$$
+Then there are $\alpha,\beta\in\mathbb C$ with $\alpha+\beta=-S(1,a;p)$ and $\alpha\beta=p$ such that $K_r(a)=-(\alpha^r+\beta^r)$ for all $r\ge1$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A character on polynomials.</i> For a monic polynomial $f\in\mathbb F_p[X]$ with $f(0)\ne0$, let $\sigma(f)$ be the sum of its roots in $\overline{\mathbb F}_p$ and $\tau(f)$ the sum of their inverses, both counted with multiplicity. If $f=X^d+c_1X^{d-1}+\cdots+c_d$, then $\sigma(f)=-c_1$ and $\tau(f)=-c_{d-1}/c_d$, with $c_0=1$, so both lie in $\mathbb F_p$, and both are additive, $\sigma(fg)=\sigma(f)+\sigma(g)$ and $\tau(fg)=\tau(f)+\tau(g)$. Hence $\lambda(f)=\psi(\sigma(f)+a\tau(f))$ is completely multiplicative, and unique factorisation gives, as formal power series,
+$$L(T)=\sum_{\substack{f\text{ monic}\\f(0)\ne0}}\lambda(f)T^{\deg f}=\prod_{\substack{P\text{ monic irreducible}\\P\ne X}}\bigl(1-\lambda(P)T^{\deg P}\bigr)^{-1}.$$</p>
+<p><i>Step 2. $L$ is a quadratic polynomial.</i> The coefficient of $T^d$ is $A_d=\sum\psi(-c_1-ac_{d-1}/c_d)$ over $c_1,\ldots,c_{d-1}\in\mathbb F_p$ and $c_d\in\mathbb F_p^\times$. For $d=1$, putting $x=-c_1$, this is $\sum_{x\ne0}\psi(x+a/x)=S(1,a;p)$. For $d=2$ it is $\sum_{c_2\ne0}\sum_{c_1}\psi\bigl(-c_1(1+a/c_2)\bigr)$, and the inner sum is $p$ for $c_2=-a$ and $0$ otherwise, so $A_2=p$. For $d\ge3$, the variable $c_1$ appears only in $\psi(-c_1)$, whose sum over $\mathbb F_p$ vanishes, so $A_d=0$. Therefore $L(T)=1+S(1,a;p)T+pT^2=(1-\alpha T)(1-\beta T)$ with $\alpha+\beta=-S(1,a;p)$ and $\alpha\beta=p$.</p>
+<p><i>Step 3. Logarithmic derivatives.</i> Taking $T\frac d{dT}\log$ of both expressions for $L$, the coefficient of $T^r$ is
+$$\sum_{d\mid r}\ \sum_{\deg P=d}d\,\lambda(P)^{r/d}=-(\alpha^r+\beta^r).$$
+On the other hand, every $x\in\mathbb F_{p^r}^\times$ is a root of exactly one monic irreducible $P\ne X$, of some degree $d\mid r$, and each such $P$ has $d$ roots in $\mathbb F_{p^r}$. For a root $x$ of $P$, $\operatorname{Tr}_{\mathbb F_{p^r}/\mathbb F_p}(x)=\frac rd\operatorname{Tr}_{\mathbb F_{p^d}/\mathbb F_p}(x)=\frac rd\sigma(P)$, and similarly $\operatorname{Tr}(1/x)=\frac rd\tau(P)$. Hence $\psi(\operatorname{Tr}(x+a/x))=\lambda(P)^{r/d}$, and summing over $x$ gives $K_r(a)=\sum_{d\mid r}\sum_{\deg P=d}d\,\lambda(P)^{r/d}=-(\alpha^r+\beta^r)$. <span class="qed">∎</span></p></div></details></div>
+
+<p><a href="#t-rat">Theorem 30.8</a> shows that the Weil bound follows from any bound $|K_r(a)|\le Cp^{r/2}$, with any constant $C$, valid for infinitely many $r$. Indeed, if $|\alpha|\gt\sqrt p$ then $|\beta|=p/|\alpha|\lt\sqrt p$, and $|K_r(a)|\ge|\alpha|^r-|\beta|^r$ eventually exceeds $Cp^{r/2}$. This “tensor power trick” is how Stepanov's method, which bounds point counts only up to a constant factor, nevertheless gives the sharp constant $2$.</p>
+
+<div class="box rem" id="ex-30-5-1"><div class="bar"><span class="hd"><b>Example</b> (Lifting to the field with twenty-five elements)</span></div><div class="bd"><p>For $p=5$, $a=1$, we have $S(1,1;5)=\frac{3-\sqrt5}2$, so $\alpha,\beta$ are the roots of $X^2+\frac{3-\sqrt5}2X+5$. <a href="#t-rat">Theorem 30.8</a> predicts
+$$K_2(1)=-(\alpha^2+\beta^2)=2\alpha\beta-(\alpha+\beta)^2=10-S(1,1;5)^2\approx9.8541.$$
+Realizing $\mathbb F_{25}=\mathbb F_5(\sqrt2)$ and summing over its $24$ nonzero elements gives the same number.</p></div></div>
+<div class="box rem" id="ex-30-5-2"><div class="bar"><span class="hd"><b>Example</b> (Why rationality gives the Weil bound)</span></div><div class="bd"><p>Since $\alpha\beta=p$ and $\alpha+\beta$ is real, $\alpha,\beta$ are either complex conjugates or both real. If they are conjugates, $|\alpha|^2=\alpha\bar\alpha=p$, and then $|S(1,a;p)|=|\alpha+\beta|\le2\sqrt p$. For $p=3$, $a=1$ one has $S(1,1;3)=-1$, so $\alpha,\beta=\frac{1\pm i\sqrt{11}}2$ and indeed $|\alpha|=\sqrt3$. The Weil bound is precisely the statement that the discriminant $S^2-4p$ is never positive.</p></div></div>
+<div class="box exr" id="sx-30-5-1"><div class="bar"><span class="hd"><b>Exercise 30.5.1</b></span></div><div class="bd"><p>Show that $K_2(a)=2p-S(1,a;p)^2$ and $K_3(a)=S(1,a;p)^3-3pS(1,a;p)$.</p></div>
+<details><summary>Solution</summary><div><p>Write $s=\alpha+\beta=-S(1,a;p)$ and $\alpha\beta=p$. Then $\alpha^2+\beta^2=s^2-2p$ and $\alpha^3+\beta^3=s^3-3ps$. By <a href="#t-rat">Theorem 30.8</a>, $K_2=-(s^2-2p)=2p-S^2$ and $K_3=-(s^3-3ps)=S^3-3pS$. For $p=5$, $a=1$ this gives $K_3(1)\approx-5.674$.</p></div></details></div>
+<div class="box exr" id="sx-30-5-2"><div class="bar"><span class="hd"><b>Exercise 30.5.2</b></span></div><div class="bd"><p>Assume only that $|K_r(a)|\le Cp^{r/2}$ for all $r\ge1$ with a constant $C$. Deduce $|\alpha|=|\beta|=\sqrt p$.</p></div>
+<details><summary>Solution</summary><div><p>The power sums $\alpha^r+\beta^r$ are the coefficients of $\frac{\alpha T}{1-\alpha T}+\frac{\beta T}{1-\beta T}$, whose radius of convergence is $\min(|\alpha|^{-1},|\beta|^{-1})$ since the poles at $1/\alpha$ and $1/\beta$ cannot cancel, being distinct with nonzero residues or, if $\alpha=\beta$, one pole with doubled residue. The bound gives radius at least $p^{-1/2}$, so $|\alpha|,|\beta|\le\sqrt p$. As $|\alpha\beta|=p$, both equal $\sqrt p$.</p></div></details></div>
+<div class="box exr" id="sx-30-5-3"><div class="bar"><span class="hd"><b>Exercise 30.5.3</b></span></div><div class="bd"><p>Check <a href="#t-rat">Theorem 30.8</a> for $p=3$, $a=1$ by computing $K_2(1)$ in $\mathbb F_9=\mathbb F_3(\sqrt2)$.</p></div>
+<details><summary>Solution</summary><div><p>By Exercise 30.5.1, $K_2(1)=6-S(1,1;3)^2=6-1=5$. Directly, $x=x_0+x_1\sqrt2$ has $1/x=(x_0-x_1\sqrt2)/(x_0^2-2x_1^2)$, and $\operatorname{Tr}(x+1/x)=2x_0\bigl(1+(x_0^2-2x_1^2)^{-1}\bigr)$. Summing $e(\operatorname{Tr}/3)$ over the eight nonzero $(x_0,x_1)$ gives $5$.</p></div></details></div>
+</section>
+
+<!-- 30.6 -->
+<section class="sec" id="salie" data-t="Salié sums">
+<h2><span class="num">30.6</span>Salié sums</h2>
+
+<p>Twisting a Kloosterman sum by the Legendre symbol produces a sum which, unlike $S(m,n;p)$, can be evaluated in closed form. Salié sums arise as the Kloosterman sums of modular forms of half-integral weight, and their explicit evaluation is the key to Iwaniec's bound for the coefficients of such forms.</p>
+
+<div class="box thm" id="t-salie"><div class="bar"><span class="hd"><b>Theorem 30.9</b> (Evaluation of Salié sums, Salié 1932)</span><span class="src"><a class="cite" href="#b-sal32">[Sal32]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 4]</a></span></div><div class="bd">
+<p>Let $p$ be an odd prime, $(\frac\cdot p)$ the Legendre symbol, $G_p=\sum_{t\bmod p}(\frac tp)e(\frac tp)$ the quadratic Gauss sum, and $p\nmid mn$. The <b>Salié sum</b> $T(m,n;p)=\sum_{x\bmod p}(\frac xp)e\bigl(\frac{mx+n\bar x}p\bigr)$ equals
+$$T(m,n;p)=\Bigl(\frac mp\Bigr)G_p\sum_{\substack{y\bmod p\\y^2\equiv mn}}e\Bigl(\frac{2y}p\Bigr).$$
+In particular $T(m,n;p)=0$ if $mn$ is a quadratic nonresidue, and $|T(m,n;p)|\le2\sqrt p$ always.</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $\psi(t)=e(t/p)$. Replacing $x$ by $\bar mx$ shows $T(m,n;p)=(\frac mp)T(1,mn;p)$, so it suffices to treat $T(a)=T(1,a;p)$ with $p\nmid a$. Group the $x$ by the value $s=x+a/x$, so that $T(a)=\sum_s\psi(s)\sum_x(\frac xp)$, where $x$ runs over the roots of $x^2-sx+a$ in $\mathbb F_p$.</p>
+<p>If $a$ is a nonresidue, two roots $x_1,x_2$ of the same quadratic satisfy $x_1x_2=a$, so $(\frac{x_1}p)+(\frac{x_2}p)=(\frac{x_1}p)(1+(\frac ap))=0$, and a double root would satisfy $x^2=a$, which is impossible. Hence $T(a)=0$.</p>
+<p>Let $a=b^2$. For a root $x$ we have $(x+b)^2=x(s+2b)$. If $s\ne-2b$, this gives $(\frac xp)=(\frac{s+2b}p)$, because $x+b\ne0$, and the number of roots is $1+(\frac{s^2-4b^2}p)$. So the contribution of $s\ne-2b$ is
+$$\Bigl(\frac{s+2b}p\Bigr)\Bigl(1+\Bigl(\frac{s-2b}p\Bigr)\Bigl(\frac{s+2b}p\Bigr)\Bigr)=\Bigl(\frac{s+2b}p\Bigr)+\Bigl(\frac{s-2b}p\Bigr).$$
+For $s=-2b$ the only root is $x=-b$, contributing $(\frac{-b}p)$, and the right side above also equals $(\frac{-4b}p)=(\frac{-b}p)$ at $s=-2b$. Therefore
+$$T(b^2)=\sum_{s\bmod p}\psi(s)\Bigl[\Bigl(\frac{s+2b}p\Bigr)+\Bigl(\frac{s-2b}p\Bigr)\Bigr]=G_p\bigl(\psi(-2b)+\psi(2b)\bigr),$$
+by the substitutions $t=s\pm2b$. The square roots of $b^2$ are $\pm b$, which is the formula. Finally $|G_p|=\sqrt p$, because $|G_p|^2=\sum_{t,u}(\frac{tu}p)\psi(t-u)$, and putting $t=uv$ the sum over $u\ne0$ of $\psi(u(v-1))$ is $p-1$ for $v=1$ and $-1$ otherwise, which gives $|G_p|^2=(p-1)+\sum_{v\ne1}(\frac vp)=p$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Gauss proved that $G_p=\sqrt p$ for $p\equiv1\pmod4$ and $G_p=i\sqrt p$ for $p\equiv3\pmod4$. With this, the angles of Salié sums are explicit, $T(1,b^2;p)=2G_p\cos(4\pi b/p)$, and as $b$ varies they are equidistributed with respect to the arcsine law, not the Sato–Tate law.</p>
+
+<div class="box rem" id="ex-30-6-1"><div class="bar"><span class="hd"><b>Example</b> (A Salié sum modulo five)</span></div><div class="bd"><p>For $p=5$ one has $G_5=\sqrt5$. With $m=n=1$ the solutions of $y^2\equiv1$ are $y=\pm1$, so <a href="#t-salie">Theorem 30.9</a> gives
+$$T(1,1;5)=\sqrt5\cdot2\cos\tfrac{4\pi}5=-\sqrt5\cdot\tfrac{1+\sqrt5}2=-\tfrac{5+\sqrt5}2\approx-3.618,$$
+matching the direct sum. For $n=2$, a nonresidue, the theorem gives $T(1,2;5)=0$, although $S(1,2;5)=-1-\sqrt5\ne0$.</p></div></div>
+<div class="box rem" id="ex-30-6-2"><div class="bar"><span class="hd"><b>Example</b> (An imaginary Salié sum)</span></div><div class="bd"><p>For $p=3$, $G_3=i\sqrt3$ and $T(1,1;3)=i\sqrt3\cdot2\cos\frac{4\pi}3=-i\sqrt3$. Directly, $T(1,1;3)=e(\frac23)-e(\frac43)=e(\frac23)-e(\frac13)=-i\sqrt3$. Unlike Kloosterman sums, Salié sums need not be real.</p></div></div>
+<div class="box exr" id="sx-30-6-1"><div class="bar"><span class="hd"><b>Exercise 30.6.1</b></span></div><div class="bd"><p>Show that $T(m,n;p)$ is real when $p\equiv1\pmod4$ and purely imaginary when $p\equiv3\pmod4$.</p></div>
+<details><summary>Solution</summary><div><p>The sum over $y$ in <a href="#t-salie">Theorem 30.9</a> is $0$ or $e(2y_0/p)+e(-2y_0/p)=2\cos(4\pi y_0/p)$, which is real, and $(\frac mp)=\pm1$. Since $G_p=\sqrt p$ for $p\equiv1$ and $G_p=i\sqrt p$ for $p\equiv3\pmod4$, the claim follows. For example $T(1,1;13)\approx4.096$ and $T(1,1;7)\approx-1.177i$.</p></div></details></div>
+<div class="box exr" id="sx-30-6-2"><div class="bar"><span class="hd"><b>Exercise 30.6.2</b></span></div><div class="bd"><p>Find $|T(m,n;p)|$ exactly when $mn\equiv1\pmod p$.</p></div>
+<details><summary>Solution</summary><div><p>The solutions of $y^2\equiv1$ are $y=\pm1$, so by <a href="#t-salie">Theorem 30.9</a> $|T(m,n;p)|=|G_p|\cdot|2\cos(4\pi/p)|=2\sqrt p\,|\cos(4\pi/p)|$. For $p=5$ this is $2\sqrt5\cdot0.809=3.618$, as in the first example of this section.</p></div></details></div>
+<div class="box exr" id="sx-30-6-3"><div class="bar"><span class="hd"><b>Exercise 30.6.3</b></span></div><div class="bd"><p>Why does the Salié sum vanish when $mn$ is a nonresidue, while the Kloosterman sum does not?</p></div>
+<details><summary>Solution</summary><div><p>Substitute $x'=n\bar m\bar x$. Then $mx'=n\bar x$ and $n\bar x'=mx$, so the phase $mx+n\bar x$ is unchanged, while $(\frac{x'}p)=(\frac{n\bar m}p)(\frac{\bar x}p)=(\frac{mn}p)(\frac xp)$. Hence $T(m,n;p)=(\frac{mn}p)T(m,n;p)$, which forces $T=0$ when $(\frac{mn}p)=-1$. For $S$ the same substitution only gives $S=S$, and in fact $S(1,2;5)=-1-\sqrt5\ne0$.</p></div></details></div>
+</section>
+
+<!-- 30.7 -->
+<section class="sec" id="coefficients" data-t="Coefficients of cusp forms">
+<h2><span class="num">30.7</span>An application to coefficients of cusp forms</h2>
+
+<p>The Petersson formula turns bounds for Kloosterman sums into bounds for Fourier coefficients. Hecke's trivial argument, <a href="module-27.html#t-hecke">Theorem 27.7</a>, gives $a_f(n)\ll n^{k/2}$ for $f\in S_k$, and Deligne's theorem gives $a_f(n)\ll n^{(k-1)/2+\varepsilon}$. The Petersson formula with Weil's bound reaches three quarters of the way, without algebraic geometry beyond <a href="#t-weil">Theorem 30.4</a>.</p>
+
+<div class="box cor" id="c-pkb"><div class="bar"><span class="hd"><b>Corollary 30.10</b> (Coefficient bound via Kloosterman sums)</span><span class="src"><a class="cite" href="#b-iwa97">[Iwa97, Ch. 5]</a><a class="cite" href="#b-ik04">[IK04, Ch. 14]</a></span></div><div class="bd">
+<p>Let $k\ge4$ be even and $f\in S_k$. Then for every $\varepsilon\gt0$,
+$$a_f(n)\ll_{f,\varepsilon}n^{\frac{k-1}2+\frac14+\varepsilon}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Since $f$ is a linear combination of the elements of $\mathcal B_k$, it suffices to treat $f\in\mathcal B_k$. Take $m=n$ in <a href="#t-pet">Theorem 30.5</a>. All terms on the left are nonnegative, so
+$$\omega_f\,|a_f(n)|^2n^{1-k}\le1+2\pi\sum_{c\ge1}\frac{|S(n,n;c)|}c\Bigl|J_{k-1}\Bigl(\frac{4\pi n}c\Bigr)\Bigr|.$$
+We use $|J_{k-1}(x)|\le1$, from the integral $J_{k-1}(x)=\frac1\pi\int_0^\pi\cos((k-1)\theta-x\sin\theta)\,d\theta$, and $|J_{k-1}(x)|\le\frac{(x/2)^{k-1}}{(k-1)!}$ for $x\ge0$, from Poisson's integral $J_\nu(x)=\frac{(x/2)^\nu}{\sqrt\pi\,\Gamma(\nu+\frac12)}\int_0^\pi\cos(x\cos\theta)\sin^{2\nu}\theta\,d\theta$. By <a href="#t-weil">Theorem 30.4</a>, $|S(n,n;c)|\le\tau(c)(n,c)^{1/2}c^{1/2}$, and $\tau(c)\ll c^\varepsilon$. For $X\ge1$,
+$$\sum_{c\le X}(n,c)^{1/2}c^{-1/2+\varepsilon}\le\sum_{d\mid n}d^{1/2}\sum_{c'\le X/d}(dc')^{-1/2+\varepsilon}\ll\tau(n)X^{1/2+\varepsilon}.$$
+With $X=n$ this bounds the terms $c\le n$ by $O(n^{1/2+3\varepsilon})$. For $c$ in a dyadic range $2^jn\lt c\le2^{j+1}n$ with $j\ge0$, the factor $|J_{k-1}|$ is at most $\frac{(2\pi)^{k-1}}{(k-1)!}2^{-j(k-1)}$, and the same estimate with $X=2^{j+1}n$ bounds the range by $O\bigl(2^{-j(k-1)}(2^jn)^{1/2+2\varepsilon}\tau(n)\bigr)$. Since $k-1\gt\frac12+2\varepsilon$, the sum over $j$ converges. Hence $\omega_f|a_f(n)|^2n^{1-k}\ll_\varepsilon n^{1/2+3\varepsilon}$, and since $\omega_f\gt0$ depends only on $f$, taking square roots and renaming $\varepsilon$ gives the claim. <span class="qed">∎</span></p></div></details></div>
+
+<p>The exponent $\frac14$ is the limit of what the Petersson formula and individual bounds for Kloosterman sums can give. Any further saving must come from cancellation among the signs of $S(n,n;c)$ as $c$ varies, which is the Linnik–Selberg conjecture discussed in Section 30.8, or from Deligne's theorem itself. For comparison, Kloosterman's bound $p^{3/4}$ in the same argument gives the exponent $\frac38$, and Rankin's method of Chapter 31 gave $\frac3{10}$ in 1939.</p>
+
+<div class="box rem" id="ex-30-7-1"><div class="bar"><span class="hd"><b>Example</b> (Normalized Ramanujan coefficients)</span></div><div class="bd"><p>Put $\lambda(n)=\tau(n)n^{-11/2}$. Then $\lambda(2)\approx-0.530$, $\lambda(3)\approx0.599$, $\lambda(5)\approx0.691$, $\lambda(7)\approx-0.377$, $\lambda(11)\approx1.001$. Over $n\le200$ the largest value of $|\lambda(n)|$ is about $1.92$. <a href="#c-pkb">Corollary 30.10</a> allows $|\lambda(n)|\ll n^{1/4+\varepsilon}$, while Deligne's theorem gives $|\lambda(n)|\le\tau_0(n)$, the number of divisors of $n$.</p></div></div>
+<div class="box rem" id="ex-30-7-2"><div class="bar"><span class="hd"><b>Example</b> (The exponents compared for weight twelve)</span></div><div class="bd"><p>For $f=\Delta$ the trivial Hecke bound gives $\tau(n)\ll n^{6}$, <a href="#c-pkb">Corollary 30.10</a> gives $\tau(n)\ll n^{5.75+\varepsilon}$, and Deligne gives $\tau(n)\ll n^{5.5+\varepsilon}$. The saving of $\frac14$ over Hecke comes exactly from using $|S(m,n;c)|\ll c^{1/2+\varepsilon}$ instead of $|S|\le c$ in the Kloosterman side of <a href="#t-pet">Theorem 30.5</a>.</p></div></div>
+<div class="box exr" id="sx-30-7-1"><div class="bar"><span class="hd"><b>Exercise 30.7.1</b></span></div><div class="bd"><p>Prove the Hecke bound $a_f(n)\ll_fn^{k/2}$ for $f\in S_k$.</p></div>
+<details><summary>Solution</summary><div><p>The function $y^{k/2}|f(z)|$ is invariant under $\mathrm{SL}_2(\mathbb Z)$ and decays at the cusp, so it is bounded by some $M$. For $y\gt0$,
+$$a_f(n)e^{-2\pi ny}=\int_0^1f(x+iy)e(-nx)\,dx,$$
+so $|a_f(n)|\le My^{-k/2}e^{2\pi ny}$. Taking $y=1/n$ gives $|a_f(n)|\le e^{2\pi}Mn^{k/2}$.</p></div></details></div>
+<div class="box exr" id="sx-30-7-2"><div class="bar"><span class="hd"><b>Exercise 30.7.2</b></span></div><div class="bd"><p>For which real $s$ does <a href="#c-pkb">Corollary 30.10</a> guarantee absolute convergence of $\sum a_f(n)n^{-s}$?</p></div>
+<details><summary>Solution</summary><div><p>By the corollary the terms are $\ll n^{(k-1)/2+1/4+\varepsilon-\sigma}$, so the series converges absolutely for $\sigma\gt\frac{k-1}2+\frac54$. The Hecke bound gives $\sigma\gt\frac k2+1$, and Deligne's bound gives the optimal $\sigma\gt\frac{k+1}2$.</p></div></details></div>
+<div class="box exr" id="sx-30-7-3"><div class="bar"><span class="hd"><b>Exercise 30.7.3</b></span></div><div class="bd"><p>Check $\tau(4)=\tau(2)^2-2^{11}$ and verify that $|\lambda(4)|$ is within the Deligne bound.</p></div>
+<details><summary>Solution</summary><div><p>From the $q$-expansion $\tau(2)=-24$ and $\tau(4)=-1472$, and indeed $576-2048=-1472$. Then $\lambda(4)=-1472/4^{11/2}=-1472/2048=-0.71875$, and $|\lambda(4)|\le\tau_0(4)=3$.</p></div></details></div>
+</section>
+
+<!-- 30.8 -->
+<section class="sec" id="kuznetsov" data-t="The Kuznetsov formula">
+<h2><span class="num">30.8</span>The Kuznetsov formula</h2>
+
+<p>The Petersson formula has an analogue for Maass forms, found by Bruggeman in 1978 and by Kuznetsov in 1980, in which the continuous spectrum enters through the Eisenstein series. We prove it for $\Gamma=\mathrm{SL}_2(\mathbb Z)$ by computing the inner product of two Poincaré series in two ways, as in the proof of <a href="#t-pet">Theorem 30.5</a>. Throughout, $\{u_j\}$ is an orthonormal basis of the space spanned by the Maass cusp forms in $L^2(\Gamma\backslash\mathbb H)$, consisting of Maass cusp forms with $\Delta u_j=(\frac14+t_j^2)u_j$ and Fourier expansions
+$$u_j(z)=\sum_{n\ne0}\rho_j(n)\sqrt y\,K_{it_j}(2\pi|n|y)\,e(nx)$$
+as in <a href="module-29.html#t-fourier">Theorem 29.2</a>. Since $\lambda_j\gt0$, each $t_j$ is real or lies in $i(-\frac12,\frac12)$, so $\cosh(\pi t_j)\gt0$, and $K_{it_j}$ is real valued. We write $\tau_{it}(n)=\sum_{ab=n}(a/b)^{it}=n^{-it}\sigma_{2it}(n)$, which is real for real $t$.</p>
+
+<p>The proof uses four classical facts about special functions, which we state precisely. All are in [Wat44] and [Iwa02, §B.4, §B.5], with (B3) in [Yak96] and (B4) in [Wil80].</p>
+<p>(B1) For $\operatorname{Re}\alpha\gt|\operatorname{Re}\nu|$ one has $\int_0^\infty K_\nu(a)a^{\alpha-1}\,da=2^{\alpha-2}\Gamma(\frac{\alpha+\nu}2)\Gamma(\frac{\alpha-\nu}2)$, and for $-\operatorname{Re}\nu\lt\operatorname{Re}w\lt\frac12$ one has $\int_0^\infty J_\nu(x)x^{w-1}\,dx=2^{w-1}\Gamma(\frac{\nu+w}2)/\Gamma(1+\frac{\nu-w}2)$.</p>
+<p>(B2) Basset's integral. For $A\gt0$ and $\operatorname{Re}\nu\gt0$, $\int_{\mathbb R}(1+v^2)^{-\nu-\frac12}e^{iAv}\,dv=\frac{2\sqrt\pi}{\Gamma(\nu+\frac12)}\bigl(\frac A2\bigr)^\nu K_\nu(A)$.</p>
+<p>(B3) The Kontorovich–Lebedev inversion. For $f\in C_c^\infty((0,\infty))$ put $F(r)=\int_0^\infty f(a)K_{ir}(a)\,\frac{da}a$. Then $f(a)=\frac2{\pi^2}\int_0^\infty F(r)K_{ir}(a)\,r\sinh(\pi r)\,dr$, and for two such functions $\int_0^\infty f_1\overline{f_2}\,\frac{da}a=\frac2{\pi^2}\int_0^\infty F_1\overline{F_2}\,r\sinh(\pi r)\,dr$.</p>
+<p>(B4) The de Branges–Wilson integral. If $\operatorname{Re}a_k\gt0$ for $k=1,2,3,4$, then
+$$\frac1{4\pi}\int_{\mathbb R}\frac{\prod_{k=1}^4\Gamma(a_k+iu)\Gamma(a_k-iu)}{\Gamma(2iu)\Gamma(-2iu)}\,du=\frac{\prod_{1\le j\lt k\le4}\Gamma(a_j+a_k)}{\Gamma(a_1+a_2+a_3+a_4)}.$$</p>
+
+<div class="box lem" id="l-klb"><div class="bar"><span class="hd"><b>Lemma 30.11</b> (Kontorovich–Lebedev transforms)</span><span class="src"><a class="cite" href="#b-yak96">[Yak96]</a><a class="cite" href="#b-iwa02">[Iwa02, §B.4]</a></span></div><div class="bd">
+<p>(a) For $a\gt0$, complex $r$ and $0\le\varphi\lt\frac\pi2$, $|K_{ir}(a)|\le2e^{-\varphi|\operatorname{Re}r|}K_{|\operatorname{Im}r|}(a\cos\varphi)$.</p>
+<p>(b) Let $f\in C_c^\infty((0,\infty))$ and $F(r)=\int_0^\infty f(a)K_{ir}(a)\,\frac{da}a$. Then $F$ is entire and even, and for every $N\ge0$ and $\eta\ge0$, uniformly in $|\operatorname{Im}r|\le\eta$,
+$$F(r)\ll_{f,N,\eta}e^{-\frac\pi2|\operatorname{Re}r|}(1+|r|)^{-N}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>(a) From the definition in <a href="module-29.html#t-fourier">Theorem 29.2</a>, $K_{ir}(a)=\frac12\int_{\mathbb R}e^{-a\cosh t}e^{irt}\,dt$. Write $r=\rho+i\sigma$, and by the symmetry $K_{ir}=K_{-ir}$ assume $\rho\ge0$. The integrand is entire in $t$, and on the strip $0\le\operatorname{Im}t\le\varphi$ it is bounded by $e^{-a\cos\varphi\cosh(\operatorname{Re}t)+|\sigma||\operatorname{Re}t|}$, which decays rapidly. So we may move the line of integration to $\operatorname{Im}t=\varphi$. Since $|e^{ir(t+i\varphi)}|=e^{-\rho\varphi-\sigma t}$ and $|e^{-a\cosh(t+i\varphi)}|=e^{-a\cos\varphi\cosh t}$ for real $t$,
+$$|K_{ir}(a)|\le e^{-\rho\varphi}\int_0^\infty e^{-a\cos\varphi\cosh t}\,2\cosh(\sigma t)\,dt=2e^{-\rho\varphi}K_\sigma(a\cos\varphi).$$</p>
+<p>(b) Since $f$ has compact support in some $[\alpha,\alpha']\subset(0,\infty)$ and $K_{ir}(a)$ is entire in $r$, $F$ is entire, and it is even because $K_{ir}=K_{-ir}$. Let $D=a\frac d{da}$. The modified Bessel equation says $D^2K_{ir}=(a^2-r^2)K_{ir}$. The operator $D$ is antisymmetric for the measure $\frac{da}a$ on compactly supported functions, so integrating by parts twice gives $r^2F(r)=\int_0^\infty(Lf)(a)K_{ir}(a)\,\frac{da}a$ with $Lf=a^2f-D^2f\in C_c^\infty((\alpha,\alpha'))$. Iterating, $r^{2N}F(r)$ is the transform of $L^Nf$. Now apply (a) with $\cos\varphi=(1+|\operatorname{Re}r|)^{-1}$. Since $K_\sigma(z)$ increases with $\sigma\ge0$ and $K_\eta(z)\ll_\eta z^{-\eta-1}$ for $0\lt z\le\alpha'$, we get $K_{|\operatorname{Im}r|}(a\cos\varphi)\ll(1+|r|)^{\eta+1}$ for $a\in[\alpha,\alpha']$, and $e^{-\varphi|\operatorname{Re}r|}\le e^2e^{-\frac\pi2|\operatorname{Re}r|}$ because $\frac\pi2-\varphi\le\tan(\frac\pi2-\varphi)=\cos\varphi/\sin\varphi\le\frac2{1+|\operatorname{Re}r|}$ when $|\operatorname{Re}r|\ge1$. Hence the transform of any fixed $g\in C_c^\infty((\alpha,\alpha'))$ is $\ll e^{-\frac\pi2|\operatorname{Re}r|}(1+|r|)^{\eta+1}$, and applying this to $g=L^Nf$ gives the bound. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-bk"><div class="bar"><span class="hd"><b>Lemma 30.12</b> (The Bessel kernel)</span><span class="src"><a class="cite" href="#b-kuz80">[Kuz80]</a><a class="cite" href="#b-iwa02">[Iwa02, §9.3]</a></span></div><div class="bd">
+<p>For $\operatorname{Re}w\gt0$ and $a,b\gt0$,
+$$\begin{aligned}&\int_{\mathbb R}\Gamma\bigl(\tfrac w2+ir\bigr)\Gamma\bigl(\tfrac w2-ir\bigr)K_{ir}(a)K_{ir}(b)\,r\sinh(\pi r)\,dr\\&\qquad=2^{\frac w2}\pi^{\frac32}\,\Gamma\bigl(\tfrac{1+w}2\bigr)\,(ab)^{\frac w2}(a+b)^{-\frac w2}K_{\frac w2}(a+b).\end{aligned}$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Convergence.</i> By Stirling's formula, $|\Gamma(\frac w2+ir)\Gamma(\frac w2-ir)|\,r\sinh(\pi r)\ll_w(1+|r|)^{\operatorname{Re}w}$ for real $r$, and by <a href="#l-klb">Lemma 30.11</a>(a) with $\varphi=\frac\pi4$, $|K_{ir}(a)K_{ir}(b)|\le4e^{-\frac\pi2|r|}K_0(a/\sqrt2)K_0(b/\sqrt2)$. So the left side, which we call $\Lambda(a,b)$, converges absolutely and is continuous on $(0,\infty)^2$. For real $\alpha,\beta\gt0$ the integral over $r$, $a$ and $b$ of the absolute value of the integrand times $a^{\alpha-1}b^{\beta-1}$ is finite, since $\int_0^\infty K_0(a/\sqrt2)a^{\alpha-1}\,da\lt\infty$. The right side, which we call $P(a,b)$, is continuous, and since $|K_\nu(z)|\le K_{\operatorname{Re}\nu}(z)$ by the integral defining $K_\nu$, the substitution $a=\varrho\theta$, $b=\varrho(1-\theta)$ used in Step 3 shows that $\int\!\!\int|P|a^{\alpha-1}b^{\beta-1}\,da\,db\lt\infty$ as well.</p>
+<p><i>Step 2. The Mellin transform of the left side.</i> By Fubini and (B1), for $\alpha,\beta\gt0$,
+$$\begin{aligned}&\int_0^\infty\!\!\int_0^\infty\Lambda(a,b)a^{\alpha-1}b^{\beta-1}\,da\,db\\&\qquad=2^{\alpha+\beta-4}\int_{\mathbb R}\Gamma\bigl(\tfrac w2\pm ir\bigr)\Gamma\bigl(\tfrac{\alpha\pm ir}2\bigr)\Gamma\bigl(\tfrac{\beta\pm ir}2\bigr)\,r\sinh(\pi r)\,dr,\end{aligned}$$
+where $\Gamma(x\pm y)$ means $\Gamma(x+y)\Gamma(x-y)$. Substitute $r=2u$. The reflection formula gives $\Gamma(2iu)\Gamma(-2iu)=\frac\pi{2u\sinh(2\pi u)}$, so $r\sinh(\pi r)\,dr=\frac{2\pi\,du}{\Gamma(\pm2iu)}$, and the duplication formula $\Gamma(2z)=\pi^{-1/2}2^{2z-1}\Gamma(z)\Gamma(z+\frac12)$ gives $\Gamma(\frac w2\pm2iu)=\frac{2^{w-2}}\pi\Gamma(\frac w4\pm iu)\Gamma(\frac w4+\frac12\pm iu)$. Hence the Mellin transform equals
+$$2^{\alpha+\beta+w-5}\int_{\mathbb R}\frac{\Gamma(\frac\alpha2\pm iu)\Gamma(\frac\beta2\pm iu)\Gamma(\frac w4\pm iu)\Gamma(\frac w4+\frac12\pm iu)}{\Gamma(\pm2iu)}\,du.$$
+By (B4) with $(a_1,a_2,a_3,a_4)=(\frac\alpha2,\frac\beta2,\frac w4,\frac w4+\frac12)$ this is
+$$\begin{aligned}&2^{\alpha+\beta+w-3}\pi\,\frac{\Gamma(\frac{\alpha+\beta}2)\Gamma(\frac{w+1}2)}{\Gamma(\frac{\alpha+\beta+w+1}2)}\\&\quad\times\Gamma\bigl(\tfrac\alpha2+\tfrac w4\bigr)\Gamma\bigl(\tfrac\alpha2+\tfrac w4+\tfrac12\bigr)\Gamma\bigl(\tfrac\beta2+\tfrac w4\bigr)\Gamma\bigl(\tfrac\beta2+\tfrac w4+\tfrac12\bigr).\end{aligned}$$
+Applying the duplication formula to the two pairs, $\Gamma(\frac\alpha2+\frac w4)\Gamma(\frac\alpha2+\frac w4+\frac12)=2^{1-\alpha-\frac w2}\sqrt\pi\,\Gamma(\alpha+\frac w2)$, and similarly for $\beta$, so the Mellin transform of $\Lambda$ is
+$$\frac{\pi^2}2\cdot\frac{\Gamma(\frac{\alpha+\beta}2)\Gamma(\alpha+\frac w2)\Gamma(\beta+\frac w2)\Gamma(\frac{1+w}2)}{\Gamma(\frac{\alpha+\beta+w+1}2)}.$$</p>
+<p><i>Step 3. The Mellin transform of the right side.</i> With $a=\varrho\theta$, $b=\varrho(1-\theta)$, $da\,db=\varrho\,d\varrho\,d\theta$, the Beta integral and (B1) give
+$$\begin{aligned}&\int_0^\infty\!\!\int_0^\infty(ab)^{\frac w2}(a+b)^{-\frac w2}K_{\frac w2}(a+b)a^{\alpha-1}b^{\beta-1}\,da\,db\\&\qquad=\frac{\Gamma(\alpha+\frac w2)\Gamma(\beta+\frac w2)}{\Gamma(\alpha+\beta+w)}\int_0^\infty\varrho^{\alpha+\beta+\frac w2-1}K_{\frac w2}(\varrho)\,d\varrho\\&\qquad=\frac{\Gamma(\alpha+\frac w2)\Gamma(\beta+\frac w2)}{\Gamma(\alpha+\beta+w)}\,2^{\alpha+\beta+\frac w2-2}\,\Gamma\bigl(\tfrac{\alpha+\beta+w}2\bigr)\Gamma\bigl(\tfrac{\alpha+\beta}2\bigr).\end{aligned}$$
+By duplication, $\Gamma(\alpha+\beta+w)=\pi^{-1/2}2^{\alpha+\beta+w-1}\Gamma(\frac{\alpha+\beta+w}2)\Gamma(\frac{\alpha+\beta+w+1}2)$. Multiplying by $2^{\frac w2}\pi^{\frac32}\Gamma(\frac{1+w}2)$, the Mellin transform of $P$ is $\frac{\pi^2}2\Gamma(\frac{\alpha+\beta}2)\Gamma(\alpha+\frac w2)\Gamma(\beta+\frac w2)\Gamma(\frac{1+w}2)/\Gamma(\frac{\alpha+\beta+w+1}2)$, the same as in Step 2.</p>
+<p><i>Step 4. Uniqueness.</i> Fix $\alpha,\beta\gt0$ and put $a=e^{x_1}$, $b=e^{x_2}$. The functions $\Lambda(e^{x_1},e^{x_2})e^{\alpha x_1+\beta x_2}$ and $P(e^{x_1},e^{x_2})e^{\alpha x_1+\beta x_2}$ are continuous and integrable on $\mathbb R^2$ by Step 1, and by Steps 2 and 3, applied with $\alpha+i\xi_1$ and $\beta+i\xi_2$ in place of $\alpha$ and $\beta$ (the computations hold verbatim for complex $\alpha,\beta$ with positive real parts), their Fourier transforms coincide. By Fourier uniqueness, $\Lambda=P$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-kuz"><div class="bar"><span class="hd"><b>Theorem 30.13</b> (The Kuznetsov formula, 1980)</span><span class="src"><a class="cite" href="#b-kuz80">[Kuz80]</a><a class="cite" href="#b-iwa02">[Iwa02, Thm 9.3]</a><a class="cite" href="#b-ik04">[IK04, Thm 16.3]</a><a class="cite" href="#b-di82">[DI82]</a><a class="cite" href="#b-bru78">[Bru78]</a></span></div><div class="bd">
+<p>Let $m,n\ge1$, let $f_1,f_2\in C_c^\infty((0,\infty))$ be real valued, let $F_1,F_2$ be their Kontorovich–Lebedev transforms as in (B3), and put $h(t)=\cosh(\pi t)F_1(t)F_2(t)$. Then
+$$\begin{aligned}&\sum_jh(t_j)\frac{\overline{\rho_j(m)}\rho_j(n)}{\cosh(\pi t_j)}+\frac1\pi\int_{\mathbb R}h(t)\frac{\tau_{it}(m)\tau_{it}(n)}{|\zeta(1+2it)|^2}\,dt\\&\qquad=\frac{\delta_{m,n}}{\pi^2}\int_{\mathbb R}h(r)\,r\tanh(\pi r)\,dr+\sum_{c\ge1}\frac{S(m,n;c)}c\,h^+\Bigl(\frac{4\pi\sqrt{mn}}c\Bigr),\end{aligned}$$
+where
+$$h^+(x)=\frac{2i}\pi\int_{\mathbb R}J_{2ir}(x)\,\frac{h(r)\,r}{\cosh(\pi r)}\,dr.$$
+The function $h$ is even and entire, $h(t)\ll_{N,\eta}(1+|t|)^{-N}$ in every strip $|\operatorname{Im}t|\le\eta$, the sum over $j$ converges absolutely, and $h^+(x)=0$ for $x\lt2\sqrt{\alpha\beta}$ if $f_1$ and $f_2$ vanish on $(0,\alpha)$ and $(0,\beta)$, so the sum over $c$ is finite.</p></div>
+<details><summary>Proof</summary><div>
+<p>The properties of $h$ follow from <a href="#l-klb">Lemma 30.11</a>(b), since the factors $e^{-\frac\pi2|\operatorname{Re}t|}$ of $F_1F_2$ cancel the growth of $\cosh(\pi t)$. We use the spectral decomposition of Section 29.2 in the form of Parseval's identity [Iwa02, Thm 7.3]. For smooth compactly supported $\Gamma$-invariant $g_1,g_2$,
+$$\langle g_1,g_2\rangle=\frac{\langle g_1,1\rangle\langle1,g_2\rangle}{\operatorname{vol}(\Gamma\backslash\mathbb H)}+\sum_j\langle g_1,u_j\rangle\langle u_j,g_2\rangle+\frac1{4\pi}\int_{\mathbb R}\langle g_1,E_t\rangle\langle E_t,g_2\rangle\,dt,$$
+where $E_t=E(\cdot,\frac12+it)$ and the inner products with $E_t$ are absolutely convergent integrals over a fundamental domain.</p>
+<p><i>Step 1. Poincaré series.</i> Put $\psi_1(y)=y^{1/2}f_1(2\pi my)$ and $\psi_2(y)=y^{1/2}f_2(2\pi ny)$, which lie in $C_c^\infty((0,\infty))$, say with support in $[Y_0,\infty)$, $Y_0\gt0$. Define
+$$P_1(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}\psi_1(\operatorname{Im}\gamma z)\,e(m\operatorname{Re}\gamma z),\qquad P_2(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}\psi_2(\operatorname{Im}\gamma z)\,e(n\operatorname{Re}\gamma z).$$
+A term is nonzero only if $\operatorname{Im}\gamma z=y/|cz+d|^2\ge Y_0$, which allows finitely many bottom rows $\pm(c,d)$ for $z$ in a compact set, so the sums are locally finite, smooth and $\Gamma$-invariant. For $\gamma\notin\Gamma_\infty$ we have $c\ne0$ and $\operatorname{Im}\gamma z\le1/(c^2y)\le1/y$, so for $y\gt1/Y_0$ only the identity coset survives and $P_1(z)=\psi_1(y)e(mx)$, which vanishes for large $y$. Hence $P_1$ and $P_2$ are smooth with compact support in $\Gamma\backslash\mathbb H$.</p>
+<p><i>Step 2. The spectral side.</i> The strip $\{0\le x\le1,\ y\gt0\}$ is a fundamental domain for $\Gamma_\infty$, and $P_1$ is the sum of $\psi_1(\operatorname{Im}z)e(m\operatorname{Re}z)$ over $\Gamma_\infty\backslash\Gamma$, so for every bounded continuous $\Gamma$-invariant $g$ the unfolding of <a href="#t-pet">Theorem 30.5</a>, Step 1, gives
+$$\langle P_1,g\rangle=\int_0^\infty\psi_1(y)\,\overline{\hat g_m(y)}\,\frac{dy}{y^2},\qquad\hat g_m(y)=\int_0^1g(x+iy)e(-mx)\,dx,$$
+the integral being absolutely convergent since $\psi_1$ has compact support. For $g=1$ this is $0$. For $g=u_j$, $\hat g_m(y)=\rho_j(m)\sqrt yK_{it_j}(2\pi my)$, and the substitution $a=2\pi my$ gives $\langle P_1,u_j\rangle=\overline{\rho_j(m)}F_1(t_j)$. By <a href="module-29.html#t-eis">Theorem 29.3</a>, the $m$-th Fourier coefficient of $E_t$ is $\frac{2\tau_{it}(m)}{\xi(1+2it)}\sqrt yK_{it}(2\pi my)$, because $|m|^{it}\sigma_{-2it}(m)=\tau_{it}(m)$, so $\langle P_1,E_t\rangle=\overline{2\tau_{it}(m)/\xi(1+2it)}\,F_1(t)$. In the same way $\langle u_j,P_2\rangle=\rho_j(n)F_2(t_j)$ and $\langle E_t,P_2\rangle=\frac{2\tau_{it}(n)}{\xi(1+2it)}F_2(t)$, using that $F_2$ is real on $\mathbb R\cup i\mathbb R$. Since $\xi(1+2it)=\pi^{-\frac12-it}\Gamma(\frac12+it)\zeta(1+2it)$ and $|\Gamma(\frac12+it)|^2=\pi/\cosh(\pi t)$, we have $|\xi(1+2it)|^2=|\zeta(1+2it)|^2/\cosh(\pi t)$. Parseval's identity therefore gives
+$$\langle P_1,P_2\rangle=\sum_jh(t_j)\frac{\overline{\rho_j(m)}\rho_j(n)}{\cosh(\pi t_j)}+\frac1\pi\int_{\mathbb R}h(t)\frac{\tau_{it}(m)\tau_{it}(n)}{|\zeta(1+2it)|^2}\,dt,$$
+the left side of the theorem. The sum over $j$ converges absolutely by the Cauchy–Schwarz inequality and Bessel's inequality $\sum_j|\langle P_i,u_j\rangle|^2\le\|P_i\|^2$.</p>
+<p><i>Step 3. Unfolding.</i> We compute $\hat g_m$ for $g=P_2$ as in <a href="#t-pet">Theorem 30.5</a>, Step 2. The identity coset contributes $\delta_{m,n}\psi_2(y)$. The other cosets are $\Gamma_\infty\gamma\begin{pmatrix}1&j\\0&1\end{pmatrix}$ with $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $c\ge1$, $d$ running over the reduced residues modulo $c$ and $j\in\mathbb Z$. Since $\gamma z=\frac ac-\frac1{c^2(z+d/c)}$ and $\operatorname{Re}\frac{-1}{c^2z}=\frac{-x}{c^2|z|^2}$, the sum over $j$ unfolds the integral over $[0,1]$ to an integral over $\mathbb R$, and the translation $x\mapsto x-d/c$ gives
+$$\hat g_m(y)=\delta_{m,n}\psi_2(y)+\sum_{c\ge1}S(m,n;c)\int_{\mathbb R}\psi_2\Bigl(\frac y{c^2|z|^2}\Bigr)e\Bigl(-\frac{nx}{c^2|z|^2}-mx\Bigr)\,dx,$$
+since $\sum_de\bigl(\frac{n\bar d+md}c\bigr)=S(m,n;c)$. The integrand vanishes unless $Y_0\le y/(c^2|z|^2)\le1/(c^2y)$, so for $y\ge Y_0$ only the finitely many $c\le1/Y_0$ occur, and $x$ is confined to a bounded set. As $S(m,n;c)$ and $\psi_1,\psi_2$ are real,
+$$\langle P_1,P_2\rangle=\delta_{m,n}\int_0^\infty\psi_1\psi_2\,\frac{dy}{y^2}+\sum_{c\ge1}S(m,n;c)\,T_c,$$
+$$T_c=\int_0^\infty\!\!\int_{\mathbb R}\psi_1(y)\,\psi_2\Bigl(\frac y{c^2(x^2+y^2)}\Bigr)e\Bigl(mx+\frac{nx}{c^2(x^2+y^2)}\Bigr)\,dx\,\frac{dy}{y^2}.$$</p>
+<p><i>Step 4. The diagonal term.</i> If $m=n$, the substitution $a=2\pi ny$ gives $\int_0^\infty\psi_1\psi_2\frac{dy}{y^2}=\int_0^\infty f_1f_2\frac{da}a$, which by (B3) equals $\frac2{\pi^2}\int_0^\infty F_1F_2\,r\sinh(\pi r)\,dr=\frac1{\pi^2}\int_{\mathbb R}h(r)\,r\tanh(\pi r)\,dr$, the integrand being even.</p>
+<p><i>Step 5. Reduction of $T_c$.</i> Substitute $x=yv$ and put $Y=\frac1{c^2y(1+v^2)}$, $a=2\pi my$ and $b=2\pi nY$. Then $\frac{y}{c^2(x^2+y^2)}=Y$, the phase is $2\pi(myv+nYv)=v(a+b)$, $dx\,\frac{dy}{y^2}=dv\,\frac{da}a$, and $\psi_1(y)\psi_2(Y)=(yY)^{1/2}f_1(a)f_2(b)$ with $(yY)^{1/2}=\frac1{c\sqrt{1+v^2}}$. Moreover $b=\frac{x_c^2}{4a(1+v^2)}$ with $x_c=\frac{4\pi\sqrt{mn}}c$. Hence $T_c=\frac1cL(x_c)$, where for $x\gt0$
+$$L(x)=\int_0^\infty\!\!\int_{\mathbb R}f_1(a)\,f_2\Bigl(\frac{x^2}{4a(1+v^2)}\Bigr)\exp\Bigl(iv\Bigl(a+\frac{x^2}{4a(1+v^2)}\Bigr)\Bigr)\frac{dv}{\sqrt{1+v^2}}\,\frac{da}a.$$
+It remains to prove $L=h^+$. Let $f_1,f_2$ be supported in $[\alpha,\alpha']$ and $[\beta,\beta']$. Since $\frac{x^2}{4a(1+v^2)}\le\frac{x^2}{4\alpha}$, $L(x)=0$ for $x\lt2\sqrt{\alpha\beta}$. For fixed $a$ the $v$ with $f_2(b)\ne0$ satisfy $\log\sqrt{1+v^2}\in\bigl[\frac12\log\frac{x^2}{4a\beta'},\frac12\log\frac{x^2}{4a\beta}\bigr]$, and as $d\operatorname{arsinh}|v|\le\sqrt2\,d\log\sqrt{1+v^2}$ for $|v|\ge1$, their $\frac{dv}{\sqrt{1+v^2}}$-measure is at most $4+\sqrt2\log\frac{\beta'}\beta$. So $L$ is bounded, and it is continuous by dominated convergence.</p>
+<p><i>Step 6. The Mellin transform of $L$.</i> Let $\operatorname{Re}w\lt0$. For fixed $a$ and $v$ substitute $x=2\sqrt{ab(1+v^2)}$, so that $\frac{dx}x=\frac{db}{2b}$. The resulting triple integral converges absolutely because $\int_{\mathbb R}(1+v^2)^{(\operatorname{Re}w-1)/2}dv\lt\infty$, so by Fubini and (B2) with $\nu=-\frac w2$ and $K_{-\nu}=K_\nu$,
+$$\begin{aligned}\int_0^\infty L(x)x^{w-1}\,dx&=2^{w-1}\int_0^\infty\!\!\int_0^\infty f_1(a)f_2(b)(ab)^{\frac w2}\int_{\mathbb R}(1+v^2)^{\frac{w-1}2}e^{iv(a+b)}\,dv\,\frac{da\,db}{ab}\\&=\int_0^\infty\!\!\int_0^\infty f_1(a)f_2(b)\,\kappa_w(a,b)\,\frac{da\,db}{ab},\end{aligned}$$
+$$\kappa_w(a,b)=\frac{2^{\frac{3w}2}\sqrt\pi}{\Gamma(\frac{1-w}2)}\,(ab)^{\frac w2}(a+b)^{-\frac w2}K_{\frac w2}(a+b).$$
+Call the last double integral $\Phi(w)$. Since $f_1,f_2$ have compact support and $K_{w/2}(z)$ and $1/\Gamma(\frac{1-w}2)$ are entire in $w$, $\Phi$ is entire.</p>
+<p><i>Step 7. The Mellin transform of $h^+$.</i> We have $h^+(x)=\frac{2i}\pi\int_{\mathbb R}J_{2ir}(x)F_1(r)F_2(r)\,r\,dr$. For fixed $x$ the series of $J_\nu$ gives $|J_\nu(x)|\le e^{x^2/4}|(x/2)^\nu|/|\Gamma(\nu+1)|$ for $\operatorname{Re}\nu\ge0$, and Stirling's formula gives $1/|\Gamma(1+2ir)|\ll e^{\pi|\operatorname{Re}r|}(1+|r|)^{O(1)}$ for $-1\le\operatorname{Im}r\le0$, so by <a href="#l-klb">Lemma 30.11</a>(b) the integrand decays faster than any power of $|r|$ in this strip, and we may move the line of integration to $\operatorname{Im}r=-\frac38$. There $\nu=2ir$ has $\operatorname{Re}\nu=\frac34$, and Poisson's integral
+$$J_\nu(x)=\frac{(x/2)^\nu}{\sqrt\pi\,\Gamma(\nu+\frac12)}\int_{-1}^1(1-s^2)^{\nu-\frac12}e^{ixs}\,ds,$$
+integrated by parts once (the boundary terms vanish because $\operatorname{Re}\nu\gt\frac12$), gives $|J_\nu(x)|\ll x^{3/4}\min(1,|\nu|/x)\,e^{\pi|\operatorname{Re}r|}(1+|r|)^{O(1)}$. Hence $h^+(x)\ll\min(x^{3/4},x^{-1/4})$, so $M(w)=\int_0^\infty h^+(x)x^{w-1}dx$ converges absolutely and is holomorphic for $-\frac34\lt\operatorname{Re}w\lt\frac14$, and by Fubini and (B1)
+$$M(w)=\frac{2i}\pi\,2^{w-1}\int_{\operatorname{Im}r=-\frac38}F_1(r)F_2(r)\frac{\Gamma(\frac w2+ir)}{\Gamma(1-\frac w2+ir)}\,r\,dr.$$
+Now let $0\lt\operatorname{Re}w\lt\frac14$. The poles of $\Gamma(\frac w2+ir)$ lie at $r=i(\frac w2+k)$, $k\ge0$, above the real axis, and the ratio of Gamma functions grows at most polynomially, so we may move the line back to $\mathbb R$. As $F_1F_2$ is even and $r$ is odd, only the odd part of the Gamma ratio contributes. By the reflection formula $1/\Gamma(1-\frac w2+ir)=\Gamma(\frac w2-ir)\sin(\pi(\frac w2-ir))/\pi$, so
+$$\frac{\Gamma(\frac w2+ir)}{\Gamma(1-\frac w2+ir)}-\frac{\Gamma(\frac w2-ir)}{\Gamma(1-\frac w2-ir)}=-\frac{2i}\pi\cos\bigl(\tfrac{\pi w}2\bigr)\sinh(\pi r)\,\Gamma\bigl(\tfrac w2+ir\bigr)\Gamma\bigl(\tfrac w2-ir\bigr).$$
+Therefore
+$$M(w)=\frac{2^w}{\pi^2}\cos\bigl(\tfrac{\pi w}2\bigr)\int_{\mathbb R}\Gamma\bigl(\tfrac w2+ir\bigr)\Gamma\bigl(\tfrac w2-ir\bigr)F_1(r)F_2(r)\,r\sinh(\pi r)\,dr.$$
+Insert $F_i(r)=\int f_i(a)K_{ir}(a)\frac{da}a$. The bounds in Step 1 of the proof of <a href="#l-bk">Lemma 30.12</a> justify Fubini, and <a href="#l-bk">Lemma 30.12</a> together with $\cos(\frac{\pi w}2)\Gamma(\frac{1+w}2)=\pi/\Gamma(\frac{1-w}2)$ gives $M(w)=\Phi(w)$ for $0\lt\operatorname{Re}w\lt\frac14$.</p>
+<p><i>Step 8. Conclusion.</i> Since $M$ and $\Phi$ are holomorphic on $-\frac34\lt\operatorname{Re}w\lt\frac14$ and agree for $\operatorname{Re}w\gt0$, they agree on the whole strip. By Step 6, the Mellin transforms of $L$ and $h^+$ therefore coincide on the line $\operatorname{Re}w=-\frac12$. Both $x^{-1/2}L(x)$ and $x^{-1/2}h^+(x)$ are continuous and integrable for $\frac{dx}x$, by Steps 5 and 7, so Fourier uniqueness in the variable $\log x$ gives $L=h^+$. Combining Steps 2 to 5 proves the formula. <span class="qed">∎</span></p></div></details></div>
+
+<p>The Kloosterman sums enter with the weight $h^+(4\pi\sqrt{mn}/c)$, the Bessel transform of $h$, exactly as $J_{k-1}$ enters the Petersson formula. In the literature the formula is stated for every even $h$ holomorphic in $|\operatorname{Im}t|\le\frac12+\delta$ with $h(t)\ll(1+|t|)^{-2-\delta}$, with the same diagonal term and the same transform $h^+$ [Iwa02, Thm 9.3], [IK04, Thm 16.3]. <a href="#t-kuzgen">Theorem 30.18</a> below deduces this from <a href="#t-kuz">Theorem 30.13</a>. Note that every $h$ of <a href="#t-kuz">Theorem 30.13</a> vanishes at $t=\pm\frac i2$, the parameter of the constant eigenfunction, so the general case is a genuine extension. Different normalisations of the Fourier coefficients change the weights on the left by constant factors only.</p>
+
+<p>Already the special case with test functions supported high in the cusp, where the Kloosterman terms vanish, has a striking consequence, which Selberg first obtained from the trace formula.</p>
+
+<div class="box cor" id="c-infcusp"><div class="bar"><span class="hd"><b>Corollary 30.14</b> (Infinitely many Maass cusp forms, Selberg)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §11.1]</a><a class="cite" href="#b-kuz80">[Kuz80]</a></span></div><div class="bd">
+<p>There are infinitely many $j$ with $\rho_j(1)\ne0$. In particular $\Gamma=\mathrm{SL}_2(\mathbb Z)$ has infinitely many linearly independent Maass cusp forms.</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix a real valued $f\ne0$ in $C_c^\infty((2\pi,4\pi))$, supported in $[\alpha_0,4\pi]$ with $\alpha_0\gt2\pi$, and put $f_k(a)=f(a)\cos(k\log a)$ for $k\ge1$, with transform $F_k$ and $h_k(t)=\cosh(\pi t)F_k(t)^2$. Apply <a href="#t-kuz">Theorem 30.13</a> with $m=n=1$ and $f_1=f_2=f_k$. Every $x_c=4\pi/c$ satisfies $x_c\le4\pi\lt2\alpha_0$, so $h_k^+(x_c)=0$ and there are no Kloosterman terms. Since $\tau_{it}(1)=1$ and $\cosh(\pi t)\,t\tanh(\pi t)=t\sinh(\pi t)$, the formula reads
+$$\sum_j|\rho_j(1)|^2F_k(t_j)^2+\frac1\pi\int_{\mathbb R}\frac{\cosh(\pi t)F_k(t)^2}{|\zeta(1+2it)|^2}\,dt=\frac1{\pi^2}\int_{\mathbb R}F_k(t)^2\,t\sinh(\pi t)\,dt.$$
+Suppose that only finitely many $j$ have $\rho_j(1)\ne0$.</p>
+<p><i>Step 1. Low frequencies disappear.</i> With $a=e^u$, $F_k(t)=\int_{\mathbb R}f(e^u)K_{it}(e^u)\cos(ku)\,du$, and one integration by parts gives $|F_k(t)|\le\frac1k\int_{\mathbb R}\bigl|\frac d{du}\bigl(f(e^u)K_{it}(e^u)\bigr)\bigr|\,du$, which is $O_{T_0}(1/k)$ uniformly for $t\in[-T_0,T_0]$ and for $t$ in the finite set of relevant $t_j$. Hence the sum over $j$ tends to $0$, and so does $\int_{|t|\le T_0}\cosh(\pi t)F_k(t)^2\,dt$ for every fixed $T_0$.</p>
+<p><i>Step 2. The total mass stays.</i> By (B3) and Riemann–Lebesgue, the right side equals $\int_0^\infty f(a)^2\cos^2(k\log a)\,\frac{da}a$, which tends to $\frac A2$ with $A=\int_0^\infty f^2\frac{da}a\gt0$.</p>
+<p><i>Step 3. The Eisenstein term is too small.</i> By the de la Vallée Poussin bound $1/\zeta(1+it)\ll\log^7(2+|t|)$ [Tit86, §3.6], there is $T_0\ge1$ with $|\zeta(1+2it)|^{-2}\le\frac{|t|\tanh(\pi|t|)}{2\pi}$ for $|t|\ge T_0$. On $|t|\le T_0$ the function $|\zeta(1+2it)|^{-2}$ is bounded, since $\zeta(1+2it)\ne0$ for $t\ne0$ by <a href="module-03.html#t-line1">Theorem 3.14</a> and $|\zeta(1+2it)|^{-2}\to0$ as $t\to0$. Hence the Eisenstein term is at most
+$$O_{T_0}\Bigl(\int_{|t|\le T_0}\cosh(\pi t)F_k^2\,dt\Bigr)+\frac1{2\pi^2}\int_{\mathbb R}F_k(t)^2\,t\sinh(\pi t)\,dt=o(1)+\frac A4+o(1).$$
+So the left side is at most $\frac A4+o(1)$ while the right side tends to $\frac A2$, a contradiction. Hence infinitely many $\rho_j(1)$ are nonzero, and the corresponding $u_j$ are orthonormal. <span class="qed">∎</span></p>
+</div></details></div>
+
+<p>We now remove the restriction on $h$. All $t_j$ are real, since $\lambda_1\ge\frac{3\pi^2}2\gt\frac14$ for $\mathrm{SL}_2(\mathbb Z)$ by Roelcke's bound [Iwa02, Ch. 11], and by Weyl's law, <a href="module-29.html#t-weyl">Theorem 29.6</a>(a), only finitely many $t_j$ lie in any bounded interval. Throughout, $\eta=\frac38$, $S_\eta=\{r\in\mathbb C:|\operatorname{Im}r|\le\eta\}$, and for $\delta\gt0$ and $h$ holomorphic near $S_\eta$ we put
+$$N_\delta(h)=\sup_{r\in S_\eta}(1+|r|)^{2+\delta}|h(r)|.$$
+We write $D=a\frac d{da}$ and $L=a^2-D^2$ as in <a href="#l-klb">Lemma 30.11</a>.</p>
+
+<div class="box lem" id="l-kuzlw"><div class="bar"><span class="hd"><b>Lemma 30.15</b> (A local bound for Fourier coefficients)</span><span class="src"><a class="cite" href="#b-kuz80">[Kuz80]</a><a class="cite" href="#b-iwa02">[Iwa02, §8.1]</a></span></div><div class="bd">
+<p>For every $n\ge1$ there is $C_n$ such that for all $T\ge1$
+$$\sum_{T\le|t_j|\le T+1}\frac{|\rho_j(n)|^2}{\cosh(\pi t_j)}\le C_nT.$$
+Consequently $\sum_j(1+|t_j|)^{-2-\delta}|\rho_j(n)|^2/\cosh(\pi t_j)\lt\infty$ for every $\delta\gt0$.</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Apply <a href="#t-kuz">Theorem 30.13</a> with $m=n$ and two test functions $f\cos(T\log a)$, $f\sin(T\log a)$ supported so far out that no Kloosterman term survives. Then the formula is a sum of nonnegative terms bounded by $2\int f^2\frac{da}a$, and the two weights together are at least $\gg1/T$ near $|t|=T$.</p><div class="flow"><span>$K_{it}(a)\approx\operatorname{Re}\Gamma(it)(a/2)^{-it}$</span><span>$h_1+h_2\gg1/T$ on $[T-1,T+1]$</span><span><a href="#t-kuz">Theorem 30.13</a>, $m=n$</span><span>positivity</span><span class=goal>local bound</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$K_{it}(a)=\frac12\bigl(\Gamma(it)(\frac a2)^{-it}(1+\epsilon)+\Gamma(-it)(\frac a2)^{it}(1+\epsilon')\bigr)$ with $|\epsilon|,|\epsilon'|\le\frac{a^2}{4t}e^{a^2/4}$</td><td>power series of $I_{\pm it}$</td></tr><tr><td>2</td><td>$\cosh(\pi t)(F_1^2+F_2^2)\ge\frac{c_f}T$ for $T-1\le t\le T+1$</td><td>$|\Gamma(it)|^2=\frac\pi{t\sinh\pi t}$, Mellin transform of $f$</td></tr><tr><td>3</td><td>All terms on the spectral side are $\ge0$, the Kloosterman side vanishes, the diagonal is $\le\int f^2\frac{da}a$</td><td><a href="#t-kuz">Theorem 30.13</a> and (B3)</td></tr></table><p class="idea"><b>Full proof.</b> Given in full below.</p></div><p><i>Step 1. $K_{it}$ for small argument.</i> For $\nu\notin\mathbb Z$ one has $K_\nu=\frac\pi2\,(I_{-\nu}-I_\nu)/\sin(\pi\nu)$ with $I_\nu(a)=\sum_{k\ge0}\frac{(a/2)^{\nu+2k}}{k!\,\Gamma(\nu+k+1)}$ [Wat44, §3.7]. For $\nu=\pm it$ with $t\ge1$ we have $|\Gamma(\nu+1)/\Gamma(\nu+k+1)|=\prod_{i=1}^k|\nu+i|^{-1}\le t^{-k}$, so $I_\nu(a)=\frac{(a/2)^\nu}{\Gamma(\nu+1)}(1+\epsilon_\nu(a))$ with $|\epsilon_\nu(a)|\le\frac{a^2}{4t}e^{a^2/4}$. The reflection formula gives $\frac\pi{2\sin(\pi\nu)\Gamma(1-\nu)}=\frac12\Gamma(\nu)$ and $-\frac\pi{2\sin(\pi\nu)\Gamma(1+\nu)}=\frac12\Gamma(-\nu)$, hence
+$$K_{it}(a)=\tfrac12\Gamma(it)\bigl(\tfrac a2\bigr)^{-it}\bigl(1+\epsilon_{-it}(a)\bigr)+\tfrac12\Gamma(-it)\bigl(\tfrac a2\bigr)^{it}\bigl(1+\epsilon_{it}(a)\bigr).$$</p>
+<p><i>Step 2. Two test functions.</i> Fix $\alpha\gt2\pi n$ and a real $f\ge0$, $f\ne0$, in $C_c^\infty((\alpha,e\alpha))$. Put $A_0=\int f\frac{da}a$ and $m(u)=\int f(a)a^{-iu}\frac{da}a$. Since $\operatorname{Re}\bigl((a/\alpha)^{-iu}\bigr)=\cos(u\log\frac a\alpha)\ge\cos1\gt\frac12$ for $|u|\le1$ and $\alpha\lt a\lt e\alpha$, we have $|m(u)|\ge\frac{A_0}2$ for $|u|\le1$, and two integrations by parts in $\log a$ give $|m(u)|\le C_fu^{-2}$. For $T\ge2$ let $f_1=f\cos(T\log a)$ and $f_2=f\sin(T\log a)$, with transforms $F_1,F_2$, which are real on $\mathbb R$. For $t\in[T-1,T+1]$ put $z=\Gamma(it)2^{it}m(t-T)$ and $e=\Gamma(it)2^{it}m(t+T)$. Since $f_i$ is real, Step 1 gives
+$$F_1(t)=\operatorname{Re}\frac{z+e}2+O\Bigl(\frac{|\Gamma(it)|}t\Bigr),\qquad F_2(t)=\operatorname{Re}\frac{z-e}{2i}+O\Bigl(\frac{|\Gamma(it)|}t\Bigr),$$
+with constants depending on $f$. Using $(x+y)^2\ge\frac{x^2}2-y^2$ twice, $|z|\ge\frac{A_0}2|\Gamma(it)|$ and $|e|\le C_fT^{-2}|\Gamma(it)|$,
+$$F_1^2+F_2^2\ge\frac18\Bigl(\frac{|z|^2}2-|e|^2\Bigr)-O\Bigl(\frac{|\Gamma(it)|^2}{t^2}\Bigr)\ge\frac{A_0^2}{128}|\Gamma(it)|^2$$
+for $T\ge T_0(f)$. As $|\Gamma(it)|^2=\frac\pi{t\sinh(\pi t)}$, the functions $h_i=\cosh(\pi t)F_i^2$ satisfy $h_1(t)+h_2(t)\ge\frac{A_0^2}{50T}$ on $[T-1,T+1]$.</p>
+<p><i>Step 3. Positivity.</i> Apply <a href="#t-kuz">Theorem 30.13</a> with $m=n$ and $f_1=f_2=f_i$. Since $f_i$ vanishes on $(0,\alpha)$ and $\frac{4\pi n}c\le4\pi n\lt2\alpha$, there are no Kloosterman terms. The Eisenstein term is $\ge0$, each $h_i(t_j)\ge0$, and by Step 4 of the proof of <a href="#t-kuz">Theorem 30.13</a> the diagonal term is $\int f_i^2\frac{da}a\le\int f^2\frac{da}a$. Adding the two formulas and keeping only $T\le|t_j|\le T+1$, where $h_i(t_j)=h_i(|t_j|)$,
+$$\frac{A_0^2}{50(T+1)}\sum_{T\le|t_j|\le T+1}\frac{|\rho_j(n)|^2}{\cosh(\pi t_j)}\le2\int f^2\frac{da}a\qquad(T\ge T_0).$$
+For $T\lt T_0$ the sum has finitely many terms. Summing the bound over $T=1,2,3,\dots$ gives the consequence. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-kuzcont"><div class="bar"><span class="hd"><b>Lemma 30.16</b> (Continuity of the four terms)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §9.2]</a><a class="cite" href="#b-ik04">[IK04, §16.4]</a></span></div><div class="bd">
+<p>Let $\delta\gt0$ and let $h$ be even and holomorphic near $S_\eta$ with $N_\delta(h)\lt\infty$.</p>
+<p>(a) For all $x\gt0$, $|h^+(x)|\le\frac{2\sqrt2}\pi\int_{\mathbb R}|h(r)r|\,dr$, and for $0\lt x\le1$, $|h^+(x)|\le C_\delta\,x^{3/4}N_\delta(h)$.</p>
+<p>(b) The four terms of the formula in <a href="#t-kuz">Theorem 30.13</a>, namely the sum over $j$, the Eisenstein integral, the diagonal integral and the series over $c$, converge absolutely, and each is at most $C_{m,n,\delta}N_\delta(h)$ in absolute value.</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Each term of the formula is a sum or integral of values of $h$ on $S_\eta$ against a weight that is summable once $h$ decays like $|t|^{-2-\delta}$, and for $h^+$ a shift of the contour to $\operatorname{Im}r=-\eta$ produces the factor $x^{2\eta}=x^{3/4}$, which with Weil's bound makes the series over $c$ converge.</p><div class="flow"><span>$|J_{2ir}(x)|\le\sqrt2\cosh\pi r$</span><span>shift to $\operatorname{Im}r=-\frac38$</span><span>$h^+(x)\ll x^{3/4}$</span><span>Weil, <a href="#l-kuzlw">Lemma 30.15</a></span><span class=goal>all terms $\ll N_\delta(h)$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$|h^+(x)|\le\frac{2\sqrt2}\pi\int|h(r)r|\,dr$</td><td>Poisson's integral for $J_{2ir}$</td></tr><tr><td>2</td><td>$|h^+(x)|\ll x^{3/4}N_\delta(h)$ for $x\le1$</td><td>power series of $J_\nu$, Stirling, <a href="module-02.html#t-stir">Theorem 2.8</a></td></tr><tr><td>3</td><td>The four terms are $\ll N_\delta(h)$</td><td><a href="#l-kuzlw">Lemma 30.15</a>, Weil's bound, <a href="#t-weil">Theorem 30.4</a>, $1/\zeta(1+it)\ll\log^7|t|$</td></tr></table><p class="idea"><b>Full proof.</b> Given in full below.</p></div><p>(a) For real $r$, Poisson's integral of Step 7 in the proof of <a href="#t-kuz">Theorem 30.13</a> with $\nu=2ir$ gives $|J_{2ir}(x)|\le\frac1{\sqrt\pi|\Gamma(\frac12+2ir)|}\int_{-1}^1\frac{ds}{\sqrt{1-s^2}}=\sqrt{\cosh(2\pi r)}\le\sqrt2\cosh(\pi r)$, by $|\Gamma(\frac12+iy)|^2=\frac\pi{\cosh\pi y}$. This gives the first bound. For the second, let $r=\rho-iy$ with $0\le y\le\eta$, so that $\nu=2ir=2y+2i\rho$. The power series gives $|J_\nu(x)|\le e^{x^2/4}(x/2)^{2y}/|\Gamma(\nu+1)|$, <a href="module-02.html#t-stir">Theorem 2.8</a> gives $1/|\Gamma(\nu+1)|\ll(1+|\rho|)^{-2y-\frac12}e^{\pi|\rho|}$, and $|\cosh(\pi r)|\gg e^{\pi|\rho|}$ since $\cos(\pi y)\ge\cos\frac{3\pi}8\gt0$. So the integrand of $h^+$ is $\ll N_\delta(h)(1+|\rho|)^{-\frac32-\delta}$ uniformly in $0\le y\le\eta$, and we may move the line of integration to $\operatorname{Im}r=-\eta$, where it is $\ll x^{3/4}N_\delta(h)(1+|\rho|)^{-\frac32-\delta}$.</p>
+<p>(b) For the sum over $j$, use $|h(t_j)|\le N_\delta(h)(1+|t_j|)^{-2-\delta}$, the Cauchy–Schwarz inequality and <a href="#l-kuzlw">Lemma 30.15</a> for $m$ and for $n$. For the Eisenstein term use $|\tau_{it}(n)|\le\tau(n)$ and $|\zeta(1+2it)|^{-2}\ll\log^{14}(2+|t|)$, which holds for $|t|\ge1$ by [Tit86, §3.6] and for $|t|\le1$ as in Step 3 of the proof of <a href="#c-infcusp">Corollary 30.14</a>. The diagonal term is at most $N_\delta(h)\int(1+|r|)^{-1-\delta}dr$. For the series over $c$, the finitely many $c\lt4\pi\sqrt{mn}$ are bounded by the first part of (a). For $c\ge4\pi\sqrt{mn}$ we have $x_c=\frac{4\pi\sqrt{mn}}c\le1$, and <a href="#t-weil">Theorem 30.4</a> with the second part of (a) bounds the term by $\tau(c)(m,n)^{1/2}c^{-1/2}(4\pi\sqrt{mn}/c)^{3/4}C_\delta N_\delta(h)$, which is summable over $c$ because $\frac12+\frac34\gt1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-kuzs"><div class="bar"><span class="hd"><b>Lemma 30.17</b> (Test functions without compact support)</span><span class="src"><a class="cite" href="#b-yak96">[Yak96]</a><a class="cite" href="#b-wat44">[Wat44, §13.21]</a></span></div><div class="bd">
+<p>Let $\mathcal S$ be the set of smooth $f\colon(0,\infty)\to\mathbb C$ such that, for some $\kappa\gt\eta$ and all $i,j\ge0$, $D^if(a)\ll a^\kappa$ for $a\le1$ and $D^if(a)\ll a^{-j}$ for $a\ge1$. For $f\in\mathcal S$ let $F(r)=\int_0^\infty f(a)K_{ir}(a)\frac{da}a$.</p>
+<p>(a) If $f_1,f_2\in\mathcal S$, then the formula of <a href="#t-kuz">Theorem 30.13</a> holds for $h=\cosh(\pi t)F_1F_2$, with absolutely convergent terms.</p>
+<p>(b) For $\operatorname{Re}w\gt\eta$, the function $a^we^{-a}$ lies in $\mathcal S$, and its transform is
+$$F_w(r)=\frac{\sqrt\pi\,\Gamma(w+ir)\Gamma(w-ir)}{2^w\,\Gamma(w+\frac12)}.$$</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Cut $f_1,f_2$ off smoothly at $a=e^{\pm k}$. The cut functions are admissible in <a href="#t-kuz">Theorem 30.13</a> (complex valued ones by bilinearity), and the bound $N_1(\cosh(\pi t)F_1F_2)\ll\|f_1\|_\sharp\|f_2\|_\sharp$ with <a href="#l-kuzcont">Lemma 30.16</a> lets $k\to\infty$.</p><div class="flow"><span>$f\in\mathcal S$</span><span>cut off at $e^{\pm k}$</span><span><a href="#t-kuz">Theorem 30.13</a></span><span>$N_1(h_k-h)\to0$</span><span><a href="#l-kuzcont">Lemma 30.16</a></span><span class=goal>formula for $h$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$|F(r)|\le Ce^{-\frac\pi2|\operatorname{Re}r|}(1+|r|)^{\eta}\|f\|_*$ on $S_\eta$, where $\|f\|_*=\int_0^\infty|f|(a^{-\eta}+1)\frac{da}a$</td><td><a href="#l-klb">Lemma 30.11</a>(a)</td></tr><tr><td>2</td><td>$r^4F(r)$ is the transform of $L^2f$, so $N_1(\cosh(\pi t)F_1F_2)\le C\|f_1\|_\sharp\|f_2\|_\sharp$ with $\|f\|_\sharp=\|f\|_*+\|L^2f\|_*$</td><td>integration by parts, $D^2K_{ir}=(a^2-r^2)K_{ir}$</td></tr><tr><td>3</td><td>$\|f-\chi_kf\|_\sharp\to0$, so both sides converge</td><td>dominated convergence, <a href="#l-kuzcont">Lemma 30.16</a></td></tr><tr><td>4</td><td>The transform of $a^we^{-a}$</td><td>$K_{ir}(a)=\int_0^\infty e^{-a\cosh u}\cos(ru)\,du$, Beta integral</td></tr></table><p class="idea"><b>Full proof.</b> Given in full below.</p></div><p><i>Step 1. A bound for transforms.</i> Let $g$ be measurable with $\|g\|_*\lt\infty$ and $r\in S_\eta$. By <a href="#l-klb">Lemma 30.11</a>(a) with $\cos\varphi=(1+|\operatorname{Re}r|)^{-1}$, and as in its proof, $|K_{ir}(a)|\le2e^2e^{-\frac\pi2|\operatorname{Re}r|}K_{|\operatorname{Im}r|}(a\cos\varphi)$. Since $K_y(z)$ increases with $y\ge0$, $K_\eta(z)\ll z^{-\eta}$ for $z\le1$ and $K_\eta(z)\le K_\eta(1)$ for $z\ge1$, we get $K_{|\operatorname{Im}r|}(a\cos\varphi)\ll(1+|r|)^\eta(a^{-\eta}+1)$. Hence the transform $G$ of $g$ satisfies $|G(r)|\le Ce^{-\frac\pi2|\operatorname{Re}r|}(1+|r|)^\eta\|g\|_*$, and $G$ is holomorphic near $S_\eta$ when $\|g\|_*$ is finite with $\eta$ replaced by some $\eta'\gt\eta$.</p>
+<p><i>Step 2. Decay.</i> For $f\in\mathcal S$, integrating by parts twice as in <a href="#l-klb">Lemma 30.11</a>(b) gives $r^2F(r)=\int(Lf)K_{ir}\frac{da}a$. The boundary terms vanish, because $K_{ir}(a)$ and $DK_{ir}(a)$ are $O(a^{-\eta})$ as $a\to0$ for $r\in S_\eta$, while $f,Df=O(a^\kappa)$, and everything decays at $\infty$. Iterating, $r^4F$ is the transform of $L^2f$, which is a combination of the functions $a^{2j}D^if$ with $j\le2$, $i\le4$. With Step 1 and $|\cosh(\pi r)|\le e^{\pi|\operatorname{Re}r|}$,
+$$N_1\bigl(\cosh(\pi t)F_1F_2\bigr)\le C\sup_r(1+|r|)^{3+2\eta-8}\|f_1\|_\sharp\|f_2\|_\sharp\le C\|f_1\|_\sharp\|f_2\|_\sharp.$$</p>
+<p><i>Step 3. Truncation.</i> Let $\chi\in C_c^\infty(\mathbb R)$ with $0\le\chi\le1$ and $\chi=1$ on $[-1,1]$, and $\chi_k(a)=\chi(\frac{\log a}k)$. Then $\chi_kf_i\in C_c^\infty((0,\infty))$. <a href="#t-kuz">Theorem 30.13</a> is stated for real valued functions, but both sides are linear in $h$ and $h=\cosh(\pi t)F_1F_2$ is bilinear in $(f_1,f_2)$, so it holds for complex valued $f_1,f_2\in C_c^\infty((0,\infty))$ as well, in particular for $\chi_kf_1,\chi_kf_2$. Now $L^2(f-\chi_kf)$ is $(1-\chi_k)L^2f$ plus terms $a^{2j}D^if$ times derivatives of $\chi_k$, which are bounded and supported where $|\log a|\ge k$. By dominated convergence $\|f_i-\chi_kf_i\|_\sharp\to0$, so by Step 2 and bilinearity $N_1(h_k-h)\to0$, where $h_k$ is the function $\cosh(\pi t)F_1F_2$ built from $\chi_kf_1$ and $\chi_kf_2$ in place of $f_1$ and $f_2$. By <a href="#l-kuzcont">Lemma 30.16</a>(b) every term of the formula for $h_k$ converges to the corresponding term for $h$, which proves (a).</p>
+<p><i>Step 4. The example.</i> For $f=a^we^{-a}$, $D^if=P_i(a)a^we^{-a}$ with a polynomial $P_i$, so $f\in\mathcal S$ with $\kappa=\operatorname{Re}w$. Using $K_{ir}(a)=\int_0^\infty e^{-a\cosh u}\cos(ru)\,du$ and Fubini,
+$$\begin{aligned}F_w(r)&=\int_0^\infty\cos(ru)\int_0^\infty a^{w-1}e^{-a(1+\cosh u)}\,da\,du\\&=\Gamma(w)\int_0^\infty\frac{\cos(ru)\,du}{(2\cosh^2\frac u2)^w}=\frac{\Gamma(w)}{2^w}\int_{\mathbb R}\frac{e^{2irv}\,dv}{(\cosh v)^{2w}}.\end{aligned}$$
+The Beta integral $\int_{\mathbb R}\frac{e^{bs}\,ds}{(1+e^s)^{b+c}}=\frac{\Gamma(b)\Gamma(c)}{\Gamma(b+c)}$ with $s=2v$, $b=w+ir$, $c=w-ir$ gives
+$$\int_{\mathbb R}\frac{e^{2irv}\,dv}{(2\cosh v)^{2w}}=\frac{\Gamma(w+ir)\Gamma(w-ir)}{2\,\Gamma(2w)},\tag{30.1}$$
+and the duplication formula $\Gamma(2w)=\pi^{-1/2}2^{2w-1}\Gamma(w)\Gamma(w+\frac12)$ gives the stated $F_w$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-kuzgen"><div class="bar"><span class="hd"><b>Theorem 30.18</b> (The Kuznetsov formula for general test functions)</span><span class="src"><a class="cite" href="#b-kuz80">[Kuz80]</a><a class="cite" href="#b-iwa02">[Iwa02, Thm 9.3]</a><a class="cite" href="#b-ik04">[IK04, Thm 16.3]</a></span></div><div class="bd">
+<p>Let $\delta\gt0$ and let $h$ be even and holomorphic in $|\operatorname{Im}t|\le\frac12+\delta$, with $h(t)\ll(1+|t|)^{-2-\delta}$ there. Then, for all $m,n\ge1$,
+$$\begin{aligned}&\sum_jh(t_j)\frac{\overline{\rho_j(m)}\rho_j(n)}{\cosh(\pi t_j)}+\frac1\pi\int_{\mathbb R}h(t)\frac{\tau_{it}(m)\tau_{it}(n)}{|\zeta(1+2it)|^2}\,dt\\&\qquad=\frac{\delta_{m,n}}{\pi^2}\int_{\mathbb R}h(r)\,r\tanh(\pi r)\,dr+\sum_{c\ge1}\frac{S(m,n;c)}c\,h^+\Bigl(\frac{4\pi\sqrt{mn}}c\Bigr),\end{aligned}$$
+with $h^+$ as in <a href="#t-kuz">Theorem 30.13</a>, and all sums and integrals converge absolutely. The proof uses only that $h$ is holomorphic in $|\operatorname{Im}t|\le\frac7{16}$ with $h(t)\ll(1+|t|)^{-2-\delta}$ there.</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> By <a href="#l-kuzs">Lemma 30.17</a> the formula holds for $h(t)=\cosh(\pi t)\Gamma(w_0\pm it)\Gamma(w\pm it)$ with $\operatorname{Re}w,w_0\gt\frac38$. Writing $\Gamma(w\pm it)$ as a Fourier transform of $(2\cosh v)^{-2w}$, an integral over $w=\sigma+i\tau$ of these functions produces every $h$ with Gaussian decay, and a limit with <a href="#l-kuzcont">Lemma 30.16</a> removes the Gaussian.</p><div class="flow"><span><a href="#t-kuz">Theorem 30.13</a></span><span>$a^we^{-a}$, <a href="#l-kuzs">Lemma 30.17</a></span><span>$\cosh(\pi t)\Gamma(w_0\pm it)\Gamma(w\pm it)$</span><span>integrate over $\tau$</span><span>$h$ with Gaussian decay</span><span>$\varepsilon\to0$, <a href="#l-kuzcont">Lemma 30.16</a></span><span class=goal>general $h$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>Replace $h$ by $h_\varepsilon=he^{-\varepsilon t^2}$</td><td>$N_{\delta/2}(h-h_\varepsilon)\to0$</td></tr><tr><td>2</td><td>$u=h_\varepsilon/(\cosh(\pi t)\Gamma(w_0\pm it))$ is the Fourier transform of an even entire $\varphi$ with $\varphi^{(k)}(v)\ll e^{-\frac78|v|}$</td><td>contour shift to $\operatorname{Im}t=\pm\frac7{16}$</td></tr><tr><td>3</td><td>$\varphi(v)=\int c(\tau)(2\cosh v)^{-2\sigma-2i\tau}d\tau$ with $c$ rapidly decreasing</td><td>Fourier inversion in $\ell=\log(2\cosh v)$</td></tr><tr><td>4</td><td>$h_\varepsilon=\int c(\tau)h_\tau\,d\tau$ with $h_\tau=\frac{\cosh(\pi t)\Gamma(w_0\pm it)\Gamma(w_\tau\pm it)}{2\Gamma(2w_\tau)}$ and $N_1(h_\tau)\ll(1+|\tau|)^K$</td><td>(30.1), Stirling, <a href="module-02.html#t-stir">Theorem 2.8</a></td></tr><tr><td>5</td><td>Integrate the formula for $h_\tau$ against $c(\tau)\,d\tau$, then let $\varepsilon\to0$</td><td>Fubini, <a href="#l-kuzcont">Lemma 30.16</a></td></tr></table><p class="idea"><b>Full proof.</b> Given in full below. The steps follow the general shape of the extension in [Kuz80] and [Iwa02, §9.3], with the inversion replaced by the explicit Gamma kernels of <a href="#l-kuzs">Lemma 30.17</a>.</p></div><p>The parameters are fixed as in the table.</p><table class="road"><tr><th>symbol</th><th>value</th><th>role</th></tr><tr><td>$\eta$</td><td>$\frac38$</td><td>strip $S_\eta$ for the norms $N_\delta$, gives $x^{3/4}$ in <a href="#l-kuzcont">Lemma 30.16</a></td></tr><tr><td>$w_0=\sigma$</td><td>$\frac{13}{32}$</td><td>exponents of the Gamma kernels, $\eta\lt\sigma$</td></tr><tr><td>$y_0$</td><td>$\frac7{16}$</td><td>contour for $\varphi$, $\sigma\lt y_0\lt\frac12$</td></tr><tr><td>$w_\tau$</td><td>$\sigma+i\tau$</td><td>variable of integration</td></tr></table><p>Write $\Gamma(w\pm it)=\Gamma(w+it)\Gamma(w-it)$, and put $\sigma=w_0=\frac{13}{32}$, $y_0=\frac7{16}$ and $w_\tau=\sigma+i\tau$.</p>
+<p><i>Step 1. A Gaussian factor.</i> For $\varepsilon\gt0$ let $h_\varepsilon(t)=h(t)e^{-\varepsilon t^2}$. It is even and holomorphic in $|\operatorname{Im}t|\le y_0$, and there $|e^{-\varepsilon t^2}|\le e^{\varepsilon y_0^2}e^{-\varepsilon(\operatorname{Re}t)^2}$. Since $|e^{-\varepsilon t^2}|\le e^{\varepsilon\eta^2}\lt2$ and $|1-e^{-\varepsilon t^2}|\le\varepsilon|t|^2e^{\varepsilon\eta^2}$ on $S_\eta$ for $\varepsilon\le1$, we have $|1-e^{-\varepsilon t^2}|\le\min(3,2\varepsilon(1+|t|)^2)$ there, and splitting at $|t|=\varepsilon^{-1/4}$ shows $N_{\delta/2}(h-h_\varepsilon)\to0$. By <a href="#l-kuzcont">Lemma 30.16</a>(b) it suffices to prove the formula for $h_\varepsilon$, and we fix $\varepsilon$.</p>
+<p><i>Step 2. Division by a Gamma kernel.</i> Let $u(t)=h_\varepsilon(t)/\bigl(\cosh(\pi t)\Gamma(w_0\pm it)\bigr)$. As $1/\Gamma$ is entire and $\cosh(\pi t)\ne0$ for $|\operatorname{Im}t|\lt\frac12$, $u$ is holomorphic in $|\operatorname{Im}t|\le y_0$, and by <a href="module-02.html#t-stir">Theorem 2.8</a> it is $\ll e^{-\varepsilon(\operatorname{Re}t)^2/2}$ there. Put $\varphi(v)=\frac1\pi\int_{\mathbb R}u(t)e^{-2itv}dt$. It is even and entire, and moving the line to $\operatorname{Im}t=\mp y_0$ gives
+$$\varphi^{(k)}(v)\ll_ke^{-2y_0|v|}=e^{-\frac78|v|}\qquad(k\ge0).$$
+By Fourier inversion $u(t)=\int_{\mathbb R}\varphi(v)e^{2itv}dv$ for real $t$.</p>
+<p><i>Step 3. A new variable.</i> For $v\ge0$ put $\ell=\log(2\cosh v)\ge\log2$, and let $g(\ell)=\varphi(v)e^{2\sigma\ell}$. Since $\varphi$ is even and entire, $\varphi(v)=\Phi_0(v^2)$ with $\Phi_0$ entire, and since $s\mapsto\cosh\sqrt s$ is entire with derivative $\frac12$ at $0$, $v^2$ is an analytic function of $\ell$ on a neighbourhood of $[\log2,\infty)$. So $g$ is analytic on $(\log2-\epsilon_0,\infty)$ for some $\epsilon_0\gt0$. For $\ell\ge\log2+1$, $v$ is a smooth function of $\ell$ with bounded derivatives and $v\ge\ell-\log2$, so Step 2 gives $g^{(k)}(\ell)\ll_ke^{-(\frac78-2\sigma)\ell}=e^{-\frac1{16}\ell}$. Multiply $g$ by a smooth cutoff equal to $1$ on $[\log2,\infty)$ and to $0$ on $(-\infty,\log2-\frac{\epsilon_0}2]$, and call the result $G$. All derivatives of $G$ are integrable on $\mathbb R$, so $c(\tau)=\frac1\pi\int_{\mathbb R}G(\ell)e^{2i\tau\ell}d\ell$ satisfies $c(\tau)\ll_k(1+|\tau|)^{-k}$, and $G(\ell)=\int c(\tau)e^{-2i\tau\ell}d\tau$. For every real $v$, since $e^{-2i\tau\ell}=(2\cosh v)^{-2i\tau}$,
+$$\varphi(v)=(2\cosh v)^{-2\sigma}G(\ell)=\int_{\mathbb R}c(\tau)(2\cosh v)^{-2w_\tau}d\tau.$$</p>
+<p><i>Step 4. Superposition.</i> Insert this in $u(t)=\int\varphi(v)e^{2itv}dv$. The double integral converges absolutely, so by Fubini and (30.1)
+$$\begin{aligned}u(t)&=\int_{\mathbb R}c(\tau)\frac{\Gamma(w_\tau\pm it)}{2\Gamma(2w_\tau)}\,d\tau,\qquad h_\varepsilon(t)=\int_{\mathbb R}c(\tau)\,h_\tau(t)\,d\tau,\\h_\tau(t)&=\frac{\cosh(\pi t)\Gamma(w_0\pm it)\Gamma(w_\tau\pm it)}{2\Gamma(2w_\tau)},\end{aligned}$$
+first for real $t$, then on $S_\eta$ by analytic continuation, the integral being locally uniformly convergent there by the next bound. For $t=x+iy\in S_\eta$, <a href="module-02.html#t-stir">Theorem 2.8</a> gives $|\cosh(\pi t)\Gamma(w_0\pm it)|\ll(1+|x|)^{2\sigma-1}$, $|\Gamma(w_\tau\pm it)|\ll(1+|x|+|\tau|)e^{-\frac\pi2(|\tau+x|+|\tau-x|)}$, and $1/|\Gamma(2w_\tau)|\ll(1+|\tau|)e^{\pi|\tau|}$. Since $|\tau+x|+|\tau-x|=2\max(|x|,|\tau|)$,
+$$|h_\tau(t)|\ll(1+|x|+|\tau|)^3e^{-\pi(|x|-|\tau|)_+},\qquad\text{so}\qquad N_1(h_\tau)\ll(1+|\tau|)^6.$$</p>
+<p><i>Step 5. Conclusion.</i> By <a href="#l-kuzs">Lemma 30.17</a>, with $f_1=a^{w_0}e^{-a}$ and $f_2=a^{w_\tau}e^{-a}$, the formula holds for $\cosh(\pi t)F_{w_0}F_{w_\tau}$, which is a constant multiple of $h_\tau$, hence for $h_\tau$. Multiply it by $c(\tau)$ and integrate over $\tau$. Each term of the formula is a sum or integral of values of $h_\tau$ on $S_\eta$, or for the Kloosterman terms an integral of $h_\tau$ against the kernel of $h^+$ on $\operatorname{Re}r=0$ or $\operatorname{Im}r=-\eta$, and the bounds in the proof of <a href="#l-kuzcont">Lemma 30.16</a> together with $\int|c(\tau)|N_1(h_\tau)\,d\tau\lt\infty$ justify every exchange of $\int d\tau$ with these sums and integrals. Since $\int c(\tau)h_\tau\,d\tau=h_\varepsilon$, we obtain the formula for $h_\varepsilon$, and Step 1 completes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="r-kuz"><div class="bar"><span class="hd"><b>Remark</b> (The general formula and sums of Kloosterman sums)</span><span class="src"><a class="cite" href="#b-kuz80">[Kuz80]</a><a class="cite" href="#b-di82">[DI82]</a><a class="cite" href="#b-iwa02">[Iwa02, §9.4]</a><a class="cite" href="#b-st09">[ST09]</a></span></div><div class="bd">
+<p>The formula can be read in both directions. Read from left to right, as in <a href="#t-kuz">Theorem 30.13</a>, it expresses spectral sums through Kloosterman sums. Read from right to left it bounds sums of Kloosterman sums through the spectrum. For this one needs the formula for a test function $\phi(4\pi\sqrt{mn}/c)$ prescribed on the Kloosterman side. Its spectral side contains the transform $\frac{\pi i}{2\sinh(\pi t)}\int_0^\infty(J_{2it}-J_{-2it})(x)\phi(x)\frac{dx}x$ at $t=t_j$, the analogous Eisenstein integral, and also the holomorphic cusp forms of all even weights $k$, weighted by $\int_0^\infty J_{k-1}(x)\phi(x)\frac{dx}x$, because the functions $J_{2it}-J_{-2it}$ and $J_{k-1}$ together span the functions on $(0,\infty)$ by the inversion formula of Sears and Titchmarsh [Iwa02, §9.4], [DI82]. Linnik and Selberg conjectured that $\sum_{c\le X}\frac{S(m,n;c)}c\ll_{m,n,\varepsilon}X^\varepsilon$, which reflects cancellation among the signs of the Kloosterman sums beyond the Weil bound, which alone gives $X^{1/2+\varepsilon}$. Kuznetsov proved $X^{1/6+\varepsilon}$ with this second form of his formula, and Sarnak and Tsimerman in 2009 made the dependence on $m$ and $n$ explicit. For congruence groups the exponent is tied to possible exceptional eigenvalues $\lambda_j\lt\frac14$, which do not occur for $\mathrm{SL}_2(\mathbb Z)$, and Selberg's bound $\lambda_1\ge\frac3{16}$ comes from Weil's bound through the analytic continuation of $\sum_cS(m,n;c)c^{-2s}$, the same circle of ideas.</p></div></div>
+
+<div class="box rem" id="ex-30-8-1"><div class="bar"><span class="hd"><b>Example</b> (The first Kloosterman terms)</span></div><div class="bd"><p>The geometric side of <a href="#t-kuz">Theorem 30.13</a> with $m=n=1$ starts with $S(1,1;c)$ for $c=1,\dots,8$, namely
+$$1,\ 1,\ -1,\ -2,\ \tfrac{3-\sqrt5}2,\ -1,\ 2.049,\ 0.$$
+The signs oscillate irregularly. This oscillation is what makes the Kloosterman side small compared with the trivial bound.</p></div></div>
+<div class="box rem" id="ex-30-8-2"><div class="bar"><span class="hd"><b>Example</b> (Cancellation in sums of Kloosterman sums)</span></div><div class="bd"><p>Linnik and Selberg conjectured that $\sum_{c\le X}S(1,1;c)/c\ll X^\varepsilon$. Numerically the partial sums at $X=100,500,1000,2000$ are $2.23,2.34,2.01,2.15$. Weil's bound applied termwise only gives $\sum_{c\le X}\tau(c)c^{-1/2}$, which equals $77.9,242.5,385.7,606.5$ at the same $X$. The Kuznetsov formula converts such sums into spectral data, which is how the cancellation is proved in the form of the remark following <a href="#t-kuzgen">Theorem 30.18</a>.</p></div></div>
+<div class="box exr" id="sx-30-8-1"><div class="bar"><span class="hd"><b>Exercise 30.8.1</b></span></div><div class="bd"><p>Show that $h(t)=e^{-t^2}$ satisfies the hypotheses of <a href="#t-kuzgen">Theorem 30.18</a>.</p></div>
+<details><summary>Solution</summary><div><p>It is even and entire. For $t=u+iv$ with $|v|\le1$, $|h(t)|=e^{-u^2+v^2}\le e\,e^{-u^2}$, which is $\ll(1+|t|)^{-A}$ for every $A$, in particular for $A=3$. So any $\delta\in(0,\frac12]$ works.</p></div></details></div>
+<div class="box exr" id="sx-30-8-2"><div class="bar"><span class="hd"><b>Exercise 30.8.2</b></span></div><div class="bd"><p>Show that $\tau_{it}(n)=\sum_{ab=n}(a/b)^{it}$ is real, and compute $\tau_{it}(6)$.</p></div>
+<details><summary>Solution</summary><div><p>The map $(a,b)\mapsto(b,a)$ permutes the factorizations and conjugates each term, so the sum is real. For $n=6$ the pairs give
+$$\tau_{it}(6)=2\cos(t\log6)+2\cos\bigl(t\log\tfrac32\bigr),$$
+which equals $\tau_{it}(2)\tau_{it}(3)=4\cos(t\log2)\cos(t\log3)$ by the product formula for cosines.</p></div></details></div>
+<div class="box exr" id="sx-30-8-3"><div class="bar"><span class="hd"><b>Exercise 30.8.3</b></span></div><div class="bd"><p>Take $m=n$ and $h\ge0$ on $\mathbb R$. Which terms on the spectral side of <a href="#t-kuzgen">Theorem 30.18</a> are then nonnegative, and why does this matter for <a href="#c-infcusp">Corollary 30.14</a>?</p></div>
+<details><summary>Solution</summary><div><p>For $m=n$ the discrete terms are $h(t_j)|\rho_j(n)|^2/\cosh(\pi t_j)\ge0$, and by Exercise 30.8.2 the continuous term has integrand $h(t)\tau_{it}(n)^2/|\zeta(1+2it)|^2\ge0$. In the proof of <a href="#c-infcusp">Corollary 30.14</a> one takes $h=h_k\ge0$ with $h_k^+(4\pi/c)=0$ for all $c$, so the geometric side is only the diagonal term, which tends to $\frac A2$. If only finitely many $\rho_j(1)$ were nonzero, the discrete part would tend to $0$, and the nonnegative Eisenstein part is at most $\frac A4+o(1)$. Positivity is what allows these one sided estimates, and the mismatch $\frac A4\lt\frac A2$ is the contradiction.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\sum_{a\bmod p}S(1,a;p)=0$ and $\sum_{a\bmod p}S(1,a;p)^2=p^2-p-1$ for a prime $p$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Summing over $a$ first, $\sum_ae(a\bar x/p)=0$ for every $x\in\mathbb F_p^\times$, so the first sum is $0$. For the second, expand $S(1,a;p)^2=\sum_{x,y}e\bigl(\frac{x+y}p\bigr)e\bigl(\frac{a(\bar x+\bar y)}p\bigr)$ and sum over $a$. The inner sum is $p$ if $\bar y=-\bar x$, that is $y=-x$, and $0$ otherwise, so $\sum_{a\bmod p}S(1,a;p)^2=p\sum_{x\ne0}e(0)=p(p-1)$. The term $a=0$ contributes $c_p(1)^2=1$, and removing it gives $p^2-p-1$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Deduce from Exercise 1 that the average of $\cos^2\theta_{p,a}$ over $a\in\mathbb F_p^\times$ tends to $\frac14$, the second moment of the Sato–Tate law.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\cos^2\theta_{p,a}=\frac{S(1,a;p)^2}{4p}$, so the average is $\frac{p^2-p-1}{4p(p-1)}\to\frac14$. For the Sato–Tate law, $\frac2\pi\int_0^\pi\cos^2\theta\sin^2\theta\,d\theta=\frac2\pi\cdot\frac\pi8=\frac14$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Evaluate $S(m,n;2)$ and $S(m,n;3)$ for all $m,n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Modulo $2$ the only reduced residue is $1$, so $S(m,n;2)=e\bigl(\frac{m+n}2\bigr)=(-1)^{m+n}$. Modulo $3$ the residues are $1$ and $2$, with $\bar1=1$ and $\bar2=2$, so $S(m,n;3)=e\bigl(\frac{m+n}3\bigr)+e\bigl(\frac{2(m+n)}3\bigr)$, which is $2$ if $3\mid m+n$ and $-1$ otherwise.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Compute $S(1,1;5)$ exactly and compare it with the Weil bound of <a href="#t-weil">Theorem 30.4</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The reduced residues modulo $5$ and their inverses are $1\leftrightarrow1$, $2\leftrightarrow3$, $3\leftrightarrow2$, $4\leftrightarrow4$. Hence
+$$\begin{aligned}S(1,1;5)&=e\bigl(\tfrac25\bigr)+e\bigl(\tfrac55\bigr)+e\bigl(\tfrac55\bigr)+e\bigl(\tfrac85\bigr)\\&=2+2\cos\tfrac{4\pi}5=2-\tfrac{1+\sqrt5}2=\tfrac{3-\sqrt5}2\approx0.382.\end{aligned}$$
+The Weil bound gives $|S(1,1;5)|\le2\sqrt5\approx4.472$, which is far from sharp here. The same computation for $p=7,11,13$ gives $S(1,1;p)\approx2.049,\,-2.358,\,5.260$ against $2\sqrt p\approx5.292,\,6.633,\,7.211$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Use <a href="#t-ppow">Theorem 30.6</a> to evaluate $S(1,n;9)$ for $n=1,2,3,7$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $p=3$, $\alpha=2$, $\beta=1$. For $n=3$ we have $3\nmid1$ and $3\mid3$, so $S(1,3;9)=0$ by part (a). For $n=2$, part (c) applies and $2$ is not a square modulo $3$, so $S(1,2;9)=0$. For $n=1$ take $y_0=1$, and for $n=7$ take $y_0=4$, since $4^2=16\equiv7\pmod 9$. Part (c) gives
+$$S(1,1;9)=6\cos\tfrac{4\pi}9\approx1.0419,\qquad S(1,7;9)=6\cos\tfrac{16\pi}9=6\cos\tfrac{2\pi}9\approx4.5963.$$
+Both agree with direct summation over the six units modulo $9$. Note that $|S(1,n;9)|\le2\cdot3=6=\nu p^{\alpha/2}$, as part (d) predicts with $\nu=2$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that the hypothesis $p\nmid mn$ in the prime case of <a href="#t-weil">Theorem 30.4</a> cannot be dropped, and explain how the factor $\gcd(m,n,c)^{1/2}$ in the general bound accounts for this.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $p\mid m$ and $p\mid n$, every term of $S(m,n;p)$ equals $1$, so $S(m,n;p)=p-1$. If $p\mid n$ but $p\nmid m$, <a href="#l-prop">Lemma 30.2</a>(c) gives $S(m,n;p)=c_p(m)=-1$. In the first case $p-1\gt2\sqrt p$ as soon as $p\ge7$, for example $S(7,7;7)=6\gt2\sqrt7\approx5.29$, so the bound $2\sqrt p$ fails.</p><p>The general bound reads $|S(m,n;p)|\le2\gcd(m,n,p)^{1/2}p^{1/2}$, and when $p\mid\gcd(m,n)$ the right side is $2p\ge p-1$. The gcd factor is therefore exactly what is needed to cover the degenerate sums in which the phase disappears.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Using <a href="#t-rat">Theorem 30.8</a>, show that $K_2(a)=2p-S(1,a;p)^2$, and check it for $p=3$, $a=1$ by summing over $\mathbb F_9$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-rat">Theorem 30.8</a>, $K_2(a)=-(\alpha^2+\beta^2)=-\bigl((\alpha+\beta)^2-2\alpha\beta\bigr)=2p-S(1,a;p)^2$. For $p=3$ and $a=1$, Exercise 3 gives $S(1,1;3)=-1$, so the formula predicts $K_2(1)=6-1=5$.</p><p>Write $\mathbb F_9=\mathbb F_3[i]$ with $i^2=-1$. Frobenius sends $x=u+vi$ to $\bar x=u-vi$, so $\operatorname{Tr}(x)=2u$, and $1/x=\bar x/(u^2+v^2)$. For $x=\pm1$ we get $x+1/x=\pm2$, with traces $4\equiv1$ and $-4\equiv2$. For $x=\pm i$ we get $x+1/x=0$. For the four elements $x=\pm1\pm i$ we have $u^2+v^2=2\equiv-1$, so $1/x=-\bar x$ and $x+1/x=2vi$ has trace $0$. Hence
+$$K_2(1)=e\bigl(\tfrac13\bigr)+e\bigl(\tfrac23\bigr)+6=-1+6=5.$$</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Show that <a href="#t-weil">Theorem 30.4</a> implies $\sum_{c\le X}\frac{|S(m,n;c)|}c\ll_{m,n}X^{1/2}\log X$ for $X\ge2$, and compare this with the conjecture of Linnik and Selberg in the remark after <a href="#t-kuzgen">Theorem 30.18</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-weil">Theorem 30.4</a>, $|S(m,n;c)|/c\le\gcd(m,n)^{1/2}\tau(c)c^{-1/2}$. Partial summation with $\sum_{c\le t}\tau(c)=t\log t+O(t)$ gives
+$$\sum_{c\le X}\frac{\tau(c)}{c^{1/2}}=\frac{X\log X+O(X)}{X^{1/2}}+\frac12\int_1^X\frac{t\log t+O(t)}{t^{3/2}}\,dt\ll X^{1/2}\log X.$$
+This bounds the sum with absolute values, so it ignores the signs of $S(m,n;c)$. The Linnik–Selberg conjecture asserts that the sum without absolute values is $\ll X^\varepsilon$, which requires cancellation between different moduli $c$, something no bound for individual sums can give. Kuznetsov's formula is the tool that sees this cancellation.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Evaluate the Salié sum $T(1,1;5)$ from <a href="#t-salie">Theorem 30.9</a> and check it by direct summation.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $mn=1$ is a square with roots $y=\pm1$, and $\bigl(\frac15\bigr)=1$. Since $5\equiv1\pmod4$, $G_5=\sqrt5$. <a href="#t-salie">Theorem 30.9</a> gives
+$$T(1,1;5)=\sqrt5\bigl(e(\tfrac25)+e(-\tfrac25)\bigr)=2\sqrt5\cos\tfrac{4\pi}5=-\tfrac{\sqrt5(1+\sqrt5)}2=-\tfrac{5+\sqrt5}2.$$
+Directly, the squares modulo $5$ are $1,4$ and the nonsquares $2,3$, so with the pairs $(x,\bar x)$ of Exercise 4,
+$$T(1,1;5)=e\bigl(\tfrac25\bigr)+e\bigl(\tfrac85\bigr)-2=2\cos\tfrac{4\pi}5-2=-\tfrac{5+\sqrt5}2\approx-3.618.$$
+Unlike Kloosterman sums, Salié sums are explicit, and $|T|\le2\sqrt5$ holds with the exact value $|T|\approx3.618$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Use <a href="#l-kuzs">Lemma 30.17</a>(b) to show that $\int_0^\infty e^{-a}K_0(a)\,da=1$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $w=1$, so $f(a)=ae^{-a}$ and $F_1(r)=\int_0^\infty ae^{-a}K_{ir}(a)\frac{da}a=\int_0^\infty e^{-a}K_{ir}(a)\,da$. <a href="#l-kuzs">Lemma 30.17</a>(b) gives
+$$F_1(r)=\frac{\sqrt\pi\,\Gamma(1+ir)\Gamma(1-ir)}{2\,\Gamma(\frac32)}=\Gamma(1+ir)\Gamma(1-ir)=\frac{\pi r}{\sinh(\pi r)},$$
+using $\Gamma(\frac32)=\frac{\sqrt\pi}2$ and the reflection formula. At $r=0$ the limit is $1$, and $K_{i0}=K_0$, so $\int_0^\infty e^{-a}K_0(a)\,da=1$. A numerical quadrature confirms this to twenty digits.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>Since $S_4=\{0\}$, apply <a href="#t-pet">Theorem 30.5</a> with $k=4$ and $m=n=1$ to show that $\sum_{c\ge1}\frac{S(1,1;c)}cJ_3\bigl(\frac{4\pi}c\bigr)=-\frac1{2\pi}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $k=4$ the space of cusp forms is zero, so the left side of the Petersson formula is an empty sum. With $m=n=1$ and $i^{-4}=1$ the formula reads $0=1+2\pi\sum_c\frac{S(1,1;c)}cJ_3\bigl(\frac{4\pi}c\bigr)$, which is the claim. The series converges absolutely because $J_3(x)\ll x^3$ near $0$, so the terms are $\ll c^{-7/2+\varepsilon}$ by <a href="#t-weil">Theorem 30.4</a>. Numerically, summing $c\le3000$ gives $-0.1591549431$, matching $-\frac1{2\pi}\approx-0.1591549431$. The same argument works for $k=6,8,10,14$, where $S_k=\{0\}$ as well.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bru78">[Bru78] R. W. Bruggeman, Fourier coefficients of cusp forms, <i>Invent. Math.</i> 45 (1978), 1–18.</li>
+<li id="b-di82">[DI82] J.-M. Deshouillers, H. Iwaniec, Kloosterman sums and Fourier coefficients of cusp forms, <i>Invent. Math.</i> 70 (1982), 219–288.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-iwa02">[Iwa02] H. Iwaniec, <i>Spectral Methods of Automorphic Forms</i>, 2nd ed., Graduate Studies in Mathematics 53, American Mathematical Society, 2002.</li>
+<li id="b-iwa97">[Iwa97] H. Iwaniec, <i>Topics in Classical Automorphic Forms</i>, Graduate Studies in Mathematics 17, American Mathematical Society, 1997.</li>
+<li id="b-kat88">[Kat88] N. M. Katz, <i>Gauss Sums, Kloosterman Sums, and Monodromy Groups</i>, Annals of Mathematics Studies 116, Princeton University Press, 1988.</li>
+<li id="b-klo26">[Klo26] H. D. Kloosterman, On the representation of numbers in the form $ax^2+by^2+cz^2+dt^2$, <i>Acta Math.</i> 49 (1926), 407–464.</li>
+<li id="b-kuz80">[Kuz80] N. V. Kuznetsov, Petersson's conjecture for cusp forms of weight zero and Linnik's conjecture. Sums of Kloosterman sums, <i>Math. USSR Sb.</i> 39 (1981), 299–342.</li>
+<li id="b-sal32">[Sal32] H. Salié, Über die Kloostermanschen Summen $S(u,v;q)$, <i>Math. Z.</i> 34 (1932), 91–109.</li>
+<li id="b-st09">[ST09] P. Sarnak, J. Tsimerman, On Linnik and Selberg's conjecture about sums of Kloosterman sums, in <i>Algebra, Arithmetic, and Geometry</i>, Progress in Mathematics 270, Birkhäuser, 2009, 619–635.</li>
+<li id="b-tit86">[Tit86] E. C. Titchmarsh, <i>The Theory of the Riemann Zeta-Function</i>, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.</li>
+<li id="b-wat44">[Wat44] G. N. Watson, <i>A Treatise on the Theory of Bessel Functions</i>, 2nd ed., Cambridge University Press, 1944.</li>
+<li id="b-wei48">[Wei48] A. Weil, On some exponential sums, <i>Proc. Nat. Acad. Sci. USA</i> 34 (1948), 204–207.</li>
+<li id="b-wil80">[Wil80] J. A. Wilson, Some hypergeometric orthogonal polynomials, <i>SIAM J. Math. Anal.</i> 11 (1980), 690–701.</li>
+<li id="b-yak96">[Yak96] S. B. Yakubovich, <i>Index Transforms</i>, World Scientific, 1996.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+const inv30=(p)=>{const I=new Int32Array(p);I[1]=1;for(let i=2;i<p;i++)I[i]=(p-Math.floor(p/i)*I[p%i]%p)%p;return I};
+/* ---------- 1. Sato-Tate ---------- */
+{
+  const get=canvas('stCv');const cache={};
+  const data=p=>{if(cache[p])return cache[p];const I=inv30(p);const M=Math.min(p-1,p>50000?1200:4000);const vals=new Float64Array(M);const step=(p-1)/M;
+    const cs=new Float64Array(p);for(let j=0;j<p;j++)cs[j]=Math.cos(2*Math.PI*j/p);
+    for(let k=0;k<M;k++){const a=1+Math.floor(k*step);let s=0;for(let x=1;x<p;x++){s+=cs[(x+a*I[x]%p)%p]}vals[k]=s/(2*Math.sqrt(p))}return cache[p]=vals};
+  const w=widget('stCv',t=>{const p=+$('stP').value;const V=data(p);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const NB=24;
+    const K=Math.max(1,Math.round(t*V.length));const b=new Float64Array(NB);let mx=0;for(let i=0;i<K;i++){b[Math.min(NB-1,Math.floor((V[i]+1)/2*NB))]++;mx=Math.max(mx,Math.abs(V[i]))}
+    const PX=xmap(L,R,-1,1),PY=xmap(B,Tp,0,0.9);axes(x,L,R,Tp,B,[-1,-0.5,0,0.5,1].map(u=>[PX(u),String(u)]),[0,0.3,0.6,0.9].map(u=>[PY(u),String(u)]));
+    const bw=(R-L)/NB;for(let i=0;i<NB;i++){const d=b[i]/K/(2/NB);x.fillStyle=alpha(C.thm,0.7);x.fillRect(L+i*bw+1,PY(d),bw-2,B-PY(d))}
+    const pts=[];for(let i=0;i<=200;i++){const u=-1+2*i/200;pts.push([PX(u),PY(2/Math.PI*Math.sqrt(Math.max(0,1-u*u)))])}line(x,pts,C.def,2.2);
+    $('stOut').textContent=`p = ${p}, ${K} values of a, largest |S(1,a;p)|/√p = ${(2*mx).toFixed(4)}`;
+  });
+  const play=()=>anim('st',4000,t=>{w.t=t;w.draw(t)});$('stPlay').onclick=play;$('stP').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. Kloosterman paths ---------- */
+{
+  const get=canvas('kpCv');let st=null;
+  const make=()=>{const p=+$('kpP').value;const I=inv30(p);let a=$('kpA').value;a=a==='r'?1+Math.floor(Math.random()*(p-1)):+a;const pts=[[0,0]];let re=0,im=0;const sq=Math.sqrt(p);
+    for(let x=1;x<p;x++){const j=(x+a*I[x]%p)%p;re+=Math.cos(2*Math.PI*j/p)/sq;im+=Math.sin(2*Math.PI*j/p)/sq;pts.push([re,im])}st={p,a,pts}};
+  const w=widget('kpCv',t=>{if(!st)make();const {p,a,pts}=st;const [x,W,H]=get();let x0=0,x1=0,y0=0,y1=0;for(const q of pts){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}
+    const S=Math.min((W-30)/(x1-x0+0.2),(H-30)/(y1-y0+0.2)),cx=W/2-S*(x0+x1)/2,cy=H/2+S*(y0+y1)/2;
+    x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(cx+S*(x0-0.1),cy);x.lineTo(cx+S*(x1+0.1),cy);x.stroke();
+    const K=Math.max(2,Math.round(t*pts.length));line(x,pts.slice(0,K).map(q=>[cx+S*q[0],cy-S*q[1]]),C.def,1.2);
+    const l=pts[K-1];x.fillStyle=C.thm;x.beginPath();x.arc(cx+S*l[0],cy-S*l[1],4.5,0,7);x.fill();
+    $('kpOut').textContent=`p = ${p}, a = ${a}, current point ${l[0].toFixed(3)} ${l[1]<0?'−':'+'} ${Math.abs(l[1]).toFixed(3)}i`+(K===pts.length?`, so S(1,a;p)/√p = ${l[0].toFixed(4)}`:'');
+  });
+  const play=()=>anim('kp',5000,t=>{w.t=t;w.draw(t)});$('kpPlay').onclick=()=>{make();play()};for(const id of['kpP','kpA'])$(id).addEventListener('change',()=>{make();play()});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

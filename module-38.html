@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 38</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 38: function fields, the zeta function and prime polynomial theorem for F_q[T], Dirichlet L-functions as polynomials, the Weil conjectures and the Hasse-Weil bound, genus two curves and the large q limit of Katz and Sarnak, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md on"><a href="module-38.html#start"><b>38</b>Function fields</a><ol id="toc"></ol></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 38</p>
+<h1>Function Fields</h1>
+
+</div>
+<p class="lede">The ring $\mathbb F_q[T]$ of polynomials over a finite field shares with $\mathbb Z$ the division algorithm and unique factorisation, and its field of fractions plays the role of $\mathbb Q$. In this setting the analogue of the Riemann zeta function is a rational function, the prime number theorem has an exact form found by Gauss, and the analogue of the Riemann Hypothesis is a theorem, proved by Weil in 1948. Function fields are therefore a laboratory in which conjectures about $\mathbb Z$ can be tested, and sometimes proved, in particular in the limit of a large finite field.</p>
+<p>We prove the zeta function and prime polynomial theorem, show that Dirichlet $L$-functions are polynomials, and derive from Weil's theorem the prime polynomial theorem in arithmetic progressions with square-root error, the Hasse–Weil bound, and an explicit description of the zeta function of a genus two curve.</p>
+<p><i>Prerequisites.</i> Chapters 4, 5 and 33, and <a href="module-37.html#t-hasse">Theorem 37.3</a>.</p>
+</section>
+
+<!-- 38.1 -->
+<section class="sec" id="polys" data-t="Polynomials">
+<h2><span class="num">38.1</span>Primes in $\mathbb F_q[T]$</h2>
+
+<div class="box def" id="d-ff"><div class="bar"><span class="hd"><b>Definition 38.1</b> (The ring $\mathbb F_q[T]$)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 1–2]</a></span></div><div class="bd">
+<p>Let $q$ be a prime power and $A=\mathbb F_q[T]$. The <b>norm</b> of a nonzero $f\in A$ is $|f|=q^{\deg f}=\#(A/fA)$. A <b>prime</b> of $A$ is a monic irreducible polynomial. The <b>von Mangoldt function</b> is defined on monic $f$ by $\Lambda(f)=\deg P$ if $f=P^k$ for a prime $P$ and $k\ge1$, and $\Lambda(f)=0$ otherwise. We write $\pi_q(n)$ for the number of primes of degree $n$. The <b>zeta function</b> of $A$ is
+$$\zeta_A(s)=\sum_{f\text{ monic}}\frac1{|f|^s}=\prod_P\Bigl(1-\frac1{|P|^s}\Bigr)^{-1},\qquad\operatorname{Re}s>1,$$
+the Euler product holding by unique factorisation. It is convenient to put $u=q^{-s}$ and write $Z_A(u)=\zeta_A(s)$.</p></div></div>
+
+<div class="box thm" id="t-zA"><div class="bar"><span class="hd"><b>Theorem 38.2</b> (The zeta function of $\mathbb F_q[T]$)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 2]</a></span></div><div class="bd">
+<p>For $|u|\lt \frac1q$,
+$$Z_A(u)=\sum_{n\ge0}q^nu^n=\frac1{1-qu},$$
+so that $\zeta_A(s)=\frac1{1-q^{1-s}}$ extends to a meromorphic function on $\mathbb C$, with no zeros, and with simple poles exactly at the points $s=1+\frac{2\pi ik}{\log q}$, $k\in\mathbb Z$.</p></div>
+<details><summary>Proof</summary><div>
+<p>There are exactly $q^n$ monic polynomials of degree $n$, since each of the $n$ lower coefficients is an arbitrary element of $\mathbb F_q$. Hence $\sum_f|f|^{-s}=\sum_nq^nq^{-ns}=\sum_n(qu)^n$, a geometric series convergent for $|qu|\lt 1$, that is, $\operatorname{Re}s>1$. Its sum $\frac1{1-q^{1-s}}$ is meromorphic, never zero, and has poles where $q^{1-s}=1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-ppt"><div class="bar"><span class="hd"><b>Theorem 38.3</b> (The prime polynomial theorem, Gauss)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 2]</a><a class="cite" href="#b-ir90">[IR90, Ch. 7]</a></span></div><div class="bd">
+<p>For every $n\ge1$,
+$$\sum_{d\mid n}d\,\pi_q(d)=q^n,\qquad\text{so}\qquad\pi_q(n)=\frac1n\sum_{d\mid n}\mu(d)q^{n/d}=\frac{q^n}n+O\Bigl(\frac{q^{n/2}}n\Bigr).$$
+More precisely, $\bigl|\pi_q(n)-\frac{q^n}n\bigr|\le\frac{2q^{n/2}}n$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Take the logarithmic derivative of the Euler product in the variable $u$. Since $|P|^{-s}=u^{\deg P}$,
+$$u\frac{Z_A'(u)}{Z_A(u)}=\sum_Pu\frac d{du}\bigl(-\log(1-u^{\deg P})\bigr)=\sum_P\sum_{k\ge1}\deg P\,u^{k\deg P}=\sum_{n\ge1}\Bigl(\sum_{\deg f=n}\Lambda(f)\Bigr)u^n.$$
+On the other hand, by <a href="#t-zA">Theorem 38.2</a>, $u\frac{Z_A'}{Z_A}=\frac{qu}{1-qu}=\sum_{n\ge1}q^nu^n$. Comparing coefficients,
+$$\sum_{\deg f=n}\Lambda(f)=q^n.$$
+The left side counts each prime $P$ of degree $d\mid n$ once, with weight $d$, through $f=P^{n/d}$, so it equals $\sum_{d\mid n}d\pi_q(d)$. Möbius inversion of $g(n)=n\pi_q(n)$ against $q^n$ gives $n\pi_q(n)=\sum_{d\mid n}\mu(d)q^{n/d}$.</p>
+<p>For the error, the term $d=1$ is $q^n$, and the remaining terms have $n/d\le n/2$, so they are at most $\sum_{k\le n/2}q^k\le\frac q{q-1}q^{n/2}\le2q^{n/2}$ in absolute value. Dividing by $n$ gives the bound. <span class="qed">∎</span></p></div></details></div>
+
+<p><a href="#t-ppt">Theorem 38.3</a> is the exact analogue of the prime number theorem with the error term predicted by the Riemann Hypothesis, since $|P|=q^n=X$ gives $\pi_q(n)\approx\frac X{\log_qX}$ with error $O(X^{1/2})$. The reason is that $\zeta_A$ has no zeros at all. Figure 1 shows the ratio $n\pi_q(n)/q^n$ and checks the formula against a direct sieve for $q=2$.</p>
+
+<figure class="viz" data-title="The prime polynomial theorem"><canvas id="ppCv" height="300" aria-label="The normalised number of irreducible polynomials of each degree, and the normalised error"></canvas>
+<div class="ctl"><label>field size $q$ <select id="ppQ"><option value="2" selected>2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></label> <button class="pri" id="ppPlay">Count</button><span class="out" id="ppOut"></span></div>
+<figcaption><b>Figure 1.</b> Bars show the normalised error $\bigl(n\pi_q(n)-q^n\bigr)/q^{n/2}$ for $n=1,\ldots,24$, computed from <a href="#t-ppt">Theorem 38.3</a>. It is close to $-1$ for even $n$, where the term $d=2$ contributes $-q^{n/2}$, and tends to $0$ for odd $n$, where the largest correction is $-q^{n/3}$ or smaller. The bounds $\pm2$ of the theorem are dashed. For $q=2$ and $n\le16$, the readout also reports the count obtained by sieving all binary polynomials of degree at most $16$, which agrees with the formula.</figcaption></figure>
+
+<div class="box thm" id="t-dirff"><div class="bar"><span class="hd"><b>Theorem 38.4</b> (Dirichlet $L$-functions are polynomials)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 4]</a></span></div><div class="bd">
+<p>Let $m\in A$ be monic of degree $M\ge1$, and let $\chi$ be a nontrivial character of $(A/mA)^\times$, extended by $0$ to polynomials not coprime to $m$. Then
+$$L(u,\chi)=\sum_{f\text{ monic}}\chi(f)u^{\deg f}=\prod_P\bigl(1-\chi(P)u^{\deg P}\bigr)^{-1}$$
+is a polynomial in $u$ of degree at most $M-1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>The coefficient of $u^n$ is $\sum_{f\text{ monic},\deg f=n}\chi(f)$. For $n\ge M$, the monic polynomials of degree $n$ run over each residue class modulo $m$ exactly $q^{n-M}$ times, because by the division algorithm $f=gm+r$ with $g$ monic of degree $n-M$ and $\deg r\lt M$ arbitrary, and distinct $(g,r)$ give distinct $f$. Hence the sum is $q^{n-M}\sum_{r\bmod m}\chi(r)=0$ by orthogonality, since $\chi$ is nontrivial. <span class="qed">∎</span></p></div></details></div>
+
+<p>Write $L(u,\chi)=\prod_{j=1}^{M-1}(1-\alpha_ju)$, allowing some $\alpha_j=0$. Weil's theorem, <a href="#t-weilc">Theorem 38.7</a> below applied to the curve attached to $\chi$ by class field theory, implies that each nonzero $\alpha_j$ has $|\alpha_j|=\sqrt q$ or $|\alpha_j|=1$, the latter only for the trivial zeros coming from characters that are even or imprimitive [Ros02, Ch. 4 and Ch. 9]. This is the <b>Riemann Hypothesis for Dirichlet $L$-functions over $\mathbb F_q[T]$</b>.</p>
+
+<div class="box lem" id="c-ppap"><div class="bar"><span class="hd"><b>Corollary 38.5</b> (Prime polynomials in arithmetic progressions)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 4]</a></span></div><div class="bd">
+<p>Let $m$ be monic of degree $M$, and $a$ coprime to $m$. The number $\pi_q(n;m,a)$ of primes $P\equiv a\pmod m$ of degree $n$ satisfies
+$$\Bigl|\pi_q(n;m,a)-\frac{q^n}{n\,\Phi(m)}\Bigr|\le\frac{(M+1)\,q^{n/2}+M}n,$$
+where $\Phi(m)=\#(A/mA)^\times$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Logarithmic differentiation of the Euler product, as in the proof of <a href="#t-ppt">Theorem 38.3</a>, gives for nontrivial $\chi$
+$$\sum_{\deg f=n}\Lambda(f)\chi(f)=-\sum_j\alpha_j^n,$$
+which is at most $(M-1)q^{n/2}$ in absolute value by the Riemann Hypothesis. For the trivial character $\chi_0$, the sum is $q^n$ minus the contribution of the primes dividing $m$, which is at most $M$ in absolute value for $n\ge1$, since those primes have total degree at most $M$ and each contributes at most its degree. By orthogonality of characters,
+$$\sum_{\substack{\deg f=n\\f\equiv a\ (m)}}\Lambda(f)=\frac1{\Phi(m)}\sum_\chi\bar\chi(a)\sum_{\deg f=n}\Lambda(f)\chi(f),$$
+and the right side differs from $\frac{q^n}{\Phi(m)}$ by at most $\frac{M}{\Phi(m)}+\frac{\Phi(m)-1}{\Phi(m)}(M-1)q^{n/2}\le M+(M-1)q^{n/2}$. The left side is $n\,\pi_q(n;m,a)$ plus the contribution of prime powers $P^k$ with $k\ge2$ and $\deg P^k=n$, whose total is at most $\sum_{d\mid n,\,d\le n/2}d\,\pi_q(d)\le\sum_{d\le n/2}q^d\le2q^{n/2}$, by the first identity of <a href="#t-ppt">Theorem 38.3</a>. Adding the two errors and dividing by $n$ gives the claim. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-38-1-1"><div class="bar"><span class="hd"><b>Example</b> (Counting irreducible polynomials over $\mathbb F_2$)</span></div><div class="bd"><p><a href="#t-ppt">Theorem 38.3</a> gives $\pi_2(n)=2,1,2,3,6,9,18,30,56,99$ for $n=1,\dots,10$. For example $\pi_2(4)=\frac14(16-4)=3$, the polynomials $T^4+T+1$, $T^4+T^3+1$ and $T^4+T^3+T^2+T+1$. At $n=10$, $\frac{2^{10}}{10}=102.4$ and $|99-102.4|=3.4$ is within the bound $\frac{2\cdot2^5}{10}=6.4$.</p></div></div>
+<div class="box rem" id="ex-38-1-2"><div class="bar"><span class="hd"><b>Example</b> (Primes in progressions modulo $T$)</span></div><div class="bd"><p>Over $\mathbb F_3$ with $m=T$, a polynomial is coprime to $m$ when its constant term $a$ is $1$ or $2$, and $\Phi(T)=2$. Of the $18$ monic irreducibles of degree $4$, $8$ have $P(0)=1$ and $10$ have $P(0)=2$. <a href="#c-ppap">Corollary 38.5</a> predicts $\frac{81}8=10.125$ with error at most $\frac{2\cdot9+1}4=4.75$.</p></div></div>
+<div class="box exr" id="sx-38-1-1"><div class="bar"><span class="hd"><b>Exercise 38.1.1</b></span></div><div class="bd"><p>Verify $\sum_{d\mid n}d\,\pi_q(d)=q^n$ for $q=3$, $n=4$.</p></div>
+<details><summary>Solution</summary><div><p>$\pi_3(1)=3$, $\pi_3(2)=3$ and $\pi_3(4)=18$, so $1\cdot3+2\cdot3+4\cdot18=81=3^4$.</p></div></details></div>
+<div class="box exr" id="sx-38-1-2"><div class="bar"><span class="hd"><b>Exercise 38.1.2</b></span></div><div class="bd"><p>Compute $L(u,\chi)$ for the nontrivial character modulo $m=T^2$ over $\mathbb F_2$, given by $\chi(f)=(-1)^{c_1}$ where $c_1$ is the coefficient of $T$, for $f$ with $f(0)=1$.</p></div>
+<details><summary>Solution</summary><div><p>For $\deg f=0$, $f=1$ gives $1$. For $\deg f=1$, $f=T+1$ gives $-1$. For $\deg f\ge2$ the coefficient $c_1$ is free, so the contributions cancel. Hence $L(u,\chi)=1-u$, of degree $1=M-1$, as <a href="#t-dirff">Theorem 38.4</a> allows.</p></div></details></div>
+<div class="box exr" id="sx-38-1-3"><div class="bar"><span class="hd"><b>Exercise 38.1.3</b></span></div><div class="bd"><p>Show from <a href="#t-zA">Theorem 38.2</a> that $\sum_{\deg f=n,\ f\text{ monic}}\Lambda(f)=q^n$.</p></div>
+<details><summary>Solution</summary><div><p>$Z(u)=\frac1{1-qu}$, so $u\frac{Z'}Z=\frac{qu}{1-qu}=\sum_{n\ge1}q^nu^n$. Expanding the Euler product gives $u\frac{Z'}Z=\sum_f\Lambda(f)u^{\deg f}$, and comparing coefficients gives the claim.</p></div></details></div>
+</section>
+<!-- 38.2 -->
+<section class="sec" id="curves" data-t="Curves and Weil">
+<h2><span class="num">38.2</span>Curves over finite fields and the Weil conjectures</h2>
+
+<div class="box def" id="d-zc"><div class="bar"><span class="hd"><b>Definition 38.6</b> (The zeta function of a curve)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 5]</a><a class="cite" href="#b-ir90">[IR90, Ch. 11]</a></span></div><div class="bd">
+<p>Let $C$ be a smooth projective geometrically irreducible curve over $\mathbb F_q$, and let $N_n=\#C(\mathbb F_{q^n})$. The <b>zeta function</b> of $C$ is the formal power series
+$$Z(C,u)=\exp\Bigl(\sum_{n\ge1}\frac{N_n}nu^n\Bigr).$$
+For the projective line, $N_n=q^n+1$, and $Z(\mathbb P^1,u)=\frac1{(1-u)(1-qu)}$, which is $Z_A(u)$ times the factor $\frac1{1-u}$ of the point at infinity.</p></div></div>
+
+<div class="box thm" id="t-weilc"><div class="bar"><span class="hd"><b>Theorem 38.7</b> (The Weil conjectures for curves, Weil, 1948)</span><span class="src"><a class="cite" href="#b-wei48">[Wei48]</a><a class="cite" href="#b-bom73">[Bom73]</a><a class="cite" href="#b-ros02">[Ros02, Ch. 5]</a></span></div><div class="bd">
+<p>Let $C$ have genus $g$. Then
+$$Z(C,u)=\frac{P(u)}{(1-u)(1-qu)},\qquad P(u)=\prod_{j=1}^{2g}(1-\alpha_ju)\in\mathbb Z[u],$$
+with the functional equation $P(u)=q^gu^{2g}P\bigl(\frac1{qu}\bigr)$, and every $\alpha_j$ satisfies $|\alpha_j|=\sqrt q$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Rationality and the functional equation follow from the Riemann–Roch theorem for $C$, applied to count the effective divisors of each degree, as F. K. Schmidt showed in 1931. The Riemann Hypothesis $|\alpha_j|=\sqrt q$ is equivalent to the bound $|N_n-q^n-1|\le2gq^{n/2}+O(1)$ for all $n$. Weil proved it by the positivity of the intersection form on $C\times C$, which generalises the argument of <a href="module-37.html#t-hasse">Theorem 37.3</a>. Bombieri, following Stepanov, gave an elementary proof in 1973. One constructs, by Riemann–Roch, an auxiliary function vanishing to high order at all points of $C(\mathbb F_{q^n})$, and compares its number of zeros with its degree, which gives $N_n\le q^n+O(gq^{n/2})$ for $n$ even and large, and then a lower bound by applying the same argument to twisted Frobenius. Since the bound holds for all large even $n$, the reciprocal roots satisfy $|\alpha_j|\le\sqrt q$, and the functional equation gives equality. See [Bom73] and [Ros02, Ch. 5]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="c-hw"><div class="bar"><span class="hd"><b>Corollary 38.8</b> (The Hasse–Weil bound)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 5]</a></span></div><div class="bd">
+<p>For every $n\ge1$,
+$$N_n=q^n+1-\sum_{j=1}^{2g}\alpha_j^n,\qquad\text{so}\qquad|N_n-q^n-1|\le2g\,q^{n/2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Take the logarithmic derivative of both expressions for $Z(C,u)$ and multiply by $u$. The definition gives $\sum_nN_nu^n$. <a href="#t-weilc">Theorem 38.7</a> gives
+$$\sum_j\frac{-\alpha_ju}{1-\alpha_ju}+\frac u{1-u}+\frac{qu}{1-qu}=\sum_{n\ge1}\Bigl(1+q^n-\sum_j\alpha_j^n\Bigr)u^n.$$
+Comparing coefficients gives the formula for $N_n$, and $|\alpha_j^n|=q^{n/2}$ gives the bound. <span class="qed">∎</span></p></div></details></div>
+
+<p>For an elliptic curve, $g=1$ and $P(u)=1-a_qu+qu^2$, so <a href="#c-hw">Corollary 38.8</a> contains Hasse's <a href="module-37.html#t-hasse">Theorem 37.3</a>. For genus two, the numerator is determined by two point counts.</p>
+
+<div class="box lem" id="p-g2"><div class="bar"><span class="hd"><b>Proposition 38.9</b> (Curves of genus two)</span><span class="src"><a class="cite" href="#b-ros02">[Ros02, Ch. 5]</a><a class="cite" href="#b-ks99">[KS99, Ch. 10]</a></span></div><div class="bd">
+<p>Let $p$ be an odd prime and $C\colon y^2=f(x)$ with $f\in\mathbb F_p[x]$ squarefree of degree $5$, a curve of genus $2$ with one point at infinity. Put $c_1=N_1-p-1$ and $c_2=\frac12\bigl(N_2-p^2-1+c_1^2\bigr)$. Then
+$$P(u)=1+c_1u+c_2u^2+pc_1u^3+p^2u^4.$$
+Moreover, writing the reciprocal roots as $\sqrt p\,e^{\pm i\theta_1}$ and $\sqrt p\,e^{\pm i\theta_2}$, the numbers $w_k=2\cos\theta_k$ are the two roots of
+$$w^2+\frac{c_1}{\sqrt p}\,w+\frac{c_2}p-2=0,$$
+and the Riemann Hypothesis for $C$ says exactly that both roots are real and lie in $[-2,2]$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="#c-hw">Corollary 38.8</a>, the power sums of the $\alpha_j$ are $s_1=p+1-N_1=-c_1$ and $s_2=p^2+1-N_2$. The coefficient of $u$ in $P(u)=\prod(1-\alpha_ju)$ is $-s_1=c_1$, and the coefficient of $u^2$ is the second elementary symmetric function $e_2=\frac12(s_1^2-s_2)=c_2$. The functional equation $P(u)=p^2u^4P(\frac1{pu})$ gives the coefficients of $u^3$ and $u^4$.</p>
+<p>The $\alpha_j$ are the roots of $z^4+c_1z^3+c_2z^2+pc_1z+p^2$, the reversed polynomial. Substituting $z=\sqrt p\,\zeta$ and dividing by $p^2\zeta^2$ gives
+$$\Bigl(\zeta^2+\zeta^{-2}\Bigr)+\frac{c_1}{\sqrt p}\Bigl(\zeta+\zeta^{-1}\Bigr)+\frac{c_2}p=0,$$
+and with $w=\zeta+\zeta^{-1}$, so that $\zeta^2+\zeta^{-2}=w^2-2$, this is the stated quadratic. A root $\zeta$ has $|\zeta|=1$ exactly when $\zeta=e^{i\theta}$, which holds exactly when $w=2\cos\theta$ is real with $|w|\le2$. <span class="qed">∎</span></p></div></details></div>
+
+<p>On a curve over $\mathbb F_{p^2}$, the count $N_2$ uses the quadratic character of $\mathbb F_{p^2}$, which is the Legendre symbol of the norm to $\mathbb F_p$, since the norm map is a surjective homomorphism of the multiplicative groups. Figure 2 computes $N_1$ and $N_2$ for random curves and checks the Riemann Hypothesis in the form of <a href="#p-g2">Proposition 38.9</a>.</p>
+
+<div class="box rem" id="ex-38-2-1"><div class="bar"><span class="hd"><b>Example</b> (An elliptic curve over $\mathbb F_5$ and $\mathbb F_{25}$)</span></div><div class="bd"><p>For $E\colon y^2=x^3+x+1$ over $\mathbb F_5$, $N_1=9$, so $\alpha_1+\alpha_2=5+1-9=-3$ and $\alpha_1\alpha_2=5$. Then $P(u)=1+3u+5u^2$, and <a href="#c-hw">Corollary 38.8</a> gives $N_2=26-(\alpha_1^2+\alpha_2^2)=26-(9-10)=27$, within $26\pm10$.</p></div></div>
+<div class="box rem" id="ex-38-2-2"><div class="bar"><span class="hd"><b>Example</b> (A genus two curve over $\mathbb F_5$)</span></div><div class="bd"><p>For $C\colon y^2=x^5+x+1$ over $\mathbb F_5$, a direct count gives $N_1=6$ and $N_2=46$. So $c_1=0$, $c_2=\frac12(46-26+0)=10$, and <a href="#p-g2">Proposition 38.9</a> gives $P(u)=1+10u^2+25u^4=(1+5u^2)^2$. The reciprocal roots are $\pm i\sqrt5$, each twice, all of absolute value $\sqrt5$, as <a href="#t-weilc">Theorem 38.7</a> requires.</p></div></div>
+<div class="box exr" id="sx-38-2-1"><div class="bar"><span class="hd"><b>Exercise 38.2.1</b></span></div><div class="bd"><p>Check the functional equation of <a href="#t-weilc">Theorem 38.7</a> for $P(u)=1+3u+5u^2$ with $q=5$, $g=1$.</p></div>
+<details><summary>Solution</summary><div><p>$q^gu^{2g}P(\frac1{qu})=5u^2\bigl(1+\frac3{5u}+\frac5{25u^2}\bigr)=5u^2+3u+1=P(u)$.</p></div></details></div>
+<div class="box exr" id="sx-38-2-2"><div class="bar"><span class="hd"><b>Exercise 38.2.2</b></span></div><div class="bd"><p>Predict $N_3$ for the genus two curve of the previous example.</p></div>
+<details><summary>Solution</summary><div><p>$N_3=125+1-\sum\alpha_j^3$. With $\alpha=\pm i\sqrt5$ twice, $\alpha^3=\mp5i\sqrt5$, and these cancel in pairs. So $N_3=126$.</p></div></details></div>
+<div class="box exr" id="sx-38-2-3"><div class="bar"><span class="hd"><b>Exercise 38.2.3</b></span></div><div class="bd"><p>Show that $Z(\mathbb P^1,u)=\frac1{(1-u)(1-qu)}$ from $N_n=q^n+1$.</p></div>
+<details><summary>Solution</summary><div><p>$\sum_n\frac{q^n+1}nu^n=-\log(1-qu)-\log(1-u)$, and exponentiating gives the claim.</p></div></details></div>
+</section>
+
+<!-- 38.3 -->
+<section class="sec" id="largeq" data-t="Large q">
+<h2><span class="num">38.3</span>The large $q$ limit</h2>
+
+<div class="box thm" id="t-ks"><div class="bar"><span class="hd"><b>Theorem 38.10</b> (Equidistribution in families, Deligne, Katz–Sarnak)</span><span class="src"><a class="cite" href="#b-ks99">[KS99, Ch. 10]</a><a class="cite" href="#b-del80">[Del80]</a></span></div><div class="bd">
+<p>Fix $g\ge1$. For odd $q$ and $f$ running over the squarefree monic polynomials of degree $2g+1$ over $\mathbb F_q$, the conjugacy classes in $\mathrm{USp}(2g)$ of the unitarised Frobenius elements $q^{-1/2}\operatorname{Frob}$ of the curves $y^2=f(x)$ become equidistributed with respect to the Haar measure as $q\to\infty$. For $g=2$, the eigenangles $(\theta_1,\theta_2)$ have the limiting density proportional to
+$$(\cos\theta_1-\cos\theta_2)^2\sin^2\theta_1\sin^2\theta_2,$$
+and each angle separately has the density $\frac1\pi\sin^2\theta\,(1+4\cos^2\theta)$ on $[0,\pi]$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Deligne's equidistribution theorem, a consequence of his proof of the Riemann Hypothesis in Weil II, reduces the statement to the computation of the geometric monodromy group of the family of hyperelliptic curves, which Katz and Sarnak, building on work of J.-K. Yu, showed is the full symplectic group. The density for $g=2$ is the Weyl integration formula for $\mathrm{USp}(4)$. For the marginal, integrate over $\theta_2$, using $\int_0^\pi\sin^2=\frac\pi2$, $\int_0^\pi\cos\phi\sin^2\phi\,d\phi=0$ and $\int_0^\pi\cos^2\phi\sin^2\phi\,d\phi=\frac\pi8$, which gives a multiple of $\sin^2\theta\bigl(\frac\pi2\cos^2\theta+\frac\pi8\bigr)$, and normalise. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $g=1$ the measure is the Sato–Tate measure, and <a href="#t-ks">Theorem 38.10</a> is the large $q$ form of Birch's <a href="module-37.html#t-birch">Theorem 37.5</a>. Katz and Sarnak proposed that the same symmetry types govern the low-lying zeros of families of $L$-functions over $\mathbb Q$, which led to the low-lying zeros conjectures discussed in Chapter 13.</p>
+
+<figure class="viz" data-title="Genus two curves"><canvas id="g2Cv" height="300" aria-label="Histogram of eigenangles of random genus two curves against the USp(4) marginal density"></canvas>
+<div class="ctl"><label>prime $p$ <select id="g2P"><option value="31">31</option><option value="101" selected>101</option><option value="211">211</option></select></label> <button class="pri" id="g2Play">Sample curves</button><span class="out" id="g2Out"></span></div>
+<figcaption><b>Figure 2.</b> For random squarefree quintics $f$ over $\mathbb F_p$, the counts $N_1$ and $N_2$ of points on $y^2=f(x)$ over $\mathbb F_p$ and $\mathbb F_{p^2}$ are computed directly, and the eigenangles $\theta_1,\theta_2$ are found from <a href="#p-g2">Proposition 38.9</a>. The histogram of all angles is compared with the $\mathrm{USp}(4)$ marginal density $\frac1\pi\sin^2\theta(1+4\cos^2\theta)$ of <a href="#t-ks">Theorem 38.10</a>. The readout confirms that every sampled curve satisfies the Riemann Hypothesis, that is, $|w_k|\le2$ for both roots.</figcaption></figure>
+
+<div class="box thm" id="t-ss"><div class="bar"><span class="hd"><b>Theorem 38.11</b> (Twin primes in $\mathbb F_q[T]$, Sawin–Shusterman, 2022)</span><span class="src"><a class="cite" href="#b-ss22">[SS22]</a></span></div><div class="bd">
+<p>Let $p$ be an odd prime, and let $q$ be a power of $p$ that is sufficiently large compared with $p^2$, explicitly $q>c\,p^2$ for an absolute constant $c$. For every nonzero $h\in\mathbb F_q[T]$, the number of monic $f$ of degree $n$ such that $f$ and $f+h$ are both prime is asymptotic, as $n\to\infty$, to $\mathfrak S_q(h)\frac{q^n}{n^2}$, where $\mathfrak S_q(h)$ is the analogue of the Hardy–Littlewood singular series.</p></div>
+<details><summary>Proof</summary><div>
+<p>Sawin and Shusterman express the twin prime count through sums of the Möbius function in short intervals and arithmetic progressions, and bound the relevant sums by the cohomology of certain sheaves on spaces of polynomials. The key is that, in characteristic $p$, the Möbius function of $f+g$ for $g$ in a short interval is related, through the derivative of $f$ in $T$, to a quadratic character evaluated at a polynomial in the coefficients of $g$, a feature without analogue over $\mathbb Z$. The bounds come from Deligne's theorem, and the condition on $q$ ensures that the saving beats the losses. See [SS22]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Earlier, in the limit $q\to\infty$ with $n$ fixed, Bary-Soroker, Bank and Rosenzweig proved the Hardy–Littlewood conjectures, and Keating and Rudnick computed the variance of prime polynomials in short intervals and progressions, matching random matrix predictions [KR14]. Over $\mathbb Z$ the twin prime conjecture remains open.</p>
+
+<div class="box rem" id="ex-38-3-1"><div class="bar"><span class="hd"><b>Example</b> (The family of elliptic curves over $\mathbb F_p$)</span></div><div class="bd"><p>For $g=1$, <a href="module-37.html#t-birch">Theorem 37.5</a> gives $\sum_{A,B}a_p(A,B)^2=p^2(p-1)$ over all $p^2$ pairs. The mean of $a_p^2/p$ is $\frac{p-1}p$, close to the value $1$ of $\operatorname{tr}(U)^2$ averaged over $\mathrm{USp}(2)=\mathrm{SU}(2)$, as <a href="#t-ks">Theorem 38.10</a> predicts in the large $q$ limit.</p></div></div>
+<div class="box rem" id="ex-38-3-2"><div class="bar"><span class="hd"><b>Example</b> (Twin primes of small degree over $\mathbb F_3$)</span></div><div class="bd"><p>With $h=1$ there are no monic $f$ of degree $2$ over $\mathbb F_3$ with $f$ and $f+1$ both irreducible, and exactly one of degree $3$, namely $f=T^3-T+1$ with $f+1=T^3-T+2$. <a href="#t-ss">Theorem 38.11</a> concerns the limit $n\to\infty$ with $q$ large compared with $p^2$, where such small-degree effects no longer matter.</p></div></div>
+<div class="box exr" id="sx-38-3-1"><div class="bar"><span class="hd"><b>Exercise 38.3.1</b></span></div><div class="bd"><p>Explain why no $f$ of degree $2$ works in the previous example.</p></div>
+<details><summary>Solution</summary><div><p>An irreducible $f$ of degree at least $2$ has no roots, so $f(a)\in\{1,2\}$ for $a\in\mathbb F_3$, and the same for $f+1$. Then $f(a)=1$ for all $a$, so $f-1$ has three roots, which is impossible for $\deg(f-1)=2$ unless $f=1$.</p></div></details></div>
+<div class="box exr" id="sx-38-3-2"><div class="bar"><span class="hd"><b>Exercise 38.3.2</b></span></div><div class="bd"><p>Show that $T^p-T+1$ is irreducible over $\mathbb F_p$ for $p=3$.</p></div>
+<details><summary>Solution</summary><div><p>It has no roots, since $a^3-a=0$ for $a\in\mathbb F_3$. A cubic without roots is irreducible.</p></div></details></div>
+<div class="box exr" id="sx-38-3-3"><div class="bar"><span class="hd"><b>Exercise 38.3.3</b></span></div><div class="bd"><p>What is $\pi_q(n)$ asymptotically, and what does the twin prime asymptotic in <a href="#t-ss">Theorem 38.11</a> look like by analogy with the integers?</p></div>
+<details><summary>Solution</summary><div><p>$\pi_q(n)\sim\frac{q^n}n$. The twin count is $\sim\mathfrak S_q(h)\frac{q^n}{n^2}$, with a singular series $\mathfrak S_q(h)$ that plays the role of $2C_2$ for $h=2$ in $\mathbb Z$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Gauss counted irreducible polynomials over prime fields in an unpublished section of the <i>Disquisitiones</i>, found after his death. Artin's thesis of 1921, published in 1924, studied quadratic extensions of $\mathbb F_p(T)$, defined their zeta functions, and verified the Riemann Hypothesis in many cases. F. K. Schmidt proved rationality and the functional equation in 1931, and Hasse proved the Riemann Hypothesis for elliptic curves in 1933. Weil announced the proof for all curves in 1940 and published it in 1948 [Wei48], together with the conjectures for higher dimensional varieties, proved by Dwork for rationality in 1960 and by Deligne for the Riemann Hypothesis in 1974.</p>
+<p>Stepanov's method of 1969 gave elementary proofs for hyperelliptic curves, and Bombieri extended it to all curves in 1973 [Bom73]. Katz and Sarnak's book of 1999 [KS99] connected monodromy groups with random matrix statistics, and the large $q$ limit has since become a standard testing ground for conjectures over $\mathbb Z$.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that the number of monic irreducible quadratics over $\mathbb F_q$ is $\frac{q^2-q}2$, and the number of monic irreducible cubics is $\frac{q^3-q}3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-ppt">Theorem 38.3</a>, $\pi_q(2)=\frac12(q^2-q)$ and $\pi_q(3)=\frac13(q^3-q)$, since the divisors of $2$ and $3$ are $1$ and the number itself, with $\mu=1,-1$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Let $a\in\mathbb F_q^\times$ and $n\ge1$. Show that $\sum\Lambda(f)=\frac{q^n-1}{q-1}$, the sum over monic $f$ of degree $n$ with $f(0)=a$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $m=T$, so $M=1$ and $(A/TA)^\times\cong\mathbb F_q^\times$, with $f\bmod T=f(0)$. By <a href="#t-dirff">Theorem 38.4</a>, $L(u,\chi)$ has degree $0$ for nontrivial $\chi$, so $L(u,\chi)=1$, and $\sum_{\deg f=n}\Lambda(f)\chi(f)=0$ for $n\ge1$. For the trivial character, the sum is $q^n-\Lambda(T^n)=q^n-1$. Orthogonality gives $\frac{q^n-1}{q-1}$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $C\colon y^2=x^3-x$ over $\mathbb F_p$ with $p\equiv3\pmod4$. Use <a href="module-37.html#p-cm">Proposition 37.4</a> and <a href="#c-hw">Corollary 38.8</a> to show that $N_2=p^2+1+2p$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $g=1$ and $a_p=0$, so $P(u)=1+pu^2$, with $\alpha_{1,2}=\pm i\sqrt p$. Then $\alpha_1^2+\alpha_2^2=-2p$, and <a href="#c-hw">Corollary 38.8</a> gives $N_2=p^2+1+2p=(p+1)^2$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Compute $\pi_2(n)$ for $n\le8$ from <a href="#t-ppt">Theorem 38.3</a>, and compare with $\frac{2^n}n$ and with the error bound $\frac{2\cdot2^{n/2}}n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The formula $\pi_q(n)=\frac1n\sum_{d\mid n}\mu(d)q^{n/d}$ with $q=2$ gives
+$$\pi_2(1),\ldots,\pi_2(8)=2,\ 1,\ 2,\ 3,\ 6,\ 9,\ 18,\ 30.$$
+For instance $\pi_2(4)=\frac14(16-4)=3$, the primes $T^4+T+1$, $T^4+T^3+1$, $T^4+T^3+T^2+T+1$, and $\pi_2(8)=\frac18(256-16)=30$. The main terms $\frac{2^n}n$ are $2,2,2.67,4,6.4,10.67,18.29,32$, and the differences, at most $2$ in absolute value, lie within $\frac{2\cdot2^{n/2}}n$, which is $2.83,2,1.89,2,2.26,2.67,3.23,4$. In general the error really is of size $q^{n/2}/n$, coming from the term $d=2$, as Exercise 9 shows.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Over $\mathbb F_3$ there are $18$ prime quartics, $8$ with constant term $1$ and $10$ with constant term $2$. Explain why this is consistent with Exercise 2, which predicts that $\Lambda$ is equidistributed over the constant terms.</p></div>
+<details><summary>Solution</summary><div>
+<p>Exercise 2 with $q=3$, $n=4$ gives $\sum\Lambda(f)=\frac{81-1}2=40$ over monic quartics with $f(0)=a$, for each $a\in\{1,2\}$. For $a=2$ only primes contribute, since a square or fourth power of a polynomial with nonzero constant term $c$ has constant term $c^2$ or $c^4$, which equals $1$. So the sum is $4\cdot10=40$. For $a=1$ we get $4\cdot8=32$ from primes, plus $2\cdot3=6$ from the squares $P^2$ of the three prime quadratics $T^2+1$, $T^2+T+2$, $T^2+2T+2$, plus $1\cdot2=2$ from $(T+1)^4$ and $(T+2)^4$, for a total of $40$. The prime powers are exactly what makes the counts of primes themselves unequal. As $n\to\infty$ their contribution is $O(q^{n/2})$, consistent with <a href="#c-ppap">Corollary 38.5</a>.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>For $m=T$ and a nontrivial character $\chi$ of $(A/TA)^\times\cong\mathbb F_q^\times$, show that $L(u,\chi)=1$, in agreement with <a href="#t-dirff">Theorem 38.4</a>, and deduce the statement of Exercise 2 for the Dirichlet characters of $\mathbb F_q^\times$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $\chi(f)=\chi(f(0))$. The degree $0$ term is $\chi(1)=1$. For $n\ge1$, as $f$ runs over the $q^n$ monic polynomials of degree $n$, the constant term $f(0)$ takes each value of $\mathbb F_q$ exactly $q^{n-1}$ times, so the coefficient of $u^n$ is $q^{n-1}\sum_{c\in\mathbb F_q^\times}\chi(c)=0$. Hence $L(u,\chi)=1$, of degree $0\le M-1=0$. Taking the logarithmic derivative of the Euler product gives $\sum_{\deg f=n}\Lambda(f)\chi(f)=0$ for every $n\ge1$. By orthogonality of characters of $\mathbb F_q^\times$, $\sum_{\deg f=n,\,f(0)=a}\Lambda(f)=\frac1{q-1}\sum_{\deg f=n,\,f(0)\ne0}\Lambda(f)$, and the right side is $\frac{q^n-1}{q-1}$, since $\sum_{\deg f=n}\Lambda(f)=q^n$ by <a href="#t-ppt">Theorem 38.3</a> and the only prime with $f(0)=0$ is $T$, contributing $\Lambda(T^n)=1$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Let $C\colon y^2=x^5-x+1$ over $\mathbb F_7$. Point counts give $N_1=7$ and $N_2=49$. Compute $P(u)$ by <a href="#p-g2">Proposition 38.9</a> and check the Riemann Hypothesis for $C$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The polynomial $x^5-x+1$ is squarefree over $\mathbb F_7$, so $C$ has genus $2$. Then $c_1=N_1-8=-1$ and $c_2=\frac12(49-49-1+1)=0$, so
+$$P(u)=1-u-7u^3+49u^4.$$
+The numbers $w_k=2\cos\theta_k$ are the roots of $w^2-\frac1{\sqrt7}w-2=0$, namely $w=\frac12\bigl(\frac1{\sqrt7}\pm\sqrt{\frac17+8}\bigr)\approx1.6158$ and $-1.2378$. Both are real and lie in $[-2,2]$, so all reciprocal roots have absolute value $\sqrt7$, as <a href="#t-weilc">Theorem 38.7</a> asserts. <a href="#c-hw">Corollary 38.8</a> then gives $|N_n-7^n-1|\le4\cdot7^{n/2}$ for every $n$. For $n=1$ this allows $N_1\le18$, while here $N_1=7$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Check that the one angle density in <a href="#t-ks">Theorem 38.10</a> is a probability density, and compute the mean of $(2\cos\theta)^2$ under it. Compare with the Sato–Tate density of genus one.</p></div>
+<details><summary>Solution</summary><div>
+<p>Using $\int_0^\pi\sin^2\theta\,d\theta=\frac\pi2$ and $\int_0^\pi\sin^2\theta\cos^2\theta\,d\theta=\frac\pi8$,
+$$\frac1\pi\int_0^\pi\sin^2\theta(1+4\cos^2\theta)\,d\theta=\frac1\pi\Bigl(\frac\pi2+\frac\pi2\Bigr)=1.$$
+With $\int_0^\pi\sin^2\theta\cos^4\theta\,d\theta=\frac\pi{16}$,
+$$\frac1\pi\int_0^\pi4\cos^2\theta\sin^2\theta(1+4\cos^2\theta)\,d\theta=\frac1\pi\Bigl(\frac\pi2+\pi\Bigr)=\frac32.$$
+For genus one the Sato–Tate density $\frac2\pi\sin^2\theta$ gives mean $1$ for $(2\cos\theta)^2$. The extra factor $1+4\cos^2\theta$ pushes each angle of a genus two curve toward $0$ and $\pi$, because the two angles repel each other through the factor $(\cos\theta_1-\cos\theta_2)^2$, and averaging out one angle leaves the other less concentrated near $\frac\pi2$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Show that the exponent $\frac n2$ in the error term of <a href="#t-ppt">Theorem 38.3</a> cannot be lowered, by computing $\pi_q(n)-\frac{q^n}n$ exactly for $n=2$ and for $n=2p$ with $p$ an odd prime.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $n=2$, $\pi_q(2)=\frac{q^2-q}2$, so $\pi_q(2)-\frac{q^2}2=-\frac q2=-\frac{q^{n/2}}n$. For $n=2p$ the divisors are $1,2,p,2p$, so
+$$\pi_q(2p)=\frac1{2p}\bigl(q^{2p}-q^p-q^2+q\bigr),\qquad\pi_q(2p)-\frac{q^{2p}}{2p}=-\frac{q^p}{2p}+O\Bigl(\frac{q^2}p\Bigr).$$
+Since $q^p=q^{n/2}$, the error is $-\frac{q^{n/2}}n(1+o(1))$ as $q\to\infty$ or $p\to\infty$. The term $d=2$ comes from the elements of $\mathbb F_{q^n}$ lying in the subfield $\mathbb F_{q^{n/2}}$, which have degree at most $\frac n2$ and must be removed when counting elements of exact degree $n$. In the language of zeta functions this is the analogue of the contribution of prime squares to $\psi(x)$, of size $\sqrt x$, and it is present even though the Riemann Hypothesis for $\zeta_A$ holds trivially, $Z_A(u)=\frac1{1-qu}$ having no zeros at all.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bom73">[Bom73] E. Bombieri, Counting points on curves over finite fields (d'après S. A. Stepanov), <i>Séminaire Bourbaki</i> 1972/73, Exposé 430, Lecture Notes in Mathematics 383, Springer, 1974, 234–241.</li>
+<li id="b-del80">[Del80] P. Deligne, La conjecture de Weil. II, <i>Publ. Math. IHÉS</i> 52 (1980), 137–252.</li>
+<li id="b-ir90">[IR90] K. Ireland, M. Rosen, <i>A Classical Introduction to Modern Number Theory</i>, 2nd ed., Graduate Texts in Mathematics 84, Springer, 1990.</li>
+<li id="b-kr14">[KR14] J. P. Keating, Z. Rudnick, The variance of the number of prime polynomials in short intervals and in residue classes, <i>Int. Math. Res. Not.</i> 2014, 259–288.</li>
+<li id="b-ks99">[KS99] N. M. Katz, P. Sarnak, <i>Random Matrices, Frobenius Eigenvalues, and Monodromy</i>, Colloquium Publications 45, American Mathematical Society, 1999.</li>
+<li id="b-ros02">[Ros02] M. Rosen, <i>Number Theory in Function Fields</i>, Graduate Texts in Mathematics 210, Springer, 2002.</li>
+<li id="b-ss22">[SS22] W. Sawin, M. Shusterman, On the Chowla and twin primes conjectures over F<sub>q</sub>[T], <i>Ann. of Math.</i> 196 (2022), 457–506.</li>
+<li id="b-wei48">[Wei48] A. Weil, <i>Sur les courbes algébriques et les variétés qui s'en déduisent</i>, Hermann, Paris, 1948.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- 1. prime polynomial theorem ---------- */
+{
+  const get=canvas('ppCv');const NM=24;
+  const mu=n=>{let r=1;for(let p=2;p*p<=n;p++){if(n%p===0){n/=p;if(n%p===0)return 0;r=-r}}if(n>1)r=-r;return r};
+  const pi=(q,n)=>{let s=0;for(let d=1;d<=n;d++)if(n%d===0)s+=mu(d)*Math.pow(q,n/d);return s/n};
+  let SV=null;const sieve=()=>{if(SV)return SV;const D=16,N=1<<(D+1);const red=new Uint8Array(N);
+    const deg=v=>31-Math.clz32(v);const mul=(a,b)=>{let r=0;while(b){if(b&1)r^=a;a<<=1;b>>=1}return r};
+    for(let a=2;a<N;a++){const da=deg(a);if(da<1||2*da>D)continue;for(let b=a;b<N;b++){const db=deg(b);if(da+db>D)break;red[mul(a,b)]=1}}
+    const cnt=new Array(D+1).fill(0);for(let f=2;f<N;f++){if(!red[f])cnt[deg(f)]++}return SV=cnt};
+  const w=widget('ppCv',t=>{const q=+$('ppQ').value;const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0.5,NM+0.5),PY=xmap(B,Tp,-2.5,2.5);
+    axes(x,L,R,Tp,B,[1,6,12,18,24].map(v=>[PX(v),'n = '+v]),[-2,-1,0,1,2].map(v=>[PY(v),String(v)]));line(x,[[L,PY(2)],[R,PY(2)]],C.mute,1,[5,4]);line(x,[[L,PY(-2)],[R,PY(-2)]],C.mute,1,[5,4]);line(x,[[L,PY(0)],[R,PY(0)]],C.line,1);
+    const K=Math.max(1,Math.round(t*NM));let last=0,lp=0;for(let n=1;n<=K;n++){const v=(n*pi(q,n)-Math.pow(q,n))/Math.pow(q,n/2);x.fillStyle=alpha(n%2?C.def:C.thm,0.75);const y0=PY(0),y1=PY(v);x.fillRect(PX(n)-7,Math.min(y0,y1),14,Math.abs(y1-y0));last=v;lp=pi(q,n)}
+    let extra='';if(q===2&&K<=16){const cnt=sieve();extra=`, sieve count ${cnt[K]}`}
+    $('ppOut').textContent=`q = ${q}, n = ${K}, π_q(n) = ${lp.toLocaleString('en-US')}${extra}, normalised error ${last.toFixed(4)}`;
+  });
+  const play=()=>anim('pp',5000,t=>{w.t=t;w.draw(t)});$('ppPlay').onclick=play;$('ppQ').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. genus two curves ---------- */
+{
+  const get=canvas('g2Cv');const cache={};const NB=30;
+  const data=p=>{if(cache[p])return cache[p];let seed=12345+p;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+    const leg=new Int8Array(p).fill(-1);leg[0]=0;for(let y=1;y<p;y++)leg[y*y%p]=1;let r=2;while(leg[r]!==-1)r++;
+    const pmod=a=>((a%p)+p)%p;
+    const gcdDeg=(A,Bq)=>{let a=A.slice(),b=Bq.slice();const trim=v=>{while(v.length&&v[v.length-1]===0)v.pop();return v};trim(a);trim(b);
+      const inv=v=>{let e=p-2,res=1,bb=v%p;while(e>0){if(e&1)res=res*bb%p;bb=bb*bb%p;e>>=1}return res};
+      while(b.length){while(a.length>=b.length){const c=a[a.length-1]*inv(b[b.length-1])%p;const sh=a.length-b.length;for(let i=0;i<b.length;i++)a[i+sh]=pmod(a[i+sh]-c*b[i]);trim(a)}[a,b]=[b,a]}return a.length-1};
+    const M=p<50?400:p<150?250:120;const out=[];let ok=0,tries=0;
+    while(out.length<M&&tries<5*M){tries++;const c=[0,0,0,0,0].map(()=>Math.floor(rnd()*p));const f=[...c,1];const df=[c[1],2*c[2]%p,3*c[3]%p,4*c[4]%p,5%p];if(gcdDeg(f,df)!==0)continue;
+      let s1=0;for(let x=0;x<p;x++){let v=1;for(let i=4;i>=0;i--)v=(v*x+c[i])%p;s1+=leg[v]}const N1=p+1+s1;
+      let s2=0;for(let a=0;a<p;a++)for(let b=0;b<p;b++){let ua=1,ub=0;for(let i=4;i>=0;i--){const na=(ua*a+ub*b%p*r)%p,nb=(ua*b+ub*a)%p;ua=(na+c[i])%p;ub=nb}const nm=pmod(ua*ua-r*(ub*ub%p));s2+=leg[nm]}
+      const N2=p*p+1+s2;const c1=N1-p-1,c2=(N2-p*p-1+c1*c1)/2;const A1=c1/Math.sqrt(p),B1=c2/p-2;const dsc=A1*A1-4*B1;
+      if(dsc<-1e-9){out.push(null);continue}const w1=(-A1+Math.sqrt(Math.max(0,dsc)))/2,w2=(-A1-Math.sqrt(Math.max(0,dsc)))/2;const good=Math.abs(w1)<=2+1e-9&&Math.abs(w2)<=2+1e-9;if(good)ok++;
+      out.push([Math.acos(Math.max(-1,Math.min(1,w1/2))),Math.acos(Math.max(-1,Math.min(1,w2/2))),good])}
+    return cache[p]={out,ok}};
+  const w=widget('g2Cv',t=>{const p=+$('g2P').value;const D=data(p);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0,Math.PI),PY=xmap(B,Tp,0,1.0);
+    axes(x,L,R,Tp,B,[[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']].map(([v,s])=>[PX(v),s]),[0,0.25,0.5,0.75,1].map(v=>[PY(v),String(v)]));
+    const K=Math.max(1,Math.round(t*D.out.length));const b=new Float64Array(NB);let n=0;for(let i=0;i<K;i++){const a=D.out[i];if(!a)continue;for(const th of a.slice(0,2)){b[Math.min(NB-1,Math.floor(th/Math.PI*NB))]++;n++}}
+    const bw=Math.PI/NB;for(let j=0;j<NB;j++){const dens=b[j]/Math.max(1,n)/bw;x.fillStyle=alpha(C.def,0.7);const y=PY(Math.min(1,dens));x.fillRect(PX(j*bw)+0.5,y,PX((j+1)*bw)-PX(j*bw)-1,B-y)}
+    const cv=[];for(let i=0;i<=200;i++){const th=Math.PI*i/200;const s=Math.sin(th),c=Math.cos(th);cv.push([PX(th),PY(s*s*(1+4*c*c)/Math.PI)])}line(x,cv,C.thm,2,[6,4]);
+    let okK=0;for(let i=0;i<K;i++)if(D.out[i]&&D.out[i][2])okK++;
+    $('g2Out').textContent=`p = ${p}, ${K} curves, ${okK} with both |w| ≤ 2 (Riemann Hypothesis), ${n} angles`;
+  });
+  const play=()=>anim('g2',6000,t=>{w.t=t;w.draw(t)});$('g2Play').onclick=play;$('g2P').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

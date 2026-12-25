@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 29</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 29: Maass forms, the hyperbolic Laplacian, Fourier expansions with K-Bessel functions, the nonholomorphic Eisenstein series and its functional equation, the Selberg trace formula, Weyl's law, the prime geodesic theorem and the hyperbolic circle problem, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md on"><a href="module-29.html#start"><b>29</b>Maass forms and the trace formula</a><ol id="toc"></ol></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 29</p>
+<h1>Maass Forms and the Selberg Trace Formula</h1>
+
+</div>
+<p class="lede">Maass forms are the eigenfunctions of the hyperbolic Laplacian on $\Gamma\backslash\mathbb H$. They are invisible to the methods of complex analysis, since they are not holomorphic, yet they carry the spectral information that controls sums of Kloosterman sums, the distribution of lattice points in the hyperbolic plane, and the sizes of $L$-functions in families.</p>
+<p>Selberg discovered in 1956 that the eigenvalues of the Laplacian and the lengths of closed geodesics on $\Gamma\backslash\mathbb H$ are linked by an exact identity, the trace formula, which resembles the explicit formula of prime number theory with closed geodesics in place of primes. This chapter develops the spectral side for $\mathrm{SL}_2(\mathbb Z)$, proves the Fourier expansion and functional equation of the Eisenstein series, and states the trace formula and its main consequences.</p>
+<p><i>Prerequisites.</i> Chapter 27, Bessel functions, and Poisson summation (Chapter 2). We write $\Gamma=\mathrm{SL}_2(\mathbb Z)$, $d\mu=y^{-2}dx\,dy$, and $\xi(s)=\pi^{-s/2}\Gamma(\frac s2)\zeta(s)$ for the completed zeta function.</p>
+</section>
+
+<!-- 29.1 -->
+<section class="sec" id="maass" data-t="Maass forms">
+<h2><span class="num">29.1</span>The Laplacian and Maass forms</h2>
+
+<p>The <b>hyperbolic Laplacian</b> is the differential operator $\Delta=-y^2\bigl(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\bigr)$, defined on smooth functions on $\mathbb H$. It is the Laplace–Beltrami operator of the metric $ds^2=y^{-2}(dx^2+dy^2)$, of constant curvature $-1$, and so it commutes with every isometry, in particular with $z\mapsto\gamma z$ for $\gamma\in\mathrm{SL}_2(\mathbb R)$. With the sign chosen here, $\Delta$ is a nonnegative symmetric operator on $L^2(\Gamma\backslash\mathbb H,d\mu)$, since $\langle\Delta u,u\rangle=\int_{\mathcal F}(u_x^2+u_y^2)\,dx\,dy$ for real $u$ in its domain.</p>
+
+<div class="box def" id="d-maass"><div class="bar"><span class="hd"><b>Definition 29.1</b> (Maass cusp forms)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §3.3]</a><a class="cite" href="#b-ik04">[IK04, §15.1]</a></span></div><div class="bd">
+<p>A <b>Maass cusp form</b> for $\Gamma$ is a nonzero smooth function $u\colon\mathbb H\to\mathbb C$ such that $u(\gamma z)=u(z)$ for all $\gamma\in\Gamma$, $\Delta u=\lambda u$ for some $\lambda\in\mathbb C$, $u\in L^2(\Gamma\backslash\mathbb H)$, and $\int_0^1u(x+iy)\,dx=0$ for all $y\gt0$. We write $\lambda=\frac14+r^2$ and call $r$ the <b>spectral parameter</b>.</p></div></div>
+
+<div class="box thm" id="t-fourier"><div class="bar"><span class="hd"><b>Theorem 29.2</b> (Fourier expansion of a Maass form)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §3.4]</a><a class="cite" href="#b-ik04">[IK04, §15.1]</a></span></div><div class="bd">
+<p>Let $u$ be a Maass cusp form with eigenvalue $\lambda=\frac14+r^2$. Then $\lambda$ is real and positive, and there are complex numbers $\rho(n)$ such that
+$$u(z)=\sum_{n\ne0}\rho(n)\sqrt y\,K_{ir}(2\pi|n|y)\,e(nx),$$
+where $K_\nu(y)=\int_0^\infty e^{-y\cosh t}\cosh(\nu t)\,dt$ is the $K$-Bessel function. The series converges absolutely and uniformly on compact sets, and $u$ decays exponentially as $y\to\infty$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Real positive eigenvalue.</i> Since $\Delta$ is symmetric and nonnegative on $L^2(\Gamma\backslash\mathbb H)$, $\lambda\|u\|^2=\langle\Delta u,u\rangle\ge0$ is real. If $\lambda=0$ then $u_x=u_y=0$, so $u$ is constant, and a constant with vanishing constant term is $0$. So $\lambda\gt0$. The integration by parts is justified by the decay proved in Step 3, which uses only the eigenvalue equation.</p>
+<p><i>Step 2. Separation of variables.</i> Since $u(z+1)=u(z)$, we may write $u(z)=\sum_{n\in\mathbb Z}c_n(y)e(nx)$ with $c_0=0$. Applying $\Delta$ termwise, which is legitimate for smooth periodic functions, the equation $\Delta u=\lambda u$ becomes, for each $n$,
+$$y^2c_n''(y)+\bigl(\lambda-4\pi^2n^2y^2\bigr)c_n(y)=0.$$
+Putting $c_n(y)=\sqrt y\,g(2\pi|n|y)$ transforms this into the modified Bessel equation $t^2g''+tg'-(t^2+(ir)^2)g=0$, whose solutions are combinations of $K_{ir}(t)$, which decays like $\sqrt{\pi/2t}\,e^{-t}$, and $I_{ir}(t)$, which grows like $e^t/\sqrt{2\pi t}$.</p>
+<p><i>Step 3. Choosing the decaying solution.</i> Since $u\in L^2$ over the region $y\ge1$, $0\le x\le1$ of the fundamental domain, Parseval's identity gives $\int_1^\infty|c_n(y)|^2y^{-2}dy\lt\infty$ for each $n$, which excludes any multiple of $\sqrt yI_{ir}(2\pi|n|y)$. So $c_n(y)=\rho(n)\sqrt yK_{ir}(2\pi|n|y)$. Bounds for $\rho(n)$ of polynomial growth, which follow from the boundedness of $u$ on $y\ge1$ in the same way as <a href="module-27.html#t-hecke">Theorem 27.7</a>, give absolute convergence and exponential decay. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $\mathrm{SL}_2(\mathbb Z)$ no Maass cusp form has ever been written down explicitly, but Maass constructed forms for congruence subgroups from Hecke characters of real quadratic fields in 1949, and numerically the first eigenvalue for $\mathrm{SL}_2(\mathbb Z)$ is $\lambda_1=\frac14+r_1^2$ with $r_1\approx9.5337$, computed by Hejhal and verified rigorously by Booker, Strömbergsson and Venkatesh.</p>
+
+<figure class="viz" data-title="K-Bessel functions">
+<canvas id="kbCv" height="300" aria-label="The functions square root of y times K sub ir of 2 pi y for several r"></canvas>
+<div class="ctl">$r=$ <select id="kbR"><option value="3">3</option><option value="9.5337" selected>9.5337</option><option value="20">20</option></select><button class="pri" id="kbPlay">Animate</button><span class="out" id="kbOut"></span></div>
+<figcaption><b>Figure 1.</b> The Whittaker function $W(y)=\sqrt y\,K_{ir}(2\pi y)$, which carries the $y$-dependence of the first Fourier coefficient of a Maass form, computed from the integral $K_{ir}(t)=\int_0^\infty e^{-t\cosh u}\cos(ru)\,du$ and multiplied by $e^{\pi r/2}$ to remove its small overall size. It oscillates for $2\pi y\lt r$ and decays exponentially beyond the turning point $y=r/2\pi$ (dashed), which is why the coefficients $\rho(n)$ with $|n|\ll r$ dominate the form near the cusp. The value $r=9.5337$ is that of the first cusp form for $\mathrm{SL}_2(\mathbb Z)$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-29-1-1"><div class="bar"><span class="hd"><b>Example</b> (Powers of y are eigenfunctions)</span></div><div class="bd"><p>With $\Delta=-y^2(\partial_x^2+\partial_y^2)$ one has $\Delta y^s=-y^2s(s-1)y^{s-2}=s(1-s)y^s$. Writing $s=\frac12+ir$ gives $s(1-s)=\frac14+r^2$, which explains the normalization $\lambda=\frac14+r^2$ in <a href="#d-maass">Definition 29.1</a>. The functions $y^s$ and $y^{1-s}$ have the same eigenvalue, and they are exactly the terms that the cusp condition $\int_0^1u\,dx=0$ removes.</p></div></div>
+<div class="box rem" id="ex-29-1-2"><div class="bar"><span class="hd"><b>Example</b> (The first Maass form for the modular group)</span></div><div class="bd"><p>The smallest spectral parameter of a Maass cusp form for $\mathrm{SL}_2(\mathbb Z)$ is $r_1\approx9.533695$, so $\lambda_1=\frac14+r_1^2\approx91.1413$. In its expansion from <a href="#t-fourier">Theorem 29.2</a> the term with $n=1$ at height $y=1$ is $\rho(1)K_{ir_1}(2\pi)$, and $K_{ir_1}(2\pi)\approx6.83\times10^{-8}$, while $K_{ir_1}(6\pi)\approx1.70\times10^{-10}$. The factor $e^{-\pi r/2}$ in $K_{ir}$ makes the coefficients $\rho(n)$ huge in absolute terms, which is why one normalizes them by $\cosh(\pi r)^{1/2}$ as in Chapter 30.</p></div></div>
+<div class="box exr" id="sx-29-1-1"><div class="bar"><span class="hd"><b>Exercise 29.1.1</b></span></div><div class="bd"><p>Show that $f(y)e(nx)$ satisfies $\Delta F=\lambda F$ if and only if $y^2f''(y)+(\lambda-4\pi^2n^2y^2)f(y)=0$.</p></div>
+<details><summary>Solution</summary><div><p>Since $\partial_x^2e(nx)=-4\pi^2n^2e(nx)$,
+$$\Delta\bigl(f(y)e(nx)\bigr)=-y^2\bigl(-4\pi^2n^2f+f''\bigr)e(nx).$$
+Setting this equal to $\lambda fe(nx)$ and rearranging gives $y^2f''+(\lambda-4\pi^2n^2y^2)f=0$.</p></div></details></div>
+<div class="box exr" id="sx-29-1-2"><div class="bar"><span class="hd"><b>Exercise 29.1.2</b></span></div><div class="bd"><p>The equation of Exercise 29.1.1 also has the solution $\sqrt y\,I_{ir}(2\pi|n|y)$. Why does it not appear in <a href="#t-fourier">Theorem 29.2</a>?</p></div>
+<details><summary>Solution</summary><div><p>For large $y$, $I_{ir}(t)\sim e^t/\sqrt{2\pi t}$ grows exponentially. A Maass cusp form is in $L^2$ and, in fact, bounded on the fundamental domain, so its $n$-th Fourier coefficient $\int_0^1u(x+iy)e(-nx)\,dx$ is bounded as $y\to\infty$. Any multiple of $\sqrt yI_{ir}(2\pi|n|y)$ would violate this, so only $\sqrt yK_{ir}(2\pi|n|y)$, which decays like $e^{-2\pi|n|y}$, survives.</p></div></details></div>
+<div class="box exr" id="sx-29-1-3"><div class="bar"><span class="hd"><b>Exercise 29.1.3</b></span></div><div class="bd"><p>Show that a Maass cusp form cannot have $\lambda\lt0$ by integrating $\bar u\Delta u$ formally over the fundamental domain.</p></div>
+<details><summary>Solution</summary><div><p>Green's formula gives $\int\bar u\,\Delta u\,d\mu=\int y^2|\nabla u|^2\,d\mu$, the boundary terms cancelling by $\Gamma$-invariance and the rapid decay at the cusp. Hence $\lambda\|u\|^2=\int y^2|\nabla u|^2\,d\mu\ge0$. Equality would force $u$ constant, which contradicts the vanishing constant term, so $\lambda\gt0$, in agreement with <a href="#t-fourier">Theorem 29.2</a>.</p></div></details></div>
+</section>
+
+<!-- 29.2 -->
+<section class="sec" id="eisenstein" data-t="The Eisenstein series">
+<h2><span class="num">29.2</span>The nonholomorphic Eisenstein series</h2>
+
+<p>Maass cusp forms span only part of $L^2(\Gamma\backslash\mathbb H)$. The rest, apart from the constants, is described by the Eisenstein series, which plays the role of the continuous spectrum.</p>
+
+<div class="box thm" id="t-eis"><div class="bar"><span class="hd"><b>Theorem 29.3</b> (The Eisenstein series and its functional equation)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §3.4]</a><a class="cite" href="#b-ik04">[IK04, §15.3]</a><a class="cite" href="#b-gol06">[Gol06, Ch. 3]</a></span></div><div class="bd">
+<p>For $\operatorname{Re}s\gt1$ define
+$$E(z,s)=\frac12\sum_{\substack{(c,d)\in\mathbb Z^2\\\gcd(c,d)=1}}\frac{y^s}{|cz+d|^{2s}}.$$
+Then $E(\gamma z,s)=E(z,s)$, $\Delta E(\cdot,s)=s(1-s)E(\cdot,s)$, and the function $E^*(z,s)=\xi(2s)E(z,s)$ has the Fourier expansion
+$$E^*(z,s)=\xi(2s)y^s+\xi(2s-1)y^{1-s}+2\sqrt y\sum_{n\ne0}|n|^{s-1/2}\sigma_{1-2s}(|n|)K_{s-1/2}(2\pi|n|y)e(nx).$$
+Consequently $E^*(z,s)$ continues meromorphically to $s\in\mathbb C$, with simple poles only at $s=0$ and $s=1$, and satisfies $E^*(z,s)=E^*(z,1-s)$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Invariance and eigenvalue.</i> By (27.1), $\frac{y^s}{|cz+d|^{2s}}=\operatorname{Im}(\gamma z)^s$ for any $\gamma$ with bottom row $(c,d)$, and the pairs $\pm(c,d)$ correspond to the cosets $\Gamma_\infty\backslash\Gamma$, where $\Gamma_\infty$ is the stabiliser of $\infty$. So $E(z,s)=\sum_{\Gamma_\infty\backslash\Gamma}\operatorname{Im}(\gamma z)^s$, which is visibly $\Gamma$-invariant. A direct computation gives $\Delta y^s=s(1-s)y^s$, and $\Delta$ commutes with $z\mapsto\gamma z$, so each term, and hence the locally uniformly convergent sum, is an eigenfunction.</p>
+<p><i>Step 2. Removing the coprimality.</i> Every nonzero $(m,n)$ is uniquely $g(c,d)$ with $g\ge1$ and $\gcd(c,d)=1$, so
+$$\zeta(2s)E(z,s)=\frac12\sum_{(m,n)\ne(0,0)}\frac{y^s}{|mz+n|^{2s}}=\zeta(2s)y^s+y^s\sum_{m\ge1}\sum_{n\in\mathbb Z}\frac1{|mz+n|^{2s}}.$$</p>
+<p><i>Step 3. Poisson summation.</i> For fixed $m\ge1$, the function $n\mapsto((mx+n)^2+m^2y^2)^{-s}$ has Fourier transform
+$$\int_{\mathbb R}\frac{e(-\nu t)}{((mx+t)^2+m^2y^2)^s}\,dt=e(\nu mx)\int_{\mathbb R}\frac{e(-\nu t)}{(t^2+m^2y^2)^s}\,dt,$$
+and the last integral equals $\frac{\sqrt\pi\,\Gamma(s-\frac12)}{\Gamma(s)}(my)^{1-2s}$ for $\nu=0$, and $\frac{2\pi^s}{\Gamma(s)}\bigl(\frac{|\nu|}{my}\bigr)^{s-1/2}K_{s-1/2}(2\pi|\nu|my)$ for $\nu\ne0$, by the standard integral representation of $K_\nu$. Poisson summation over $n$, followed by the sum over $m$ and collecting the terms with $m\nu=N$, gives
+$$\begin{aligned}\zeta(2s)E(z,s)&=\zeta(2s)y^s+\frac{\sqrt\pi\,\Gamma(s-\frac12)}{\Gamma(s)}\zeta(2s-1)y^{1-s}\\&\quad+\frac{2\pi^s\sqrt y}{\Gamma(s)}\sum_{N\ne0}|N|^{s-1/2}\sigma_{1-2s}(|N|)K_{s-1/2}(2\pi|N|y)e(Nx).\end{aligned}$$</p>
+<p><i>Step 4. Completing.</i> Multiplying by $\pi^{-s}\Gamma(s)$ turns $\zeta(2s)$ into $\xi(2s)$, turns $\sqrt\pi\,\Gamma(s-\frac12)\pi^{-s}\zeta(2s-1)$ into $\xi(2s-1)$, and turns the factor $\frac{2\pi^s}{\Gamma(s)}$ into $2$, which is the stated expansion. The nonconstant terms decay exponentially in $|N|$ and are entire in $s$, because $K_\nu(t)$ is entire in $\nu$. The constant term is meromorphic with poles only from $\xi(2s)$ at $s=\frac12$, cancelled by the pole of $\xi(2s-1)$ at the same point, because $\xi(w)$ has residue $1$ at $w=1$ and $-1$ at $w=0$ and $y^s=y^{1-s}$ at $s=\frac12$, and from $\xi(2s-1)$ at $s=1$ and $\xi(2s)$ at $s=0$. Finally, $K_\nu=K_{-\nu}$, $|n|^{s-1/2}\sigma_{1-2s}(|n|)=|n|^{1/2-s}\sigma_{2s-1}(|n|)$, and $\xi(w)=\xi(1-w)$ show that each term is invariant under $s\mapsto1-s$, the two constant terms being exchanged. <span class="qed">∎</span></p></div></details></div>
+
+<p>The constant term $y^s+\varphi(s)y^{1-s}$ with $\varphi(s)=\xi(2s-1)/\xi(2s)$ is the <b>scattering matrix</b> of $\mathrm{SL}_2(\mathbb Z)$, here a scalar. The zeros of $\zeta(2s)$ appear as poles of $\varphi$ in $\operatorname{Re}s\lt\frac12$, so the Riemann zeros are resonances of the hyperbolic surface. Selberg's spectral theorem states that $L^2(\Gamma\backslash\mathbb H)$ is the orthogonal sum of the constants, the closed span of the Maass cusp forms, and the integrals $\frac1{4\pi}\int_{\mathbb R}\langle f,E(\cdot,\frac12+it)\rangle E(z,\frac12+it)\,dt$.</p>
+
+<div class="box rem" id="ex-29-2-1"><div class="bar"><span class="hd"><b>Example</b> (The residue at s equals one)</span></div><div class="bd"><p>The term $\xi(2s-1)y^{1-s}$ of <a href="#t-eis">Theorem 29.3</a> carries the pole. Since $\xi(w)$ has residue $1$ at $w=1$, $\xi(2s-1)$ has residue $\frac12$ at $s=1$. Dividing by $\xi(2)=\pi^{-1}\Gamma(1)\zeta(2)=\frac\pi6$ gives
+$$\operatorname*{Res}_{s=1}E(z,s)=\frac{1/2}{\pi/6}=\frac3\pi\approx0.9549,$$
+which is $1/\operatorname{vol}(\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H)$ since the volume is $\frac\pi3$.</p></div></div>
+<div class="box rem" id="ex-29-2-2"><div class="bar"><span class="hd"><b>Example</b> (Divisor functions on the critical line)</span></div><div class="bd"><p>At $s=\frac12+it$ the coefficient in <a href="#t-eis">Theorem 29.3</a> becomes
+$$|n|^{it}\sigma_{-2it}(|n|)=\sum_{d\mid n}\Bigl(\frac nd\Bigr)^{it}d^{-it}=\tau_{it}(|n|),$$
+the same divisor function that appears in the continuous spectrum of the Kuznetsov formula in Chapter 30. For $n=6$ it equals $2\cos(t\log6)+2\cos(t\log\frac32)$.</p></div></div>
+<div class="box exr" id="sx-29-2-1"><div class="bar"><span class="hd"><b>Exercise 29.2.1</b></span></div><div class="bd"><p>Show that the constant term $\xi(2s)y^s+\xi(2s-1)y^{1-s}$ is invariant under $s\mapsto1-s$.</p></div>
+<details><summary>Solution</summary><div><p>Under $s\mapsto1-s$ the constant term becomes $\xi(2-2s)y^{1-s}+\xi(1-2s)y^s$. By the functional equation $\xi(w)=\xi(1-w)$ we have $\xi(2-2s)=\xi(2s-1)$ and $\xi(1-2s)=\xi(2s)$, which returns the original expression.</p></div></details></div>
+<div class="box exr" id="sx-29-2-2"><div class="bar"><span class="hd"><b>Exercise 29.2.2</b></span></div><div class="bd"><p>Show directly that $E(z+1,s)=E(z,s)$ for $\operatorname{Re}s\gt1$.</p></div>
+<details><summary>Solution</summary><div><p>Since $\operatorname{Im}(z+1)=y$ and $|c(z+1)+d|=|cz+(c+d)|$, the term for $(c,d)$ at $z+1$ equals the term for $(c,c+d)$ at $z$. The map $(c,d)\mapsto(c,c+d)$ is a bijection of coprime pairs, and absolute convergence allows rearranging.</p></div></details></div>
+<div class="box exr" id="sx-29-2-3"><div class="bar"><span class="hd"><b>Exercise 29.2.3</b></span></div><div class="bd"><p>Find the scattering coefficient $\varphi(2)=\xi(3)/\xi(4)$ numerically, and the constant term of $E(i,2)$.</p></div>
+<details><summary>Solution</summary><div><p>With $\xi(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ one finds $\xi(3)\approx0.191313$ and $\xi(4)=\pi^{-2}\Gamma(2)\zeta(4)=\frac{\pi^2}{90}\approx0.109662$, so $\varphi(2)\approx1.744568$. The constant term of $E(z,2)$ is $y^2+\varphi(2)y^{-1}$, which at $y=1$ is $\approx2.744568$.</p></div></details></div>
+</section>
+
+<!-- 29.3 -->
+<section class="sec" id="trace" data-t="The trace formula">
+<h2><span class="num">29.3</span>Point-pair invariants and the trace formula</h2>
+
+<p>A <b>point-pair invariant</b> is a function $k(z,w)=k_0(u(z,w))$ of the hyperbolic quantity $u(z,w)=\frac{|z-w|^2}{4\operatorname{Im}z\operatorname{Im}w}$, where $k_0$ is smooth and compactly supported on $[0,\infty)$. Since $u(\gamma z,\gamma w)=u(z,w)$ for $\gamma\in\mathrm{SL}_2(\mathbb R)$, the integral operator $Lf(z)=\int_{\mathbb H}k(z,w)f(w)\,d\mu(w)$ commutes with every isometry, and hence with $\Delta$.</p>
+
+<div class="box lem" id="l-sel"><div class="bar"><span class="hd"><b>Lemma 29.4</b> (Selberg's eigenfunction principle)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §1.8]</a><a class="cite" href="#b-sel56">[Sel56]</a></span></div><div class="bd">
+<p>Every eigenfunction $f$ of $\Delta$ with eigenvalue $\lambda=\frac14+r^2$ is an eigenfunction of every point-pair invariant operator $L$, with eigenvalue $h(r)$ depending only on $k_0$ and $r$, not on $f$. The function $h$, the <b>Selberg transform</b> of $k_0$, is computed by $h(r)=\int_{\mathbb H}k(i,w)\,(\operatorname{Im}w)^{1/2+ir}\,d\mu(w)$, and $k_0$ is recovered from $h$ by an explicit inversion formula.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Radialisation.</i> Fix $z\in\mathbb H$ and let $K_z\subset\mathrm{SL}_2(\mathbb R)$ be its stabiliser, a compact group conjugate to $\mathrm{SO}_2(\mathbb R)$, with Haar probability measure $d\kappa$. Put $f_z(w)=\int_{K_z}f(\kappa w)\,d\kappa$. Since $\Delta$ commutes with isometries, differentiation under the integral sign shows that $f_z$ is smooth with $\Delta f_z=\lambda f_z$, and $f_z(z)=f(z)$. By the invariance of $d\kappa$, $f_z(\kappa w)=f_z(w)$ for $\kappa\in K_z$, and since $K_z$ acts transitively on each hyperbolic circle about $z$, $f_z(w)=\omega(u(z,w))$ for a function $\omega$ on $[0,\infty)$, continuous at $0$ with $\omega(0)=f(z)$.</p>
+<p><i>Step 2. The radial equation.</i> In geodesic polar coordinates $(\rho,\theta)$ about $z$ the metric is $d\rho^2+\sinh^2\rho\,d\theta^2$, so on radial functions $\Delta=-(\partial_\rho^2+\coth\rho\,\partial_\rho)$. By Exercise 2, $u=\sinh^2(\rho/2)$, so $du/d\rho=\frac12\sinh\rho$, and the chain rule together with $\frac14\sinh^2\rho=u(u+1)$ and $\cosh\rho=2u+1$ gives, for $u\gt0$,
+$$\bigl(u(u+1)\,\omega'(u)\bigr)'+\lambda\,\omega(u)=0.$$
+This equation has a regular singular point at $u=0$ with double indicial root $0$, so by the Frobenius method it has a solution $\omega_\lambda$, analytic near $0$, with $\omega_\lambda(0)=1$. If $\omega$ were not a multiple of $\omega_\lambda$, the Wronskian $W=\omega_\lambda\omega'-\omega\omega_\lambda'$ would satisfy $(u(u+1)W)'=0$, hence $W=C/(u(u+1))$ with $C\ne0$. But $\partial_\rho f_z=\frac12\sinh\rho\,\omega'(u)$ is bounded near $\rho=0$, so $\omega'(u)=O(u^{-1/2})$ and $W=O(u^{-1/2})$, a contradiction. Hence $\omega=f(z)\,\omega_\lambda$.</p>
+<p><i>Step 3. The eigenvalue.</i> For $\kappa\in K_z$ we have $k(z,\kappa^{-1}w)=k(\kappa z,w)=k(z,w)$, so the substitution $w\mapsto\kappa^{-1}w$ gives $\int k(z,w)f(\kappa w)\,d\mu(w)=Lf(z)$. Averaging over $\kappa$,
+$$Lf(z)=\int_{\mathbb H}k(z,w)f_z(w)\,d\mu(w)=f(z)\int_{\mathbb H}k_0(u(z,w))\,\omega_\lambda(u(z,w))\,d\mu(w).$$
+The last integral does not depend on $z$, because an isometry carrying $z$ to $i$ preserves $u$ and $d\mu$, so it equals a number $h$ that depends only on $k_0$ and $\lambda$. Applying the identity to $f(w)=(\operatorname{Im}w)^{1/2+ir}$, which satisfies $\Delta f=(\frac14+r^2)f$, at the point $z=i$ where $f(i)=1$, gives $h(r)=\int_{\mathbb H}k(i,w)(\operatorname{Im}w)^{1/2+ir}\,d\mu(w)$. Only the integrability of $k(i,\cdot)$ was used, so the argument applies to every continuous compactly supported $k_0$. The explicit inversion is <a href="#l-st">Lemma 29.7</a> below. <span class="qed">∎</span></p></div></details></div>
+
+<p>Now periodise, setting $K(z,w)=\sum_{\gamma\in\Gamma/\pm1}k(z,\gamma w)$, which is the kernel of $L$ on $\Gamma\backslash\mathbb H$. Computing its trace in two ways, through the spectral expansion and through the conjugacy classes of $\Gamma$, gives Selberg's identity. We state it for a cocompact group, where there is no continuous spectrum.</p>
+
+<div class="box thm" id="t-stf"><div class="bar"><span class="hd"><b>Theorem 29.5</b> (The Selberg trace formula, compact case, 1956)</span><span class="src"><a class="cite" href="#b-sel56">[Sel56]</a><a class="cite" href="#b-iwa02">[Iwa02, Ch. 10]</a><a class="cite" href="#b-hej76">[Hej76]</a></span></div><div class="bd">
+<p>Let $\Gamma\subset\mathrm{SL}_2(\mathbb R)$ be a discrete cocompact subgroup without elliptic elements, and let $\lambda_j=\frac14+r_j^2$ be the eigenvalues of $\Delta$ on $L^2(\Gamma\backslash\mathbb H)$, with multiplicity. Let $h$ be even and holomorphic in $|\operatorname{Im}r|\le\frac12+\delta$ with $h(r)\ll(1+|r|)^{-2-\delta}$, and let $g(u)=\frac1{2\pi}\int h(r)e^{-iru}\,dr$. Then
+$$\begin{aligned}\sum_jh(r_j)&=\frac{\operatorname{vol}(\Gamma\backslash\mathbb H)}{4\pi}\int_{\mathbb R}h(r)\,r\tanh(\pi r)\,dr\\&\quad+\sum_{\{P\}}\frac{\log N(P_0)}{N(P)^{1/2}-N(P)^{-1/2}}\,g(\log N(P)),\end{aligned}$$
+where $\{P\}$ runs over the hyperbolic conjugacy classes, $N(P)\gt1$ is the norm, defined by $\operatorname{tr}P=N(P)^{1/2}+N(P)^{-1/2}$, and $P_0$ is the primitive class of which $P$ is a power. The closed geodesics of $\Gamma\backslash\mathbb H$ correspond to the primitive classes, with lengths $\log N(P_0)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>We prove the formula for every even $g\in C_c^\infty(\mathbb R)$, with $h(r)=\int g(a)e^{ira}\,da$. This is the case used in all the applications below. The extension to the larger class of $h$ in the statement is a limiting argument, carried out in [Hej76, Ch. 1]. Write $\bar\Gamma=\Gamma/\{\pm1\}$, so that conjugacy classes are taken in $\bar\Gamma$ and each hyperbolic class is represented with positive trace. By <a href="#l-st">Lemma 29.7</a>, $g$ comes from a unique point-pair invariant with $k_0\in C_c^\infty([0,\infty))$.</p>
+<p><i>Step 1. The automorphic kernel.</i> Since $k_0$ has compact support and $\Gamma$ acts properly discontinuously, the sum $K(z,w)=\sum_{\gamma\in\bar\Gamma}k(z,\gamma w)$ has only finitely many nonzero terms for $(z,w)$ in a compact set, so $K$ is smooth, and it is $\Gamma$-invariant in each variable. For a $\Gamma$-invariant $f$, splitting $\mathbb H$ into the translates $\gamma\mathcal F$ of a fundamental domain $\mathcal F$ gives $\int_{\mathbb H}k(z,w)f(w)\,d\mu(w)=\int_{\mathcal F}K(z,w)f(w)\,d\mu(w)$.</p>
+<p><i>Step 2. The spectral side.</i> Let $\{u_j\}$ be a real orthonormal basis of $L^2(\Gamma\backslash\mathbb H)$ consisting of eigenfunctions of $\Delta$, with eigenvalues $\lambda_j=\frac14+r_j^2$ tending to infinity with finite multiplicities. This is the spectral theorem for the Laplacian of a compact Riemannian surface [Bus92, Ch. 7]. By Step 1 and <a href="#l-sel">Lemma 29.4</a>, $\int_{\mathcal F}K(z,w)u_j(w)\,d\mu(w)=h(r_j)u_j(z)$, so for fixed $z$ the function $K(z,\cdot)$ has the coefficients $h(r_j)u_j(z)$ in this basis. By <a href="#p-lw">Proposition 29.9</a> the series $\sum_jh(r_j)u_j(z)u_j(w)$ converges absolutely and uniformly on $\mathbb H\times\mathbb H$, to a continuous function which coincides with $K(z,\cdot)$ in $L^2$, hence everywhere. Setting $w=z$ and integrating term by term over $\mathcal F$, which is allowed by the uniform convergence, gives $\int_{\mathcal F}K(z,z)\,d\mu(z)=\sum_jh(r_j)$.</p>
+<p><i>Step 3. Conjugacy classes.</i> Only finitely many $\gamma$ satisfy $k(z,\gamma z)\ne0$ for some $z\in\overline{\mathcal F}$, so $\int_{\mathcal F}K(z,z)\,d\mu=\sum_{\gamma\in\bar\Gamma}\int_{\mathcal F}k(z,\gamma z)\,d\mu$ is a finite sum. The identity contributes $\operatorname{vol}(\Gamma\backslash\mathbb H)\,k_0(0)$, which is the first term on the right by <a href="#l-st">Lemma 29.7</a>(c). Every other element is hyperbolic, because there are no elliptic elements by hypothesis and a cocompact group contains no parabolic elements. Fix a hyperbolic $\gamma_0$ with centraliser $Z$ in $\bar\Gamma$. The map $\sigma\mapsto\sigma^{-1}\gamma_0\sigma$ is a bijection from $Z\backslash\bar\Gamma$ onto the class of $\gamma_0$, and
+$$\sum_{\sigma\in Z\backslash\bar\Gamma}\int_{\mathcal F}k(z,\sigma^{-1}\gamma_0\sigma z)\,d\mu(z)=\sum_{\sigma}\int_{\sigma\mathcal F}k(z,\gamma_0z)\,d\mu(z)=\int_{Z\backslash\mathbb H}k(z,\gamma_0z)\,d\mu(z),$$
+since the sets $\sigma\mathcal F$ tile a fundamental domain for $Z$.</p>
+<p><i>Step 4. The hyperbolic orbital integral.</i> Conjugating in $\mathrm{SL}_2(\mathbb R)$, we may assume that $\gamma_0$ acts as $z\mapsto Nz$ with $N=N(\gamma_0)\gt1$. Its centraliser in $\mathrm{PSL}_2(\mathbb R)$ is the group of dilations $z\mapsto tz$, whose intersection with the discrete group $\bar\Gamma$ is infinite cyclic, generated by a primitive element $P_0\colon z\mapsto N_0z$ with $N=N_0^m$, $m\ge1$. A fundamental domain for $Z$ is the strip $1\le y\lt N_0$. Since $|z-Nz|^2=(N-1)^2|z|^2$, we have $u(z,Nz)=c\,(1+x^2/y^2)$ with $c=\frac{(N-1)^2}{4N}=\sinh^2(\ell/2)$, where $\ell=\log N$. Substituting $x=yt$,
+$$\begin{aligned}\int_{Z\backslash\mathbb H}k(z,\gamma_0z)\,d\mu&=\int_1^{N_0}\frac{dy}y\int_{\mathbb R}k_0\bigl(c(1+t^2)\bigr)\,dt\\&=\log N_0\cdot c^{-1/2}\int_c^\infty\frac{k_0(v)\,dv}{\sqrt{v-c}}=\frac{\log N_0\;g(\ell)}{2\sinh(\ell/2)},\end{aligned}$$
+using $v=c(1+t^2)$ and the relation $Q(c)=\frac12g(\ell)$ of <a href="#l-st">Lemma 29.7</a>. Since $2\sinh(\ell/2)=N^{1/2}-N^{-1/2}$, this is the term of $\{P\}=\{\gamma_0\}$ in the statement. Summing over the classes completes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $\mathrm{SL}_2(\mathbb Z)$ there are additional terms from the elliptic classes of orders $2$ and $3$, from the parabolic classes, and from the continuous spectrum, involving $\frac{\varphi'}\varphi(\frac12+ir)$ and $\Gamma'/\Gamma$, but the structure is the same. The most direct consequences are the following.</p>
+
+<div class="box thm" id="t-weyl"><div class="bar"><span class="hd"><b>Theorem 29.6</b> (Weyl's law and the prime geodesic theorem)</span><span class="src"><a class="cite" href="#b-sel56">[Sel56]</a><a class="cite" href="#b-iwa02">[Iwa02, §10.9, §11.1]</a><a class="cite" href="#b-sar82">[Sar82]</a></span></div><div class="bd">
+<p>(a) For $\Gamma=\mathrm{SL}_2(\mathbb Z)$, the number of Maass cusp forms with $r_j\le T$, counted with multiplicity, is $\frac{T^2}{12}+O(T\log T)$. In particular there are infinitely many.</p>
+<p>(b) The number of primitive hyperbolic classes with $N(P_0)\le x$ is $\operatorname{li}(x)+O(x^{3/4})$, and for $\mathrm{SL}_2(\mathbb Z)$ the classes correspond to equivalence classes of primitive binary quadratic forms of positive nonsquare discriminant $d$, with $N(P_0)=\varepsilon_d^2$, where $\varepsilon_d$ is the fundamental unit. Hence $\sum_{\varepsilon_d\le x}h(d)\sim\operatorname{li}(x^2)$, where $h(d)$ is the class number.</p></div>
+<details><summary>What is proved in this book, and the idea of proof of the cited parts, step by step</summary><div><p><i>Proved in full.</i> The qualitative statement in (a), that $\mathrm{SL}_2(\mathbb Z)$ has infinitely many linearly independent Maass cusp forms, is Corollary 30.14, which is deduced from the spectral decomposition of Section 29.2 and the Kuznetsov formula of Chapter 30, without the trace formula. For a compact quotient, where neither parabolic terms nor continuous spectrum appear, the analogue of (a) with error $O(T)$ is <a href="#t-weylc">Theorem 29.10</a>.</p>
+<p><i>Cited.</i> The asymptotic formula in (a) is [Iwa02, §11.1], the prime geodesic theorem in (b) is [Iwa02, §10.9], and the correspondence with quadratic forms is [Sar82]. Both proofs use the trace formula for $\mathrm{SL}_2(\mathbb Z)$, with its elliptic, parabolic and continuous spectrum terms, which we have not proved. The two roads below show how they go.</p>
+<p><b>(a) Weyl's law.</b></p><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Insert the heat kernel $h(r)=e^{-tr^2}$ into the trace formula. As $t\to0$ the identity term grows like $\frac{1}{12t}$, while the continuous spectrum grows only like $t^{-1/2}\log\frac1t$, because the scattering function $\varphi(s)=\xi(2s-1)/\xi(2s)$ has a logarithmic derivative of size $\log|r|$ on the critical line.</p><div class="flow"><span>trace formula</span><span>heat kernel $e^{-tr^2}$</span><span>identity term $\frac1{12t}$</span><span>continuous spectrum smaller</span><span>Tauberian step</span><span class=goal>$\frac{T^2}{12}+O(T\log T)$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>For even $h$ holomorphic in a strip and decaying fast, $\sum_jh(r_j)-\frac1{4\pi}\int_{\mathbb R}h(r)\frac{\varphi'}{\varphi}(\tfrac12+ir)\,dr$ plus a multiple of $h(0)$ equals the identity term $\frac{\operatorname{vol}}{4\pi}\int_{\mathbb R}h(r)\,r\tanh(\pi r)\,dr$ plus hyperbolic, elliptic and parabolic terms</td><td>Selberg's trace formula for $\mathrm{SL}_2(\mathbb Z)$ [Iwa02, Ch. 10], the compact case being <a href="#t-stf">Theorem 29.5</a></td></tr><tr><td>2</td><td>With $h(r)=e^{-tr^2}$ and $\operatorname{vol}=\frac\pi3$, the identity term is $\frac1{12t}+O(1)$</td><td>direct integration</td></tr><tr><td>3</td><td>The hyperbolic terms are exponentially small, the elliptic terms are $O(1)$, and the parabolic terms are $O\bigl(t^{-1/2}\log\frac1t\bigr)$</td><td>$g=\hat h$ is a Gaussian of width $\sqrt t$, Stirling's formula, <a href="module-02.html#t-stir">Theorem 2.8</a></td></tr><tr><td>4</td><td>$\frac{\varphi'}{\varphi}(\tfrac12+ir)\ll\log(2+|r|)$, so the continuous spectrum also contributes $O\bigl(t^{-1/2}\log\frac1t\bigr)$</td><td><a href="#t-eis">Theorem 29.3</a>, <a href="#p-scat">Proposition 29.12</a>, and $\frac{\zeta'}{\zeta}(1+iu)\ll\log(2+|u|)$, <a href="module-04.html#l-zfrbound">Lemma 4.16</a></td></tr><tr><td>5</td><td>Hence $\sum_je^{-tr_j^2}\sim\frac1{12t}$, and so $\#\{r_j\le T\}\sim\frac{T^2}{12}$</td><td>Hardy–Littlewood–Karamata theorem, <a href="module-02.html#t-hlk">Theorem 2.18</a></td></tr><tr><td>6</td><td>For the error term, replace the heat kernel by $h$ close to the indicator of $[-T,T]$, smoothed at scale $1$, and bound the number of $r_j$ in $[T,T+1]$ by $O(T)$. The continuous spectrum then produces the second term $-\frac2\pi T\log T$, so the error is $O(T\log T)$</td><td>as in <a href="#p-lw">Proposition 29.9</a> and <a href="#t-weylc">Theorem 29.10</a></td></tr></table><p class="idea"><b>Full proof.</b> Selberg's argument is in [Sel56], and [Iwa02, §11.1] gives a complete proof, with the sharper form $\frac{T^2}{12}-\frac2\pi T\log T+O(T)$.</p></div><p><b>(b) The prime geodesic theorem.</b></p><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Exactly as for the Prime Number Theorem, choose the test function so that the hyperbolic side counts closed geodesics of length at most $\log x$. The eigenvalue $0$ gives the main term $x$, and each other eigenvalue $\frac14+r_j^2$ gives an oscillating term $x^{1/2+ir_j}$. Summing these with Weyl's law gives the error $x^{3/4}$.</p><div class="flow"><span>trace formula</span><span>$g\approx$ indicator of $[0,\log x]$</span><span>$\lambda_0=0$ gives $x$</span><span>$\lambda_j\gt\frac14$ give $x^{1/2+ir_j}$</span><span>smoothing at scale $\delta$</span><span class=goal>$\operatorname{li}(x)+O(x^{3/4})$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>Choose $g(u)=2\cosh(\frac u2)k(u)$ with $k$ the indicator of $[-\log x,\log x]$ smoothed at scale $\delta$. The hyperbolic side becomes a smoothed $\psi_\Gamma(x)=\sum_{N(P)\le x}\log N(P_0)$</td><td>trace formula, as in the explicit formula, <a href="module-04.html#t-explicit">Theorem 4.18</a></td></tr><tr><td>2</td><td>The eigenvalue $\lambda_0=0$, that is $r=\frac i2$, contributes $x+O(\delta x)$. There are no other eigenvalues below $\frac14$, since $\lambda_1\ge\frac{3\pi^2}2$ for $\mathrm{SL}_2(\mathbb Z)$</td><td>Roelcke's bound [Iwa02, Ch. 11]</td></tr><tr><td>3</td><td>Each real $r_j$ contributes $\ll x^{1/2}\min\bigl(r_j^{-1},\delta^{-1}r_j^{-2}\bigr)$, and by Weyl's law (a) the sum over $j$ is $\ll x^{1/2}\delta^{-1}$</td><td>part (a) and partial summation</td></tr><tr><td>4</td><td>The continuous spectrum, parabolic and elliptic terms contribute $O(x^{1/2}\delta^{-1}\log x)$ at most</td><td>same bounds as in (a)</td></tr><tr><td>5</td><td>Removing the smoothing costs $O(\delta x)$. The choice $\delta=x^{-1/4}$ gives $\psi_\Gamma(x)=x+O(x^{3/4}\log x)$, and partial summation, with non-primitive classes contributing $O(x^{1/2})$, gives $\pi_\Gamma(x)=\operatorname{li}(x)+O(x^{3/4})$</td><td>partial summation, as in Chapter 4</td></tr><tr><td>6</td><td>A primitive hyperbolic class of $\mathrm{SL}_2(\mathbb Z)$ is the automorph group of a class of primitive forms of discriminant $d$, and its norm is $\varepsilon_d^2$. Each $d$ gives $h(d)$ classes, so $\sum_{\varepsilon_d^2\le x}h(d)=\pi_\Gamma(x)$, and replacing $x$ by $x^2$ gives the last claim</td><td>Gauss's theory of automorphs and Pell's equation [Sar82]</td></tr></table><p class="idea"><b>Full proof.</b> [Iwa02, §10.9] proves the $x^{3/4}$ bound, and [Sar82] the correspondence with class numbers. The table shows the later improvements of the exponent $\frac34$ for $\mathrm{SL}_2(\mathbb Z)$, which go beyond the trace formula and use bounds for sums of Kloosterman sums and for $L$-functions.</p></div><table class="road"><tr><th>Year</th><th>Who</th><th>Error exponent</th></tr><tr><td>1956–1976</td><td>Selberg, Huber, Hejhal</td><td>$\frac34$</td></tr><tr><td>1984</td><td>Iwaniec [Iwa84]</td><td>$\frac{35}{48}\approx0.729$</td></tr><tr><td>1995</td><td>Luo, Sarnak [LS95]</td><td>$\frac7{10}$</td></tr><tr><td>2002</td><td>Cai [Cai02]</td><td>$\frac{71}{102}\approx0.696$</td></tr><tr><td>2013</td><td>Soundararajan, Young [SY13]</td><td>$\frac{25}{36}\approx0.694$</td></tr><tr><td>conjecture</td><td></td><td>$\frac12+\varepsilon$</td></tr></table></div></details></div>
+
+<p>A third consequence is the hyperbolic circle problem. For $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathrm{SL}_2(\mathbb Z)$ one computes $\cosh d(i,\gamma i)=\frac12(a^2+b^2+c^2+d^2)$, so counting matrices with $a^2+b^2+c^2+d^2\le X$ counts orbit points of $i$ in a hyperbolic disc of area about $\pi X$. Each translate of $\mathcal F$, of area $\frac\pi3$, contributes two matrices $\pm\gamma$, so the expected count is $2\cdot\frac{\pi X}{\pi/3}=6X$. Selberg proved, with the spectral theory above, that the number is $6X+O(X^{2/3})$, and the exponent $\frac23$ has never been improved for any group, while the conjectured exponent is $\frac12+\varepsilon$.</p>
+
+<figure class="viz" data-title="The hyperbolic circle problem">
+<canvas id="hcCv" height="300" aria-label="The error term in counting matrices of SL2 of bounded norm"></canvas>
+<div class="ctl">$X$ up to <select id="hcX"><option value="20000">2·10⁴</option><option value="100000" selected>10⁵</option><option value="300000">3·10⁵</option></select><button class="pri" id="hcPlay">Count</button><span class="out" id="hcOut"></span></div>
+<figcaption><b>Figure 2.</b> The error $N(X)-6X$, where $N(X)$ counts $\gamma\in\mathrm{SL}_2(\mathbb Z)$ with $a^2+b^2+c^2+d^2\le X$, enumerated exactly by solving $ad-bc=1$ for each coprime pair $(a,c)$. The dashed curves are $\pm X^{2/3}$, Selberg's bound, and the dotted curves are $\pm X^{1/2}$. The error stays within a small multiple of $X^{1/2}$, in line with the conjectured exponent.</figcaption>
+</figure>
+
+<div class="box thm" id="r-sel"><div class="bar"><span class="hd"><b>Open problem</b> (Selberg's eigenvalue conjecture)</span><span class="src"><a class="cite" href="#b-sel65">[Sel65]</a><a class="cite" href="#b-ks03">[KS03]</a></span></div><div class="bd">
+<p>For the congruence subgroups $\Gamma_0(N)$, Selberg conjectured in 1965 that $\lambda_1\ge\frac14$, the analogue for Maass forms of the Ramanujan conjecture, and proved $\lambda_1\ge\frac3{16}$ by relating $\lambda_1$ to sums of Kloosterman sums (Chapter 30) and Weil's bound. The best result is $\lambda_1\ge\frac14-\bigl(\frac7{64}\bigr)^2=\frac{975}{4096}$, due to Kim and Sarnak in 2003, using the functoriality of symmetric powers. For noncongruence subgroups the analogous statement can fail. In the opposite direction, Hide and Magee proved in 2023 that random covers of a fixed cusped hyperbolic surface have, with probability tending to one, no new eigenvalues below $\frac14-\varepsilon$.</p></div></div>
+
+<div class="box hist" id="h-maass"><div class="bar"><span class="hd"><b>Historical note</b> (Maass, Selberg and the spectral theory of automorphic forms)</span></div><div class="bd">
+<p>Maass introduced his nonholomorphic forms in 1949 to give modular interpretations of the $L$-functions of real quadratic fields with Grössencharacters. Selberg's lectures in Göttingen in 1954 and his 1956 paper in the Journal of the Indian Mathematical Society introduced the trace formula, the spectral decomposition, and the analytic continuation of Eisenstein series for general groups, which Langlands extended to higher rank in the 1960s. Hejhal's two volumes of 1976 and 1983 developed the trace formula for $\mathrm{PSL}_2(\mathbb R)$ in full detail, and Kuznetsov's formula of 1980 brought the spectral theory to bear on Kloosterman sums (Chapter 30). Sarnak's thesis of 1980 related the prime geodesic theorem for the modular group to class numbers of real quadratic fields.</p></div></div>
+
+<div class="box rem" id="ex-29-3-1"><div class="bar"><span class="hd"><b>Example</b> (The identity term for a Gaussian)</span></div><div class="bd"><p>For a compact surface of genus $2$, Gauss–Bonnet gives $\operatorname{vol}=4\pi(g-1)=4\pi$. With $h(r)=e^{-r^2}$, which satisfies the hypotheses of <a href="#t-stf">Theorem 29.5</a>, the identity term is
+$$\frac{4\pi}{4\pi}\int_{\mathbb R}e^{-r^2}r\tanh(\pi r)\,dr\approx0.92838.$$
+So the eigenvalue sum $\sum_je^{-r_j^2}$, which includes $e^{-(i/2)^2}=e^{1/4}$ from $\lambda_0=0$, differs from $0.928$ only by the geodesic contributions.</p></div></div>
+<div class="box rem" id="ex-29-3-2"><div class="bar"><span class="hd"><b>Example</b> (The shortest closed geodesic of the modular surface)</span></div><div class="bd"><p>The hyperbolic matrix $P=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ has trace $3$, so $N(P)^{1/2}=\frac{3+\sqrt5}2$ and
+$$N(P)=\Bigl(\frac{3+\sqrt5}2\Bigr)^2\approx6.8541,\qquad\log N(P)\approx1.9248.$$
+It corresponds to the form $x^2+xy-y^2$ of discriminant $5$, with $\varepsilon_5=\frac{3+\sqrt5}2$, consistent with $N(P_0)=\varepsilon_d^2$ in <a href="#t-weyl">Theorem 29.6</a>(b).</p></div></div>
+<div class="box exr" id="sx-29-3-1"><div class="bar"><span class="hd"><b>Exercise 29.3.1</b></span></div><div class="bd"><p>Compute $g(u)=\frac1{2\pi}\int h(r)e^{-iru}\,dr$ for $h(r)=e^{-r^2}$.</p></div>
+<details><summary>Solution</summary><div><p>Completing the square, $\int_{\mathbb R}e^{-r^2-iru}\,dr=\sqrt\pi\,e^{-u^2/4}$, so $g(u)=\frac1{2\sqrt\pi}e^{-u^2/4}$. The geodesic terms in <a href="#t-stf">Theorem 29.5</a> are therefore weighted by $e^{-(\log N(P))^2/4}$, which decays very quickly.</p></div></details></div>
+<div class="box exr" id="sx-29-3-2"><div class="bar"><span class="hd"><b>Exercise 29.3.2</b></span></div><div class="bd"><p>Find $N(P)$ and $\log N(P)$ for hyperbolic $P$ of trace $t=3,4,5$.</p></div>
+<details><summary>Solution</summary><div><p>From $N^{1/2}+N^{-1/2}=t$ we get $N^{1/2}=\frac{t+\sqrt{t^2-4}}2$. This gives $N\approx6.8541,\,13.9282,\,22.9564$ and $\log N\approx1.9248,\,2.6339,\,3.1336$ for $t=3,4,5$.</p></div></details></div>
+<div class="box exr" id="sx-29-3-3"><div class="bar"><span class="hd"><b>Exercise 29.3.3</b></span></div><div class="bd"><p>Why must $h$ be holomorphic in a strip of width larger than $\frac12$, and not just defined on $\mathbb R$?</p></div>
+<details><summary>Solution</summary><div><p>The eigenvalue $\lambda_0=0$, with the constant eigenfunction, has $r_0=\pm\frac i2$, and any eigenvalue in $(0,\frac14)$ has imaginary $r_j$ in $(-\frac i2,\frac i2)$. So the left side of <a href="#t-stf">Theorem 29.5</a> evaluates $h$ off the real line. Holomorphy in the strip is also what makes $g$ decay like $e^{-(1/2+\delta)|u|}$, which is needed for the geodesic sum to converge, since the number of classes with $N(P)\le x$ grows like $x/\log x$.</p></div></details></div>
+</section>
+
+<!-- 29.4 -->
+<section class="sec" id="transform" data-t="The Selberg transform">
+<h2><span class="num">29.4</span>The Selberg transform</h2>
+
+<p>To use the trace formula one must pass freely between the kernel $k_0$, the function $g$ which appears on the geometric side, and its Fourier transform $h$ which appears on the spectral side. This section makes the passage explicit and proves the two analytic facts, a Plancherel identity and a local bound for eigenfunctions, on which the proof of <a href="#t-stf">Theorem 29.5</a> rests. We write $C_c^\infty([0,\infty))$ for the restrictions to $[0,\infty)$ of functions in $C_c^\infty(\mathbb R)$.</p>
+
+<div class="box lem" id="l-st"><div class="bar"><span class="hd"><b>Lemma 29.7</b> (The Selberg–Harish-Chandra transform)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §1.8]</a><a class="cite" href="#b-hej76">[Hej76]</a></span></div><div class="bd">
+<p>(a) Let $k_0\in C_c^\infty([0,\infty))$ and put
+$$Q(v)=\int_v^\infty\frac{k_0(u)\,du}{\sqrt{u-v}},\qquad g(a)=2Q\bigl(\sinh^2\tfrac a2\bigr),\qquad h(r)=\int_{\mathbb R}g(a)e^{ira}\,da.$$
+Then $g$ is even and lies in $C_c^\infty(\mathbb R)$, and $h(r)=\int_{\mathbb H}k(i,w)(\operatorname{Im}w)^{1/2+ir}\,d\mu(w)$ for all $r\in\mathbb C$, so $h$ is the Selberg transform of <a href="#l-sel">Lemma 29.4</a>.</p>
+<p>(b) Conversely, every even $g\in C_c^\infty(\mathbb R)$ arises in this way from exactly one $k_0\in C_c^\infty([0,\infty))$, namely
+$$k_0(u)=-\frac1\pi\int_u^\infty\frac{Q'(v)\,dv}{\sqrt{v-u}},\qquad Q(v)=\tfrac12g\bigl(2\operatorname{arsinh}\sqrt v\bigr).$$
+If $g$ vanishes outside $[-R,R]$, then $k_0(u)=0$ for $u\gt\sinh^2(R/2)$, that is, $k(z,w)=0$ when $d(z,w)\gt R$.</p>
+<p>(c) In the situation of (a) or (b),
+$$k_0(0)=\frac1{4\pi}\int_{\mathbb R}h(r)\,r\tanh(\pi r)\,dr.$$</p>
+<p>(d) If $k_0$ is continuous with compact support and its Selberg transform vanishes identically on $\mathbb R$, then $k_0=0$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>(a)</i> Writing $Q(v)=\int_0^\infty k_0(v+t)t^{-1/2}\,dt$ shows that $Q$ is smooth with compact support, so $g$ is smooth, even and compactly supported. For $w=x+iy$ we have $u(i,w)=v+\frac{x^2}{4y}$ with $v=\frac{(y-1)^2}{4y}$. For fixed $y$, the substitution $u=v+\frac{x^2}{4y}$ on each half line $x\gt0$ and $x\lt0$ gives $\int_{\mathbb R}k_0(u(i,w))\,dx=2\sqrt y\,Q(v)$. Hence
+$$\int_{\mathbb H}k(i,w)\,y^{1/2+ir}\,\frac{dx\,dy}{y^2}=\int_0^\infty2Q\Bigl(\frac{(y-1)^2}{4y}\Bigr)y^{ir}\,\frac{dy}y=\int_{\mathbb R}g(a)e^{ira}\,da,$$
+by the substitution $y=e^a$, under which $\frac{(y-1)^2}{4y}=\sinh^2\frac a2$.</p>
+<p><i>(b)</i> Since $g$ is even and smooth, $g(a)=G(a^2)$ with $G$ smooth, by Whitney's theorem on even functions [Whi43]. The function $(2\operatorname{arsinh}\sqrt v)^2$ is real analytic on $(-1,\infty)$, being a power series in $v$ near $0$, so $Q$ is smooth on $[0,\infty)$ with compact support, and the formula $k_0(u)=-\frac1\pi\int_0^\infty Q'(u+t)t^{-1/2}\,dt$ shows that $k_0\in C_c^\infty([0,\infty))$, vanishing where $Q$ does. To see that this $k_0$ reproduces $Q$, we use the Beta integral
+$$\int_a^b\frac{dv}{\sqrt{(v-a)(b-v)}}=\pi\qquad(a\lt b).\tag{29.1}$$
+By Fubini's theorem and (29.1),
+$$\int_v^\infty\frac{k_0(u)\,du}{\sqrt{u-v}}=-\frac1\pi\int_v^\infty Q'(t)\int_v^t\frac{du}{\sqrt{(u-v)(t-u)}}\,dt=-\int_v^\infty Q'(t)\,dt=Q(v).$$
+Uniqueness follows from (d).</p>
+<p><i>(c)</i> By (b), $k_0(0)=-\frac1\pi\int_0^\infty v^{-1/2}Q'(v)\,dv$. Substituting $v=\sinh^2\frac a2$, so that $dv=\sinh\frac a2\cosh\frac a2\,da$ and $\frac{d}{da}Q(\sinh^2\frac a2)=\frac12g'(a)$, gives $k_0(0)=-\frac1{2\pi}\int_0^\infty\frac{g'(a)}{\sinh(a/2)}\,da$. Since $h$ is even and rapidly decreasing on $\mathbb R$, Fourier inversion gives $g'(a)=-\frac1{2\pi}\int_{\mathbb R}r\,h(r)\sin(ra)\,dr$. Expanding $\frac1{\sinh(a/2)}=2\sum_{j\ge0}e^{-(j+1/2)a}$ and using $\int_0^\infty\sin(ra)e^{-ca}\,da=\frac r{r^2+c^2}$ together with the partial fraction expansion $\pi\tanh(\pi r)=\sum_{j\ge0}\frac{2r}{r^2+(j+1/2)^2}$, we get
+$$\int_0^\infty\frac{\sin(ra)}{\sinh(a/2)}\,da=\pi\tanh(\pi r),$$
+the interchange of sum and integral being justified by monotone convergence of the partial sums of $\frac1{\sinh(a/2)}$ and the integrability of $\frac{|\sin ra|}{\sinh(a/2)}$. The double integral $\int_0^\infty\int_{\mathbb R}|r\,h(r)\sin(ra)|\,\frac{dr\,da}{\sinh(a/2)}$ is finite, because $\int_0^\infty\frac{\min(1,|r|a)}{\sinh(a/2)}\,da\ll\log(2+|r|)$, so Fubini's theorem gives
+$$k_0(0)=\frac1{4\pi^2}\int_{\mathbb R}r\,h(r)\,\pi\tanh(\pi r)\,dr=\frac1{4\pi}\int_{\mathbb R}h(r)\,r\tanh(\pi r)\,dr.$$</p>
+<p><i>(d)</i> The computation in (a) uses only the continuity and compact support of $k_0$, so $h=0$ forces $g=0$, hence $Q=0$ on $[0,\infty)$. By Fubini's theorem and (29.1), for every $w\ge0$,
+$$0=\int_w^\infty\frac{Q(v)\,dv}{\sqrt{v-w}}=\int_w^\infty k_0(u)\int_w^u\frac{dv}{\sqrt{(u-v)(v-w)}}\,du=\pi\int_w^\infty k_0(u)\,du,$$
+and differentiating in $w$ gives $k_0=0$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-plan"><div class="bar"><span class="hd"><b>Lemma 29.8</b> (Composition and the Plancherel identity)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §1.8]</a></span></div><div class="bd">
+<p>Let $k_1,k_2$ be point-pair invariants with $k_{1,0},k_{2,0}\in C_c^\infty([0,\infty))$ real valued, with Selberg transforms $h_1,h_2$. Then $k(z,w)=\int_{\mathbb H}k_1(z,\xi)k_2(\xi,w)\,d\mu(\xi)$ is a point-pair invariant with $k_0\in C_c^\infty([0,\infty))$ and Selberg transform $h_1h_2$. In particular, for every $z\in\mathbb H$,
+$$\int_{\mathbb H}k_1(z,w)^2\,d\mu(w)=\frac1{4\pi}\int_{\mathbb R}h_1(r)^2\,r\tanh(\pi r)\,dr.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Since $k_1,k_2$ are invariant under the diagonal action of $\mathrm{SL}_2(\mathbb R)$ and $d\mu$ is invariant, so is $k$. Two pairs $(z,w)$ and $(z',w')$ with $u(z,w)=u(z',w')$ are carried into each other by an isometry, which first moves $z$ to $z'$ and then rotates about $z'$, so $k(z,w)=\kappa(u(z,w))$ for a function $\kappa$, which is continuous with compact support because $k(i,\cdot)$ is. Let $f(w)=(\operatorname{Im}w)^{1/2+ir}$. By Fubini's theorem, which applies because all supports are compact, and by <a href="#l-sel">Lemma 29.4</a> applied twice,
+$$\int_{\mathbb H}k(i,w)f(w)\,d\mu(w)=\int_{\mathbb H}k_1(i,\xi)\int_{\mathbb H}k_2(\xi,w)f(w)\,d\mu(w)\,d\mu(\xi)=h_2(r)h_1(r).$$
+So the transform of $\kappa$ is $h_1h_2$, which is the Fourier transform of the even function $g_1*g_2\in C_c^\infty(\mathbb R)$. By <a href="#l-st">Lemma 29.7</a>(b) there is $k_0\in C_c^\infty([0,\infty))$ with the same transform, and by <a href="#l-st">Lemma 29.7</a>(d) applied to $\kappa-k_0$ we get $\kappa=k_0$. Finally, taking $k_2=k_1$ and using $k_1(\xi,z)=k_1(z,\xi)$, the value $k(z,z)=\int k_1(z,\xi)^2\,d\mu(\xi)$ equals $k_0(0)$, which <a href="#l-st">Lemma 29.7</a>(c) evaluates. <span class="qed">∎</span></p></div></details></div>
+
+<p>For the rest of this section and the next, $\Gamma$ is a discrete cocompact subgroup of $\mathrm{SL}_2(\mathbb R)$ without elliptic elements, $\{u_j\}$ is a real orthonormal basis of eigenfunctions as in the proof of <a href="#t-stf">Theorem 29.5</a>, and each $r_j$ is chosen with $r_j\ge0$ or $r_j\in i(0,\frac12]$. Since $\bar\Gamma$ acts freely and $\Gamma\backslash\mathbb H$ is compact, there is $\varepsilon_0\gt0$ with $d(z,\gamma z)\gt2\varepsilon_0$ for all $z\in\mathbb H$ and all $\gamma\ne\pm1$. Indeed, $z\mapsto\min_{\gamma\ne\pm1}d(z,\gamma z)$ is positive, continuous and $\Gamma$-invariant, so it has a positive minimum on the compact quotient. In particular every hyperbolic class satisfies $\log N(P)\gt2\varepsilon_0$, since $\log N(P)=d(iy,N(P)\,iy)$ in the normalised coordinates of Step 4 above.</p>
+
+<div class="box prop" id="p-lw"><div class="bar"><span class="hd"><b>Proposition 29.9</b> (A local Weyl bound)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, Ch. 7]</a><a class="cite" href="#b-hej76">[Hej76]</a></span></div><div class="bd">
+<p>There is a constant $C_\Gamma$ such that, for all $z\in\mathbb H$ and $T\ge0$,
+$$\sum_{j\,:\,r_j\in\mathbb R,\ |r_j-T|\le1}u_j(z)^2\le C_\Gamma(1+T).$$
+Consequently, for every function $h$ on the spectrum with $|h(r)|\le C(1+|r|)^{-2-\delta}$ for real $r$, where $\delta\gt0$, the series $\sum_jh(r_j)u_j(z)u_j(w)$ converges absolutely and uniformly on $\mathbb H\times\mathbb H$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A positive test function.</i> Choose a real $\phi\in C_c^\infty(\mathbb R)$ with $\phi\ge0$, $\phi\ne0$ and support in $[-\frac{\varepsilon_0}2,\frac{\varepsilon_0}2]$, and put $g_0(a)=\int\phi(b)\phi(b-a)\,db$. Then $g_0$ is even, smooth, supported in $[-\varepsilon_0,\varepsilon_0]$, and its Fourier transform is $\rho(r)=|\hat\phi(r)|^2\ge0$, with $\rho(0)=(\int\phi)^2\gt0$. So there are $\eta\gt0$ and $c\gt0$ with $\rho\ge c$ on $[-\eta,\eta]$. For $T\ge0$ let $g_T(a)=2g_0(a)\cos(Ta)$, whose Fourier transform is $h_T(r)=\rho(r-T)+\rho(r+T)$, and let $k_T$ be the kernel given by <a href="#l-st">Lemma 29.7</a>(b). It vanishes unless $d(z,w)\le\varepsilon_0$.</p>
+<p><i>Step 2. Bessel's inequality.</i> For fixed $z,w$, at most one $\gamma\in\bar\Gamma$ has $d(z,\gamma w)\le\varepsilon_0$, since two such elements $\gamma_1,\gamma_2$ would give $d(w,\gamma_1^{-1}\gamma_2w)\le2\varepsilon_0$. Hence the automorphic kernel $K_T(z,w)=\sum_\gamma k_T(z,\gamma w)$ satisfies $K_T(z,w)^2=\sum_\gamma k_T(z,\gamma w)^2$, and so
+$$\int_{\mathcal F}K_T(z,w)^2\,d\mu(w)=\int_{\mathbb H}k_T(z,w)^2\,d\mu(w)=\frac1{4\pi}\int_{\mathbb R}h_T(r)^2\,r\tanh(\pi r)\,dr$$
+by <a href="#l-plan">Lemma 29.8</a>. As in Step 2 of the proof of <a href="#t-stf">Theorem 29.5</a>, the coefficients of $K_T(z,\cdot)$ are $h_T(r_j)u_j(z)$, so Bessel's inequality gives $\sum_jh_T(r_j)^2u_j(z)^2\le\frac1{4\pi}\int h_T(r)^2|r|\,dr$.</p>
+<p><i>Step 3. Estimation.</i> Using $h_T^2\le2\rho(r-T)^2+2\rho(r+T)^2$ and $\int\rho(r\mp T)^2|r|\,dr\le\int\rho(s)^2(|s|+T)\,ds$, the right side is at most $C(1+T)$, with $C$ depending only on $\phi$. On the left, keep only the real $r_j$ with $|r_j-T|\le\eta$, for which $h_T(r_j)\ge\rho(r_j-T)\ge c$. This gives $\sum_{|r_j-T|\le\eta}u_j(z)^2\le c^{-2}C(1+T)$, and covering $[T-1,T+1]$ by $\lceil2/\eta\rceil+1$ intervals of length $2\eta$ proves the first claim.</p>
+<p><i>Step 4. Convergence.</i> There are finitely many $j$ with $r_j\notin\mathbb R$, since the eigenvalues below $\frac14$ form a finite set, and each $u_j$ is bounded, being continuous on a compact quotient. For the real $r_j$, $|u_j(z)u_j(w)|\le\frac12(u_j(z)^2+u_j(w)^2)$, and grouping the $r_j$ into the intervals $[n,n+1]$,
+$$\sum_{r_j\in\mathbb R}|h(r_j)|\,u_j(z)^2\le\sum_{n\ge0}C(1+n)^{-2-\delta}\cdot C_\Gamma(2+n)\lt\infty,$$
+uniformly in $z$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-29-4-1"><div class="bar"><span class="hd"><b>Example</b> (The eigenvalue on constants)</span></div><div class="bd"><p>The constant function has $\lambda=0$, so $r=\frac i2$, and <a href="#l-sel">Lemma 29.4</a> says $L1=h(\frac i2)\cdot1$. By <a href="#l-st">Lemma 29.7</a>(a),
+$$\int_{\mathbb H}k(i,w)\,d\mu(w)=h\bigl(\tfrac i2\bigr)=\int_{\mathbb R}g(a)\cosh\tfrac a2\,da.$$
+If $g\ge0$ then $|h(r)|\le h(0)\le h(\frac i2)$ for real $r$, so constants receive the largest eigenvalue.</p></div></div>
+<div class="box rem" id="ex-29-4-2"><div class="bar"><span class="hd"><b>Example</b> (Support of the kernel)</span></div><div class="bd"><p>On the imaginary axis $u(i,iy)=\frac{(y-1)^2}{4y}=\sinh^2\bigl(\frac{\log y}2\bigr)$, and $d(i,iy)=|\log y|$. If $g$ vanishes outside $[-2,2]$, <a href="#l-st">Lemma 29.7</a>(b) gives $k_0(u)=0$ for $u\gt\sinh^21\approx1.3811$, that is, for $y\gt e^2$ or $y\lt e^{-2}$.</p></div></div>
+<div class="box exr" id="sx-29-4-1"><div class="bar"><span class="hd"><b>Exercise 29.4.1</b></span></div><div class="bd"><p>Check that $\cosh d(i,2i)=1+2u(i,2i)$.</p></div>
+<details><summary>Solution</summary><div><p>Here $u(i,2i)=\frac{|i-2i|^2}{4\cdot1\cdot2}=\frac18$, so $1+2u=\frac54$. On the other hand $d(i,2i)=\log2$ and $\cosh\log2=\frac{2+1/2}2=\frac54$.</p></div></details></div>
+<div class="box exr" id="sx-29-4-2"><div class="bar"><span class="hd"><b>Exercise 29.4.2</b></span></div><div class="bd"><p>Deduce from <a href="#p-lw">Proposition 29.9</a> that $\sum_{|r_j|\le T}u_j(z)^2\le C'_\Gamma T^2$ for $T\ge1$.</p></div>
+<details><summary>Solution</summary><div><p>Cover $[0,T]$ by the intervals $|r-k|\le1$ for $k=0,1,\dots,\lceil T\rceil$. By <a href="#p-lw">Proposition 29.9</a> each contributes at most $C_\Gamma(1+k)$, and finitely many imaginary $r_j$ add a constant. Summing gives $\ll\sum_{k\le T+1}(1+k)\ll T^2$.</p></div></details></div>
+<div class="box exr" id="sx-29-4-3"><div class="bar"><span class="hd"><b>Exercise 29.4.3</b></span></div><div class="bd"><p>Explain why the Plancherel identity of <a href="#l-plan">Lemma 29.8</a> has a nonnegative right side.</p></div>
+<details><summary>Solution</summary><div><p>For real $r$, $h_1(r)$ is real because $g_1$ is real and even, so $h_1(r)^2\ge0$. Also $r\tanh(\pi r)\ge0$, since $r$ and $\tanh(\pi r)$ have the same sign. So the integrand is nonnegative, matching the left side $\int k_1(z,w)^2\,d\mu(w)\ge0$.</p></div></details></div>
+</section>
+
+<!-- 29.5 -->
+<section class="sec" id="weyl-compact" data-t="Weyl's law and Huber's theorem">
+<h2><span class="num">29.5</span>Weyl's law and Huber's theorem</h2>
+
+<p>We now draw two complete consequences of <a href="#t-stf">Theorem 29.5</a> for a compact surface $\Gamma\backslash\mathbb H$, with $\Gamma$ as in the previous section. The first counts eigenvalues, the second shows that the eigenvalues and the lengths of closed geodesics determine each other. Both use only test functions $g$ of compact support, for which the trace formula was proved in full.</p>
+
+<div class="box thm" id="t-weylc"><div class="bar"><span class="hd"><b>Theorem 29.10</b> (Weyl's law for a compact surface)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §11.1]</a><a class="cite" href="#b-bus92">[Bus92, Ch. 9]</a></span></div><div class="bd">
+<p>Let $N(T)$ be the number of eigenvalues $\lambda_j\le\frac14+T^2$, counted with multiplicity. Then, for $T\ge1$,
+$$N(T)=\frac{\operatorname{vol}(\Gamma\backslash\mathbb H)}{4\pi}\,T^2+O_\Gamma(T).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A smoothed count.</i> Let $\rho$, $g_T$ and $h_T$ be as in Step 1 of the proof of <a href="#p-lw">Proposition 29.9</a>. Since $g_T$ vanishes outside $[-\varepsilon_0,\varepsilon_0]$ and every hyperbolic class has $\log N(P)\gt2\varepsilon_0$, the hyperbolic terms of <a href="#t-stf">Theorem 29.5</a> vanish, and with $V=\operatorname{vol}(\Gamma\backslash\mathbb H)$,
+$$\sum_j\bigl(\rho(r_j-T)+\rho(r_j+T)\bigr)=\frac V{4\pi}\int_{\mathbb R}\bigl(\rho(r-T)+\rho(r+T)\bigr)r\tanh(\pi r)\,dr.$$
+Since $\rho$ is even, the right side equals $\frac V{2\pi}\int\rho(s)(s+T)\tanh(\pi(s+T))\,ds$. Writing $\tanh=1+(\tanh-1)$ and using $\int\rho(s)s\,ds=0$ and $|x(\tanh\pi x-1)|\le1+2|x|$ for real $x$, we get
+$$\sum_j\bigl(\rho(r_j-T)+\rho(r_j+T)\bigr)=\frac V{2\pi}\|\rho\|_1\,T+O(1)\qquad(T\ge0),\tag{29.2}$$
+where $\|\rho\|_1=\int\rho\gt0$.</p>
+<p><i>Step 2. Integration over $T$.</i> Integrate (29.2) over $0\le T\le X$. The finitely many $r_j=it$ with $0\lt t\le\frac12$ contribute $O(1)$, because $T\mapsto\rho(it\mp T)$ is the Fourier transform of the compactly supported smooth function $a\mapsto g_0(a)e^{\pm ta}$ up to a phase, hence integrable over $\mathbb R$. For real $r_j\ge0$,
+$$\int_0^X\bigl(\rho(r_j-T)+\rho(r_j+T)\bigr)\,dT=\int_{r_j-X}^{r_j+X}\rho(s)\,ds=\|\rho\|_1\mathbf 1_{r_j\le X}+E_j,$$
+where, with $R(y)=\int_{|s|\ge y}\rho(s)\,ds\ll(1+y)^{-3}$, the error satisfies $|E_j|\le2R(|X-r_j|)\ll(1+|X-r_j|)^{-3}$. By <a href="#p-lw">Proposition 29.9</a>, integrated over $\mathcal F$, there are $O(1+X+n)$ values $r_j$ with $n\le|r_j-X|\lt n+1$, so $\sum_j|E_j|\ll\sum_{n\ge0}(1+n)^{-3}(1+X+n)\ll1+X$.</p>
+<p><i>Step 3. Conclusion.</i> Combining, $\|\rho\|_1\cdot\#\{j:0\le r_j\le X\}+O(1+X)=\frac V{4\pi}\|\rho\|_1X^2+O(X)$. Dividing by $\|\rho\|_1$ and adding the finitely many eigenvalues below $\frac14$ gives the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<p>By the Gauss–Bonnet theorem, $\operatorname{vol}(\Gamma\backslash\mathbb H)=4\pi(\mathrm g-1)$ for a surface of genus $\mathrm g$, so $N(T)\sim(\mathrm g-1)T^2$. The error $O(T)$ holds for every compact Riemannian surface, by Hörmander's theorem, and the trace formula with test functions of growing support improves it to $O(T/\log T)$ in constant negative curvature.</p>
+
+<p>For the second application, write $\ell(P)=\log N(P)$ for the length of a hyperbolic class. The <b>primitive length spectrum</b> of $\Gamma$ is the function assigning to each $\ell\gt0$ the number of primitive hyperbolic classes of $\bar\Gamma$ of length $\ell$, which is finite because only finitely many classes have norm below any bound.</p>
+
+<div class="box thm" id="t-huber"><div class="bar"><span class="hd"><b>Theorem 29.11</b> (Huber's theorem, 1959)</span><span class="src"><a class="cite" href="#b-hub59">[Hub59]</a><a class="cite" href="#b-bus92">[Bus92, Ch. 9]</a></span></div><div class="bd">
+<p>Let $\Gamma_1,\Gamma_2$ be discrete cocompact subgroups of $\mathrm{SL}_2(\mathbb R)$ without elliptic elements. The following are equivalent.</p>
+<p>(i) The Laplacians on $\Gamma_1\backslash\mathbb H$ and $\Gamma_2\backslash\mathbb H$ have the same eigenvalues with the same multiplicities.</p>
+<p>(ii) The two surfaces have the same area and the same primitive length spectrum.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Powers of primitive classes.</i> Every hyperbolic class is $\{P_0^m\}$ for a unique primitive class $\{P_0\}$ and a unique $m\ge1$. Existence follows from Step 4 of the proof of <a href="#t-stf">Theorem 29.5</a>, choosing the generator of the centraliser in the right direction. For uniqueness, if $P_0^m=\sigma Q_0^n\sigma^{-1}$, then $P_0$ and $\sigma Q_0\sigma^{-1}$ both generate the centraliser of this element, which is the intersection of $\bar\Gamma$ with the dilations along the common axis, so $\sigma Q_0\sigma^{-1}=P_0^{\pm1}$, and comparing powers with $m,n\ge1$ gives the sign $+$ and $m=n$. Consequently, if $\pi_0(\ell)$ denotes the number of primitive classes of length $\ell$, then the hyperbolic side of <a href="#t-stf">Theorem 29.5</a> equals $\sum_{\ell}A(\ell)\frac{g(\ell)}{2\sinh(\ell/2)}$, where
+$$A(\ell)=\sum_{m\ge1}\frac\ell m\,\pi_0\Bigl(\frac\ell m\Bigr).$$</p>
+<p><i>Step 2. (ii) implies (i).</i> Under (ii) the two geometric sides coincide, so $\sum_jh(r_j^{(1)})=\sum_jh(r_j^{(2)})$ for every $h=\hat g$ with $g\in C_c^\infty(\mathbb R)$ even. For each surface, the series $D_i(a)=\sum_j\cos(r_j^{(i)}a)$ defines a distribution on $\mathbb R$, and $\langle D_i,g\rangle=\sum_jh(r_j^{(i)})$ for even $g$, while both sides vanish for odd $g$. Hence $D_1=D_2$. Split $D_i=D_i^{\mathbb R}+E_i$, where $D_i^{\mathbb R}$ collects the real $r_j$ and $E_i(a)=\sum_{r_j=it}\cosh(ta)$ is a finite sum. By <a href="#t-weylc">Theorem 29.10</a> the real $r_j$ grow polynomially in number, so $D_i^{\mathbb R}$ is tempered. Then $E=E_1-E_2=D_2^{\mathbb R}-D_1^{\mathbb R}$ is tempered. If $E\ne0$, let $t^*\gt0$ be the largest $t$ whose coefficient $c_t$ in $E$ is nonzero, and take $\psi\in C_c^\infty((0,1))$ with $\psi\ge0$, $\psi\ne0$. Then $\langle E,\psi(\cdot-A)\rangle\sim\frac{c_{t^*}}2e^{t^*A}\int\psi(a)e^{t^*a}\,da$ as $A\to\infty$, whereas a tempered distribution grows at most polynomially along translates. So $E=0$, and since the functions $\cosh(ta)$ with distinct $t$ are linearly independent, the eigenvalues below $\frac14$ agree. Then $D_1^{\mathbb R}=D_2^{\mathbb R}$, and taking Fourier transforms, the measures $\sum_j(\delta_{r_j^{(i)}}+\delta_{-r_j^{(i)}})$ coincide, so the real $r_j$ agree with multiplicity.</p>
+<p><i>Step 3. (i) implies (ii).</i> By <a href="#t-weylc">Theorem 29.10</a> the areas are equal, and then the spectral sides and the identity terms coincide, so $\sum_\ell A_1(\ell)\frac{g(\ell)}{2\sinh(\ell/2)}=\sum_\ell A_2(\ell)\frac{g(\ell)}{2\sinh(\ell/2)}$ for every even $g\in C_c^\infty(\mathbb R)$. The lengths form a discrete subset of $(2\varepsilon_0,\infty)$, so for each $\ell_0\gt0$ we may take $g(a)=\psi(a)+\psi(-a)$ with $\psi$ supported in a small neighbourhood of $\ell_0$ and $\psi(\ell_0)=1$, which gives $A_1(\ell_0)=A_2(\ell_0)$. Finally,
+$$\ell\,\pi_0(\ell)=A(\ell)-\sum_{m\ge2}\frac\ell m\,\pi_0\Bigl(\frac\ell m\Bigr),$$
+and the right side involves only lengths smaller than $\ell$. Since the union of the two length sets is discrete and bounded below, induction over it shows $\pi_0^{(1)}=\pi_0^{(2)}$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Huber's theorem does not say that the spectrum determines the surface. Vignéras constructed in 1980 isospectral but nonisometric compact hyperbolic surfaces from quaternion algebras, and Sunada's method of 1985 produces many more, so the length spectrum, too, fails to determine the surface.</p>
+
+<div class="box rem" id="ex-29-5-1"><div class="bar"><span class="hd"><b>Example</b> (Weyl's law for the modular group and for genus two)</span></div><div class="bd"><p>For $\mathrm{SL}_2(\mathbb Z)$ the volume is $\frac\pi3$, and $\frac{\pi/3}{4\pi}=\frac1{12}$ recovers <a href="#t-weyl">Theorem 29.6</a>(a). For a compact surface of genus $2$ the volume is $4\pi$, and <a href="#t-weylc">Theorem 29.10</a> gives $N(T)=T^2+O(T)$, so roughly $100$ eigenvalues below $\frac14+100$.</p></div></div>
+<div class="box rem" id="ex-29-5-2"><div class="bar"><span class="hd"><b>Example</b> (Lower order terms matter)</span></div><div class="bd"><p>For $\mathrm{SL}_2(\mathbb Z)$ the main term $T^2/12$ equals about $7.6$ at $T=r_1\approx9.53$, yet there is only one cusp form with $r_j\le r_1$. The discrepancy is the $O(T\log T)$ term of <a href="#t-weyl">Theorem 29.6</a>(a), which for the modular group is negative of size $\frac2\pi T\log T$, coming from the continuous spectrum.</p></div></div>
+<div class="box exr" id="sx-29-5-1"><div class="bar"><span class="hd"><b>Exercise 29.5.1</b></span></div><div class="bd"><p>Show that <a href="#t-weylc">Theorem 29.10</a> implies $\lambda_j\sim\frac{4\pi}{\operatorname{vol}}\,j$.</p></div>
+<details><summary>Solution</summary><div><p>Put $c=\frac{\operatorname{vol}}{4\pi}$. Taking $T^2=\lambda_j-\frac14$ gives $j\le N(T)=cT^2+O(T)$, and taking $T$ slightly smaller gives $j\ge cT^2+O(T)$. So $j=c\lambda_j+O(\sqrt{\lambda_j})$, and $\lambda_j\sim j/c$. For genus $2$ this is $\lambda_j\sim j$.</p></div></details></div>
+<div class="box exr" id="sx-29-5-2"><div class="bar"><span class="hd"><b>Exercise 29.5.2</b></span></div><div class="bd"><p>Show that the spectrum determines the area and the genus of a compact surface.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-weylc">Theorem 29.10</a>, $\operatorname{vol}=4\pi\lim_{T\to\infty}N(T)/T^2$, which depends only on the eigenvalues. By Gauss–Bonnet $\operatorname{vol}=4\pi(g-1)$, so $g=1+\operatorname{vol}/(4\pi)$ is also determined.</p></div></details></div>
+<div class="box exr" id="sx-29-5-3"><div class="bar"><span class="hd"><b>Exercise 29.5.3</b></span></div><div class="bd"><p>Which direction of Huber's theorem uses the trace formula with $h$ depending on a parameter, and how?</p></div>
+<details><summary>Solution</summary><div><p>For (i) implies (ii), the left side of <a href="#t-stf">Theorem 29.5</a> is the same for both surfaces for every admissible $h$. The area is determined by Exercise 29.5.2. Then the geodesic sums agree for all $g$, and choosing $g$ concentrated near a given $\ell$ isolates the terms with $\log N(P)=\ell$, so the multiplicities of each length agree. The converse runs the same identity backwards.</p></div></details></div>
+</section>
+
+<!-- 29.6 -->
+<section class="sec" id="scattering" data-t="Scattering and the Maass–Selberg relations">
+<h2><span class="num">29.6</span>Scattering and the Maass–Selberg relations</h2>
+
+<p>We return to $\Gamma=\mathrm{SL}_2(\mathbb Z)$ and the Eisenstein series of <a href="#t-eis">Theorem 29.3</a>, with scattering function $\varphi(s)=\xi(2s-1)/\xi(2s)$. The Eisenstein series is not square integrable, because its constant term grows, but after the constant term is removed high in the cusp its norm can be computed exactly. This computation, the Maass–Selberg relation, is the analytic heart of the spectral decomposition, and it yields a spectral proof that $\zeta(s)$ has no zeros on the line $\operatorname{Re}s=1$.</p>
+
+<div class="box prop" id="p-scat"><div class="bar"><span class="hd"><b>Proposition 29.12</b> (The scattering function)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, §6.3]</a></span></div><div class="bd">
+<p>(a) $\varphi(s)\varphi(1-s)=1$ and $\varphi(\bar s)=\overline{\varphi(s)}$, so $|\varphi(\frac12+it)|=1$ for real $t$.</p>
+<p>(b) $\varphi(\frac12)=-1$ and $E(z,\frac12)=0$ for all $z$.</p>
+<p>(c) $E(z,\bar s)=\overline{E(z,s)}$, and $E(z,s)$ is holomorphic in $\operatorname{Re}s\gt\frac12$ except for the simple pole at $s=1$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>(a)</i> By $\xi(w)=\xi(1-w)$ we have $\xi(1-2s)=\xi(2s)$ and $\xi(2-2s)=\xi(2s-1)$, so $\varphi(1-s)=\frac{\xi(1-2s)}{\xi(2-2s)}=\frac{\xi(2s)}{\xi(2s-1)}=\varphi(s)^{-1}$. Since $\xi$ is real on the real axis, $\xi(\bar w)=\overline{\xi(w)}$ by the reflection principle, which gives $\varphi(\bar s)=\overline{\varphi(s)}$. For $s=\frac12+it$ we have $1-s=\bar s$, so $1=\varphi(s)\varphi(\bar s)=|\varphi(s)|^2$.</p>
+<p><i>(b)</i> Near $s=\frac12$, $\xi(2s)\sim\frac1{2s-1}$ and $\xi(2s-1)\sim-\frac1{2s-1}$, since $\xi$ has residues $1$ at $1$ and $-1$ at $0$. So $\varphi(\frac12)=-1$. Moreover $E^*(z,s)$ is holomorphic at $s=\frac12$ by <a href="#t-eis">Theorem 29.3</a>, while $\xi(2s)$ has a pole there, so $E(z,s)=E^*(z,s)/\xi(2s)$ vanishes at $s=\frac12$.</p>
+<p><i>(c)</i> For real $s\gt1$ the series defining $E$ is real, and the reflection principle gives the first claim. The function $E^*(z,s)$ is holomorphic in $\operatorname{Re}s\gt\frac12$ apart from $s=1$, and $\xi(2s)$ has no zeros there, because $\zeta$ has no zeros in $\operatorname{Re}w\gt1$ and $\Gamma(w/2)$ has no zeros at all. The pole at $s=1$ is simple, as in Exercise 3. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $Y\gt1$ define the <b>truncated Eisenstein series</b> on the fundamental domain $\mathcal F=\{|x|\le\frac12,\ |z|\ge1\}$ by $\Lambda^YE(z,s)=E(z,s)$ for $y\le Y$ and $\Lambda^YE(z,s)=E(z,s)-y^s-\varphi(s)y^{1-s}$ for $y\gt Y$. By <a href="#t-eis">Theorem 29.3</a> it decays exponentially in the cusp, so it is square integrable on $\mathcal F$.</p>
+
+<div class="box thm" id="t-ms"><div class="bar"><span class="hd"><b>Theorem 29.13</b> (The Maass–Selberg relation)</span><span class="src"><a class="cite" href="#b-iwa02">[Iwa02, Ch. 6]</a><a class="cite" href="#b-sel56">[Sel56]</a></span></div><div class="bd">
+<p>Let $Y\gt1$, and let $s_1,s_2$ be points with $s_1\ne s_2$, $s_1+s_2\ne1$, at which $E$ is holomorphic. Then
+$$\begin{aligned}\int_{\mathcal F}\Lambda^YE(z,s_1)\,\Lambda^YE(z,s_2)\,d\mu(z)&=\frac{Y^{s_1+s_2-1}-\varphi(s_1)\varphi(s_2)Y^{1-s_1-s_2}}{s_1+s_2-1}\\&\quad+\frac{\varphi(s_1)Y^{s_2-s_1}-\varphi(s_2)Y^{s_1-s_2}}{s_2-s_1}.\end{aligned}$$
+In particular, for $s=\sigma+it$ with $\sigma\gt\frac12$, $t\ne0$ and $s\ne1$,
+$$\int_{\mathcal F}|\Lambda^YE(z,s)|^2\,d\mu=\frac{Y^{2\sigma-1}-|\varphi(s)|^2Y^{1-2\sigma}}{2\sigma-1}+\frac{\operatorname{Im}\bigl(\overline{\varphi(s)}\,Y^{2it}\bigr)}t.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Green's formula on the truncated domain.</i> Write $u=E(\cdot,s_1)$, $v=E(\cdot,s_2)$, $\lambda_i=s_i(1-s_i)$, and let $\mathcal F_Y=\{z\in\mathcal F:y\le Y\}$. Since $\Delta=-y^2(\partial_x^2+\partial_y^2)$ and $d\mu=y^{-2}dx\,dy$, Green's formula gives
+$$(\lambda_2-\lambda_1)\int_{\mathcal F_Y}uv\,d\mu=\int_{\mathcal F_Y}(u\Delta v-v\Delta u)\,d\mu=-\oint_{\partial\mathcal F_Y}(u\,\partial_nv-v\,\partial_nu)\,ds,$$
+with Euclidean normal derivative and arc length. The form $u\,{*dv}-v\,{*du}$ is invariant under conformal maps, and the sides $x=\pm\frac12$ and the two halves of the arc $|z|=1$ are exchanged by $z\mapsto z+1$ and $z\mapsto-1/z$ with opposite orientations, so their contributions cancel. Only the top edge $y=Y$ remains, and
+$$(\lambda_2-\lambda_1)\int_{\mathcal F_Y}uv\,d\mu=-\int_{-1/2}^{1/2}(u\,v_y-v\,u_y)(x,Y)\,dx.$$</p>
+<p><i>Step 2. The region above $Y$.</i> Write $u=u_0+\tilde u$, $v=v_0+\tilde v$, where $u_0=y^{s_1}+\varphi(s_1)y^{1-s_1}$ and $v_0$ are the constant terms. The Fourier coefficients $u_n,v_{-n}$ of $\tilde u,\tilde v$ satisfy $-y^2u_n''+4\pi^2n^2y^2u_n=\lambda_1u_n$ and the analogous equation for $v_{-n}$, so $(\lambda_2-\lambda_1)u_nv_{-n}y^{-2}=-(u_nv_{-n}'-v_{-n}u_n')'$. Integrating from $Y$ to $\infty$, where everything decays exponentially, and summing over $n\ne0$ by Parseval,
+$$(\lambda_2-\lambda_1)\int_Y^\infty\!\!\int_{-1/2}^{1/2}\tilde u\tilde v\,d\mu=\int_{-1/2}^{1/2}(\tilde u\,\tilde v_y-\tilde v\,\tilde u_y)(x,Y)\,dx.$$</p>
+<p><i>Step 3. Adding up.</i> The left side of the theorem is the sum of the two integrals on the left of Steps 1 and 2. At $y=Y$, the products of a constant term with a nonconstant term integrate to $0$ over $x$, and the products of two nonconstant terms cancel between the two right sides. What remains is
+$$(\lambda_2-\lambda_1)\int_{\mathcal F}\Lambda^Yu\,\Lambda^Yv\,d\mu=-(u_0v_0'-v_0u_0')(Y).$$
+A direct computation gives
+$$\begin{aligned}u_0v_0'-v_0u_0'&=(s_2-s_1)\bigl(y^{s_1+s_2-1}-\varphi(s_1)\varphi(s_2)y^{1-s_1-s_2}\bigr)\\&\quad+(s_1+s_2-1)\bigl(\varphi(s_1)y^{s_2-s_1}-\varphi(s_2)y^{s_1-s_2}\bigr),\end{aligned}$$
+and $\lambda_2-\lambda_1=(s_2-s_1)(1-s_1-s_2)$. Dividing gives the first formula. For the second, take $s_1=s$, $s_2=\bar s$, and use <a href="#p-scat">Proposition 29.12</a>, so that $\Lambda^YE(z,\bar s)=\overline{\Lambda^YE(z,s)}$, $\varphi(\bar s)=\overline{\varphi(s)}$ and $\bar s-s=-2it$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box cor" id="c-zeta1"><div class="bar"><span class="hd"><b>Corollary 29.14</b> (A spectral proof that $\zeta(1+it)\ne0$)</span><span class="src"><a class="cite" href="#b-sar04">[Sar04]</a></span></div><div class="bd">
+<p>For every real $t\ne0$, $\zeta(1+it)\ne0$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Suppose $\zeta(1+2it_0)=0$ with $t_0\ne0$, and let $s_0=\frac12+it_0$. Then $\xi(2s)$ vanishes at $s_0$ to some order $m\ge1$. Also $\xi(2s-1)=\xi(2-2s)$, and $2-2s_0=1-2it_0$ is the complex conjugate of $1+2it_0$, so by the reflection principle $\xi(2s-1)$ also vanishes at $s_0$ to order exactly $m$. So $\varphi$ is holomorphic near $s_0$, and $|\varphi(s_0)|=1$ by <a href="#p-scat">Proposition 29.12</a>(a).</p>
+<p>On the other hand, $E^*(z,s_0)$ is not identically zero, since its first Fourier coefficient is $2\sqrt yK_{it_0}(2\pi y)\not\equiv0$. Hence $E(z,s)=E^*(z,s)/\xi(2s)$ has a pole of order $m$ at $s_0$, with leading coefficient $R(z)=\lim(s-s_0)^mE(z,s)$ a nonzero real analytic function. Fix $Y\gt1$ and let $s=\sigma+it_0$ with $\sigma\downarrow\frac12$. Since $\varphi$ is holomorphic at $s_0$ and $|\varphi(s_0)|=1$, the quotient $\frac{Y^{2\sigma-1}-|\varphi(s)|^2Y^{1-2\sigma}}{2\sigma-1}$ has a finite limit, so the right side of <a href="#t-ms">Theorem 29.13</a> stays bounded. The left side is at least $\int_{\mathcal F_Y}|E(z,s)|^2\,d\mu\ge\frac12(\sigma-\frac12)^{-2m}\int_{\mathcal F_Y}|R(z)|^2\,d\mu$ for $\sigma$ close to $\frac12$, by uniform convergence on the compact set $\mathcal F_Y$, and this tends to infinity. This contradiction proves the corollary. <span class="qed">∎</span></p></div></details></div>
+
+<p>The argument generalises, as Sarnak observed, to every $L$-function which appears in the constant term of an Eisenstein series on a higher rank group, which gives a uniform approach to nonvanishing on the edge of the critical strip. Quantitatively it yields only a weak zero-free region, but it does not use the positivity $3+4\cos\theta+\cos2\theta\ge0$ of de la Vallée Poussin's proof.</p>
+
+<div class="box rem" id="ex-29-6-1"><div class="bar"><span class="hd"><b>Example</b> (The value at the centre)</span></div><div class="bd"><p>Near $s=\frac12$, $\xi(2s-1)\sim-\frac1{2s-1}$ and $\xi(2s)\sim\frac1{2s-1}$, since $\xi$ has residues $-1$ and $1$ at $0$ and $1$. Hence $\varphi(\frac12)=-1$, as in <a href="#p-scat">Proposition 29.12</a>(b). Numerically $\varphi(0.501)\approx-1.0039$.</p></div></div>
+<div class="box rem" id="ex-29-6-2"><div class="bar"><span class="hd"><b>Example</b> (A unimodular value on the critical line)</span></div><div class="bd"><p>At $s=\frac12+5i$ one finds $\varphi(s)\approx0.70429-0.70991i$, whose absolute value is $1$ to $15$ digits, as <a href="#p-scat">Proposition 29.12</a>(a) predicts. So on the critical line $\varphi$ only contributes a phase, the scattering phase.</p></div></div>
+<div class="box exr" id="sx-29-6-1"><div class="bar"><span class="hd"><b>Exercise 29.6.1</b></span></div><div class="bd"><p>Verify $\varphi(2)\varphi(-1)=1$ using only the functional equation of $\xi$.</p></div>
+<details><summary>Solution</summary><div><p>We have $\varphi(-1)=\xi(-3)/\xi(-2)$. By $\xi(w)=\xi(1-w)$, $\xi(-3)=\xi(4)$ and $\xi(-2)=\xi(3)$. So $\varphi(-1)=\xi(4)/\xi(3)=1/\varphi(2)$.</p></div></details></div>
+<div class="box exr" id="sx-29-6-2"><div class="bar"><span class="hd"><b>Exercise 29.6.2</b></span></div><div class="bd"><p>Compute the residue of $\varphi(s)$ at $s=1$.</p></div>
+<details><summary>Solution</summary><div><p>The numerator $\xi(2s-1)$ has residue $\frac12$ at $s=1$, and $\xi(2)=\frac\pi6$. Hence $\operatorname{Res}_{s=1}\varphi=\frac3\pi$, which is also the residue of $E(z,s)$ found in the first example of Section 29.2, as it must be since the constant term is $y^s+\varphi(s)y^{1-s}$.</p></div></details></div>
+<div class="box exr" id="sx-29-6-3"><div class="bar"><span class="hd"><b>Exercise 29.6.3</b></span></div><div class="bd"><p>Let $s_1=\sigma$ and $s_2=\sigma'$ be real and greater than $1$. What does <a href="#t-ms">Theorem 29.13</a> give as $Y\to\infty$ for fixed $\sigma,\sigma'$?</p></div>
+<details><summary>Solution</summary><div><p>The first fraction is dominated by $\frac{Y^{\sigma+\sigma'-1}}{\sigma+\sigma'-1}$, the factor $Y^{1-\sigma-\sigma'}$ tending to $0$. The second fraction is $O(Y^{|\sigma-\sigma'|})$, which is smaller since $|\sigma-\sigma'|\lt\sigma+\sigma'-1$. So the truncated inner product grows like $\frac{Y^{\sigma+\sigma'-1}}{\sigma+\sigma'-1}$, reflecting the fact that $E(z,s)\notin L^2$, the growth coming from $y^s$ at the cusp.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\Delta y^s=s(1-s)y^s$ and that $\Delta\bigl(\sqrt yK_{ir}(2\pi y)e(x)\bigr)=(\frac14+r^2)\sqrt yK_{ir}(2\pi y)e(x)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $-y^2\partial_y^2y^s=-s(s-1)y^s=s(1-s)y^s$. For the second, the computation of Step 2 in the proof of <a href="#t-fourier">Theorem 29.2</a>, read backwards, reduces the claim to the modified Bessel equation $t^2g''+tg'-(t^2-r^2)g=0$ for $g=K_{ir}$, with $t=2\pi y$, since $(ir)^2=-r^2$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $\cosh d(i,\gamma i)=\frac12(a^2+b^2+c^2+d^2)$ for $\gamma\in\mathrm{SL}_2(\mathbb R)$, using $\cosh d(z,w)=1+2u(z,w)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $\gamma i=\frac{ac+bd+i}{c^2+d^2}$, we get $|i-\gamma i|^2=\frac{(ac+bd)^2+(c^2+d^2-1)^2}{(c^2+d^2)^2}$ and $\operatorname{Im}\gamma i=\frac1{c^2+d^2}$. Using $(ac+bd)^2=(a^2+b^2)(c^2+d^2)-1$, which is Lagrange's identity with $ad-bc=1$, we find $4u(i,\gamma i)=a^2+b^2+c^2+d^2-2$, and so $\cosh d=1+2u=\frac12(a^2+b^2+c^2+d^2)$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that $E(z,s)$ has a simple pole at $s=1$ with residue $\frac3\pi$, a constant function.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-eis">Theorem 29.3</a>, near $s=1$ only the term $\xi(2s-1)y^{1-s}$ of $E^*$ has a pole, and $\xi(w)$ has residue $1$ at $w=1$, so $E^*$ has residue $\frac12$ at $s=1$. Dividing by $\xi(2)=\pi^{-1}\Gamma(1)\zeta(2)=\frac\pi6$ gives the residue $\frac12\cdot\frac6\pi=\frac3\pi$ for $E(z,s)$, which is $1/\operatorname{vol}(\Gamma\backslash\mathbb H)$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Using $\varphi(s)=\xi(2s-1)/\xi(2s)$ and $\xi(s)=\xi(1-s)$, prove directly that $\varphi(s)\varphi(1-s)=1$ and $\varphi(\frac12)=-1$, as stated in <a href="#p-scat">Proposition 29.12</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The functional equation gives $\xi(1-2s)=\xi(2s)$ and $\xi(2-2s)=\xi(2s-1)$, so $\varphi(1-s)=\xi(1-2s)/\xi(2-2s)=\xi(2s)/\xi(2s-1)=1/\varphi(s)$.</p><p>For the value at $\frac12$, recall that $\xi$ has a simple pole at $1$ with residue $\pi^{-1/2}\Gamma(\frac12)=1$, so $\xi(w)=\frac1{w-1}+O(1)$, and by the functional equation $\xi(w)=-\frac1w+O(1)$ near $w=0$. Put $\varepsilon=2s-1$. Then
+$$\varphi(s)=\frac{\xi(\varepsilon)}{\xi(1+\varepsilon)}=\frac{-1/\varepsilon+O(1)}{1/\varepsilon+O(1)}\longrightarrow-1\qquad(\varepsilon\to0).$$
+Numerically $\varphi(\frac12+10^{-8})\approx-1.00000004$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Show that $\varphi$ has a simple pole at $s=1$ with residue $\frac3\pi$, and explain why this equals $1/\operatorname{vol}(\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Near $s=1$ we have $\xi(2s-1)=\frac1{2s-2}+O(1)$, while $\xi(2)=\pi^{-1}\Gamma(1)\zeta(2)=\frac\pi6$ is finite and nonzero. Hence
+$$\operatorname*{Res}_{s=1}\varphi(s)=\frac1{2\xi(2)}=\frac1{2\cdot\pi/6}=\frac3\pi.$$
+By <a href="#t-eis">Theorem 29.3</a> the constant term of $E(z,s)$ is $y^s+\varphi(s)y^{1-s}$, so the residue of $E(z,s)$ at $s=1$ is the residue of the constant term, namely $\frac3\pi$, in agreement with Exercise 3. The residue is the constant function $1/\operatorname{vol}(\mathcal F)$, because $\operatorname{vol}(\mathcal F)=\frac\pi3$. Numerically $\varepsilon\varphi(1+\varepsilon)\approx0.954930$ for $\varepsilon=10^{-9}$, while $3/\pi\approx0.954930$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that the constant term of $E(z,s)$ is $y^s+\varphi(s)y^{1-s}$, deduce that $E(z,\frac12+it)$ is not square integrable on $\mathcal F$ for real $t$, and explain why this means Eisenstein series do not satisfy <a href="#d-maass">Definition 29.1</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Divide the expansion of <a href="#t-eis">Theorem 29.3</a> by $\xi(2s)$. The terms with $n\ne0$ have zero mean in $x$, so $\int_0^1E(x+iy,s)\,dx=y^s+\frac{\xi(2s-1)}{\xi(2s)}y^{1-s}$, as claimed.</p><p>For $s=\frac12+it$, the nonconstant terms decay exponentially as $y\to\infty$. By Parseval in $x$, $\int_0^1|E|^2dx$ is at least the square of the constant term, and $|y^{s}+\varphi(s)y^{1-s}|^2=y\,|1+\varphi(s)y^{-2it}|^2$. Hence
+$$\int_{Y}^\infty\!\!\int_0^1|E(z,s)|^2\,\frac{dx\,dy}{y^2}\ge\int_Y^\infty|1+\varphi(s)y^{-2it}|^2\,\frac{dy}y.$$
+The function $|1+\varphi(s)e^{-2it\log y}|^2$ is periodic in $\log y$ with mean $2$, so the integral diverges like $2\log$. For $t=0$, <a href="#p-scat">Proposition 29.12</a>(b) gives $E(z,\frac12)=0$, which is not a Maass form either. Thus $E(z,\frac12+it)$ fails the condition $u\in L^2$ of <a href="#d-maass">Definition 29.1</a> (and also the vanishing of the constant term), and Eisenstein series contribute the continuous spectrum instead.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Let $s=\sigma$ be real with $\frac12\lt\sigma\lt1$. Let $t\to0$ in <a href="#t-ms">Theorem 29.13</a> to show
+$$\int_{\mathcal F}\Lambda^YE(z,\sigma)^2\,d\mu=\frac{Y^{2\sigma-1}-\varphi(\sigma)^2Y^{1-2\sigma}}{2\sigma-1}+2\varphi(\sigma)\log Y-\varphi'(\sigma).$$</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#p-scat">Proposition 29.12</a>(a), $\overline{\varphi(\sigma+it)}=\varphi(\sigma-it)$, and $\varphi$ is real on the real axis. For small $t$,
+$$\begin{aligned}\varphi(\sigma-it)Y^{2it}&=\bigl(\varphi(\sigma)-it\varphi'(\sigma)+O(t^2)\bigr)\bigl(1+2it\log Y+O(t^2)\bigr)\\&=\varphi(\sigma)+it\bigl(2\varphi(\sigma)\log Y-\varphi'(\sigma)\bigr)+O(t^2).\end{aligned}$$
+Taking imaginary parts and dividing by $t$, the second term of the formula in <a href="#t-ms">Theorem 29.13</a> tends to $2\varphi(\sigma)\log Y-\varphi'(\sigma)$. The first term is continuous in $t$, and $|\varphi(\sigma+it)|^2\to\varphi(\sigma)^2$. The left side is continuous in $t$ because $\Lambda^YE$ depends holomorphically on $s$ and is uniformly small in the cusp. This proves the formula. The right side is at least $0$ for every $Y\gt1$, which is a nontrivial inequality for the values of $\varphi$ and $\varphi'$ at $\sigma$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>For a heat kernel test function $h(r)=e^{-tr^2}$ with $t\gt0$, show that the identity term of <a href="#t-stf">Theorem 29.5</a> is
+$$\frac{\operatorname{vol}(\Gamma\backslash\mathbb H)}{4\pi}\int_{\mathbb R}e^{-tr^2}r\tanh(\pi r)\,dr=\frac{\operatorname{vol}(\Gamma\backslash\mathbb H)}{4\pi}\Bigl(\frac1t-\frac1{12}+o(1)\Bigr)\qquad(t\to0).$$</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $\tanh(\pi r)=1-(1-\tanh(\pi r))$ for $r\gt0$ and use evenness of the integrand
+$$\int_{\mathbb R}e^{-tr^2}r\tanh(\pi r)\,dr=2\int_0^\infty re^{-tr^2}dr-2\int_0^\infty re^{-tr^2}\bigl(1-\tanh(\pi r)\bigr)dr.$$
+The first integral equals $\frac1t$. In the second, $r(1-\tanh\pi r)=\frac{2r}{e^{2\pi r}+1}$ is integrable, so by dominated convergence the integral tends to
+$$2\int_0^\infty\frac{2r\,dr}{e^{2\pi r}+1}=\frac{4}{(2\pi)^2}\,\Gamma(2)\,\eta(2)=\frac{4}{4\pi^2}\cdot\frac{\pi^2}{12}=\frac1{12},$$
+where $\eta(2)=\sum(-1)^{n-1}n^{-2}=\frac{\pi^2}{12}$. Numerically the difference between the integral and $\frac1t$ is $-0.08319$ at $t=10^{-2}$ and $-0.08332$ at $t=10^{-3}$, approaching $-\frac1{12}\approx-0.08333$. Hence $\sum_je^{-t\lambda_j}\sim\frac{\operatorname{vol}}{4\pi t}$, the heat kernel form of Weyl's law.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Check that the constant $\frac1{12}$ in <a href="#t-weyl">Theorem 29.6</a>(a) agrees with the constant $\frac{\operatorname{vol}}{4\pi}$ of <a href="#t-weylc">Theorem 29.10</a>, and deduce from <a href="#t-weylc">Theorem 29.10</a> that $\lambda_j\sim\frac{4\pi j}{\operatorname{vol}(\Gamma\backslash\mathbb H)}$. What does this give for a compact surface of genus $2$, whose area is $4\pi$ by Gauss–Bonnet?</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\mathrm{SL}_2(\mathbb Z)$ the area is $\frac\pi3$, and $\frac{\pi/3}{4\pi}=\frac1{12}$, so the leading terms agree, even though the error terms differ because of the cusp.</p><p>Order the eigenvalues increasingly and write $V=\operatorname{vol}(\Gamma\backslash\mathbb H)$. For $\lambda_j\ge\frac14$ put $\lambda_j=\frac14+T_j^2$. Then $N(T_j-\varepsilon)\lt j\le N(T_j)$ for small $\varepsilon\gt0$, and <a href="#t-weylc">Theorem 29.10</a> gives $j=\frac V{4\pi}T_j^2+O(T_j)$. Hence $T_j^2\sim\frac{4\pi j}V$ and $\lambda_j\sim\frac{4\pi j}V$. For genus $2$, $V=4\pi$ and so $\lambda_j\sim j$, for instance roughly $1000$ eigenvalues lie below $1000$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Deduce from <a href="#t-weylc">Theorem 29.10</a> that the implication (i) $\Rightarrow$ (ii) of <a href="#t-huber">Theorem 29.11</a> includes equality of areas, that is, one can hear the area of a compact hyperbolic surface.</p></div>
+<details><summary>Solution</summary><div>
+<p>If the two Laplacians have the same eigenvalues with multiplicities, then their counting functions $N_1(T)$ and $N_2(T)$ coincide. By <a href="#t-weylc">Theorem 29.10</a>,
+$$\frac{\operatorname{vol}(\Gamma_i\backslash\mathbb H)}{4\pi}=\lim_{T\to\infty}\frac{N_i(T)}{T^2}\qquad(i=1,2),$$
+so the areas are equal. For compact hyperbolic surfaces the area is $4\pi(g-1)$, so the genus is determined by the spectrum as well. The equality of length spectra needs the full trace formula of <a href="#t-stf">Theorem 29.5</a>.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>The closed geodesics of $\mathrm{SL}_2(\mathbb Z)\backslash\mathbb H$ come from hyperbolic matrices. Find the length of the shortest one, and check it against <a href="#t-weyl">Theorem 29.6</a>(b) for the discriminant $d=5$.</p></div>
+<details><summary>Solution</summary><div>
+<p>A hyperbolic $P\in\mathrm{SL}_2(\mathbb Z)$ has integer trace $|\operatorname{tr}P|\ge3$, and $\operatorname{tr}P=N(P)^{1/2}+N(P)^{-1/2}$ is increasing in $N(P)\gt1$. The smallest possible trace $3$ occurs, for instance for $P=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, which is primitive since a power of a hyperbolic matrix with trace $t\ge3$ has trace at least $t^2-2\ge7$. Solving $N^{1/2}+N^{-1/2}=3$ gives
+$$N(P)^{1/2}=\frac{3+\sqrt5}2,\qquad N(P)=\frac{7+3\sqrt5}2\approx6.8541,\qquad\log N(P)\approx1.9248.$$
+In <a href="#t-weyl">Theorem 29.6</a>(b), with $\varepsilon_d=\frac{t+u\sqrt d}2$ the smallest solution of $t^2-du^2=4$ with $t\gt2$, the discriminant $d=5$ gives $(t,u)=(3,1)$, $\varepsilon_5=\frac{3+\sqrt5}2$, and $N(P_0)=\varepsilon_5^2$ as computed. Since $h(5)=1$ (all forms of discriminant $5$ are equivalent to $x^2+xy-y^2$), there is exactly one such class, and the shortest closed geodesic has length $2\log\frac{3+\sqrt5}2\approx1.9248$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bus92">[Bus92] P. Buser, <i>Geometry and Spectra of Compact Riemann Surfaces</i>, Progress in Mathematics 106, Birkhäuser, 1992.</li>
+<li id="b-cai02">[Cai02] Y. Cai, Prime geodesic theorem, <i>J. Théor. Nombres Bordeaux</i> 14 (2002), 59–72.</li>
+<li id="b-gol06">[Gol06] D. Goldfeld, <i>Automorphic Forms and L-Functions for the Group GL(n,R)</i>, Cambridge Studies in Advanced Mathematics 99, Cambridge University Press, 2006.</li>
+<li id="b-hej76">[Hej76] D. A. Hejhal, <i>The Selberg Trace Formula for PSL(2,R)</i>, Vol. 1, Lecture Notes in Mathematics 548, Springer, 1976.</li>
+<li id="b-hub59">[Hub59] H. Huber, Zur analytischen Theorie hyperbolischer Raumformen und Bewegungsgruppen, <i>Math. Ann.</i> 138 (1959), 1–26.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-iwa02">[Iwa02] H. Iwaniec, <i>Spectral Methods of Automorphic Forms</i>, 2nd ed., Graduate Studies in Mathematics 53, American Mathematical Society, 2002.</li>
+<li id="b-iwa84">[Iwa84] H. Iwaniec, Prime geodesic theorem, <i>J. Reine Angew. Math.</i> 349 (1984), 136–159.</li>
+<li id="b-ks03">[KS03] H. H. Kim, P. Sarnak, Refined estimates towards the Ramanujan and Selberg conjectures, appendix to H. H. Kim, Functoriality for the exterior square of GL₄ and the symmetric fourth of GL₂, <i>J. Amer. Math. Soc.</i> 16 (2003), 139–183.</li>
+<li id="b-ls95">[LS95] W. Luo, P. Sarnak, Quantum ergodicity of eigenfunctions on $\mathrm{PSL}_2(\mathbb Z)\backslash\mathbb H^2$, <i>Publ. Math. IHÉS</i> 81 (1995), 207–237.</li>
+<li id="b-sar04">[Sar04] P. Sarnak, Nonvanishing of $L$-functions on $\operatorname{Re}(s)=1$, in <i>Contributions to Automorphic Forms, Geometry, and Number Theory</i>, Johns Hopkins University Press, 2004, 719–732.</li>
+<li id="b-sar82">[Sar82] P. Sarnak, Class numbers of indefinite binary quadratic forms, <i>J. Number Theory</i> 15 (1982), 229–247.</li>
+<li id="b-sel56">[Sel56] A. Selberg, Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series, <i>J. Indian Math. Soc.</i> 20 (1956), 47–87.</li>
+<li id="b-sel65">[Sel65] A. Selberg, On the estimation of Fourier coefficients of modular forms, <i>Proc. Sympos. Pure Math.</i> 8 (1965), 1–15.</li>
+<li id="b-sy13">[SY13] K. Soundararajan, M. P. Young, The prime geodesic theorem, <i>J. Reine Angew. Math.</i> 676 (2013), 105–120.</li>
+<li id="b-whi43">[Whi43] H. Whitney, Differentiable even functions, <i>Duke Math. J.</i> 10 (1943), 159–160.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- 1. K-Bessel ---------- */
+{
+  const get=canvas('kbCv');
+  const K=(r,t)=>{let U=Math.acosh(Math.max(1,60/t));const M=Math.max(800,Math.ceil(U*r*12));const h=U/M;let s=0;for(let i=0;i<=M;i++){const u=i*h;const v=Math.exp(-t*Math.cosh(u))*Math.cos(r*u);s+=v*((i===0||i===M)?1:(i%2?4:2))}return s*h/3};
+  const cache={};
+  const data=r=>{if(cache[r])return cache[r];const Y=Math.max(2.2,1.7*r/(2*Math.PI));const n=500;const out=[];for(let i=1;i<=n;i++){const y=Y*i/n;out.push([y,Math.sqrt(y)*K(r,2*Math.PI*y)*Math.exp(Math.PI*r/2)])}return cache[r]={out,Y}};
+  const w=widget('kbCv',t=>{const r=+$('kbR').value;const D=data(r);const [x,W,H]=get();const L=44,R=W-12,Tp=12,B=H-28;let mx=0;for(const p of D.out)mx=Math.max(mx,Math.abs(p[1]));
+    const PX=xmap(L,R,0,D.Y),PY=xmap(B,Tp,-mx*1.1,mx*1.1);axes(x,L,R,Tp,B,[0,D.Y/2,D.Y].map(v=>[PX(v),v.toFixed(2)]),[[PY(0),'0']]);
+    line(x,[[L,PY(0)],[R,PY(0)]],C.line,1);const tp=r/(2*Math.PI);line(x,[[PX(tp),Tp],[PX(tp),B]],C.ink,1,[6,5]);
+    const Kc=Math.max(2,Math.round(t*D.out.length));line(x,D.out.slice(0,Kc).map(p=>[PX(p[0]),PY(p[1])]),C.thm,2);
+    const l=D.out[Kc-1];$('kbOut').textContent=`y = ${l[0].toFixed(3)}, turning point r/2π = ${tp.toFixed(3)}, scaled W(y) = ${l[1].toFixed(4)}`;
+  });
+  const play=()=>anim('kb',4000,t=>{w.t=t;w.draw(t)});$('kbPlay').onclick=play;$('kbR').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. hyperbolic circle problem ---------- */
+{
+  const get=canvas('hcCv');const cache={};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+  const egcd=(a,b)=>{let r0=a,r1=b,s0=1,s1=0,t0=0,t1=1;while(r1){const q=Math.trunc(r0/r1);[r0,r1]=[r1,r0-q*r1];[s0,s1]=[s1,s0-q*s1];[t0,t1]=[t1,t0-q*t1]}return[r0,s0,t0]};
+  const data=X=>{if(cache[X])return cache[X];const hist=new Int32Array(X+1);const R=Math.floor(Math.sqrt(X));
+    for(let a=-R;a<=R;a++)for(let c=-R;c<=R;c++){const A=a*a+c*c;if(A===0||A>X||gcd(a,c)!==1)continue;const [r0,s0,t0]=egcd(a,c);const d0=s0*r0,b0=-t0*r0;
+      const Bq=2*(a*b0+c*d0),Cq=b0*b0+d0*d0+A-X;const disc=Bq*Bq-4*A*Cq;if(disc<0)continue;const sq=Math.sqrt(disc);const t1=Math.ceil((-Bq-sq)/(2*A))-1,t2=Math.floor((-Bq+sq)/(2*A))+1;
+      for(let t=t1;t<=t2;t++){const b=b0+t*a,d=d0+t*c;const nn=A+b*b+d*d;if(nn<=X)hist[nn]++}}
+    const out=[];let cum=0;const step=Math.max(1,Math.floor(X/800));for(let n=0;n<=X;n++){cum+=hist[n];if(n%step===0&&n>0)out.push([n,cum-6*n])}return cache[X]=out};
+  const w=widget('hcCv',t=>{const X=+$('hcX').value;const D=data(X);const [x,W,H]=get();const L=52,R=W-12,Tp=12,B=H-28;const M=Math.pow(X,2/3)*1.1;
+    const PX=xmap(L,R,0,X),PY=xmap(B,Tp,-M,M);axes(x,L,R,Tp,B,[0,X/2,X].map(v=>[PX(v),String(v)]),[-Math.round(M/1.1),0,Math.round(M/1.1)].map(v=>[PY(v),String(v)]));
+    const c1=[],c2=[],c3=[],c4=[];for(let i=0;i<=200;i++){const v=X*i/200;c1.push([PX(v),PY(Math.pow(v,2/3))]);c2.push([PX(v),PY(-Math.pow(v,2/3))]);c3.push([PX(v),PY(Math.sqrt(v))]);c4.push([PX(v),PY(-Math.sqrt(v))])}
+    line(x,c1,C.ink,1,[6,5]);line(x,c2,C.ink,1,[6,5]);line(x,c3,C.mute,1,[2,4]);line(x,c4,C.mute,1,[2,4]);
+    const K=Math.max(2,Math.round(t*D.length));line(x,D.slice(0,K).map(p=>[PX(p[0]),PY(p[1])]),C.thm,1.6);
+    const l=D[K-1];$('hcOut').textContent=`X = ${l[0]}, N(X) − 6X = ${l[1]}, ratio to √X ${(l[1]/Math.sqrt(l[0])).toFixed(2)}`;
+  });
+  const play=()=>anim('hc',5000,t=>{w.t=t;w.draw(t)});$('hcPlay').onclick=play;$('hcX').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 14</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 14: Kronecker's theorem, Bohr's theorem on the values of zeta, the Bohr-Jessen limiting distribution, Selberg's central limit theorem, Voronin universality and extreme values, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md on"><a href="module-14.html#start"><b>14</b>Value distribution</a><ol id="toc"></ol></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 14</p>
+<h1>Value Distribution</h1>
+
+</div>
+<p class="lede">How are the values $\zeta(\sigma+it)$ distributed as $t$ varies, for fixed $\sigma$? For $\sigma>1$ the Euler product answers this completely. The numbers $p^{-it}$ behave, as $t$ varies, like independent random points on the unit circle, because the logarithms of the primes are linearly independent over $\mathbb Q$. So $\zeta(\sigma+it)$ behaves like the random product $\prod_p(1-X_pp^{-\sigma})^{-1}$ with independent uniformly distributed $X_p$. This idea, due to Harald Bohr, extends in weaker forms to the critical strip, where it leads to the limiting distributions of Bohr and Jessen, to Selberg's central limit theorem for $\log|\zeta(\frac12+it)|$, and to Voronin's universality theorem.</p>
+<p><i>Prerequisites.</i> Chapters 3 and 12, and the Stone–Weierstrass theorem.</p>
+</section>
+
+<!-- 14.1 KRONECKER -->
+<section class="sec" id="kronecker" data-t="Kronecker's theorem">
+<h2><span class="num">14.1</span>Kronecker's theorem</h2>
+
+<p>Let $\mathbb T^n=(\mathbb R/\mathbb Z)^n$ be the $n$-dimensional torus, with its normalised Haar measure $dx$, and write $e(x)=e^{2\pi ix}$ as before. Real numbers $\lambda_1,\ldots,\lambda_n$ are <b>linearly independent over $\mathbb Q$</b> if $h_1\lambda_1+\cdots+h_n\lambda_n=0$ with rational $h_j$ forces $h_1=\cdots=h_n=0$.</p>
+
+<div class="box thm" id="t-kw"><div class="bar"><span class="hd"><b>Theorem 14.1</b> (Kronecker's theorem, in Weyl's form)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. XXIII]</a><a class="cite" href="#b-tit86">[Tit86, Ch. VIII]</a></span></div><div class="bd">
+<p>Let $\lambda_1,\ldots,\lambda_n$ be real numbers that are linearly independent over $\mathbb Q$. Then for every continuous function $g\colon\mathbb T^n\to\mathbb C$,
+$$\lim_{T\to\infty}\frac1T\int_0^Tg\bigl(t\lambda_1,\ldots,t\lambda_n\bigr)\,dt=\int_{\mathbb T^n}g(x)\,dx.$$
+In particular, for every $\alpha\in\mathbb R^n$ and every $\eta>0$, there are arbitrarily large $t$ with $\|t\lambda_j-\alpha_j\|\lt \eta$ for $j=1,\ldots,n$, where $\|\cdot\|$ denotes the distance to the nearest integer.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Characters.</i> Let $g(x)=e(h\cdot x)$ with $h\in\mathbb Z^n$. If $h=0$, both sides equal $1$. If $h\ne0$, then $\mu=h\cdot\lambda\ne0$, by linear independence, and
+$$\Bigl|\frac1T\int_0^Te(t\mu)\,dt\Bigr|=\Bigl|\frac{e(T\mu)-1}{2\pi i\mu T}\Bigr|\le\frac{1}{\pi|\mu|T}\longrightarrow0,$$
+which is $\int_{\mathbb T^n}e(h\cdot x)\,dx=0$. By linearity, the theorem holds for every trigonometric polynomial, that is, every finite linear combination of characters.</p>
+<p><i>Step 2. Approximation.</i> Trigonometric polynomials form an algebra of continuous functions on the compact space $\mathbb T^n$ that contains the constants, separates points, and is closed under complex conjugation. By the Stone–Weierstrass theorem, for every continuous $g$ and every $\varepsilon>0$ there is a trigonometric polynomial $P$ with $|g-P|\le\varepsilon$ everywhere. Then the averages of $g$ and $P$ differ by at most $\varepsilon$, and so do their integrals. By Step 1, the average of $P$ tends to the integral of $P$, so
+$$\limsup_{T\to\infty}\Bigl|\frac1T\int_0^Tg(t\lambda)\,dt-\int_{\mathbb T^n}g\Bigr|\le2\varepsilon.$$
+Since $\varepsilon$ is arbitrary, the limit formula follows.</p>
+<p><i>Step 3. The approximation statement.</i> Let $g\ge0$ be a continuous function on $\mathbb T^n$ supported in the set $\{x\colon\|x_j-\alpha_j\|\lt \eta\text{ for all }j\}$, with $\int g>0$. Suppose that, for some $t_1$, no $t\ge t_1$ satisfies all $n$ inequalities $\|t\lambda_j-\alpha_j\|\lt \eta$. Then $g(t\lambda)=0$ for all $t\ge t_1$, so the averages of $g(t\lambda)$ tend to $0$, which contradicts the limit formula, since $\int g>0$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-logind"><div class="bar"><span class="hd"><b>Lemma 14.2</b> (Logarithms of primes are independent)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. XXIII]</a></span></div><div class="bd">
+<p>For distinct primes $p_1,\ldots,p_n$, the numbers $\log p_1,\ldots,\log p_n$ are linearly independent over $\mathbb Q$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Suppose that $\sum_jh_j\log p_j=0$ with rational $h_j$. Multiplying by a common denominator, we may assume that the $h_j$ are integers. Exponentiating gives $\prod_jp_j^{h_j}=1$, that is,
+$$\prod_{h_j>0}p_j^{h_j}=\prod_{h_j\lt 0}p_j^{-h_j}.$$
+The two sides are factorisations into disjoint sets of primes, so by unique factorisation both sides equal $1$, and all $h_j$ vanish. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-14-1-1"><div class="bar"><span class="hd"><b>Example</b> (Two logarithms of primes)</span></div><div class="bd"><p>By <a href="#l-logind">Lemma 14.2</a> and <a href="#t-kw">Theorem 14.1</a>, $(t\log2,t\log3)$ is equidistributed on $\mathbb T^2$ when taken modulo $2\pi$. Sampling $t\in[0,10^4]$, the proportion of time with $\cos(t\log2)\gt0$ and $\cos(t\log3)\gt0$ is $0.2502$, and the average of $\cos(t\log2)\cos(t\log3)$ is $8.9\times10^{-5}$, matching the predicted $\frac14$ and $0$.</p></div></div>
+<div class="box rem" id="ex-14-1-2"><div class="bar"><span class="hd"><b>Example</b> (A dependent pair)</span></div><div class="bd"><p>For $\lambda=(\log2,\log4)$ the second coordinate is twice the first, so the curve $(t\lambda_1,t\lambda_2)$ stays on a closed line in $\mathbb T^2$. The function $g(x,y)=e^{i(2x-y)}$ has integral $0$ over $\mathbb T^2$, but $g(t\log2,t\log4)=1$ for all $t$. Linear independence in <a href="#t-kw">Theorem 14.1</a> cannot be dropped.</p></div></div>
+<div class="box exr" id="sx-14-1-1"><div class="bar"><span class="hd"><b>Exercise 14.1.1</b></span></div><div class="bd"><p>Prove <a href="#l-logind">Lemma 14.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>Suppose $\sum_ia_i\log p_i=0$ with integers $a_i$, not all $0$, after clearing denominators. Moving negative terms to the right and exponentiating gives $\prod_{a_i\gt0}p_i^{a_i}=\prod_{a_i\lt0}p_i^{-a_i}$, two factorizations of the same integer into disjoint sets of primes. Unique factorization forces all $a_i=0$.</p></div></details></div>
+<div class="box exr" id="sx-14-1-2"><div class="bar"><span class="hd"><b>Exercise 14.1.2</b></span></div><div class="bd"><p>Show that $\frac1T\int_0^Te^{it\sum_jm_j\lambda_j}\,dt\to0$ for every nonzero integer vector $m$ when the $\lambda_j$ are linearly independent.</p></div>
+<details><summary>Solution</summary><div><p>Independence gives $c=\sum_jm_j\lambda_j\ne0$, and $\frac1T\int_0^Te^{ict}\,dt=\frac{e^{icT}-1}{icT}$, of absolute value at most $\frac2{|c|T}\to0$. This is the case of characters in <a href="#t-kw">Theorem 14.1</a>, from which the general case follows by uniform approximation of $g$ by trigonometric polynomials.</p></div></details></div>
+<div class="box exr" id="sx-14-1-3"><div class="bar"><span class="hd"><b>Exercise 14.1.3</b></span></div><div class="bd"><p>Is $(t\log2,t\log3,t\log6)$ equidistributed on $\mathbb T^3$?</p></div>
+<details><summary>Solution</summary><div><p>No. Since $\log6=\log2+\log3$, the function $g(x,y,z)=e^{i(x+y-z)}$ equals $1$ along the curve while its integral over $\mathbb T^3$ is $0$. The numbers are linearly dependent, as $6$ is not prime.</p></div></details></div>
+</section>
+
+<!-- 14.2 BOHR -->
+<section class="sec" id="bohr" data-t="The values of ζ for σ > 1">
+<h2><span class="num">14.2</span>The values of $\zeta$ for $\sigma&gt;1$</h2>
+
+<p>Fix $\sigma>1$. For a sequence $z=(z_p)$ of complex numbers of absolute value $1$, indexed by the primes, we put
+$$F_\sigma(z)=\prod_p\bigl(1-z_pp^{-\sigma}\bigr)^{-1}.$$
+Then $\zeta(\sigma+it)=F_\sigma\bigl((p^{-it})_p\bigr)$ by the Euler product (<a href="module-03.html#t-euler">Theorem 3.6</a>). The set of all sequences $z$ is the infinite torus $\mathbb T^\infty$, a compact metrisable space in the product topology, by Tychonoff's theorem.</p>
+
+<div class="box lem" id="l-Fcont"><div class="bar"><span class="hd"><b>Lemma 14.3</b> (The random Euler product)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. XI]</a><a class="cite" href="#b-kow21">[Kow21, Ch. 3]</a></span></div><div class="bd">
+<p>Let $\sigma>1$, and for $P\ge2$ let $F_{\sigma,P}(z)=\prod_{p\le P}(1-z_pp^{-\sigma})^{-1}$. Then, uniformly in $z\in\mathbb T^\infty$,
+$$\bigl|F_\sigma(z)-F_{\sigma,P}(z)\bigr|\le\zeta(\sigma)\bigl(e^{\varepsilon_P}-1\bigr),\qquad\varepsilon_P=2\sum_{p>P}p^{-\sigma}.$$
+Consequently, $F_\sigma$ is continuous on $\mathbb T^\infty$, its image $\Omega_\sigma=F_\sigma(\mathbb T^\infty)$ is compact, and
+$$\frac{\zeta(2\sigma)}{\zeta(\sigma)}\le|F_\sigma(z)|\le\zeta(\sigma)\qquad(z\in\mathbb T^\infty).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The tail.</i> For $|w|\le\frac12$, the principal logarithm satisfies $|\log(1-w)|=\bigl|\sum_{k\ge1}\frac{w^k}k\bigr|\le\sum_{k\ge1}|w|^k\le2|w|$. Since $p^{-\sigma}\le\frac12$, we get
+$$\Bigl|\sum_{p>P}\log\bigl(1-z_pp^{-\sigma}\bigr)^{-1}\Bigr|\le\varepsilon_P,$$
+and $\varepsilon_P\to0$ as $P\to\infty$, since $\sum_pp^{-\sigma}$ converges. The product over $p>P$ is therefore $e^{u}$ with $|u|\le\varepsilon_P$, and $|e^u-1|\le e^{|u|}-1\le e^{\varepsilon_P}-1$.</p>
+<p><i>Step 2. Bounds for the factors.</i> For $|z_p|=1$ we have $1-p^{-\sigma}\le|1-z_pp^{-\sigma}|\le1+p^{-\sigma}$. Taking products, and using
+$$\prod_p\bigl(1+p^{-\sigma}\bigr)=\prod_p\frac{1-p^{-2\sigma}}{1-p^{-\sigma}}=\frac{\zeta(\sigma)}{\zeta(2\sigma)},$$
+we get the two-sided bound for $|F_\sigma|$, and in particular $|F_{\sigma,P}|\le\zeta(\sigma)$. Then $F_\sigma-F_{\sigma,P}=F_{\sigma,P}(e^u-1)$, and Step 1 gives the uniform bound.</p>
+<p><i>Step 3. Continuity.</i> Each $F_{\sigma,P}$ depends continuously on finitely many coordinates, hence is continuous on $\mathbb T^\infty$, and $F_\sigma$ is their uniform limit. The continuous image of a compact space is compact. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-bohr"><div class="bar"><span class="hd"><b>Theorem 14.4</b> (Bohr's theorem on the values of ζ, 1911–1914)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. XI]</a><a class="cite" href="#b-bj30">[BJ30]</a></span></div><div class="bd">
+<p>Let $\sigma>1$. The closure of the set $\{\zeta(\sigma+it)\colon t\in\mathbb R\}$ is $\Omega_\sigma$. In particular,
+$$\sup_{t\in\mathbb R}|\zeta(\sigma+it)|=\zeta(\sigma),\qquad\inf_{t\in\mathbb R}|\zeta(\sigma+it)|=\frac{\zeta(2\sigma)}{\zeta(\sigma)},$$
+and the infimum is not attained.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. One inclusion.</i> Each value $\zeta(\sigma+it)=F_\sigma((p^{-it})_p)$ lies in $\Omega_\sigma$, which is closed by <a href="#l-Fcont">Lemma 14.3</a>. So the closure of the set of values is contained in $\Omega_\sigma$.</p>
+<p><i>Step 2. The other inclusion.</i> Let $z\in\mathbb T^\infty$ and $\varepsilon>0$. By <a href="#l-Fcont">Lemma 14.3</a>, choose $P$ with $\zeta(\sigma)(e^{\varepsilon_P}-1)\lt \varepsilon$. The function $F_{\sigma,P}$ is uniformly continuous on the finite torus of coordinates $(z_p)_{p\le P}$, so there is $\eta>0$ such that $|F_{\sigma,P}(z)-F_{\sigma,P}(z')|\lt \varepsilon$ whenever $|z_p-z_p'|\lt 2\pi\eta$ for all $p\le P$. Write $z_p=e(\alpha_p)$. By <a href="#l-logind">Lemma 14.2</a> the numbers $\lambda_p=-\frac{\log p}{2\pi}$, $p\le P$, are linearly independent over $\mathbb Q$, so by <a href="#t-kw">Theorem 14.1</a> there is $t$ with $\|t\lambda_p-\alpha_p\|\lt \eta$ for all $p\le P$. For this $t$, the point $z'=(p^{-it})_p$ satisfies $|z'_p-z_p|=|e(t\lambda_p)-e(\alpha_p)|\le2\pi\|t\lambda_p-\alpha_p\|\lt 2\pi\eta$ for $p\le P$, and so
+$$\bigl|\zeta(\sigma+it)-F_\sigma(z)\bigr|\le\bigl|F_\sigma(z')-F_{\sigma,P}(z')\bigr|+\bigl|F_{\sigma,P}(z')-F_{\sigma,P}(z)\bigr|+\bigl|F_{\sigma,P}(z)-F_\sigma(z)\bigr|\lt 3\varepsilon.$$</p>
+<p><i>Step 3. The extreme values.</i> By <a href="#l-Fcont">Lemma 14.3</a>, $|w|$ lies between $\frac{\zeta(2\sigma)}{\zeta(\sigma)}$ and $\zeta(\sigma)$ for $w\in\Omega_\sigma$, with the upper value attained at $z_p=1$, that is, at $t=0$, and the lower value attained at $z_p=-1$ for all $p$. By Step 2, values of $|\zeta(\sigma+it)|$ come arbitrarily close to the lower value. It is not attained, because $|1-p^{-it-\sigma}|=1+p^{-\sigma}$ would force $p^{-it}=-1$ for every prime $p$, so that $2^{-it}=3^{-it}=-1$, and then $t\log2$ and $t\log3$ would both be odd multiples of $\pi$, which makes $\frac{\log2}{\log3}$ rational, contrary to <a href="#l-logind">Lemma 14.2</a>. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="The values of ζ(σ+it) for σ > 1">
+<canvas id="vbCv" height="360" aria-label="The curve t maps to zeta of sigma plus i t in the complex plane"></canvas>
+<div class="ctl">$\sigma=$ <select id="vbS"><option value="1.1">1.1</option><option value="1.3" selected>1.3</option><option value="1.6">1.6</option><option value="2">2</option></select><button class="pri" id="vbPlay">Animate</button><span class="out" id="vbOut"></span></div>
+<figcaption><b>Figure 1.</b> The curve $t\mapsto\zeta(\sigma+it)$ for $0\le t\le2000$ in the complex plane. The two circles have radii $\zeta(\sigma)$ and $\zeta(2\sigma)/\zeta(\sigma)$, which by <a href="#t-bohr">Theorem 14.4</a> bound the values from above and below. As $t$ grows, the curve fills out the set $\Omega_\sigma$, slowly, because the phases $2^{-it},3^{-it},5^{-it},\ldots$ must all align to reach the boundary.</figcaption>
+</figure>
+
+<p><a href="#t-kw">Theorem 14.1</a> gives more than the set of values. It gives their distribution.</p>
+
+<div class="box thm" id="t-bj"><div class="bar"><span class="hd"><b>Theorem 14.5</b> (The limiting distribution for σ &gt; 1, Bohr and Jessen)</span><span class="src"><a class="cite" href="#b-bj30">[BJ30]</a><a class="cite" href="#b-kow21">[Kow21, Ch. 3]</a></span></div><div class="bd">
+<p>Let $\sigma>1$, and let $(X_p)$ be independent random variables, each uniformly distributed on the unit circle. Then for every continuous function $f\colon\mathbb C\to\mathbb C$,
+$$\lim_{T\to\infty}\frac1T\int_0^Tf\bigl(\zeta(\sigma+it)\bigr)\,dt=\mathbb E\,f\bigl(F_\sigma(X)\bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>All values $\zeta(\sigma+it)$, $F_{\sigma,P}(z)$ and $F_\sigma(z)$ lie in the disc $|w|\le\zeta(\sigma)$, by <a href="#l-Fcont">Lemma 14.3</a>, and $f$ is uniformly continuous there. Let $\varepsilon>0$, and choose $\delta>0$ with $|f(w)-f(w')|\lt \varepsilon$ whenever $|w-w'|\lt \delta$ in that disc. By <a href="#l-Fcont">Lemma 14.3</a>, choose $P$ with $\zeta(\sigma)(e^{\varepsilon_P}-1)\lt \delta$. Then $|f(F_\sigma(z))-f(F_{\sigma,P}(z))|\lt \varepsilon$ for every $z$, and in particular for $z=(p^{-it})$ and for $z=X$.</p>
+<p>Let $p_1\lt \cdots\lt p_n$ be the primes up to $P$, and define the continuous function $g$ on $\mathbb T^n$ by $g(x)=f\bigl(\prod_{j}(1-e(x_j)p_j^{-\sigma})^{-1}\bigr)$. Then $f(F_{\sigma,P}((p^{-it})))=g(t\lambda_1,\ldots,t\lambda_n)$ with $\lambda_j=-\frac{\log p_j}{2\pi}$. By <a href="#l-logind">Lemma 14.2</a> and <a href="#t-kw">Theorem 14.1</a>, the average of this over $[0,T]$ tends to $\int_{\mathbb T^n}g$, which is $\mathbb E f(F_{\sigma,P}(X))$, because $(X_{p_1},\ldots,X_{p_n})$ is uniformly distributed on $\mathbb T^n$. Combining with the first paragraph, the $\limsup$ of the difference between the two sides of the theorem is at most $2\varepsilon$, and $\varepsilon$ is arbitrary. <span class="qed">∎</span></p></div></details></div>
+
+<p>Bohr and Jessen (1930, 1932) proved that $\log\zeta(\sigma+it)$ has a limiting distribution for every fixed $\sigma>\frac12$, with a continuous density, by combining this argument with the mean value theorems of Chapter 11, which show that $\log\zeta(\sigma+it)$ is close in mean square to a short Euler product when $\sigma>\frac12$. On the critical line itself no limiting distribution exists without normalisation, and the right normalisation is the subject of the next section.</p>
+
+<div class="box rem" id="ex-14-2-1"><div class="bar"><span class="hd"><b>Example</b> (Supremum and infimum at sigma equal to two)</span></div><div class="bd"><p><a href="#t-bohr">Theorem 14.4</a> gives $\sup_t|\zeta(2+it)|=\zeta(2)\approx1.6449$, attained at $t=0$, and $\inf_t|\zeta(2+it)|=\zeta(4)/\zeta(2)\approx0.6580$, which is approached but not attained. Scanning $t\in[0,1000]$ in steps of $0.1$, the smallest value found is $0.6850$, since all $p^{-it}$ must be near $-1$ simultaneously.</p></div></div>
+<div class="box rem" id="ex-14-2-2"><div class="bar"><span class="hd"><b>Example</b> (The mean square)</span></div><div class="bd"><p>By <a href="#t-bj">Theorem 14.5</a> with $f(w)=|w|^2$ (after truncation), $\frac1T\int_0^T|\zeta(2+it)|^2dt\to\mathbb E|F_2(X)|^2=\zeta(4)\approx1.08232$. A numerical average over $t\in[0,2000]$ gives $1.08204$.</p></div></div>
+<div class="box exr" id="sx-14-2-1"><div class="bar"><span class="hd"><b>Exercise 14.2.1</b></span></div><div class="bd"><p>Show that $\mathbb E|F_\sigma(X)|^2=\zeta(2\sigma)$.</p></div>
+<details><summary>Solution</summary><div><p>By independence it suffices to compute each factor. Expanding $(1-X_pp^{-\sigma})^{-1}=\sum_kX_p^kp^{-k\sigma}$ and using $\mathbb EX_p^k\overline{X_p^l}=\delta_{kl}$ gives $\mathbb E|1-X_pp^{-\sigma}|^{-2}=\sum_kp^{-2k\sigma}=(1-p^{-2\sigma})^{-1}$. The product over $p$ is $\zeta(2\sigma)$.</p></div></details></div>
+<div class="box exr" id="sx-14-2-2"><div class="bar"><span class="hd"><b>Exercise 14.2.2</b></span></div><div class="bd"><p>Derive the infimum $\zeta(2\sigma)/\zeta(\sigma)$ in <a href="#t-bohr">Theorem 14.4</a>.</p></div>
+<details><summary>Solution</summary><div><p>Each factor satisfies $|1-zp^{-\sigma}|^{-1}\ge(1+p^{-\sigma})^{-1}$, with equality at $z=-1$. The product $\prod_p(1+p^{-\sigma})^{-1}=\prod_p\frac{1-p^{-\sigma}}{1-p^{-2\sigma}}=\frac{\zeta(2\sigma)}{\zeta(\sigma)}$. By <a href="#t-kw">Theorem 14.1</a> and <a href="#l-Fcont">Lemma 14.3</a> the values $p^{-it}$ can be brought simultaneously near $-1$ for $p\le P$.</p></div></details></div>
+<div class="box exr" id="sx-14-2-3"><div class="bar"><span class="hd"><b>Exercise 14.2.3</b></span></div><div class="bd"><p>Show that $\frac1T\int_0^T\zeta(\sigma+it)\,dt\to1$ for $\sigma\gt1$.</p></div>
+<details><summary>Solution</summary><div><p>Integrating the Dirichlet series termwise, $\frac1T\int_0^Tn^{-\sigma-it}dt=n^{-\sigma}\frac{1-n^{-iT}}{iT\log n}\to0$ for $n\ge2$, uniformly summable since $\sum n^{-\sigma}\lt\infty$. Only $n=1$ survives. Equivalently $\mathbb EF_\sigma(X)=1$ because $\mathbb EX_p^k=0$ for $k\ge1$.</p></div></details></div>
+</section>
+
+<!-- 14.3 SELBERG -->
+<section class="sec" id="selberg" data-t="Selberg's central limit theorem">
+<h2><span class="num">14.3</span>Selberg's central limit theorem</h2>
+
+<p>On the critical line, $\log\zeta(\frac12+it)=\sum_p\sum_{k\ge1}\frac{p^{-k(1/2+it)}}{k}$ does not converge, but the heuristic of Section 14.2 still suggests what happens. The terms $\operatorname{Re}p^{-1/2-it}$ for $p\le x$ behave like independent random variables with mean $0$ and variance $\frac1{2p}$, so their sum should be approximately Gaussian with variance $\frac12\sum_{p\le x}\frac1p\approx\frac12\log\log x$. Selberg proved that this is correct, with $x$ a small power of $T$.</p>
+
+<p>The proof below follows Radziwiłł and Soundararajan [RS17]. Throughout, $T$ is large, $t\in[T,2T]$, and we fix the parameters
+$$\begin{aligned}L&=\log\log T,\qquad W=L^{1/3},\qquad\sigma_0=\frac12+\frac W{\log T},\\ Y&=T^{1/L^2},\qquad X=T^{L^{-1/4}},\qquad K_1=AL,\qquad K_2=A\log L,\end{aligned}$$
+where $A$ is a large absolute constant. "Most $t$" means all $t\in[T,2T]$ outside a set of measure $o(T)$.</p>
+
+<div class="box lem" id="l-primemoments"><div class="bar"><span class="hd"><b>Lemma 14.8</b> (Moments of a prime sum)</span><span class="src"><a class="cite" href="#b-rs17">[RS17]</a><a class="cite" href="#b-kow21">[Kow21]</a></span></div><div class="bd">
+<p>Let $k\ge1$ be fixed, $\sigma\ge\frac12$, $2\le X'\le T$, $\mathcal P(s)=\sum_{p\le X'}p^{-s}$ and $V=\sum_{p\le X'}p^{-2\sigma}\ge1$. Then
+$$\frac1T\int_T^{2T}\bigl(\operatorname{Re}\mathcal P(\sigma+it)\bigr)^kdt=\mu_k\Bigl(\frac V2\Bigr)^{k/2}+O_k\bigl(V^{k/2-1}\bigr)+O\Bigl(\frac{X'^{2k}}T\Bigr),$$
+where $\mu_k=(k-1)(k-3)\cdots1$ for even $k$ and $\mu_k=0$ for odd $k$ are the Gaussian moments.</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $\operatorname{Re}\mathcal P=\frac12(\mathcal P+\overline{\mathcal P})$ and expand. The $k$-th moment is $2^{-k}\sum_j\binom kj$ times
+$$\frac1T\int_T^{2T}\mathcal P^j\,\overline{\mathcal P}^{\,k-j}dt=\sum_{p_1,\dots,p_j}\ \sum_{q_1,\dots,q_{k-j}}\frac{1}{(p_1\cdots p_jq_1\cdots q_{k-j})^{\sigma}}\cdot\frac1T\int_T^{2T}\Bigl(\frac{q_1\cdots q_{k-j}}{p_1\cdots p_j}\Bigr)^{it}dt.$$
+If the two products $m$ and $n$ differ, then $|\log\frac mn|\ge\frac1{\max(m,n)}\ge X'^{-k}$, so the integral is at most $2X'^k$. Since $\sum_{p\le X'}p^{-1/2}\le X'$, these terms contribute $O(X'^{2k}/T)$ in total. If $m=n$, unique factorisation forces $j=k-j$ and the $q_i$ to be a rearrangement of the $p_i$. So odd $k$ give only the error term. For $k=2r$, a vector $(p_1,\dots,p_r)$ with distinct entries has $r!$ rearrangements, and vectors with a repeated entry have total weight at most $\binom r2V^{r-2}\sum_pp^{-4\sigma}\ll V^{r-2}$. Hence the diagonal equals $r!V^r+O(V^{r-1})$, and the moment is
+$$2^{-2r}\binom{2r}r\,r!\,V^r\bigl(1+O(V^{-1})\bigr)=\frac{(2r)!}{2^rr!}\Bigl(\frac V2\Bigr)^r\bigl(1+O(V^{-1})\bigr),$$
+and $\frac{(2r)!}{2^rr!}=\mu_{2r}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-offline"><div class="bar"><span class="hd"><b>Lemma 14.9</b> (Moving slightly off the critical line)</span><span class="src"><a class="cite" href="#b-rs17">[RS17]</a></span></div><div class="bd">
+<p>Let $\frac12\lt\sigma\le\frac12+\frac1{\log\log T}$. Then
+$$\int_T^{2T}\Bigl|\log\bigl|\zeta(\tfrac12+it)\bigr|-\log\bigl|\zeta(\sigma+it)\bigr|\Bigr|\,dt\ll\Bigl(\sigma-\frac12\Bigr)T\log T.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The product formula.</i> Put $\delta=\sigma-\frac12$, $s_1=\frac12+it$, $s_2=\sigma+it$. Taking $\log|\cdot|$ in <a href="module-04.html#t-xiprod">Theorem 4.10</a> at $s_1$ and $s_2$ and subtracting,
+$$\log|\xi(s_1)|-\log|\xi(s_2)|=\sum_\rho\Bigl(\log\Bigl|\frac{s_1-\rho}{s_2-\rho}\Bigr|-\delta\operatorname{Re}\frac1\rho\Bigr)-\delta\operatorname{Re}B.$$
+The series $\sum_\rho\operatorname{Re}\frac1\rho$ converges absolutely, since $|\operatorname{Re}\frac1\rho|\le|\rho|^{-2}$, so these terms contribute $O(\delta)$. The factor $\frac12s(s-1)\pi^{-s/2}\Gamma(\frac s2)$ relating $\xi$ and $\zeta$ has logarithmic derivative $O(\log T)$ in the region, by <a href="module-04.html#l-digamma">Lemma 4.11</a>, so it contributes $O(\delta\log T)$. Hence
+$$\log|\zeta(s_1)|-\log|\zeta(s_2)|=\sum_\rho f_\rho(t)+O(\delta\log T),\qquad f_\rho(t)=\frac12\log\frac{x^2+(t-\gamma)^2}{y^2+(t-\gamma)^2},$$
+where $\rho=\beta+i\gamma$, $x=\frac12-\beta$ and $y=\sigma-\beta$.</p>
+<p><i>Step 2. One zero.</i> The sign of $f_\rho(t)$ is the sign of $x^2-y^2$, the same for all $t$. Differentiating in $x$ shows $\int_{\mathbb R}\log\frac{x^2+u^2}{y^2+u^2}\,du=2\pi(|x|-|y|)$, so
+$$\int_{\mathbb R}|f_\rho(t)|\,dt=\pi\bigl||x|-|y|\bigr|\le\pi\delta.$$
+Also $|x^2-y^2|=|x-y|\,|x+y|\le2\delta$, so $|f_\rho(t)|\le\delta/(t-\gamma)^2$.</p>
+<p><i>Step 3. Summing over zeros.</i> The zeros with $\frac T2\le\gamma\le\frac{5T}2$ number $O(T\log T)$, by <a href="module-04.html#t-localzeros">Theorem 4.7</a>, and each contributes at most $\pi\delta$. For the other zeros, the distance from $\gamma$ to $[T,2T]$ is at least $\frac12|\gamma-\frac{3T}2|$, and $\int_T^{2T}\frac{\delta\,dt}{(t-\gamma)^2}\le\frac{4\delta T}{(\gamma-3T/2)^2}$. By <a href="module-04.html#t-localzeros">Theorem 4.7</a> again, the sum of these bounds is $O(\delta\log T)$. Adding the term $O(\delta\log T)$ from Step 1, integrated over $[T,2T]$, proves the lemma. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-twisted"><div class="bar"><span class="hd"><b>Lemma 14.10</b> (The twisted second moment off the line)</span><span class="src"><a class="cite" href="#b-bchb85">[BCHB85]</a><a class="cite" href="#b-you10">[You10]</a></span></div><div class="bd">
+<p>Let $\Phi$ be a fixed smooth function supported in $[\frac12,3]$. Uniformly for $\frac12+\frac1{\log T}\le\sigma\le\frac58$ and positive integers $h,k\le T^{1/8}$, with $h'=h/(h,k)$ and $k'=k/(h,k)$,
+$$\begin{aligned}\int_{\mathbb R}\bigl|\zeta(\sigma+it)\bigr|^2\Bigl(\frac hk\Bigr)^{it}\Phi\Bigl(\frac tT\Bigr)dt&=\frac{\zeta(2\sigma)}{(h'k')^{\sigma}}\int_{\mathbb R}\Phi\Bigl(\frac tT\Bigr)dt\\&\quad+\frac{\zeta(2-2\sigma)}{(h'k')^{1-\sigma}}\int_{\mathbb R}\Bigl(\frac t{2\pi}\Bigr)^{1-2\sigma}\Phi\Bigl(\frac tT\Bigr)dt+O\bigl(T^{3/4}\bigr),\end{aligned}$$
+where the implied constant depends only on $\Phi$.</p></div>
+<details><summary>Proof</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Write $|\zeta(\sigma+it)|^2$ by an approximate functional equation for the product $\zeta(\sigma+it)\zeta(\sigma-it)$. It has two double sums over $m,n$ with $mn$ essentially at most $t$, and no oscillating factor. After the twist, the terms with $nh=mk$ give the two main terms, and every other term is killed by integrating by parts in $t$, because then $|\log\frac{nh}{mk}|\ge\frac13T^{-11/16}$.</p><div class="flow"><span>$\Lambda(\sigma+u+it)\Lambda(\sigma+u-it)$</span><span>shift $u\mapsto-u$</span><span>two sums with weights $V_j(mn,t)$</span><span>diagonal $nh=mk$</span><span>off-diagonal small</span><span class=goal>two main terms</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$|\zeta(\sigma+it)|^2=\sum_{j=1,2}\sum_{m,n}(mn)^{-\sigma_j}(n/m)^{it}V_j(mn,t)+O(e^{-t^2/2})$</td><td>functional equation, <a href="module-03.html#t-fe">Theorem 3.11</a>, as in Theorem 31.6</td></tr><tr><td>2</td><td>The gamma ratios in $V_j$ are $(t/2\pi)^{u}$, respectively $(t/2\pi)^{u+1-2\sigma}$, up to a factor $1+O(|u|^2/t)$</td><td>Stirling's formula, <a href="module-02.html#t-stir">Theorem 2.8</a></td></tr><tr><td>3</td><td>Diagonal terms, $m=h'\ell$, $n=k'\ell$. The residues at $u=0$ give the main terms, and the residues at the poles of $\zeta(2\sigma_j+2u)$ cancel</td><td>contour shift, <a href="module-11.html#t-hlapprox">Theorem 11.4</a></td></tr><tr><td>4</td><td>Off-diagonal terms are $O(T^{3/4})$</td><td>integration by parts in $t$</td></tr></table><p class="idea"><b>Full proof.</b> Given in full below, after [You10], where the case of the critical line is treated in the same way.</p></div><p>The two halves of the approximate functional equation are compared in the table, with $\alpha=\sigma-\frac12$.</p><table class="road"><tr><th>$j$</th><th>exponent $\sigma_j$</th><th>gamma ratio $g_j(u,t)$</th><th>residue at $u=0$</th><th>pole of $\zeta(2\sigma_j+2u)$</th></tr><tr><td>$1$</td><td>$\sigma$</td><td>$\approx(t/2\pi)^{u}$</td><td>$\zeta(2\sigma)$</td><td>$u=-\alpha$</td></tr><tr><td>$2$</td><td>$1-\sigma$</td><td>$\approx(t/2\pi)^{u-2\alpha}$</td><td>$(t/2\pi)^{-2\alpha}\zeta(2-2\sigma)$</td><td>$u=+\alpha$, cancels the one for $j=1$</td></tr></table><p>Put $\alpha=\sigma-\frac12\in(0,\frac18]$, $\sigma_1=\sigma$, $\sigma_2=1-\sigma$, $\gamma(z)=\pi^{-z/2}\Gamma(\frac z2)$, $\Lambda(z)=\gamma(z)\zeta(z)$ and $G(u)=e^{u^2}$. By <a href="module-03.html#t-fe">Theorem 3.11</a>, $\Lambda(z)=\Lambda(1-z)$, $\Lambda(\bar z)=\overline{\Lambda(z)}$, and $\Lambda$ is holomorphic except for simple poles at $z=0,1$. For $t\ge2$, $x\gt0$ and $j=1,2$ let
+$$g_j(u,t)=\frac{\gamma(\sigma_j+u+it)\,\gamma(\sigma_j+u-it)}{\gamma(\sigma+it)\,\gamma(\sigma-it)},\qquad V_j(x,t)=\frac1{2\pi i}\int_{(2)}g_j(u,t)\,G(u)\,x^{-u}\,\frac{du}u.$$</p>
+<p><i>Step 1. The approximate functional equation.</i> Let $Z(u)=\Lambda(\sigma+u+it)\Lambda(\sigma+u-it)$, so that $Z(0)=|\gamma(\sigma+it)|^2|\zeta(\sigma+it)|^2$. In vertical strips $\Lambda$ decays exponentially, by <a href="module-02.html#t-stir">Theorem 2.8</a>, the bound $\zeta(z)\ll|\operatorname{Im}z|$ for $\operatorname{Re}z\ge\frac14$ from <a href="module-11.html#t-hlapprox">Theorem 11.4</a>, and the functional equation. So in $\frac1{2\pi i}\int_{(2)}Z(u)G(u)\frac{du}u$ we may move the line to $\operatorname{Re}u=-2$. We cross the pole $u=0$, with residue $Z(0)$, and the four poles $u=\pm\frac12-\alpha\pm it$, with all four choices of signs, where $\sigma+u+it$ or $\sigma+u-it$ lies in $\{0,1\}$. At these $|G(u)|\le e^{1-t^2}$, so their residues are $O(e^{-t^2+O(t)})$, which is $O(e^{-t^2/2}|\gamma(\sigma+it)|^2)$ since $|\gamma(\sigma+it)|^2\gg t^{-1}e^{-\pi t/2}$. On $\operatorname{Re}u=-2$ substitute $u\mapsto-u$. The orientation reverses, $\frac{du}u$ is invariant, $G$ is even, and $Z(-u)=\Lambda(1-\sigma+u-it)\Lambda(1-\sigma+u+it)$. Hence
+$$Z(0)=\frac1{2\pi i}\int_{(2)}\Bigl(\prod_\pm\Lambda(\sigma+u\pm it)+\prod_\pm\Lambda(1-\sigma+u\pm it)\Bigr)G(u)\frac{du}u+O\bigl(e^{-t^2/2}|\gamma(\sigma+it)|^2\bigr).$$
+On $\operatorname{Re}u=2$ we expand $\zeta(\sigma_j+u+it)\zeta(\sigma_j+u-it)=\sum_{m,n}m^{-\sigma_j-u-it}n^{-\sigma_j-u+it}$ and divide by $|\gamma(\sigma+it)|^2$, which gives
+$$|\zeta(\sigma+it)|^2=\sum_{j=1}^2\sum_{m,n\ge1}\frac1{(mn)^{\sigma_j}}\Bigl(\frac nm\Bigr)^{it}V_j(mn,t)+O\bigl(e^{-t^2/2}\bigr).$$</p>
+<p><i>Step 2. The gamma ratios.</i> Let $u=c+iv$ with $-\frac14\le c\le20$, and $t$ large. The arguments $\frac12(\sigma_j+u\pm it)$ have real parts in $[\frac1{16},11]$.</p>
+<p>(a) If $|v|\le\frac t2$, then $|g_j(u,t)|\ll t^{c-2\alpha(j-1)}$. Indeed, by the second formula of <a href="module-02.html#t-stir">Theorem 2.8</a> the factors $e^{-\pi|t\pm v|/4}$ of the numerator multiply to $e^{-\pi t/2}$, which cancels the denominator, and $|t\pm v|\asymp t$.</p>
+<p>(b) If $|v|\gt\frac t2$, then $|g_j(u,t)|\ll te^{\pi t/2}$, because $|\Gamma(x+iy)|\le\Gamma(x)$ for $x\gt0$, and $|\gamma(\sigma+it)|^2\gg t^{-1}e^{-\pi t/2}$. Since then $|G(u)|\le e^{400-t^2/4}$, these $u$ contribute $O(e^{-t^2/8})$ to every integral below.</p>
+<p>(c) If $|u|\le t^{1/3}$, then $g_j(u,t)=(t/2\pi)^{u-2\alpha(j-1)}\bigl(1+O((1+|u|)^2/t)\bigr)$. Indeed, the first formula of <a href="module-02.html#t-stir">Theorem 2.8</a> and $\log(z+w)=\log z+\frac wz+O(\frac{|w|^2}{|z|^2})$ give $\log\Gamma(z+w)-\log\Gamma(z)=w\log z+O(\frac{(1+|w|)^2}{|z|})$ for $|w|\le|z|^{1/2}$. Apply this with $z=\frac12(\sigma\pm it)$ and $w=\frac12(u+\sigma_j-\sigma)$, note $\sigma_2-\sigma=-2\alpha$, and use $z\bar z=\frac14(\sigma^2+t^2)$.</p>
+<p>(d) In particular $g_1(0,t)=1$ and $g_2(0,t)=(t/2\pi)^{1-2\sigma}\bigl(1+O(\frac1t)\bigr)$. Moreover $g_1(-\alpha,t)=g_2(\alpha,t)=|\gamma(\frac12+it)|^2/|\gamma(\sigma+it)|^2$.</p>
+<p>By (a) and (b) with $c=2$, $V_j(x,t)\ll t^2x^{-2}$, so the formula of Step 1 may be integrated termwise. Write $J$ for the integral in the lemma. Since $(n/m)^{it}(h/k)^{it}=(nh/mk)^{it}$,
+$$J=\sum_{j=1}^2\sum_{m,n}\frac1{(mn)^{\sigma_j}}\int_{\mathbb R}\Bigl(\frac{nh}{mk}\Bigr)^{it}V_j(mn,t)\,\Phi\Bigl(\frac tT\Bigr)dt+O\bigl(e^{-T^2/8}\bigr).$$</p>
+<p><i>Step 3. The diagonal.</i> Since $(h',k')=1$, the solutions of $nh=mk$ are $m=h'\ell$, $n=k'\ell$. Their contribution to the $j$-th sum, before integrating in $t$, is
+$$D_j(t)=\sum_\ell\frac{V_j(h'k'\ell^2,t)}{(h'k'\ell^2)^{\sigma_j}}=\frac1{2\pi i}\int_{(2)}g_j(u,t)\,\frac{\zeta(2\sigma_j+2u)}{(h'k')^{\sigma_j+u}}\,G(u)\frac{du}u.$$
+Move the line to $\operatorname{Re}u=-\frac14$. The pole at $u=0$ gives $g_j(0,t)\zeta(2\sigma_j)(h'k')^{-\sigma_j}$. The pole of $\zeta(2\sigma_j+2u)$ at $u=\frac12-\sigma_j$, that is at $u=-\alpha$ for $j=1$ and $u=\alpha$ for $j=2$, gives
+$$-\frac{g_1(-\alpha,t)G(\alpha)}{2\alpha\,(h'k')^{1/2}}\quad\text{and}\quad+\frac{g_2(\alpha,t)G(\alpha)}{2\alpha\,(h'k')^{1/2}},$$
+which cancel by (d). On $\operatorname{Re}u=-\frac14$ we have $|(h'k')^{-\sigma_j-u}|\le1$, and $\operatorname{Re}(2\sigma_j+2u)\in[\frac14,\frac34]$, so $|\zeta(2\sigma_j+2u)|\ll1+|v|$ by <a href="module-11.html#t-hlapprox">Theorem 11.4</a>. With (a) and (b) the remaining integral is $O(t^{-1/4})$. By (d), and since $|\zeta(2-2\sigma)|\le\frac1{2\alpha}+O(1)\le\log T$,
+$$D_1(t)+D_2(t)=\frac{\zeta(2\sigma)}{(h'k')^{\sigma}}+\frac{\zeta(2-2\sigma)}{(h'k')^{1-\sigma}}\Bigl(\frac t{2\pi}\Bigr)^{1-2\sigma}+O\Bigl(t^{-1/4}+\frac{\log T}t\Bigr).$$
+Integrating against $\Phi(t/T)$ gives the main terms of the lemma with an error $O(T^{3/4})$.</p>
+<p><i>Step 4. The rest.</i> Fix $j$ and a pair with $nh\ne mk$, and put $\lambda=\log\frac{nh}{mk}$. For $c\gt0$, exchanging integrals,
+$$\int\Bigl(\frac{nh}{mk}\Bigr)^{it}V_j(mn,t)\Phi\Bigl(\frac tT\Bigr)dt=\frac1{2\pi i}\int_{(c)}\frac{G(u)}{(mn)^u\,u}\int e^{i\lambda t}g_j(u,t)\Phi\Bigl(\frac tT\Bigr)dt\,du.$$
+<i>Pairs with $mn\gt T^{9/8}$.</i> Take $c=20$. By (a) and (b) the right side is $\ll T^{21}(mn)^{-20}$, and $\sum_{N\gt T^{9/8}}\tau(N)N^{-20-\sigma_j}T^{21}\ll T^{21-\frac98\cdot19.3}\log T=o(1)$.</p>
+<p><i>Pairs with $mn\le T^{9/8}$.</i> Take $c=\frac34$ and write $g_j=(t/2\pi)^{u'}+E_j$ with $u'=u-2\alpha(j-1)$. By (b) and (c), $\int_{(c)}|G(u)E_j(u,t)/u|\,|du|\ll t^{c-1}$, so $E_j$ contributes $\ll T^{3/4}\sum_{m,n}(mn)^{-\sigma_j-3/4}\ll T^{3/4}$ in total, as $\sigma_j+\frac34\ge\frac98$. For the main part, integrating by parts $r$ times,
+$$\int e^{i\lambda t}\Bigl(\frac t{2\pi}\Bigr)^{u'}\Phi\Bigl(\frac tT\Bigr)dt\ll_r(1+|u|)^rT^{7/4}\,(T|\lambda|)^{-r}.$$
+If $\frac{nh}{mk}\notin[\frac12,2]$ then $|\lambda|\ge\log2$. Otherwise $|\lambda|\ge\frac{|nh-mk|}{2mk}\ge\frac1{2mk}$, and $(mk)^2\le2mk\cdot nh=2mnhk\le2T^{11/8}$, so $T|\lambda|\ge\frac13T^{5/16}$. Taking $r=16$, these pairs contribute $\ll T^{7/4-5}\sum_{mn\le T^{9/8}}(mn)^{-\sigma_j-3/4}=o(1)$. Together with Step 3 this proves the lemma. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-mollclt"><div class="bar"><span class="hd"><b>Lemma 14.11</b> (The mollifier inverts ζ)</span><span class="src"><a class="cite" href="#b-rs17">[RS17]</a></span></div><div class="bd">
+<p>Let $Q_1(s)=\sum_{n\le Y}\frac{\Lambda(n)}{n^s\log n}$, $Q_2(s)=\sum_{Y\lt p\le X}p^{-s}$, $M_j(s)=\sum_{k\le K_j}\frac{(-Q_j(s))^k}{k!}$, and $M=M_1M_2$. Then
+(a) $\displaystyle\int_T^{2T}\bigl|1-\zeta(\sigma_0+it)M(\sigma_0+it)\bigr|^2dt=o(T)$.<br>
+(b) $\log|M(\sigma_0+it)|=-\operatorname{Re}(Q_1+Q_2)(\sigma_0+it)+o(1)$ for most $t$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Coefficients.</i> $M_j$ is a Dirichlet polynomial of length at most $Y^{K_1}=T^{A/L}$, respectively $X^{K_2}=T^{A\log L/L^{1/4}}$, so $M(s)=\sum_ha(h)h^{-s}$ has length $T^{o(1)}$. The coefficients of $Q_j$ are non-negative and at most those of $\log\zeta=\sum\frac{\Lambda(n)}{n^s\log n}$, so the coefficients of $e^{Q_j}=\sum_kQ_j^k/k!$ are at most those of $\zeta$, that is at most $1$, and $|a(h)|\le1$. Let $b_j(n)$ be the (multiplicative) coefficients of $e^{-Q_j}$. Then $a=a_1a_2$ on coprime supports, and $a_j(n)=b_j(n)$ whenever $\Omega(n)\le K_j$, because $(-Q_j)^k$ only involves $n$ with $\Omega(n)\ge k$. Moreover $b_1(p^m)=\mu(p^m)$ for $p^m\le Y$, and $b_2(p^m)=(-1)^m/m!$.</p>
+<p><i>Step 2. The cross term.</i> By <a href="module-11.html#t-hlapprox">Theorem 11.4</a> with $x=T$, $\zeta(\sigma_0+it)=\sum_{n\le T}n^{-\sigma_0-it}+O(T^{-1/2})$. Multiplying by $M$ and integrating, the term $n=h=1$ gives $T$, and every other pair has $|\int_T^{2T}(nh)^{-it}dt|\le3$. Hence $\int_T^{2T}\zeta M\,dt=T+O(T^{1/2+o(1)})$.</p>
+<p><i>Step 3. The square.</i> Fix $\eta\in(0,\frac14)$ and a smooth $\Phi_\eta$ with $\mathbf 1_{[1,2]}\le\Phi_\eta\le1$, supported in $[1-\eta,2+\eta]$. The coefficients $a(h)$ are real, and $|M|^2=\sum_{h,k}a(h)a(k)(hk)^{-\sigma_0}(k/h)^{it}$. Applying <a href="#l-twisted">Lemma 14.10</a> to each pair $(h,k)$, which is allowed since $h,k\le T^{o(1)}$ and the main terms are symmetric in $h,k$,
+$$\begin{aligned}\int_T^{2T}|\zeta M|^2dt&\le\int_{\mathbb R}|\zeta M|^2\Phi_\eta\Bigl(\frac tT\Bigr)dt=\zeta(2\sigma_0)S_1\int_{\mathbb R}\Phi_\eta\Bigl(\frac tT\Bigr)dt\\&\quad+\zeta(2-2\sigma_0)S_2\int_{\mathbb R}\Bigl(\frac t{2\pi}\Bigr)^{1-2\sigma_0}\Phi_\eta\Bigl(\frac tT\Bigr)dt+O(T^{3/4+o(1)}),\end{aligned}$$
+$$S_1=\sum_{h,k}\frac{a(h)a(k)(h,k)^{2\sigma_0}}{(hk)^{2\sigma_0}},\qquad S_2=\sum_{h,k}\frac{a(h)a(k)(h,k)^{2-2\sigma_0}}{hk}.$$
+Both sums factor as $S_i=S_i^{(1)}S_i^{(2)}$, the sums over $a_1$ and over $a_2$. Let $B_i^{(j)}$ be the same sums with $b_j$ in place of $a_j$. They are Euler products, and a pair of exponents $(i,l)$ at $p$ has weight at most $p^{-\max(i,l)}$.</p>
+<p><i>Step 4. Truncation by Rankin's trick.</i> The pairs where $a_j$ and $b_j$ differ have $\Omega(h)\gt K_j$ or $\Omega(k)\gt K_j$. For these pairs $|a_j(h)a_j(k)-b_j(h)b_j(k)|\le2$, since all four coefficients have absolute value at most $1$. Inserting the factor $(3/2)^{\Omega(h)-K_j}\ge1$, respectively $(3/2)^{\Omega(k)-K_j}\ge1$, and using $\sum_{(i,l)\ne(0,0)}(3/2)^ip^{-\max(i,l)}\le C/p$, we get
+$$|S_i^{(j)}-B_i^{(j)}|\le4\Bigl(\frac32\Bigr)^{-K_j}\prod_{p\in I_j}\Bigl(1+\frac Cp\Bigr),$$
+with $I_1=[2,Y]$ and $I_2=(Y,X]$. The product is $\ll(\log T)^C$ for $j=1$ and $\ll L^{2C}$ for $j=2$, so the differences are $\ll(\log T)^{C-A/3}$ and $\ll L^{2C-A/3}$.</p>
+<p><i>Step 5. The Euler products.</i> Put $x_p=p^{-2\sigma_0}$. At $p$, the pairs with $\max(i,l)=1$ give $-x_p-x_p+x_p$ in $B_1$, and $-\frac2p+x_p$ in $B_2$. The pairs with larger $\max(i,l)$ give $O(p^{-2})$ for $p\gt Y$, and for $p\le Y$ only exponents with $p^{\max(i,l)}\gt Y$ survive, with total $O(Y^{-1/2}\log Y)$ over all $p\le Y$, because such $p$ contribute $O(p^{-2})$ if $p\gt\sqrt Y$ and $O(\frac{\log Y}Y)$ each if $p\le\sqrt Y$. Therefore
+$$B_1^{(1)}B_1^{(2)}=\bigl(1+O(Y^{-1/2}\log Y)\bigr)\prod_{p\le X}(1-x_p)=\frac{1+o(1)}{\zeta(2\sigma_0)}\prod_{p\gt X}(1-x_p)^{-1}.$$
+With $\vartheta=2\sigma_0-1=\frac{2W}{\log T}$, partial summation gives $\sum_{p\gt X}p^{-1-\vartheta}\ll\frac{X^{-\vartheta}}{\vartheta\log X}\ll\frac{e^{-2L^{1/12}}}{L^{1/12}}$, so the last product is $1+o(1)$. Similarly $|B_2^{(1)}B_2^{(2)}|\le\prod_{p\le X}(1-\frac1p+\frac C{p^2})\ll\frac1{\log X}=\frac{L^{1/4}}{\log T}$. Also $|B_1^{(1)}|,|B_2^{(1)}|\ll\frac{L^2}{\log T}$ and $|B_i^{(2)}|\ll1$.</p>
+<p><i>Step 6. Conclusion of (a).</i> Since $\zeta(2\sigma_0)\ll\frac{\log T}W$, Steps 4 and 5 give $\zeta(2\sigma_0)S_1=1+o(1)$ once $A$ is large, and $\int\Phi_\eta(t/T)\,dt\le(1+2\eta)T$. In the second term, $|\zeta(2-2\sigma_0)|\ll\frac{\log T}W$ and $(t/2\pi)^{1-2\sigma_0}\le e^{-W}$ for $t\ge\frac T2$, so it is $\ll Te^{-W}\frac{\log T}W\bigl(\frac{L^{2}}{\log T}\bigr)=o(T)$. So $\int_T^{2T}|\zeta M|^2\le(1+2\eta)T+o(T)$, and with Step 2,
+$$\int_T^{2T}|1-\zeta M|^2=\int_T^{2T}|\zeta M|^2-2\operatorname{Re}\int_T^{2T}\zeta M+T\le2\eta T+o(T).$$
+As $\eta$ is arbitrary, this is $o(T)$.</p>
+<p><i>Step 7. Part (b).</i> By <a href="module-11.html#t-mvt11">Theorem 11.2</a> (with length at most $X\le T$), $\int_T^{2T}|Q_1|^2\ll T\sum_{p\le Y}\frac1p\ll TL$ and $\int_T^{2T}|Q_2|^2\ll T\sum_{Y\lt p\le X}\frac1p\ll T\log L$. By Chebyshev's inequality, $|Q_j|\le K_j/10$ for most $t$. For such $t$, using $k!\ge(k/e)^k$,
+$$|M_j-e^{-Q_j}|\le\sum_{k\gt K_j}\frac{(K_j/10)^k}{k!}\le2\Bigl(\frac e{10}\Bigr)^{K_j},\qquad|e^{-Q_j}|\ge e^{-K_j/10},$$
+so $M_j=e^{-Q_j}(1+O(0.31^{K_j}))$ and $\log|M_j|=-\operatorname{Re}Q_j+o(1)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-selbergclt"><div class="bar"><span class="hd"><b>Theorem 14.6</b> (Selberg's central limit theorem, 1946)</span><span class="src"><a class="cite" href="#b-sel46">[Sel46]</a><a class="cite" href="#b-rs17">[RS17]</a><a class="cite" href="#b-tsa84">[Tsa84]</a></span></div><div class="bd">
+<p>For fixed real $a\lt b$, as $T\to\infty$,
+$$\frac1T\,\operatorname{meas}\Bigl\{t\in[T,2T]\colon a\le\frac{\log|\zeta(\frac12+it)|}{\sqrt{\frac12\log\log T}}\le b\Bigr\}\longrightarrow\frac1{\sqrt{2\pi}}\int_a^be^{-x^2/2}\,dx.$$
+The same holds for $\arg\zeta(\frac12+it)$, defined by continuous variation, in place of $\log|\zeta(\frac12+it)|$. For the argument the proof below is only sketched, see the paragraph after it.</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Off the line, at $\sigma_0=\frac12+\frac{W}{\log T}$, a short mollifier $M\approx\prod_{p\le X}(1-p^{-s})$ makes $\zeta M\approx1$ in mean square, so $\log|\zeta|\approx\operatorname{Re}\sum_{p\le X}p^{-s}$, a sum of nearly independent terms whose moments are Gaussian, and moving back to the line costs only $O(W)$ on average.</p><div class="flow"><span>$\log|\zeta(\frac12+it)|$</span><span>$\log|\zeta(\sigma_0+it)|$</span><span>$-\log|M(\sigma_0+it)|$</span><span>$\operatorname{Re}\sum_{p\le X}p^{-\sigma_0-it}$</span><span class=goal>Gaussian, variance $\frac12\log\log T$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$\log|\zeta(\frac12+it)|-\log|\zeta(\sigma_0+it)|=o(\sqrt L)$ for most $t$</td><td><a href="#l-offline">Lemma 14.9</a>, zeros</td></tr><tr><td>2</td><td>$\zeta M=1+o(1)$ in mean square, so $|\log|\zeta M||\le\log2$ for most $t$</td><td><a href="#l-mollclt">Lemma 14.11</a>(a), <a href="#l-twisted">Lemma 14.10</a></td></tr><tr><td>3</td><td>$\log|M|=-\operatorname{Re}(Q_1+Q_2)+o(1)$ for most $t$</td><td><a href="#l-mollclt">Lemma 14.11</a>(b)</td></tr><tr><td>4</td><td>$\operatorname{Re}(Q_1+Q_2)=\operatorname{Re}\sum_{p\le X}p^{-s}+O(L^{1/4})$ for most $t$</td><td><a href="module-11.html#t-mvt11">Theorem 11.2</a></td></tr><tr><td>5</td><td>The prime sum has Gaussian moments with variance $\frac12L(1+o(1))$</td><td><a href="#l-primemoments">Lemma 14.8</a>, method of moments</td></tr></table><p class="idea"><b>Full proof.</b> The proof below, after [RS17].</p></div>
+<p><i>Step 1. Reduction to $\sigma_0$.</i> By <a href="#l-offline">Lemma 14.9</a> with $\sigma=\sigma_0$, the integral of $|\log|\zeta(\frac12+it)|-\log|\zeta(\sigma_0+it)||$ over $[T,2T]$ is $O(WT)$. By Chebyshev's inequality, the difference is at most $WL^{1/12}=L^{5/12}=o(\sqrt L)$ for most $t$.</p>
+<p><i>Step 2. Reduction to a prime sum.</i> By <a href="#l-mollclt">Lemma 14.11</a>(a) and Chebyshev's inequality, $|\zeta M-1|\le\frac12$ for most $t$, and then $|\log|\zeta M||\le\log2$. With <a href="#l-mollclt">Lemma 14.11</a>(b), $\log|\zeta(\sigma_0+it)|=\log|\zeta M|-\log|M|=\operatorname{Re}(Q_1+Q_2)(\sigma_0+it)+O(1)$ for most $t$. Now $Q_1+Q_2=\mathcal P+R$ with $\mathcal P(s)=\sum_{p\le X}p^{-s}$ and $R(s)=\sum_{p^m\le Y,\,m\ge2}\frac{p^{-ms}}m$. By <a href="module-11.html#t-mvt11">Theorem 11.2</a>, $\int_T^{2T}|R(\sigma_0+it)|^2dt\ll T\sum_{p,m\ge2}p^{-m}\ll T$, so $|R|\le L^{1/4}$ for most $t$. Together with Step 1,
+$$\log|\zeta(\tfrac12+it)|=\operatorname{Re}\mathcal P(\sigma_0+it)+E(t),\qquad|E(t)|\le2L^{5/12}\ \text{for most }t.$$</p>
+<p><i>Step 3. The Gaussian limit.</i> Let $V=\sum_{p\le X}p^{-2\sigma_0}$. Since $p^{-2\sigma_0}=p^{-1}(1+O(W\log p/\log T))$ for $p\le T^{1/W^2}$, and $V\le\sum_{p\le X}\frac1p$, we get $V=L(1+o(1))$. For each fixed $k$ we have $X^{2k}=T^{o(1)}$, so <a href="#l-primemoments">Lemma 14.8</a> shows that the $k$-th moment of $\operatorname{Re}\mathcal P(\sigma_0+it)/\sqrt{L/2}$, with $t$ uniform on $[T,2T]$, tends to $\mu_k$. The Gaussian distribution is determined by its moments, so by the method of moments [Bil95, Theorem 30.2] this random variable converges in distribution to $N(0,1)$.</p>
+<p><i>Step 4. Conclusion.</i> Let $\varepsilon\gt0$. By Step 2, for most $t$ the quantities $\log|\zeta(\frac12+it)|/\sqrt{L/2}$ and $\operatorname{Re}\mathcal P(\sigma_0+it)/\sqrt{L/2}$ differ by less than $\varepsilon$. So the proportion of $t$ with the first in $[a,b]$ lies between the proportions for the second in $[a+\varepsilon,b-\varepsilon]$ and in $[a-\varepsilon,b+\varepsilon]$, up to $o(1)$. By Step 3 these tend to Gaussian integrals that differ from $\frac1{\sqrt{2\pi}}\int_a^be^{-x^2/2}dx$ by at most $\varepsilon$. Letting $\varepsilon\to0$ proves the statement for $\log|\zeta|$, since $\frac12\log\log T=\frac L2$. <span class="qed">∎</span></p>
+<p><i>The argument.</i> For $\arg\zeta(\frac12+it)$, Steps 2 to 4 go through with imaginary parts in place of real parts, since <a href="#l-mollclt">Lemma 14.11</a> gives $\zeta M=1+o(1)$ and $M=e^{-Q_1-Q_2}(1+o(1))$, which control $\arg$ as well as $\log|\cdot|$. Step 1 must be replaced by an $L^1$ bound for $\arg\zeta(\frac12+it)-\arg\zeta(\sigma_0+it)$, which needs a finer count of zeros near the line. This is in Selberg's original approach [Sel46], with a complete account in [Tsa84]. We do not reproduce it.</p></div></details></div>
+
+<figure class="viz" data-title="Selberg's central limit theorem">
+<canvas id="slCv" height="300" aria-label="Histogram of normalised log of absolute value of zeta on the critical line against the Gaussian density"></canvas>
+<div class="ctl">height <select id="slT"><option value="1000">T = 1 000</option><option value="100000" selected>T = 100 000</option><option value="10000000">T = 10 000 000</option></select><button class="pri" id="slPlay">Animate</button><span class="out" id="slOut"></span></div>
+<figcaption><b>Figure 2.</b> The histogram of $\log|\zeta(\frac12+it)|/\sqrt{\frac12\log\log T}$ at $40\,000$ equally spaced points $t\in[T,T+2000]$, against the standard Gaussian density (solid curve). Values of $|\zeta|$ come from the Riemann–Siegel formula. The convergence in <a href="#t-selbergclt">Theorem 14.6</a> is extremely slow, because the variance $\frac12\log\log T$ is only about $1.2$ at $T=10^5$. At accessible heights the sample variance exceeds $1$, because the variance of $\log|\zeta(\frac12+it)|$ is $\frac12\log\log T$ plus a bounded correction from prime powers and small primes, and the histogram has a heavier left tail, coming from points near zeros.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-14-3-1"><div class="bar"><span class="hd"><b>Example</b> (The Gaussian scale at moderate height)</span></div><div class="bd"><p>For $3000$ random $t\in[10^4,2\cdot10^4]$, the values of $\log|\zeta(\frac12+it)|$ have mean $-0.010$ and standard deviation $1.311$. <a href="#t-selbergclt">Theorem 14.6</a> predicts mean $0$ and standard deviation $\sqrt{\frac12\log\log T}\approx1.064$. The excess variance $1.72-1.13\approx0.6$ is a bounded secondary term, invisible in the limit but large at accessible heights.</p></div></div>
+<div class="box rem" id="ex-14-3-2"><div class="bar"><span class="hd"><b>Example</b> (Moments of a prime sum)</span></div><div class="bd"><p><a href="#l-primemoments">Lemma 14.8</a> with $k=2$ and $k=4$ gives
+$$\frac1T\int_T^{2T}(\operatorname{Re}\mathcal P)^2dt\approx\frac V2,\qquad\frac1T\int_T^{2T}(\operatorname{Re}\mathcal P)^4dt\approx3\Bigl(\frac V2\Bigr)^2,$$
+with $\mu_2=1$, $\mu_4=3$ the Gaussian moments. For $\sigma=\frac12$ and $X'=T^{1/k}$, $V=\sum_{p\le X'}\frac1p\approx\log\log T$, which is the source of the variance $\frac12\log\log T$.</p></div></div>
+<div class="box exr" id="sx-14-3-1"><div class="bar"><span class="hd"><b>Exercise 14.3.1</b></span></div><div class="bd"><p>Show that $\frac1T\int_T^{2T}(\operatorname{Re}\sum_{p\le X'}p^{-\sigma-it})^2dt=\frac12\sum_{p\le X'}p^{-2\sigma}+O\bigl(\frac{X'^2}T\bigr)$.</p></div>
+<details><summary>Solution</summary><div><p>Write $\operatorname{Re}=\frac12(\mathcal P+\bar{\mathcal P})$. The terms $\mathcal P^2$ and $\bar{\mathcal P}^2$ have no diagonal, and $|\mathcal P|^2$ has diagonal $\sum p^{-2\sigma}$. Off-diagonal terms integrate to $O(\frac1{T|\log(p/q)|})$, and $|\log(p/q)|\gg1/X'$, giving $O(X'^2/T)$ in total. So the mean is $\frac14\cdot2\sum p^{-2\sigma}+O(X'^2/T)$.</p></div></details></div>
+<div class="box exr" id="sx-14-3-2"><div class="bar"><span class="hd"><b>Exercise 14.3.2</b></span></div><div class="bd"><p>Why does $\frac12$ appear in the variance $\frac12\log\log T$?</p></div>
+<details><summary>Solution</summary><div><p>Each $\operatorname{Re}p^{-it}=\cos(t\log p)$ has mean square $\frac12$. The real part of $\log\zeta$ is modelled by $\sum_p\frac{\cos(t\log p)}{\sqrt p}$, a sum of nearly independent terms with variance $\frac1{2p}$, and $\sum_{p\le T}\frac1{2p}\approx\frac12\log\log T$.</p></div></details></div>
+<div class="box exr" id="sx-14-3-3"><div class="bar"><span class="hd"><b>Exercise 14.3.3</b></span></div><div class="bd"><p>Deduce from <a href="#t-selbergclt">Theorem 14.6</a> that $|\zeta(\frac12+it)|\le e^{A\sqrt{\log\log T}}$ for all $t\in[T,2T]$ outside a set of measure at most $\varepsilon T$, with $A=A(\varepsilon)$.</p></div>
+<details><summary>Solution</summary><div><p>Choose $b$ with $\frac1{\sqrt{2\pi}}\int_b^\infty e^{-x^2/2}dx\lt\varepsilon/2$. For large $T$ the measure of $t$ with $\log|\zeta|\gt b\sqrt{\frac12\log\log T}$ is below $\varepsilon T$. Take $A=b/\sqrt2$.</p></div></details></div>
+</section>
+
+<!-- 14.4 UNIVERSALITY -->
+<section class="sec" id="universality" data-t="Universality and extreme values">
+<h2><span class="num">14.4</span>Universality and extreme values</h2>
+
+<p>Kronecker's theorem says that the vector $(p^{-it})_{p\le P}$ comes arbitrarily close to any prescribed point of the torus. In the strip $\frac12\lt \sigma\lt 1$, where the Euler product no longer converges absolutely but still converges in mean square, this flexibility has a striking consequence.</p>
+
+<div class="box lem" id="l-hilbdense"><div class="bar"><span class="hd"><b>Lemma 14.12</b> (Dense sums with unimodular coefficients)</span><span class="src"><a class="cite" href="#b-bag82">[Bag82]</a><a class="cite" href="#b-lau96">[Lau96, Ch. 6]</a></span></div><div class="bd">
+<p>Let $H$ be a complex Hilbert space and $u_1,u_2,\ldots\in H$ with $\sum_n\|u_n\|^2\lt\infty$, and suppose that $\sum_n|\langle u_n,e\rangle|=\infty$ for every $e\ne0$ in $H$. Then for every $h\in H$, $\varepsilon\gt0$ and $M\ge0$ there are $N\gt M$ and complex $z_n$ with $|z_n|=1$ such that
+$$\Bigl\|h-\sum_{M\lt n\le N}z_nu_n\Bigr\|\lt\varepsilon+2\Bigl(\sum_{n\gt M}\|u_n\|^2\Bigr)^{1/2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Coefficients in the disc.</i> Let $C$ be the set of finite sums $\sum_{M\lt n\le N}c_nu_n$ with $|c_n|\le1$. It is convex, as a union of increasing convex sets. Suppose that $h$ is not in its closure $\bar C$. Let $x_0$ be the point of $\bar C$ nearest to $h$ and $e=h-x_0\ne0$. The usual projection argument gives $\operatorname{Re}\langle x-x_0,e\rangle\le0$ for all $x\in\bar C$, so $\operatorname{Re}\langle x,e\rangle$ is bounded above on $C$. But choosing $c_n$ of modulus $1$ with $c_n\langle u_n,e\rangle=|\langle u_n,e\rangle|$ gives $\operatorname{Re}\langle x,e\rangle=\sum_{M\lt n\le N}|\langle u_n,e\rangle|$, which is unbounded in $N$ by hypothesis. So $h\in\bar C$, and there is $x=\sum_{M\lt n\le N}c_nu_n$ with $|c_n|\le1$ and $\|h-x\|\lt\varepsilon$.</p>
+<p><i>Step 2. Random rounding.</i> For each $n$, write $c_n=|c_n|e^{i\alpha_n}$ and $|c_n|=\cos\beta_n$, and let $z_n=e^{i(\alpha_n\pm\beta_n)}$ with the two signs equally likely, independently for different $n$. Then $|z_n|=1$ and $\mathbb Ez_n=e^{i\alpha_n}\cos\beta_n=c_n$. The cross terms have mean $0$, so
+$$\mathbb E\Bigl\|\sum_{M\lt n\le N}(z_n-c_n)u_n\Bigr\|^2=\sum_{M\lt n\le N}\mathbb E|z_n-c_n|^2\|u_n\|^2\le4\sum_{n\gt M}\|u_n\|^2.$$
+Some choice of signs does at least as well as the mean, and the triangle inequality finishes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-bagchi"><div class="bar"><span class="hd"><b>Lemma 14.13</b> (The functions $p^{-s}$ are not almost orthogonal to anything)</span><span class="src"><a class="cite" href="#b-bag82">[Bag82]</a><a class="cite" href="#b-lau96">[Lau96, Ch. 6]</a></span></div><div class="bd">
+<p>Let $R$ be an open rectangle with $\bar R\subset\{\frac12\lt\sigma\lt1\}$, and let $H$ be the Bergman space of holomorphic $F$ on $R$ with $\|F\|^2=\iint_R|F|^2\,d\sigma\,dt\lt\infty$. Then $\sum_p|\langle p^{-s},e\rangle|=\infty$ for every $e\ne0$ in $H$.</p></div>
+<details><summary>Proof</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> The numbers $\langle p^{-s},e\rangle$ are the values at $x=\log p$ of the entire function $\Delta(x)=\langle e^{-sx},e\rangle$. If their sum converged, $\Delta$ would be smaller than $p^{-\kappa}$ at some prime in every short interval, interpolation would give $\Delta(x)\ll e^{-\kappa x}$ for every $\kappa\lt1$, and then the Laplace transform of $\Delta$, which is the Cauchy transform of $\bar e$, would extend to a bounded entire function, hence vanish, which forces $e=0$.</p><div class="flow"><span>$\sum_p|\Delta(\log p)|\lt\infty$</span><span>small values in short intervals</span><span>$\Delta(x)\ll e^{-\kappa x}$</span><span>$\iint_R\frac{\bar e(s)}{s-w}=0$ off $\bar R$</span><span class=goal>$e=0$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$\Delta$ is entire, $\langle p^{-s},e\rangle=\Delta(\log p)$, and $|\Delta(u+iv)|\le C_0e^{-\sigma_1u+a|v|}$ for $u\ge0$</td><td>Cauchy–Schwarz</td></tr><tr><td>2</td><td>For large $y$, every interval $(y,y+y^{-2}]$ contains some $\lambda=\log p$ with $|\Delta(\lambda)|\le e^{-\kappa y}$</td><td>Prime Number Theorem with error term, <a href="module-04.html#t-pnterr">Theorem 4.17</a></td></tr><tr><td>3</td><td>$|\Delta(x)|\ll_{\kappa}e^{-\kappa x}$ for $x\ge0$ and every $\kappa\lt1$</td><td>Hermite's interpolation formula</td></tr><tr><td>4</td><td>$\Psi(w)=\iint_R\frac{\overline{e(s)}}{s-w}\,d\sigma\,dt$ vanishes for $w\notin\bar R$</td><td>Laplace transform, Liouville's theorem</td></tr><tr><td>5</td><td>The functions $\frac1{s-w}$, $w\notin\bar R$, span a dense subspace of $H$, so $e=0$</td><td>dilation, Cauchy's integral formula</td></tr></table><p class="idea"><b>Full proof.</b> Given in full below. It follows the plan of [Bag82] and [Lau96, Ch. 6], with Bernstein's theorem on functions of exponential type replaced by Hermite interpolation and the Prime Number Theorem with error term.</p></div><p>Let $R=(\sigma_1,\sigma_2)\times(t_1,t_2)$ with $\frac12\lt\sigma_1\lt\sigma_2\lt1$, let $a=\max(|t_1|,|t_2|)$, write $dA=d\sigma\,dt$, and suppose $e\in H$ with $\sum_p|\langle p^{-s},e\rangle|\lt\infty$. Note that $e\in L^1(R)$, since $R$ has finite area $|R|$.</p>
+<p><i>Step 1. The function $\Delta$.</i> Put $\Delta(z)=\iint_Re^{-sz}\,\overline{e(s)}\,dA$. Differentiating under the integral shows that $\Delta$ is entire, and $\langle p^{-s},e\rangle=\Delta(\log p)$. For $z=u+iv$ with $u\ge0$ and $s=\sigma+it\in R$ we have $|e^{-sz}|=e^{-\sigma u+tv}\le e^{-\sigma_1u+a|v|}$, so by Cauchy–Schwarz
+$$|\Delta(u+iv)|\le C_0e^{-\sigma_1u+a|v|},\qquad C_0=|R|^{1/2}\|e\|.$$</p>
+<p><i>Step 2. Small values near many points.</i> Fix $\kappa\lt1$. Choose $y_0$ with $\sum_{p\gt e^{y_0}}|\Delta(\log p)|\le1$. Let $y\ge y_0$, $X=e^y$ and $h=y^{-2}$. By <a href="module-04.html#t-pnterr">Theorem 4.17</a>, the number of primes in $(X,Xe^h]$ is
+$$\operatorname{li}(Xe^h)-\operatorname{li}(X)+O\bigl(Xe^{-c'\sqrt y}\bigr)\ge\frac{(e^h-1)X}{y+1}-O\bigl(Xe^{-c'\sqrt y}\bigr)\ge\frac X{2y^3}$$
+for $y$ large. If all of them had $|\Delta(\log p)|\gt e^{-\kappa y}$, their contribution to the sum would exceed $X^{1-\kappa}/(2y^3)\gt1$ for $y$ large. Hence there is $y_1$ such that for $y\ge y_1$ the interval $(y,y+y^{-2}]$ contains a point $\lambda=\log p$ with $|\Delta(\lambda)|\le e^{-\kappa y}$.</p>
+<p><i>Step 3. Interpolation.</i> First a general bound. Let $c\in\mathbb R$, $0\lt\ell\le1$, let $x_1\lt\cdots\lt x_n$ lie in $I=[c,c+\ell]$ with $x_{j+1}-x_j\ge\frac\ell{2n}$, and put $\omega(z)=\prod_j(z-x_j)$. Let $f$ be holomorphic on $|z-c|\le2$. For $t\in I$ not a node, the residues of $\zeta\mapsto\frac{f(\zeta)\omega(t)}{(\zeta-t)\omega(\zeta)}$ inside the circle $|\zeta-c|=2$ are $f(t)$ at $\zeta=t$ and $\frac{f(x_i)\omega(t)}{(x_i-t)\omega'(x_i)}$ at $\zeta=x_i$, which gives Hermite's formula
+$$f(t)=\sum_{i=1}^n\frac{f(x_i)\,\omega(t)}{(t-x_i)\,\omega'(x_i)}+\frac1{2\pi i}\oint_{|\zeta-c|=2}\frac{f(\zeta)\,\omega(t)}{(\zeta-t)\,\omega(\zeta)}\,d\zeta.$$
+Here $|\omega(t)/(t-x_i)|\le\ell^{n-1}$, and $|\omega'(x_i)|=\prod_{j\ne i}|x_i-x_j|\ge(\frac\ell{2n})^{n-1}(i-1)!\,(n-i)!\ge(\frac\ell{2n})^{n-1}\frac{(n-1)!}{2^{n-1}}$. With $(n-1)!\ge(\frac{n-1}e)^{n-1}$, each term of the sum is at most $e(4e)^{n-1}|f(x_i)|$, and $n\,e(4e)^{n-1}\le(4e^2)^n\le30^n$. On the circle, $|\zeta-t|\ge1$, $|\omega(\zeta)|\ge1$ and $|\omega(t)|\le\ell^n$. Hence
+$$|f(t)|\le30^n\max_i|f(x_i)|+2\ell^n\max_{|\zeta-c|=2}|f(\zeta)|.$$
+Now fix $\kappa'\lt\kappa$, put $\beta=(\kappa-\kappa')/\log30$, $\ell=e^{-1/\beta}$, and for large $x$ let $n=\lceil\beta x\rceil$. Divide $[x,x+\ell]$ into $2n$ equal pieces. Their length $\frac\ell{2n}$ exceeds $x^{-2}$ for $x$ large, so by Step 2 each piece contains a point $\lambda$ with $|\Delta(\lambda)|\le e^{-\kappa x}$. Taking such a point in every second piece gives $n$ nodes with spacing at least $\frac\ell{2n}$. Apply this bound with $f=\Delta$ and $c=x$. By Step 1, $\max_{|\zeta-x|=2}|\Delta|\le C_0e^{2\sigma_1+2a}e^{-\sigma_1x}$, while $30^n\le30e^{(\kappa-\kappa')x}$ and $\ell^n\le e^{-x}$. So for $t\in[x,x+\ell]$
+$$|\Delta(t)|\le30e^{-\kappa'x}+2C_0e^{2\sigma_1+2a}e^{-(1+\sigma_1)x}\ll e^{-\kappa't}.$$
+Covering $[x,\infty)$ by such intervals, and using continuity on bounded intervals, $|\Delta(x)|\le C_{\kappa'}e^{-\kappa'x}$ for all $x\ge0$. Since $\kappa'\lt\kappa\lt1$ were arbitrary, this holds for every $\kappa'\lt1$.</p>
+<p>The bounds for $\Delta$ obtained along the way are these.</p><table class="road"><tr><th>where</th><th>bound for $|\Delta|$</th><th>from</th></tr><tr><td>$\operatorname{Re}z=u\ge0$, $\operatorname{Im}z=v$</td><td>$C_0e^{-\sigma_1u+a|v|}$</td><td>Step 1</td></tr><tr><td>one point $\lambda$ in each $(y,y+y^{-2}]$</td><td>$e^{-\kappa y}$</td><td>Step 2</td></tr><tr><td>all $x\ge0$</td><td>$C_{\kappa'}e^{-\kappa'x}$, any $\kappa'\lt1$</td><td>Step 3</td></tr></table>
+<p><i>Step 4. The Cauchy transform vanishes.</i> Let $\Psi(w)=\iint_R\frac{\overline{e(s)}}{s-w}\,dA$ for $w\notin\bar R$. It is holomorphic on $\mathbb C\setminus\bar R$, and $|\Psi(w)|\le\|e\|_{L^1}/\operatorname{dist}(w,\bar R)$. For $\operatorname{Re}w\lt\sigma_1$ we have $\frac1{s-w}=\int_0^\infty e^{-(s-w)x}dx$ for all $s\in R$, and Fubini's theorem, justified by $\iint_R|e|\int_0^\infty e^{-(\sigma_1-\operatorname{Re}w)x}dx\,dA\lt\infty$, gives
+$$\Psi(w)=\int_0^\infty\Delta(x)e^{wx}\,dx=\Lambda(w)\qquad(\operatorname{Re}w\lt\sigma_1).$$
+By Step 3 the integral $\Lambda(w)$ converges absolutely and locally uniformly on $V=\{\operatorname{Re}w\lt1\}$, so $\Lambda$ is holomorphic on $V$. The open set $V\setminus\bar R$ is connected and contains the half-plane $\operatorname{Re}w\lt\sigma_1$, so $\Lambda=\Psi$ on $V\setminus\bar R$. Hence the function equal to $\Lambda$ on $V$ and to $\Psi$ on $\mathbb C\setminus\bar R$ is entire. It is bounded, by $\max|\Lambda|$ on the compact set $N=\{\operatorname{dist}(w,\bar R)\le\eta\}\subset V$ for small $\eta\gt0$, and by $\|e\|_{L^1}/\eta$ outside $N$. By Liouville's theorem it is constant, and since $\Psi(w)\to0$ as $|w|\to\infty$, it vanishes. So $\langle\frac1{s-w},e\rangle=\Psi(w)=0$ for every $w\notin\bar R$.</p>
+<p><i>Step 5. Density.</i> Let $F\in H$, let $c$ be the centre of $R$ and $F_r(s)=F(c+r(s-c))$ for $0\lt r\lt1$. A change of variables gives $\|G_r\|\le r^{-1}\|G\|$ for every $G\in L^2(R)$, and $G_r\to G$ uniformly when $G$ is continuous with compact support in $R$. Approximating $F$ in $L^2(R)$ by such $G$ shows $\|F_r-F\|\le(r^{-1}+1)\|F-G\|+\|G_r-G\|$, so $F_r\to F$ in $H$. Now $F_r$ is holomorphic on the larger rectangle $c+r^{-1}(R-c)$, so there is a rectangle $R'$ with $\bar R\subset R'$ on whose closure $F_r$ is holomorphic. By Cauchy's formula $F_r(s)=\frac1{2\pi i}\oint_{\partial R'}\frac{F_r(w)}{w-s}\,dw$ for $s\in\bar R$, and since the integrand is uniformly continuous on $\partial R'\times\bar R$, Riemann sums converge uniformly on $\bar R$, hence in $H$. They are finite linear combinations of functions $\frac1{s-w}$ with $w\in\partial R'$, outside $\bar R$. So these functions span a dense subspace of $H$, all orthogonal to $e$ by Step 4, and $e=0$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-eulermean"><div class="bar"><span class="hd"><b>Lemma 14.14</b> (ζ times a finite Euler product, on average over a Bohr set)</span><span class="src"><a class="cite" href="#b-ste07">[Ste07]</a><a class="cite" href="#b-lau96">[Lau96, Ch. 6]</a></span></div><div class="bd">
+<p>Let $P\ge2$, $M_P(s)=\prod_{p\le P}(1-p^{-s})$ and $h_P(s)=\zeta(s)M_P(s)$. Let $\Phi(\tau)=\sum_jc_jr_j^{i\tau}$ be a finite sum with distinct positive rationals $r_j$ whose numerators and denominators have only prime factors $\le P$, and let $c_0$ be the coefficient of $r=1$ (or $0$). Then, uniformly for $s=\sigma+it_0$ in a compact subset of $\{\frac12\lt\sigma\lt1\}$,
+$$\lim_{T\to\infty}\frac1T\int_0^T\Phi(\tau)\bigl|h_P(s+i\tau)-1\bigr|^2d\tau=c_0\sum_{\substack{n\gt1\\p\mid n\Rightarrow p\gt P}}\frac1{n^{2\sigma}}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A Dirichlet polynomial.</i> By <a href="module-11.html#t-hlapprox">Theorem 11.4</a> with $x=2T$, for $0\le\tau\le T$ with $t_0+\tau\ge1$ we have $\zeta(s+i\tau)=\sum_{n\le2T}n^{-s-i\tau}+E(\tau)$, where $E(\tau)\ll\frac{T^{1-\sigma}}{t_0+\tau}+T^{-\sigma}$, so that $\int|E|^2d\tau\ll T^{2-2\sigma}=o(T)$. Multiplying by $M_P$, which is bounded, $h_P(s+i\tau)-1=D_1(\tau)+D_2(\tau)+O(|E(\tau)|)$, where
+$$D_1(\tau)=\sum_{n\le2T}\frac{\beta_n}{n^{s+i\tau}},\qquad\beta_n=\mathbf 1\bigl[p\mid n\Rightarrow p\gt P\bigr]-\mathbf 1[n=1],$$
+because for $n\le2T$ the coefficient of $n^{-s}$ in the product is $\sum_{d\mid(n,\prod_{p\le P}p)}\mu(d)$. The polynomial $D_2$ collects the terms with $2T\lt n\le2T\prod_{p\le P}p$, whose coefficients are at most $2^{\pi(P)}$ in absolute value.</p>
+<p><i>Step 2. The small pieces.</i> By <a href="module-11.html#t-mvt11">Theorem 11.2</a>, $\frac1T\int_0^T|D_2|^2\ll_P\sum_{n\gt2T}n^{-2\sigma}\to0$, while $\frac1T\int_0^T|D_1|^2\ll\zeta(2\sigma)$. Since $\Phi$ is bounded, the Cauchy–Schwarz inequality shows that $D_2$, the term $E$ and the bounded range of $\tau$ with $t_0+\tau\lt1$ do not affect the limit.</p>
+<p><i>Step 3. The main piece.</i> Expanding,
+$$\frac1T\int_0^T\Phi|D_1|^2d\tau=\sum_jc_j\sum_{m,n\le2T}\frac{\beta_n\beta_m}{(nm)^{\sigma}}\Bigl(\frac mn\Bigr)^{it_0}\frac1T\int_0^T\Bigl(\frac{r_jm}{n}\Bigr)^{i\tau}d\tau.$$
+If $r_jm=n$ with $\beta_m\beta_n\ne0$, then $m$ and $n$ have no prime factor $\le P$ while $r_j$ has only such factors, so $r_j=1$ and $m=n$. These terms give $c_0\sum_{1\lt n\le2T}\beta_n^2n^{-2\sigma}$, which tends to the stated limit. For the others, $|\frac1T\int_0^T(r_jm/n)^{i\tau}d\tau|\le\frac2{T|\log(r_jm/n)|}$. For fixed $r_j=a/b$ and $m$, the $n$ outside $[\frac{r_jm}2,2r_jm]$ have $|\log(r_jm/n)|\ge\log2$, and the $n$ inside have $|\log(r_jm/n)|\gg|n-r_jm|/(r_jm)$ with $|n-r_jm|\ge\frac1b$. Hence the off-diagonal terms are
+$$\ll_P\frac1T\sum_{m\le2T}m^{-\sigma}\Bigl(T^{1-\sigma}+m^{1-\sigma}\log T\Bigr)\ll\frac{T^{2-2\sigma}\log T}T\to0,$$
+because $\sigma\gt\frac12$. All bounds are uniform on compact subsets. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-voronin"><div class="bar"><span class="hd"><b>Theorem 14.7</b> (Voronin's universality theorem, 1975)</span><span class="src"><a class="cite" href="#b-vor75">[Vor75]</a><a class="cite" href="#b-ste07">[Ste07, Ch. 1]</a><a class="cite" href="#b-lau96">[Lau96]</a></span></div><div class="bd">
+<p>Let $K$ be a compact subset of the strip $\frac12\lt \sigma\lt 1$ whose complement in $\mathbb C$ is connected, and let $f$ be a function that is continuous and nonvanishing on $K$ and holomorphic in the interior of $K$. Then for every $\varepsilon>0$,
+$$\liminf_{T\to\infty}\frac1T\operatorname{meas}\Bigl\{t\in[0,T]\colon\max_{s\in K}|\zeta(s+it)-f(s)|\lt \varepsilon\Bigr\}>0.$$</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> A finite Euler product $\prod_{p\le P}(1-z_pp^{-s})^{-1}$ with suitable unimodular $z_p$ approximates $f$, Kronecker’s theorem finds many $\tau$ with $p^{-i\tau}\approx z_p$ for all $p\le P$, and for most of those $\tau$ the rest of $\zeta$, namely $\zeta(s+i\tau)\prod_{p\le P}(1-p^{-s-i\tau})$, is close to $1$.</p><div class="flow"><span>$f=e^{g}$</span><span>$g\approx\sum_{p\le P}-\log(1-z_pp^{-s})$</span><span>$p^{-i\tau}\approx z_p$ for $p\le P$</span><span>$\zeta(s+i\tau)\prod_{p\le P}(1-p^{-s-i\tau})\approx1$</span><span class=goal>$\zeta(s+i\tau)\approx f(s)$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>Replace $f$ by $e^Q$ with a polynomial $Q$</td><td>Mergelyan’s theorem</td></tr><tr><td>2</td><td>Choose $z_p$ with $\sum_{M\lt p\le P}z_pp^{-s}$ close to a target in the Bergman space $H$, hence uniformly on $K$</td><td>Lemmas 14.12 and 14.13</td></tr><tr><td>3</td><td>The set of $\tau$ with $p^{-i\tau}$ near $z_p$ for all $p\le P$ has positive density</td><td><a href="#t-kw">Theorem 14.1</a>, <a href="#l-logind">Lemma 14.2</a></td></tr><tr><td>4</td><td>On that set, the mean square of $h_P(s+i\tau)-1$ is at most $\sum_{n\gt P}n^{-2\sigma}$</td><td><a href="#l-eulermean">Lemma 14.14</a></td></tr><tr><td>5</td><td>Chebyshev’s inequality leaves a subset of positive density where $\zeta(s+i\tau)\approx f(s)$ on $K$</td><td>mean value property</td></tr></table><p class="idea"><b>Full proof.</b> The proof below, which follows the Bohr–Voronin route as streamlined by Bagchi [Bag82] and [Lau96, Ch. 6].</p></div>
+<p><i>Step 0. Set-up.</i> Choose an open rectangle $R$ with $K\subset R$ and $\bar R\subset\{\frac12\lt\sigma\lt1\}$, let $\sigma_1\gt\frac12$ be the left edge of $R$, let $H$ be its Bergman space (<a href="#l-bagchi">Lemma 14.13</a>), and let $2r$ be the distance from $K$ to $\partial R$. For holomorphic $F$ on $R$ and $s\in K$, the mean value property on the disc $|w-s|\le r$ and the Cauchy–Schwarz inequality give
+$$\max_K|F|^2\le\frac1{\pi r^2}\iint_R|F|^2\,d\sigma\,dt=\frac{\|F\|^2}{\pi r^2}.\tag{14.1}$$
+Put $m_f=\max_K|f|$, fix $\varepsilon$ with $0\lt\varepsilon\le\frac1{5(m_f+1)}$, and put $\kappa=\varepsilon/(m_f+2)$.</p>
+<p><i>Step 1. A polynomial in the exponent.</i> Since $f$ has no zeros and $\mathbb C\setminus K$ is connected, $f=e^g$ with $g$ continuous on $K$ and holomorphic inside. By Mergelyan's theorem [Rud87, Theorem 20.5] there is a polynomial $Q$ with $|e^Q-f|\lt\varepsilon$ on $K$. It suffices to approximate $e^Q$.</p>
+<p><i>Step 2. The finite Euler product.</i> Let $u_p=p^{-s}\in H$, so $\|u_p\|^2\le|R|\,p^{-2\sigma_1}$ and $\sum_p\|u_p\|^2\lt\infty$. Choose $M$ so large that (i) $\sum_{p\gt M}\|u_p\|^2$ and $\sum_{p\gt M}p^{-2\sigma_1}$ are small enough for the estimates below, and (ii) $\delta_M=C_R\sum_{n\gt M}n^{-2\sigma_1}\le\kappa^2/4$, where $C_R=2|R|/(\pi r^2)$. Apply <a href="#l-hilbdense">Lemma 14.12</a> (its hypothesis holds by <a href="#l-bagchi">Lemma 14.13</a>) to the target $Q+\sum_{p\le M}\log(1-p^{-s})\in H$. This gives $P\gt M$ and $|z_p|=1$ for $M\lt p\le P$, and with $z_p=1$ for $p\le M$, (14.1) shows that
+$$\Bigl|\sum_{p\le P}-\log\bigl(1-z_pp^{-s}\bigr)-Q(s)\Bigr|\lt\varepsilon\quad\text{on }K,$$
+because $-\log(1-zp^{-s})=zp^{-s}+O(p^{-2\sigma_1})$. Exponentiating, $\zeta_P(s;z)=\prod_{p\le P}(1-z_pp^{-s})^{-1}$ satisfies $|\zeta_P(s;z)-f(s)|\le4\varepsilon(m_f+1)$ on $K$.</p>
+<p><i>Step 3. The Bohr set.</i> By continuity there is $\eta\gt0$ such that $|w_p-z_p|\lt\eta$ for all $p\le P$ implies $|\prod_{p\le P}(1-w_pp^{-s})^{-1}-\zeta_P(s;z)|\lt\varepsilon$ on $K$. Let $\Phi\ge0$ be a continuous function on the torus $\{(w_p)_{p\le P}:|w_p|=1\}$, supported where all $|w_p-z_p|\lt\eta$, with Haar integral $1$, and write $\Phi(\tau)$ for its value at $w_p=p^{-i\tau}$. By <a href="#t-kw">Theorem 14.1</a> and <a href="#l-logind">Lemma 14.2</a>, $\frac1T\int_0^T\Phi(\tau)\,d\tau\to1$. By Fejér's theorem there is a trigonometric polynomial $\Phi_1$ in the $w_p$ with $|\Phi-\Phi_1|\le\frac12$ everywhere. As a function of $\tau$ it has the form in <a href="#l-eulermean">Lemma 14.14</a>, with $c_0\le\frac32$.</p>
+<p><i>Step 4. The tail is close to $1$ on the Bohr set.</i> Let $h_P$ be as in <a href="#l-eulermean">Lemma 14.14</a>. By (14.1) applied to $F(s)=h_P(s+i\tau)-1$, then <a href="#l-eulermean">Lemma 14.14</a> for $\Phi_1+\frac12\ge\Phi$, integrated over $s\in R$ (the convergence is uniform there),
+$$\limsup_{T\to\infty}\frac1T\int_0^T\Phi(\tau)\max_{s\in K}|h_P(s+i\tau)-1|^2d\tau\le\frac{2|R|}{\pi r^2}\sum_{n\gt P}\frac1{n^{2\sigma_1}}\le\delta_M\le\frac{\kappa^2}4.$$
+By Chebyshev's inequality, the $\tau$ with $\max_K|h_P(s+i\tau)-1|\ge\kappa$ carry $\Phi$-weight at most $\frac14T+o(T)$.</p>
+<p><i>Step 5. Conclusion.</i> Let $G_T$ be the set of $\tau\in[0,T]$ with $\Phi(\tau)\gt0$ and $\max_K|h_P(s+i\tau)-1|\lt\kappa$. By Steps 3 and 4, $\int_{G_T}\Phi\ge\frac34T-o(T)$, so $\operatorname{meas}G_T\ge\frac{3T}{4\max\Phi}(1-o(1))$. For $\tau\in G_T$ we have $|p^{-i\tau}-z_p|\lt\eta$, so $\zeta_P(s+i\tau)=\prod_{p\le P}(1-p^{-s-i\tau})^{-1}$ is within $\varepsilon$ of $\zeta_P(s;z)$, hence within $5\varepsilon(m_f+1)$ of $f$, and in particular $|\zeta_P(s+i\tau)|\le m_f+2$ on $K$. Since $\zeta=\zeta_Ph_P$,
+$$|\zeta(s+i\tau)-f(s)|\le|\zeta_P(s+i\tau)|\,|h_P(s+i\tau)-1|+|\zeta_P(s+i\tau)-f(s)|\le\varepsilon+5\varepsilon(m_f+1)$$
+on $K$. As $\varepsilon$ was arbitrary, this proves the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<p>Thus every nonvanishing holomorphic function on a small disc in the strip is approximated, to any accuracy, by vertical translates of $\zeta$, and the set of good translates has positive density. Bagchi (1981) proved that the Riemann hypothesis is equivalent to the statement that $\zeta$ approximates itself in this sense, that is, that <a href="#t-voronin">Theorem 14.7</a> holds with $f(s)=\zeta(s)$ for every such $K$.</p>
+
+<div class="box thm" id="r-extreme"><div class="bar"><span class="hd"><b>Remark</b> (Extreme values)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. VIII]</a><a class="cite" href="#b-gs06">[GS06]</a><a class="cite" href="#b-bs17">[BS17]</a></span></div><div class="bd">
+<p><a href="#t-bohr">Theorem 14.4</a> shows that the supremum of $|\zeta(\sigma+it)|$ for $\sigma>1$ is $\zeta(\sigma)$, which tends to infinity as $\sigma\to1^+$. On the line $\sigma=1$, the values are unbounded. Littlewood (1926) proved, on the Riemann hypothesis, that $|\zeta(1+it)|\le(2e^\gamma+o(1))\log\log t$, and unconditionally that $|\zeta(1+it)|\ge(e^\gamma+o(1))\log\log t$ for arbitrarily large $t$. Granville and Soundararajan (2006) conjectured that the maximum of $|\zeta(1+it)|$ for $t\le T$ is $e^\gamma(\log\log T+\log\log\log T+O(1))$, and proved results supporting it. On the critical line, Bondarenko and Seip (2017) proved that
+$$\max_{\sqrt T\le t\le T}\Bigl|\zeta\Bigl(\frac12+it\Bigr)\Bigr|\ge\exp\Bigl((1+o(1))\sqrt{\frac{\log T\,\log\log\log T}{\log\log T}}\Bigr),$$
+while the Riemann hypothesis gives the upper bound $\exp\bigl((\frac{\log2}2+o(1))\frac{\log T}{\log\log T}\bigr)$, by a theorem of Chandee and Soundararajan (2011). The true order is believed to be close to the lower bound.</p></div></div>
+
+<div class="box hist" id="h-bohr"><div class="bar"><span class="hd"><b>Historical note</b> (Bohr, Jessen and the Copenhagen school)</span></div><div class="bd">
+<p>Harald Bohr, the younger brother of the physicist Niels Bohr, began studying the values of Dirichlet series around 1910, partly in collaboration with Landau, and his analysis of $\zeta(\sigma+it)$ through Kronecker's theorem led him to the theory of almost periodic functions, which he created in the 1920s. With Børge Jessen he proved in 1930 and 1932 that $\log\zeta(\sigma+it)$ has a limiting distribution for each $\sigma>\frac12$. Selberg's central limit theorem, announced in 1946, remained without a published complete proof for decades, until accounts by Tsang (1984) and Joyner (1986), and the short proof of Radziwiłł and Soundararajan appeared in 2017. Voronin's universality theorem was proved in his Moscow thesis under Karatsuba and published in 1975.</p></div></div>
+
+<div class="box rem" id="ex-14-4-1"><div class="bar"><span class="hd"><b>Example</b> (Why the target must be zero free)</span></div><div class="bd"><p>Suppose $f$ had a zero at $s_0$ in the interior of $K$ and $\zeta(s+it)$ approximated $f$ uniformly on $K$ for a set of $t$ of positive lower density. By Rouché's theorem $\zeta$ would have a zero near $s_0+it$ for each such $t$, giving $\gg T$ zeros with real part $\ge\operatorname{Re}s_0-\delta\gt\frac12$ and height at most $T$. This contradicts the density estimate $N(\sigma,T)=o(T)$ for $\sigma\gt\frac12$.</p></div></div>
+<div class="box rem" id="ex-14-4-2"><div class="bar"><span class="hd"><b>Example</b> (Bohr's extremes as sigma tends to one)</span></div><div class="bd"><p>From <a href="#t-bohr">Theorem 14.4</a>, $\sup_t|\zeta(\sigma+it)|=\zeta(\sigma)\sim\frac1{\sigma-1}$ and $\inf_t|\zeta(\sigma+it)|=\frac{\zeta(2\sigma)}{\zeta(\sigma)}\sim\zeta(2)(\sigma-1)$ as $\sigma\to1^+$. At $\sigma=1.01$ these are about $100.6$ and $0.0162$. On the line $\sigma=1$ itself $|\zeta(1+it)|$ is unbounded, as the remark on extreme values explains.</p></div></div>
+<div class="box exr" id="sx-14-4-1"><div class="bar"><span class="hd"><b>Exercise 14.4.1</b></span></div><div class="bd"><p>Show that $\sum_p\|p^{-s}\|^2\lt\infty$ in the Bergman space of <a href="#l-bagchi">Lemma 14.13</a>.</p></div>
+<details><summary>Solution</summary><div><p>For $s=\sigma+it$ in $R$, $|p^{-s}|^2=p^{-2\sigma}\le p^{-2\sigma_0}$, where $\sigma_0=\min_{\bar R}\sigma\gt\frac12$. So $\|p^{-s}\|^2\le\operatorname{area}(R)p^{-2\sigma_0}$, and $\sum_pp^{-2\sigma_0}\lt\infty$.</p></div></details></div>
+<div class="box exr" id="sx-14-4-2"><div class="bar"><span class="hd"><b>Exercise 14.4.2</b></span></div><div class="bd"><p>Explain why universality fails in the half plane $\sigma\gt1$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-bohr">Theorem 14.4</a>, $\frac{\zeta(2\sigma)}{\zeta(\sigma)}\le|\zeta(\sigma+it)|\le\zeta(\sigma)$ for $\sigma\gt1$. So $\zeta(s+it)$ cannot approximate, for instance, the constant $f=100$ on a disc in $\sigma\gt1.02$, where $\zeta(\sigma)\lt51$.</p></div></details></div>
+<div class="box exr" id="sx-14-4-3"><div class="bar"><span class="hd"><b>Exercise 14.4.3</b></span></div><div class="bd"><p>Show that the numbers $\zeta(1.01)$ and $\zeta(2.02)/\zeta(1.01)$ quoted above are correct to two digits.</p></div>
+<details><summary>Solution</summary><div><p>Using $\zeta(\sigma)=\frac1{\sigma-1}+\gamma+O(\sigma-1)$, $\zeta(1.01)\approx100+0.577=100.58$. And $\zeta(2.02)\approx\zeta(2)+0.02\zeta'(2)\approx1.6449-0.02\cdot0.9375\approx1.626$, so the ratio is $\approx0.0162$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\inf_{t\in\mathbb R}|\zeta(2+it)|=\frac{\pi^2}{15}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-bohr">Theorem 14.4</a> with $\sigma=2$, the infimum is $\frac{\zeta(4)}{\zeta(2)}=\frac{\pi^4/90}{\pi^2/6}=\frac{\pi^2}{15}=0.6579\ldots$, by <a href="module-03.html#t-values">Theorem 3.13</a>.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Let $\sigma>1$. Use <a href="#t-bj">Theorem 14.5</a> to prove that $\frac1T\int_0^T|\zeta(\sigma+it)|^2dt\to\zeta(2\sigma)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Apply <a href="#t-bj">Theorem 14.5</a> to $f(w)=|w|^2$. By independence, $\mathbb E|F_\sigma(X)|^2$ is the limit of $\prod_{p\le P}\mathbb E|1-X_pp^{-\sigma}|^{-2}$, where the exchange of limit and expectation is justified by the uniform convergence in <a href="#l-Fcont">Lemma 14.3</a>. Expanding the geometric series, $(1-X_pa)^{-1}=\sum_{k\ge0}X_p^ka^k$ with $a=p^{-\sigma}$, and $\mathbb E X_p^k\bar X_p^{\,l}=\delta_{kl}$, so $\mathbb E|1-X_pa|^{-2}=\sum_{k\ge0}a^{2k}=(1-p^{-2\sigma})^{-1}$. The product over all $p$ is $\zeta(2\sigma)$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that for every $\sigma>1$ and every $\varepsilon>0$ there are arbitrarily large $t$ with $|\zeta(\sigma+it)-\zeta(\sigma)|\lt \varepsilon$, so that $\zeta(\sigma+it)$ is not periodic in $t$ but returns arbitrarily close to its value at $t=0$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Repeat Step 2 of the proof of <a href="#t-bohr">Theorem 14.4</a> with $z_p=1$ for all $p$, so that $\alpha_p=0$, and use the last statement of <a href="#t-kw">Theorem 14.1</a>, which provides arbitrarily large $t$. If $\zeta(\sigma+it)$ were periodic with period $\tau\ne0$, then $|\zeta(\sigma+i\tau)|=\zeta(\sigma)$, which forces $p^{-i\tau}=1$ for all $p$, and so $\frac{\log2}{\log3}\in\mathbb Q$, contrary to <a href="#l-logind">Lemma 14.2</a>.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Let $\sigma\gt1$. Use <a href="#t-bj">Theorem 14.5</a> to show that $\frac1T\int_0^T\zeta(\sigma+it)\,dt\to1$, and confirm this directly from the Dirichlet series.</p></div>
+<details><summary>Solution</summary><div>
+<p>The image $\Omega_\sigma$ is compact by <a href="#l-Fcont">Lemma 14.3</a>, so $f(z)=z$ may be replaced by a bounded continuous function that agrees with it on $\Omega_\sigma$, and <a href="#t-bj">Theorem 14.5</a> applies. For each $p$,
+$$\mathbb E\bigl(1-X_pp^{-\sigma}\bigr)^{-1}=\sum_{k\ge0}p^{-k\sigma}\,\mathbb EX_p^k=1,$$
+since $\mathbb EX_p^k=0$ for $k\ge1$. By independence and uniform convergence of the product (<a href="#l-Fcont">Lemma 14.3</a>), $\mathbb EF_\sigma(X)=1$. Directly, $\frac1T\int_0^T\sum_nn^{-\sigma-it}dt=1+\sum_{n\ge2}n^{-\sigma}\frac{1-n^{-iT}}{iT\log n}$, and the sum is $O(\zeta(\sigma)/T)$, so the mean tends to $1$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Use <a href="#t-bj">Theorem 14.5</a> to show that $\frac1T\int_0^T|\zeta(\sigma+it)|^4dt\to\frac{\zeta(2\sigma)^4}{\zeta(4\sigma)}$ for $\sigma\gt1$, and evaluate the limit for $\sigma=2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>As in Exercise 4, $|z|^4$ is continuous and bounded on $\Omega_\sigma$. By independence the limit is $\prod_p\mathbb E|1-X_pp^{-\sigma}|^{-4}$. Write $x=p^{-\sigma}$. Then $(1-X_px)^{-2}=\sum_k(k+1)X_p^kx^k$, and orthogonality of the $X_p^k$ gives
+$$\mathbb E|1-X_px|^{-4}=\sum_{k\ge0}(k+1)^2x^{2k}=\frac{1+x^2}{(1-x^2)^3}=\frac{1-x^4}{(1-x^2)^4}.$$
+The product over $p$ is $\zeta(2\sigma)^4/\zeta(4\sigma)$, which is also $\sum_n\tau(n)^2n^{-2\sigma}$, as the diagonal of the Dirichlet series of $\zeta(s)^2$ predicts. For $\sigma=2$, $\zeta(4)^4/\zeta(8)\approx1.36666$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Explain why linear independence is needed in <a href="#t-kw">Theorem 14.1</a>, using $\lambda=(1,2)$ and the target point $\alpha=(0,\frac12)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\lambda=(1,2)$ we have $2\lambda_1-\lambda_2=0$, a rational relation. The point $(t,2t)$ modulo $1$ satisfies $2x_1-x_2\equiv0\pmod1$, so it stays on a closed curve in $\mathbb T^2$. If $\|t\|\lt\eta$ then $\|2t\|\lt2\eta$, so $(t,2t)$ is never within $\eta\lt\frac16$ of $(0,\frac12)$. Similarly, for $g(x)=e(2x_1-x_2)$ the time average is $1$, but $\int_{\mathbb T^2}g=0$. For the primes this cannot happen, by <a href="#l-logind">Lemma 14.2</a>, which is why every combination of the phases $p^{-it}$, $p\le P$, can be approximated.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Prove the last claim of <a href="#t-bohr">Theorem 14.4</a>, that $\inf_t|\zeta(\sigma+it)|$ is not attained, using <a href="#l-logind">Lemma 14.2</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#l-Fcont">Lemma 14.3</a>, $|F_\sigma(z)|\ge\prod_p(1+p^{-\sigma})^{-1}=\frac{\zeta(2\sigma)}{\zeta(\sigma)}$, with equality only if $z_p=-1$ for every $p$, since each factor $|1-z_pp^{-\sigma}|^{-1}$ is minimal exactly at $z_p=-1$. For $\zeta(\sigma+it)$ the variables are $z_p=p^{-it}$. Equality would need $2^{-it}=3^{-it}=-1$, that is $t\log2=(2a+1)\pi$ and $t\log3=(2b+1)\pi$ for integers $a,b$. Then $t\ne0$ and $(2b+1)\log2-(2a+1)\log3=0$, a rational relation between $\log2$ and $\log3$, which contradicts <a href="#l-logind">Lemma 14.2</a>. So the infimum is approached but not attained.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Verify the case $k=2$ of <a href="#l-primemoments">Lemma 14.8</a> directly, ignoring the error terms.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $\mathcal P=\mathcal P(\sigma+it)$. Then $(\operatorname{Re}\mathcal P)^2=\frac14\bigl(\mathcal P^2+2|\mathcal P|^2+\bar{\mathcal P}^2\bigr)$. We have
+$$|\mathcal P|^2=\sum_{p,q\le X'}(pq)^{-\sigma}\Bigl(\frac qp\Bigr)^{it},\qquad\mathcal P^2=\sum_{p,q\le X'}(pq)^{-\sigma-it}.$$
+Averaging over $t\in[T,2T]$, a term $r^{it}$ with $r\ne1$ contributes $O(1/(T|\log r|))$, and $|\log r|\gg X'^{-2}$ for the ratios occurring. In $|\mathcal P|^2$ the diagonal $p=q$ gives $V$, and $\mathcal P^2$ has no term with $pq=1$. So the mean of $(\operatorname{Re}\mathcal P)^2$ is $\frac V2+O(X'^4/T)$, which is $\mu_2(\frac V2)^{1}$ with $\mu_2=1$. Each $\operatorname{Re}p^{-it}$ behaves like $\cos$ of a uniform angle, with variance $\frac12$, and the primes behave independently.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Interpret <a href="#t-selbergclt">Theorem 14.6</a> numerically at height $T=10^{22}$. What range of $|\zeta(\frac12+it)|$ is typical, and how often is $|\zeta(\frac12+it)|\ge e^{2.8}\approx16.4$?</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $\log\log T\approx3.925$ and $\sqrt{\frac12\log\log T}\approx1.40$. So $\log|\zeta(\frac12+it)|$ is approximately Gaussian with mean $0$ and standard deviation $1.40$. About $68\%$ of $t$ give $|\zeta|$ between $e^{-1.4}\approx0.25$ and $e^{1.4}\approx4.1$. The event $|\zeta|\ge e^{2.8}$ is $\log|\zeta|\ge2\sqrt{\frac12\log\log T}$, which has limiting probability $1-\Phi(2)\approx0.0228$. In practice the convergence in Selberg's theorem is slow, of order $1/\sqrt{\log\log T}$ at best, so these numbers are rough. The theorem also shows that $|\zeta(\frac12+it)|$ is neither bounded nor bounded away from $0$ on most of $[T,2T]$, since $\sqrt{\log\log T}\to\infty$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Explain why <a href="#t-voronin">Theorem 14.7</a> requires $f$ to be nonvanishing on $K$, using Hurwitz's theorem and the zero density estimate $N(\sigma,T)=o(T)$ for fixed $\sigma\gt\frac12$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Suppose that $f$ has a zero at an interior point $s_0$ of $K$ but is not identically zero. If $\max_{s\in K}|\zeta(s+it)-f(s)|\lt\varepsilon$ with $\varepsilon$ small, then by Hurwitz's theorem (or Rouché's theorem on a small circle around $s_0$) the function $\zeta(s+it)$ has a zero $s$ with $|s-s_0|\lt\delta$. Let $\sigma_1=\min_{s\in K}\operatorname{Re}s-\delta\gt\frac12$. A set of $t\in[0,T]$ of measure $\ge cT$ would then produce zeros $\rho=s+it$ with $\operatorname{Re}\rho\ge\sigma_1$ and imaginary parts at most $T+O(1)$. Zeros found at $t,t'$ with $|t-t'|\gt2\delta+\operatorname{diam}K$ are distinct, so we get $\gg T$ distinct zeros with $\operatorname{Re}\rho\ge\sigma_1$, contradicting $N(\sigma_1,T)=o(T)$. Hence nonvanishing cannot be dropped.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bil95">[Bil95] P. Billingsley, <i>Probability and Measure</i>, 3rd ed., Wiley, 1995.</li>
+<li id="b-bj30">[BJ30] H. Bohr, B. Jessen, Über die Werteverteilung der Riemannschen Zetafunktion, <i>Acta Math.</i> 54 (1930), 1–35, and 58 (1932), 1–55.</li>
+<li id="b-bs17">[BS17] A. Bondarenko, K. Seip, Large greatest common divisor sums and extreme values of the Riemann zeta function, <i>Duke Math. J.</i> 166 (2017), 1685–1701.</li>
+<li id="b-gs06">[GS06] A. Granville, K. Soundararajan, Extreme values of |ζ(1+it)|, in <i>The Riemann Zeta Function and Related Themes</i>, Ramanujan Math. Soc. Lect. Notes 2, 2006, 65–80.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., rev. D. R. Heath-Brown and J. H. Silverman, Oxford University Press, 2008.</li>
+<li id="b-kow21">[Kow21] E. Kowalski, <i>Arithmetic Randonnée. An Introduction to Probabilistic Number Theory</i>, London Math. Soc. Lecture Note Series 474, Cambridge University Press, 2021.</li>
+<li id="b-lau96">[Lau96] A. Laurinčikas, <i>Limit Theorems for the Riemann Zeta-Function</i>, Mathematics and Its Applications 352, Kluwer, 1996.</li>
+<li id="b-rs17">[RS17] M. Radziwiłł, K. Soundararajan, Selberg's central limit theorem for log|ζ(1/2+it)|, <i>Enseign. Math.</i> 63 (2017), 1–19.</li>
+<li id="b-rud87">[Rud87] W. Rudin, <i>Real and Complex Analysis</i>, 3rd ed., McGraw–Hill, 1987.</li>
+<li id="b-sel46">[Sel46] A. Selberg, Contributions to the theory of the Riemann zeta-function, <i>Arch. Math. Naturvid.</i> 48 (1946), 89–155.</li>
+<li id="b-ste07">[Ste07] J. Steuding, <i>Value-Distribution of L-Functions</i>, Lecture Notes in Mathematics 1877, Springer, 2007.</li>
+<li id="b-tit86">[Tit86] E. C. Titchmarsh, <i>The Theory of the Riemann Zeta-Function</i>, 2nd ed., rev. D. R. Heath-Brown, Oxford University Press, 1986.</li>
+<li id="b-tsa84">[Tsa84] K.-M. Tsang, <i>The Distribution of the Values of the Riemann Zeta-Function</i>, PhD thesis, Princeton University, 1984.</li>
+<li id="b-vor75">[Vor75] S. M. Voronin, A theorem on the “universality” of the Riemann zeta-function, <i>Izv. Akad. Nauk SSSR Ser. Mat.</i> 39 (1975), 475–486.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const TH=t=>t/2*Math.log(t/(2*Math.PI))-t/2-Math.PI/8+1/(48*t)+7/(5760*t*t*t);
+const ZRS=t=>{const r=Math.sqrt(t/(2*Math.PI)),m=Math.floor(r),p=r-m,T=TH(t);let s=0;for(let n=1;n<=m;n++)s+=Math.cos(T-t*Math.log(n))/Math.sqrt(n);
+  let c=Math.cos(2*Math.PI*p);if(Math.abs(c)<1e-6)c=1e-6;const C0=Math.cos(2*Math.PI*(p*p-p-1/16))/c;return 2*s+((m-1)%2?-1:1)*Math.pow(t/(2*Math.PI),-0.25)*C0};
+const BE=[1/6,-1/30,1/42,-1/30,5/66,-691/2730],FA=[2,24,720,40320,3628800,479001600];
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const zeta=(sg,tt)=>{const N=10+Math.ceil(Math.abs(tt)/(2*Math.PI));let re=0,im=0;for(let n=1;n<N;n++){const l=Math.log(n),r=Math.exp(-sg*l);re+=r*Math.cos(tt*l);im-=r*Math.sin(tt*l)}
+  const l=Math.log(N),r=Math.exp(-sg*l);const ws=[r*Math.cos(tt*l),-r*Math.sin(tt*l)];const t1=cd(cm(ws,[N,0]),[sg-1,tt]);re+=t1[0]+ws[0]/2;im+=t1[1]+ws[1]/2;
+  let po=[sg,tt],wp=cd(ws,[N,0]);for(let k=0;k<6;k++){const tm=cm(po,wp);re+=BE[k]/FA[k]*tm[0];im+=BE[k]/FA[k]*tm[1];po=cm(po,[sg+2*k+1,tt]);po=cm(po,[sg+2*k+2,tt]);wp=cd(wp,[N*N,0])}return[re,im]};
+
+/* ---------- 1. values of zeta for sigma > 1 ---------- */
+{
+  const get=canvas('vbCv');const TM=2000,DT=0.05,NP=Math.round(TM/DT);const cache={};let busy=null,cur=null;
+  const build=(sg,done)=>{if(cache[sg]){done(cache[sg]);return}const re=new Float32Array(NP+1),im=new Float32Array(NP+1);let k=0;
+    const step=()=>{const e=Math.min(NP,k+5000);for(;k<=e;k++){const z=zeta(sg,k*DT);re[k]=z[0];im[k]=z[1]}
+      if(k<=NP){$('vbOut').textContent=`computing … ${Math.round(100*k/NP)}%`;busy=setTimeout(step,0)}else{const zs=zeta(sg,0)[0],z2=zeta(2*sg,0)[0];cache[sg]={re,im,zs,lo:z2/zs};done(cache[sg])}};step()};
+  const w=widget('vbCv',t=>{const [x,W,H]=get();if(!cur){x.clearRect(0,0,W,H);return}const D=cur;const R0=D.zs*1.08;const S=Math.min(W,H)/2-14;const cx=W/2,cy=H/2;
+    const X=v=>cx+v/R0*S,Y=v=>cy-v/R0*S;x.clearRect(0,0,W,H);
+    x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(X(-R0),cy);x.lineTo(X(R0),cy);x.moveTo(cx,Y(-R0));x.lineTo(cx,Y(R0));x.stroke();
+    for(const [r,c] of [[D.zs,C.ink],[D.lo,C.ink]]){x.strokeStyle=c;x.setLineDash([5,4]);x.lineWidth=1.2;x.beginPath();x.arc(cx,cy,r/R0*S,0,7);x.stroke();x.setLineDash([])}
+    const K=Math.round(t*NP);x.strokeStyle=alpha(C.def,0.55);x.lineWidth=0.8;x.beginPath();x.moveTo(X(D.re[0]),Y(D.im[0]));let mx=0,mn=1e9;
+    for(let k=1;k<=K;k++){x.lineTo(X(D.re[k]),Y(D.im[k]));const a=Math.hypot(D.re[k],D.im[k]);if(k*DT>1){mx=Math.max(mx,a);mn=Math.min(mn,a)}}x.stroke();
+    x.fillStyle=C.thm;x.beginPath();x.arc(X(D.re[K]),Y(D.im[K]),4,0,7);x.fill();
+    $('vbOut').textContent=`t = ${(K*DT).toFixed(0)}; for 1 < t: max |ζ| = ${mx.toFixed(3)}, min |ζ| = ${mn.toFixed(3)}; ζ(σ) = ${D.zs.toFixed(3)}, ζ(2σ)/ζ(σ) = ${D.lo.toFixed(3)}`;
+  });
+  const go=a=>{clearTimeout(busy);build(+$('vbS').value,D=>{cur=D;if(a)anim('vb',7000,t=>{w.t=t;w.draw(t)});else{w.t=1;w.draw(1)}})};
+  $('vbPlay').onclick=()=>go(true);$('vbS').addEventListener('change',()=>go(false));w.autoplay=()=>go(true);
+}
+/* ---------- 2. Selberg's central limit theorem ---------- */
+{
+  const get=canvas('slCv');const NS=40000,WD=2000,BW=0.2,LO=-5,HI=3,NB=Math.round((HI-LO)/BW);const cache={};let busy=null,cur=null;
+  const build=(T,done)=>{if(cache[T]){done(cache[T]);return}const v=new Float32Array(NS);let k=0;const sd=Math.sqrt(0.5*Math.log(Math.log(T)));
+    const step=()=>{const e=Math.min(NS,k+2000);for(;k<e;k++){const z=Math.abs(ZRS(T+(k+0.5)*WD/NS));v[k]=Math.log(Math.max(z,1e-12))/sd}
+      if(k<NS){$('slOut').textContent=`computing … ${Math.round(100*k/NS)}%`;busy=setTimeout(step,0)}else{let m=0,q=0;for(const a of v){m+=a;q+=a*a}m/=NS;q=q/NS-m*m;cache[T]={v,m,q,sd};done(cache[T])}};step()};
+  const w=widget('slCv',t=>{const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-26;const PX=xmap(L,R,LO,HI),PY=xmap(B,Tp,0,0.55);
+    axes(x,L,R,Tp,B,[-4,-2,0,2].map(v=>[PX(v),String(v)]),[0,0.25,0.5].map(v=>[PY(v),String(v)]));if(!cur)return;const D=cur;
+    const n=Math.max(1,Math.round(t*NS));const h=new Float64Array(NB);for(let i=0;i<n;i++){const b=Math.floor((D.v[i]-LO)/BW);if(b>=0&&b<NB)h[b]++}
+    for(let b=0;b<NB;b++){const y=h[b]/(n*BW);x.fillStyle=alpha(C.def,0.35);x.fillRect(PX(LO+b*BW)+1,PY(Math.min(y,0.55)),PX(LO+(b+1)*BW)-PX(LO+b*BW)-2,B-PY(Math.min(y,0.55)))}
+    const g=[];for(let u=LO;u<=HI;u+=0.02)g.push([PX(u),PY(Math.exp(-u*u/2)/Math.sqrt(2*Math.PI))]);line(x,g,C.thm,2.4);
+    $('slOut').textContent=`${n} samples; √(½ log log T) = ${D.sd.toFixed(3)}; sample mean ${D.m.toFixed(3)}, sample variance ${D.q.toFixed(3)} (Gaussian 0 and 1)`;
+  });
+  const go=a=>{clearTimeout(busy);build(+$('slT').value,D=>{cur=D;if(a)anim('sl',5000,t=>{w.t=t;w.draw(t)});else{w.t=1;w.draw(1)}})};
+  $('slPlay').onclick=()=>go(true);$('slT').addEventListener('change',()=>go(false));w.autoplay=()=>go(true);
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 26</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 26: uniform distribution modulo one, Weyl's criterion, the three gap theorem, van der Corput's difference theorem, Weyl's theorem on polynomials, the Erdős-Turán inequality, Vinogradov's theorem on p alpha and metric theory, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md on"><a href="module-26.html#start"><b>26</b>Uniform distribution</a><ol id="toc"></ol></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 26</p>
+<h1>Uniform Distribution Modulo One</h1>
+
+</div>
+<p class="lede">A sequence of real numbers is uniformly distributed modulo one if its fractional parts visit every subinterval of $[0,1)$ with the expected frequency. Weyl showed in 1916 that this is equivalent to the cancellation of the exponential sums $\sum_{n\le N}e(hx_n)$ for every nonzero integer $h$, which turned a question about distribution into one about exponential sums, the central tool of analytic number theory.</p>
+<p>This chapter proves Weyl's criterion, the uniform distribution of $n\alpha$ and of polynomials with an irrational coefficient, and Vinogradov's theorem that $p\alpha$ is uniformly distributed as $p$ runs over the primes. It also treats the quantitative theory, through the discrepancy and the Erdős–Turán inequality, and the metric theory, in which almost every $\alpha$ behaves well. The last two sections bound the discrepancy of $(n\alpha)$ through rational approximations, prove Koksma's inequality, and prove Fejér's theorem on slowly growing sequences.</p>
+<p><i>Prerequisites.</i> Chapter 10 for van der Corput's inequality and Chapter 19 for exponential sums over primes. We write $e(x)=e^{2\pi ix}$, $\{x\}$ for the fractional part and $\|x\|$ for the distance to the nearest integer.</p>
+</section>
+
+<!-- 26.1 -->
+<section class="sec" id="weyl" data-t="Weyl's criterion">
+<h2><span class="num">26.1</span>Weyl's criterion</h2>
+
+<div class="box def" id="d-ud"><div class="bar"><span class="hd"><b>Definition 26.1</b> (Uniform distribution and discrepancy)</span><span class="src"><a class="cite" href="#b-kn74">[KN74, Ch. 1]</a></span></div><div class="bd">
+<p>A sequence $(x_n)_{n\ge1}$ of real numbers is <b>uniformly distributed modulo one</b> if, for every interval $[a,b)\subset[0,1)$,
+$$\lim_{N\to\infty}\frac1N\#\{n\le N\colon\{x_n\}\in[a,b)\}=b-a.$$
+The <b>discrepancy</b> of $x_1,\ldots,x_N$ is the number
+$$D_N=\sup_{0\le a\lt b\le1}\Bigl|\frac1N\#\{n\le N\colon\{x_n\}\in[a,b)\}-(b-a)\Bigr|,$$
+and $(x_n)$ is uniformly distributed if and only if $D_N\to0$.</p></div></div>
+
+<div class="box thm" id="t-weyl"><div class="bar"><span class="hd"><b>Theorem 26.2</b> (Weyl's criterion, 1916)</span><span class="src"><a class="cite" href="#b-wey16">[Wey16]</a><a class="cite" href="#b-kn74">[KN74, Ch. 1]</a></span></div><div class="bd">
+<p>The following are equivalent for a real sequence $(x_n)$.</p>
+<p>(a) The sequence $(x_n)$ is uniformly distributed modulo one.</p>
+<p>(b) For every continuous function $f\colon\mathbb R\to\mathbb C$ of period $1$, $\frac1N\sum_{n\le N}f(x_n)\to\int_0^1f(t)\,dt$.</p>
+<p>(c) For every nonzero integer $h$, $\frac1N\sum_{n\le N}e(hx_n)\to0$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>From (a) to (b).</i> Condition (a) says that (b) holds for the periodic extension of the indicator of $[a,b)$, and by linearity for every step function. A continuous periodic $f$ can be approximated uniformly within $\varepsilon$ by a step function $g$, and then both $\frac1N\sum(f-g)(x_n)$ and $\int(f-g)$ are at most $\varepsilon$ in absolute value, so $\limsup_N\bigl|\frac1N\sum f(x_n)-\int f\bigr|\le2\varepsilon$.</p>
+<p><i>From (b) to (c).</i> Apply (b) to $f(t)=e(ht)$, whose integral is $0$ for $h\ne0$.</p>
+<p><i>From (c) to (b).</i> By (c) and linearity, (b) holds for every trigonometric polynomial. By Weierstrass's approximation theorem, or the Fejér kernel, every continuous periodic $f$ is a uniform limit of trigonometric polynomials, and the same $2\varepsilon$ argument applies.</p>
+<p><i>From (b) to (a).</i> Given $[a,b)$ and $\varepsilon\gt0$, choose continuous periodic functions $f_-\le\mathbf 1_{[a,b)}\le f_+$ on $[0,1)$ with $\int(f_+-f_-)\le\varepsilon$, for instance piecewise linear functions that agree with the indicator except within $\varepsilon/4$ of the endpoints. Then
+$$\int f_-\le\liminf_N\frac1N\#\{n\le N\colon\{x_n\}\in[a,b)\}\le\limsup_N\frac1N\#\{\cdots\}\le\int f_+,$$
+and both bounds are within $\varepsilon$ of $b-a$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-na"><div class="bar"><span class="hd"><b>Corollary 26.3</b> (Kronecker, Bohl, Sierpiński and Weyl, 1909–1910)</span><span class="src"><a class="cite" href="#b-kn74">[KN74, Ch. 1]</a><a class="cite" href="#b-hw08">[HW08, Ch. 23]</a></span></div><div class="bd">
+<p>The sequence $(n\alpha)$ is uniformly distributed modulo one if and only if $\alpha$ is irrational.</p></div>
+<details><summary>Proof</summary><div>
+<p>If $\alpha=a/q$, the fractional parts take at most $q$ values, so the sequence is not uniformly distributed. If $\alpha$ is irrational and $h\ne0$, then $e(h\alpha)\ne1$, and summing the geometric series,
+$$\Bigl|\frac1N\sum_{n\le N}e(hn\alpha)\Bigr|=\frac1N\Bigl|\frac{e(hN\alpha)-1}{e(h\alpha)-1}\Bigr|\le\frac1{N|\sin\pi h\alpha|}\to0.$$
+<a href="#t-weyl">Theorem 26.2</a> completes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<p>The finite sets $\{n\alpha\}$, $n\le N$, have a rigid structure, discovered by Steinhaus and proved independently by Sós, Surányi and Świerczkowski in the late 1950s.</p>
+
+<div class="box thm" id="t-three"><div class="bar"><span class="hd"><b>Theorem 26.4</b> (The three gap theorem)</span><span class="src"><a class="cite" href="#b-sos58">[Sós58]</a><a class="cite" href="#b-kn74">[KN74, Ch. 2]</a></span></div><div class="bd">
+<p>For irrational $\alpha$ and $N\ge1$, the points $\{n\alpha\}$, $0\le n\le N$, divide the circle $\mathbb R/\mathbb Z$ into $N+1$ arcs whose lengths take at most three distinct values. When there are three, the largest is the sum of the other two.</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $x_n=\{n\alpha\}$ for $0\le n\le N$. These $N+1$ points are distinct because $\alpha$ is irrational, so they cut the circle into $N+1$ arcs. The counterclockwise distance from $x_n$ to $x_m$ is $\{(m-n)\alpha\}$, and the successor of $x_n$, the next point counterclockwise, is $x_m$ for the $m\ne n$ that minimises it. The case $N=1$ is trivial, so let $N\ge2$.</p>
+<p><i>Step 1. The two shortest steps.</i> Let $a\in[1,N]$ minimise $\{a\alpha\}$ and $b\in[1,N]$ maximise $\{b\alpha\}$, and put $\delta_1=\{a\alpha\}$ and $\delta_2=1-\{b\alpha\}$. Then $a\ne b$ and $\delta_1+\delta_2=1-(\{b\alpha\}-\{a\alpha\})\lt1$. Moreover $x_{n+a}=x_n+\delta_1$, $x_{n-b}=x_n+\delta_2$ and $x_{n+a-b}=x_n+\delta_1+\delta_2$ modulo $1$, whenever the index lies in $[0,N]$.</p>
+<p><i>Step 2. $a+b\gt N$.</i> Suppose $a+b\le N$. If $\delta_1\lt\delta_2$, then $\{(a+b)\alpha\}=\{a\alpha\}+\{b\alpha\}=\{b\alpha\}+\delta_1$ is less than $1$ and exceeds $\{b\alpha\}$, contradicting the choice of $b$. If $\delta_1\gt\delta_2$, then $\{a\alpha\}+\{b\alpha\}\gt1$ and $\{(a+b)\alpha\}=\delta_1-\delta_2\in(0,\delta_1)$, contradicting the choice of $a$. So $a+b\ge N+1$, and every $n\in[0,N]$ falls into exactly one of the cases $n\le N-a$, $n\ge b$, and $N-a\lt n\lt b$.</p>
+<p><i>Step 3. The case $n\le N-a$.</i> For $m\gt n$, the distance is $\{k\alpha\}$ with $k=m-n\in[1,N]$, which is at least $\delta_1$, with equality only for $k=a$. For $m\lt n$, the distance is $1-\{j\alpha\}$ with $j=n-m\in[1,N-a]$. If it were less than $\delta_1$, then $\{j\alpha\}+\delta_1\gt1$, and $\{(j+a)\alpha\}=\{j\alpha\}+\delta_1-1\lt\delta_1$ with $j+a\in[1,N]$, contradicting the choice of $a$. So the successor is $x_{n+a}$, at distance $\delta_1$.</p>
+<p><i>Step 4. The case $n\ge b$.</i> For $m\lt n$ the distance is $1-\{j\alpha\}\ge1-\{b\alpha\}=\delta_2$, with equality only for $j=n-m=b$. For $m\gt n$ the distance is $\{k\alpha\}$ with $1\le k\le N-n\le N-b$. If $\{k\alpha\}\lt\delta_2$, then $\{k\alpha\}+\{b\alpha\}\lt1$, so $\{(k+b)\alpha\}=\{k\alpha\}+\{b\alpha\}\gt\{b\alpha\}$ with $k+b\in[1,N]$, contradicting the choice of $b$. So the successor is $x_{n-b}$, at distance $\delta_2$.</p>
+<p><i>Step 5. The case $N-a\lt n\lt b$.</i> Here $m_0=n+a-b$ lies in $[0,N]$, since $n+a\gt N\ge b$ and $n-b\lt0$, and $x_{m_0}$ is at distance $\delta_1+\delta_2$. Suppose some $m$ is at a smaller distance $d$. If $m\gt n$, then $d=\{k\alpha\}$ with $1\le k\le N-n\lt a$, so $d\gt\delta_1$ and $\{(a-k)\alpha\}=\delta_1-d+1\gt1-\delta_2=\{b\alpha\}$ with $a-k\in[1,N]$, contradicting the choice of $b$. If $m\lt n$, then $d=1-\{j\alpha\}$ with $1\le j=n-m\lt b$, so $d\gt\delta_2$ and $\{(b-j)\alpha\}=\{b\alpha\}-\{j\alpha\}=d-\delta_2\lt\delta_1$ with $b-j\in[1,N]$, contradicting the choice of $a$. So the successor is $x_{m_0}$, at distance $\delta_1+\delta_2$.</p>
+<p>Every arc therefore has length $\delta_1$, $\delta_2$ or $\delta_1+\delta_2$, which proves the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Three gaps">
+<canvas id="tgCv" height="330" aria-label="Points n alpha on a circle coloured by the lengths of the gaps"></canvas>
+<div class="ctl">$\alpha=$ <select id="tgA"><option value="g" selected>golden ratio</option><option value="s">√2</option><option value="p">π</option><option value="e">e</option></select><button class="pri" id="tgPlay">Add points</button><span class="out" id="tgOut"></span></div>
+<figcaption><b>Figure 1.</b> The points $\{n\alpha\}$ for $0\le n\le N$ are added one at a time on the circle, and each arc between consecutive points is coloured by its length, which by <a href="#t-three">Theorem 26.4</a> takes at most three values (blue, green, magenta for short, middle, long). The readout lists the distinct lengths and the discrepancy $D_N$. For the golden ratio, whose continued fraction has all partial quotients equal to $1$, the points are as evenly spread as possible, and the ratio of the longest to the shortest gap never exceeds $\phi^2$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-26-1-1"><div class="bar"><span class="hd"><b>Example</b> (Three gaps for the square root of two)</span></div><div class="bd"><p>For $\alpha=\sqrt2$ and $N=10$, the eleven points $\{n\sqrt2\}$, $0\le n\le10$, cut the circle into arcs of lengths $0.07107$, $0.10051$ and $0.17157$ only. As <a href="#t-three">Theorem 26.4</a> predicts, the largest is the sum of the other two, $0.07107+0.10051=0.17157$.</p></div></div>
+<div class="box rem" id="ex-26-1-2"><div class="bar"><span class="hd"><b>Example</b> (A bounded Weyl sum)</span></div><div class="bd"><p>For $\alpha=\sqrt2$ the geometric series gives $|\sum_{n\le N}e(n\alpha)|\le1/|\sin\pi\alpha|\approx1.0374$ for all $N$. At $N=10^5$ the sum has absolute value $0.933$. So $\frac1N|\sum_{n\le N}e(n\alpha)|\to0$ at rate $1/N$, much faster than <a href="#t-weyl">Theorem 26.2</a>(c) requires.</p></div></div>
+<div class="box exr" id="sx-26-1-1"><div class="bar"><span class="hd"><b>Exercise 26.1.1</b></span></div><div class="bd"><p>Show that $\bigl|\sum_{n=1}^Ne(n\alpha)\bigr|\le\frac1{|\sin\pi\alpha|}$ for $\alpha\notin\mathbb Z$.</p></div>
+<details><summary>Solution</summary><div><p>The sum is $e(\alpha)\frac{e(N\alpha)-1}{e(\alpha)-1}$. The numerator has absolute value at most $2$, and $|e(\alpha)-1|=2|\sin\pi\alpha|$.</p></div></details></div>
+<div class="box exr" id="sx-26-1-2"><div class="bar"><span class="hd"><b>Exercise 26.1.2</b></span></div><div class="bd"><p>Show that $(n/3)$ is not uniformly distributed modulo one.</p></div>
+<details><summary>Solution</summary><div><p>The fractional parts take only the values $0,\frac13,\frac23$. The interval $[0.1,0.2)$ contains none of them, so its frequency is $0\ne0.1$. Equivalently the Weyl sum for $h=3$ is $\frac1N\sum e(n)=1\not\to0$.</p></div></details></div>
+<div class="box exr" id="sx-26-1-3"><div class="bar"><span class="hd"><b>Exercise 26.1.3</b></span></div><div class="bd"><p>For $\alpha=\frac{\sqrt5-1}2$ and $N=7$, how many distinct gap lengths are there?</p></div>
+<details><summary>Solution</summary><div><p>Numerically the gaps are $0.09017$ and $0.14590$, only two. For $\alpha$ the golden ratio conjugate, the case of two gaps occurs when $N+1$ is a Fibonacci number, here $8$. At $N=8$ a third length $0.05573$ appears, and indeed $0.05573+0.09017=0.14590$.</p></div></details></div>
+</section>
+
+<!-- 26.2 -->
+<section class="sec" id="poly" data-t="Polynomial sequences">
+<h2><span class="num">26.2</span>Polynomial sequences</h2>
+
+<div class="box thm" id="t-vdc"><div class="bar"><span class="hd"><b>Theorem 26.5</b> (Van der Corput's difference theorem, 1931)</span><span class="src"><a class="cite" href="#b-vdc31">[vdC31]</a><a class="cite" href="#b-kn74">[KN74, Ch. 1]</a></span></div><div class="bd">
+<p>If, for every positive integer $h$, the sequence $(x_{n+h}-x_n)_{n\ge1}$ is uniformly distributed modulo one, then so is $(x_n)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix an integer $k\ne0$ and put $z_n=e(kx_n)$ for $1\le n\le N$ and $z_n=0$ otherwise. Fix $H\ge1$ and let $N\ge H$. By van der Corput's inequality (<a href="module-10.html#l-vdcineq">Lemma 10.4</a>),
+$$\Bigl|\sum_{n\le N}z_n\Bigr|^2\le\frac{N+H-1}H\sum_{|h|\lt H}\Bigl(1-\frac{|h|}H\Bigr)\sum_nz_{n+h}\bar z_n.$$
+The term $h=0$ equals $N$. For $h\ne0$, the inner sum is $\sum_{n\le N-|h|}e\bigl(\pm k(x_{n+|h|}-x_n)\bigr)$ up to conjugation, and by the hypothesis and <a href="#t-weyl">Theorem 26.2</a> it is $o(N)$ as $N\to\infty$, for each fixed $h$. Hence
+$$\limsup_{N\to\infty}\frac1{N^2}\Bigl|\sum_{n\le N}e(kx_n)\Bigr|^2\le\frac1H.$$
+Since $H$ is arbitrary, the limit is $0$, and <a href="#t-weyl">Theorem 26.2</a> gives the conclusion. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-weylpoly"><div class="bar"><span class="hd"><b>Theorem 26.6</b> (Weyl's theorem on polynomials, 1916)</span><span class="src"><a class="cite" href="#b-wey16">[Wey16]</a><a class="cite" href="#b-kn74">[KN74, Ch. 1]</a></span></div><div class="bd">
+<p>Let $P(x)=\alpha_dx^d+\cdots+\alpha_1x+\alpha_0$ be a real polynomial, and suppose that at least one of $\alpha_1,\ldots,\alpha_d$ is irrational. Then $(P(n))_{n\ge1}$ is uniformly distributed modulo one.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Irrational leading coefficient.</i> Suppose first that $\alpha_d$ is irrational, and argue by induction on $d$. For $d=1$ this is <a href="#c-na">Corollary 26.3</a>, since adding the constant $\alpha_0$ does not affect uniform distribution. For $d\ge2$ and $h\ge1$, the difference $P(n+h)-P(n)$ is a polynomial in $n$ of degree $d-1$ with leading coefficient $dh\alpha_d$, which is irrational. By the induction hypothesis it is uniformly distributed, and <a href="#t-vdc">Theorem 26.5</a> gives the claim for $P$.</p>
+<p><i>Step 2. The general case.</i> Let $j$ be the largest index with $\alpha_j$ irrational, and let $q\ge1$ be a common denominator of the rational numbers $\alpha_{j+1},\ldots,\alpha_d$. For each residue $r$ modulo $q$, the polynomial $P(qm+r)$ in $m$ has the form $Q_r(m)+c_r(m)$, where $Q_r$ has degree $j$ with irrational leading coefficient $q^j\alpha_j$ and $c_r(m)$, the sum of the terms of degree above $j$, is congruent modulo $1$ to a constant, because $\alpha_iq\in\mathbb Z$ for $i\gt j$ gives $\alpha_i(qm+r)^i\equiv\alpha_ir^i\pmod1$. By Step 1, each subsequence $(P(qm+r))_m$ is uniformly distributed, and interleaving $q$ uniformly distributed sequences gives a uniformly distributed sequence. <span class="qed">∎</span></p></div></details></div>
+
+<p>Weyl's argument is qualitative. Its quantitative form is Weyl's inequality (<a href="module-10.html#t-weylineq">Theorem 10.7</a> for squares), which bounds $\sum_{n\le N}e(\alpha n^d)$ in terms of a rational approximation to $\alpha$, and which was the first general tool for Waring's problem (Chapter 19). The partial sums of $e(\alpha n^2)$ trace remarkable curves in the plane, shown in Figure 2.</p>
+
+<figure class="viz" data-title="Curlicues of quadratic Weyl sums">
+<canvas id="cuCv" height="340" aria-label="The partial sums of e of alpha n squared plotted in the complex plane"></canvas>
+<div class="ctl">$\alpha=$ <select id="cuA"><option value="e" selected>e</option><option value="s">√2</option><option value="g">golden ratio</option><option value="r">0.5 + 1/1000</option></select><button class="pri" id="cuPlay">Draw</button><span class="out" id="cuOut"></span></div>
+<figcaption><b>Figure 2.</b> The path $N\mapsto\sum_{n\le N}e(\alpha n^2)$ in the complex plane for $N$ up to $2000$, scaled to fill the frame, with a cross marking the origin. The path consists of spirals, called curlicues, joined by nearly straight segments, and it wanders at a distance of order $\sqrt N$ from the origin, while a random walk would also give $\sqrt N$. The final option, close to the rational $\frac12$, shows how a good rational approximation $a/q$ with small $q$ produces long straight runs of length about $N/\sqrt q$, the main term in Weyl's inequality.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-26-2-1"><div class="bar"><span class="hd"><b>Example</b> (A quadratic Weyl sum)</span></div><div class="bd"><p>For $x_n=n^2\sqrt2$, the normalized Weyl sum $\frac1N|\sum_{n\le N}e(n^2\sqrt2)|$ equals $0.0165$ for $N=1000$ and $0.0099$ for $N=10^4$, decaying roughly like $N^{-1/2}$. <a href="#t-weylpoly">Theorem 26.6</a> guarantees only that it tends to $0$.</p></div></div>
+<div class="box rem" id="ex-26-2-2"><div class="bar"><span class="hd"><b>Example</b> (Rational coefficients)</span></div><div class="bd"><p>For $P(n)=\frac{n^2}2+\frac n3$ all coefficients are rational, and $P(n)$ modulo one is periodic with period $6$. Its fractional parts take at most six values, so the sequence is not uniformly distributed, showing that the irrationality hypothesis in <a href="#t-weylpoly">Theorem 26.6</a> is needed.</p></div></div>
+<div class="box exr" id="sx-26-2-1"><div class="bar"><span class="hd"><b>Exercise 26.2.1</b></span></div><div class="bd"><p>Prove that $(n^2\alpha)$ is uniformly distributed for irrational $\alpha$ using <a href="#t-vdc">Theorem 26.5</a>.</p></div>
+<details><summary>Solution</summary><div><p>For fixed $h\ge1$, $x_{n+h}-x_n=2hn\alpha+h^2\alpha$. Since $2h\alpha$ is irrational, <a href="#c-na">Corollary 26.3</a> shows $(2hn\alpha)$ is uniformly distributed, and adding the constant $h^2\alpha$ does not change this. <a href="#t-vdc">Theorem 26.5</a> finishes the proof.</p></div></details></div>
+<div class="box exr" id="sx-26-2-2"><div class="bar"><span class="hd"><b>Exercise 26.2.2</b></span></div><div class="bd"><p>Show that $(n^2a/q)$ with $\gcd(a,q)=1$, $q\ge2$, is not uniformly distributed.</p></div>
+<details><summary>Solution</summary><div><p>The fractional parts lie in $\{0,\frac1q,\dots,\frac{q-1}q\}$, a finite set. An interval avoiding this set, of positive length, receives frequency $0$.</p></div></details></div>
+<div class="box exr" id="sx-26-2-3"><div class="bar"><span class="hd"><b>Exercise 26.2.3</b></span></div><div class="bd"><p>Is $(\sqrt2\,n^2+\frac n2)$ uniformly distributed modulo one?</p></div>
+<details><summary>Solution</summary><div><p>Yes. The coefficient $\alpha_2=\sqrt2$ is irrational, so <a href="#t-weylpoly">Theorem 26.6</a> applies regardless of the rational coefficient $\frac12$.</p></div></details></div>
+</section>
+
+<!-- 26.3 -->
+<section class="sec" id="disc" data-t="Discrepancy">
+<h2><span class="num">26.3</span>Discrepancy and the Erdős–Turán inequality</h2>
+
+<p>Weyl's criterion becomes quantitative through an inequality of Erdős and Turán, which bounds the discrepancy by a finite number of exponential sums. Its proof rests on trigonometric polynomials that majorise and minorise the indicator of an interval, constructed by Beurling and Selberg.</p>
+
+<div class="box lem" id="l-bs"><div class="bar"><span class="hd"><b>Lemma 26.7</b> (Beurling–Selberg polynomials)</span><span class="src"><a class="cite" href="#b-mon94">[Mon94, Ch. 1]</a><a class="cite" href="#b-vaa85">[Vaa85]</a></span></div><div class="bd">
+<p>For every interval $I=[a,b)\subset[0,1)$ and every integer $K\ge1$ there are trigonometric polynomials $S_\pm(t)=\sum_{|k|\le K}\hat S_\pm(k)e(kt)$ of degree at most $K$ with $S_-\le\mathbf 1_I\le S_+$ on $\mathbb R/\mathbb Z$, and
+$$\hat S_\pm(0)=b-a\pm\frac1{K+1},\qquad|\hat S_\pm(k)|\le\frac1{K+1}+\min\Bigl(b-a,\frac1{\pi|k|}\Bigr)\quad(k\ne0).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>We use one input from Fourier analysis, the Paley–Wiener theorem in the following form [Mon94, Ch. 1], [Vaa85]. If $F$ is an entire function with $|F(z)|\ll(1+|z|)^Ae^{2\pi\tau|\operatorname{Im}z|}$ for some $A$, and $F$ is integrable on $\mathbb R$, then its Fourier transform $\hat F(\xi)=\int_{\mathbb R}F(x)e(-\xi x)\,dx$ vanishes for $|\xi|\ge\tau$.</p>
+<p><i>Step 1. Beurling's function.</i> Let
+$$B(z)=\Bigl(\frac{\sin\pi z}\pi\Bigr)^2\Bigl(\sum_{n\ge0}\frac1{(z-n)^2}-\sum_{n\le-1}\frac1{(z-n)^2}+\frac2z\Bigr).$$
+The bracket is meromorphic with at most double poles at the integers, which the double zeros of $\sin^2\pi z$ cancel, so $B$ is entire, and $B(0)=1$. The bracket is bounded at all points at distance at least $\frac12$ from the integers, because $\sum_n|z-n|^{-2}$ and $|2/z|$ are, and $|\sin\pi z|^2\le e^{2\pi|\operatorname{Im}z|}$. By the maximum principle on the discs $|z-n|\le\frac12$, whose boundaries are at distance $\frac12$ from the integers, the bound $|B(z)|\ll e^{2\pi|\operatorname{Im}z|}$ holds everywhere, so $B$ satisfies the growth condition with $\tau=1$.</p>
+<p><i>Step 2. $B$ majorises the sign function.</i> Using $\sum_{n\in\mathbb Z}(x-n)^{-2}=\pi^2/\sin^2\pi x$ for real $x\notin\mathbb Z$, we get for $x\gt0$
+$$B(x)-1=\frac{2\sin^2\pi x}{\pi^2}\Bigl(\frac1x-\sum_{m\ge1}\frac1{(x+m)^2}\Bigr),$$
+and for $x\lt0$, with $y=-x$,
+$$B(x)+1=\frac{2\sin^2\pi y}{\pi^2}\Bigl(\sum_{m\ge0}\frac1{(y+m)^2}-\frac1y\Bigr).$$
+Since $\frac1x=\int_x^\infty t^{-2}dt$, and $t^{-2}$ lies between $(x+m+1)^{-2}$ and $(x+m)^{-2}$ on $[x+m,x+m+1]$, both brackets are nonnegative. So $B(x)\ge\operatorname{sgn}(x)$ for all real $x$, including the integers by continuity. Both brackets are $O(x^{-2})$ as $|x|\to\infty$, so $B-\operatorname{sgn}$ is integrable, and adding the two formulas after the substitution $x\to-x$ in the second,
+$$\int_{\mathbb R}\bigl(B-\operatorname{sgn}\bigr)=\int_0^\infty\frac{2\sin^2\pi x}{\pi^2}\Bigl(\sum_{m\ge0}\frac1{(x+m)^2}-\sum_{m\ge1}\frac1{(x+m)^2}\Bigr)dx=\int_0^\infty\frac{2\sin^2\pi x}{\pi^2x^2}dx=1.$$
+Likewise $b(x)=-B(-x)$ satisfies $b\le\operatorname{sgn}$ and $\int(\operatorname{sgn}-b)=1$.</p>
+<p><i>Step 3. Selberg's functions on the line.</i> Let $L=K+1$ and
+$$s_+(x)=\tfrac12\bigl(B(L(x-a))+B(L(b-x))\bigr),\qquad s_-(x)=\tfrac12\bigl(b(L(x-a))+b(L(b-x))\bigr).$$
+Since $\frac12\bigl(\operatorname{sgn}(x-a)+\operatorname{sgn}(b-x)\bigr)$ equals $1$ on $(a,b)$, $\frac12$ at $a$ and $b$, and $0$ outside $[a,b]$, Step 2 gives $s_-\le\mathbf 1_{(a,b)}$ and $s_+\ge\mathbf 1_{(a,b)}$. At the endpoints, $s_+(a)=\frac12(1+B(L(b-a)))\ge1$ and $s_-(b)=\frac12(b(L(b-a))-1)\le0$, and similarly at the other endpoint, so in fact $s_-\le\mathbf 1_{[a,b)}\le s_+$. Moreover $s_+-\mathbf 1_{[a,b)}$ and $\mathbf 1_{[a,b)}-s_-$ are nonnegative and integrable, with integral $\frac1{2L}+\frac1{2L}=\frac1L$, by Step 2 and the substitution $u=L(x-a)$ or $u=L(b-x)$. The functions $s_\pm$ are entire and integrable, and satisfy the growth condition with $\tau=L$, so $\hat s_\pm(\xi)=0$ for $|\xi|\ge L$.</p>
+<p><i>Step 4. Periodisation.</i> Put $S_\pm(t)=\sum_{m\in\mathbb Z}s_\pm(t+m)$. Since $s_\pm(x)-\mathbf 1_{[a,b)}(x)=O(x^{-2})$, the series converges uniformly on compact sets, and $S_\pm$ is continuous of period $1$. Because $b-a\le1$, the translates $[a-m,b-m)$ are disjoint, so $S_-\le\mathbf 1_I\le S_+$ on $\mathbb R/\mathbb Z$. The Fourier coefficients of $S_\pm$ are $\int_0^1S_\pm(t)e(-kt)\,dt=\hat s_\pm(k)$, which vanish for $|k|\ge L=K+1$. A continuous periodic function whose Fourier coefficients vanish outside $|k|\le K$ equals the trigonometric polynomial $\sum_{|k|\le K}\hat s_\pm(k)e(kt)$, by the uniqueness theorem for Fourier coefficients.</p>
+<p><i>Step 5. The coefficients.</i> We have $\hat S_\pm(0)=\int s_\pm=b-a\pm\frac1{K+1}$ by Step 3. For $k\ne0$, write $\hat s_\pm(k)=\hat{\mathbf 1}_{[a,b)}(k)+\widehat{(s_\pm-\mathbf 1_{[a,b)})}(k)$. The second term is at most $\int|s_\pm-\mathbf 1_{[a,b)}|=\frac1{K+1}$ in absolute value, and the first is $\frac{e(-ka)-e(-kb)}{2\pi ik}$, whose absolute value is at most $\min\bigl(b-a,\frac1{\pi|k|}\bigr)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-et"><div class="bar"><span class="hd"><b>Theorem 26.8</b> (The Erdős–Turán inequality, 1948)</span><span class="src"><a class="cite" href="#b-et48">[ET48]</a><a class="cite" href="#b-kn74">[KN74, Ch. 2]</a><a class="cite" href="#b-mon94">[Mon94, Ch. 1]</a></span></div><div class="bd">
+<p>For any real numbers $x_1,\ldots,x_N$ and any integer $K\ge1$,
+$$D_N\le\frac1{K+1}+3\sum_{k=1}^K\frac1k\Bigl|\frac1N\sum_{n\le N}e(kx_n)\Bigr|.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix $I=[a,b)$ and let $S_\pm$ be as in <a href="#l-bs">Lemma 26.7</a>. Then
+$$\frac1N\#\{n\colon\{x_n\}\in I\}\le\frac1N\sum_{n\le N}S_+(x_n)=\hat S_+(0)+\sum_{0\lt|k|\le K}\hat S_+(k)\,\frac1N\sum_{n\le N}e(kx_n).$$
+Using $\hat S_+(0)=b-a+\frac1{K+1}$, the bound $|\hat S_+(k)|\le\frac1{K+1}+\frac1{\pi|k|}\le\frac{3}{2|k|}$ for $1\le|k|\le K$, and the symmetry $k\leftrightarrow-k$, which pairs complex conjugate sums, we get
+$$\frac1N\#\{n\colon\{x_n\}\in I\}-(b-a)\le\frac1{K+1}+3\sum_{k=1}^K\frac1k\Bigl|\frac1N\sum_{n\le N}e(kx_n)\Bigr|.$$
+The same argument with $S_-$ gives the lower bound, and taking the supremum over $I$ proves the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<p>For example, if $|\alpha-\frac aq|\le\frac1{q^2}$ with $(a,q)=1$, then the discrepancy of $\{n\alpha\}$, $n\le N$, satisfies $D_N\ll\frac1q+\frac qN$ (<a href="#t-discna">Theorem 26.11</a>), and for badly approximable $\alpha$, such as the golden ratio, $D_N\ll\frac{\log N}N$ (<a href="#t-bad">Theorem 26.12</a> and the remark after it). A theorem of Schmidt from 1972 shows that $D_N\gg\frac{\log N}N$ for infinitely many $N$, for every sequence, so this is optimal.</p>
+
+<div class="box rem" id="ex-26-3-1"><div class="bar"><span class="hd"><b>Example</b> (Erdős–Turán for the golden ratio)</span></div><div class="bd"><p>For $x_n=n\frac{\sqrt5-1}2$, $n\le1000$, the star discrepancy is $0.00134$ and the discrepancy $D_N\le0.00265$. <a href="#t-et">Theorem 26.8</a> with $K=100$ gives $D_N\le0.0303$. The inequality is not sharp, but it turns bounds for Weyl sums into discrepancy bounds without further structure.</p></div></div>
+<div class="box rem" id="ex-26-3-2"><div class="bar"><span class="hd"><b>Example</b> (A Beurling–Selberg majorant)</span></div><div class="bd"><p>For $I=[0,\frac12)$ and $K=9$, <a href="#l-bs">Lemma 26.7</a> gives $S_+\ge\mathbf 1_I$ with mean $\hat S_+(0)=0.6$ and $S_-\le\mathbf 1_I$ with mean $0.4$. Averaging $S_\pm$ over the points and using Weyl sums for $1\le|k|\le9$ is how the proof of <a href="#t-et">Theorem 26.8</a> traps the count of points in $I$.</p></div></div>
+<div class="box exr" id="sx-26-3-1"><div class="bar"><span class="hd"><b>Exercise 26.3.1</b></span></div><div class="bd"><p>Show that <a href="#t-et">Theorem 26.8</a> implies (c)$\Rightarrow$(a) of <a href="#t-weyl">Theorem 26.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>Fix $\varepsilon\gt0$ and take $K$ with $\frac1{K+1}\lt\varepsilon$. By (c), each of the finitely many Weyl sums with $k\le K$ tends to $0$, so $D_N\lt2\varepsilon$ for large $N$. Hence $D_N\to0$, which is (a).</p></div></details></div>
+<div class="box exr" id="sx-26-3-2"><div class="bar"><span class="hd"><b>Exercise 26.3.2</b></span></div><div class="bd"><p>Apply <a href="#t-et">Theorem 26.8</a> to $x_n=n/N$, $1\le n\le N$.</p></div>
+<details><summary>Solution</summary><div><p>For $1\le k\le N-1$, $\sum_{n\le N}e(kn/N)=0$. With $K=N-1$ the theorem gives $D_N\le\frac1N$, which is sharp.</p></div></details></div>
+<div class="box exr" id="sx-26-3-3"><div class="bar"><span class="hd"><b>Exercise 26.3.3</b></span></div><div class="bd"><p>Show that $D_N\ge\frac1N$ for any $N$ points.</p></div>
+<details><summary>Solution</summary><div><p>Take an interval $[x_1,x_1+\delta)$ with $\delta$ so small that it contains only the points equal to $x_1$. Its frequency is at least $\frac1N$ while its length $\delta$ is arbitrarily small.</p></div></details></div>
+</section>
+
+<!-- 26.4 -->
+<section class="sec" id="primes" data-t="Primes and metric theory">
+<h2><span class="num">26.4</span>Primes, and almost every $\alpha$</h2>
+
+<div class="box thm" id="t-vinpa"><div class="bar"><span class="hd"><b>Theorem 26.9</b> (Vinogradov, 1937)</span><span class="src"><a class="cite" href="#b-vin37">[Vin37]</a><a class="cite" href="#b-vau97">[Vau97, Ch. 3]</a><a class="cite" href="#b-ik04">[IK04, Ch. 13]</a></span></div><div class="bd">
+<p>If $\alpha$ is irrational, then the sequence $(p\alpha)$, as $p$ runs over the primes in increasing order, is uniformly distributed modulo one.</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="#t-weyl">Theorem 26.2</a> and partial summation from $\Lambda$ to the indicator of the primes, which changes sums by $O(\sqrt N\log N)$ for prime powers and is otherwise standard, it suffices to show that $S(\beta)=\sum_{n\le N}\Lambda(n)e(n\beta)=o(N)$ for $\beta=h\alpha$ with $h\ne0$ fixed, which is again irrational.</p>
+<p><i>Step 1. Rational approximation.</i> Let $B=10$ and $Q=N(\log N)^{-B}$. By Dirichlet's theorem there are coprime $a,q$ with $1\le q\le Q$ and $|\beta-\frac aq|\le\frac1{qQ}$. Since $\beta$ is irrational, $q=q(N)\to\infty$ as $N\to\infty$, because for any fixed $q_0$ the quantity $\min_{q\le q_0}\|q\beta\|$ is positive while $\|q\beta\|\le1/Q\to0$.</p>
+<p><i>Step 2. Large $q$.</i> If $q\gt(\log N)^B$, then <a href="module-19.html#t-vino">Theorem 19.3</a> gives
+$$S(\beta)\ll\bigl(N(\log N)^{-B/2}+N^{4/5}+N(\log N)^{-B/2}\bigr)\log^4N=o(N).$$</p>
+<p><i>Step 3. Small $q$.</i> If $q\le(\log N)^B$, write $\beta=\frac aq+\gamma$ with $|\gamma|\le\frac1{qQ}\le\frac{(\log N)^B}N$. <a href="module-19.html#l-majorapprox">Lemma 19.6</a>, with $P=(\log N)^B$, gives $S(\beta)=\frac{\mu(q)}{\varphi(q)}T(\gamma)+O(Ne^{-c\sqrt{\log N}})$, where $|T(\gamma)|\le N$. Since $q\to\infty$, $\frac1{\varphi(q)}\to0$, and so $S(\beta)=o(N)$ in this case too. <span class="qed">∎</span></p></div></details></div>
+
+<p>For a general increasing sequence of integers $(a_n)$, nothing can be said for every irrational $\alpha$, since $a_n=q_n$, the denominators of the continued fraction of $\alpha$, makes $\{a_n\alpha\}$ tend to $0$. But almost every $\alpha$ works.</p>
+
+<div class="box thm" id="t-metric"><div class="bar"><span class="hd"><b>Theorem 26.10</b> (Weyl's metric theorem, 1916)</span><span class="src"><a class="cite" href="#b-wey16">[Wey16]</a><a class="cite" href="#b-kn74">[KN74, Ch. 1]</a></span></div><div class="bd">
+<p>Let $(a_n)$ be a sequence of distinct integers. Then $(a_n\alpha)$ is uniformly distributed modulo one for almost every real $\alpha$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix $h\ne0$ and let $S_N(\alpha)=\frac1N\sum_{n\le N}e(ha_n\alpha)$.</p>
+<p><i>Step 1. Mean square.</i> Since the $ha_n$ are distinct nonzero integers, orthogonality on $[0,1]$ gives $\int_0^1|S_N(\alpha)|^2d\alpha=\frac1N$.</p>
+<p><i>Step 2. Along squares.</i> Hence $\int_0^1\sum_{M\ge1}|S_{M^2}(\alpha)|^2d\alpha=\sum_M\frac1{M^2}\lt\infty$, so the series $\sum_M|S_{M^2}(\alpha)|^2$ converges for almost every $\alpha$, and for such $\alpha$, $S_{M^2}(\alpha)\to0$.</p>
+<p><i>Step 3. Interpolation.</i> For $M^2\le N\lt(M+1)^2$, we have $|NS_N-M^2S_{M^2}|\le N-M^2\le2M$, so $|S_N(\alpha)|\le|S_{M^2}(\alpha)|+\frac{2M}{M^2}\to0$.</p>
+<p><i>Step 4. Conclusion.</i> The exceptional set for each $h$ has measure zero, and a countable union of null sets is null, so for almost every $\alpha$ the condition of <a href="#t-weyl">Theorem 26.2</a> holds for all $h\ne0$ at once, and the theorem follows by periodicity in $\alpha$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="r-open"><div class="bar"><span class="hd"><b>Open problem</b> (Specific numbers, and the Duffin–Schaeffer theorem)</span><span class="src"><a class="cite" href="#b-km20">[KM20]</a><a class="cite" href="#b-bug12">[Bug12]</a></span></div><div class="bd">
+<p><a href="#t-metric">Theorem 26.10</a> shows that $(\frac32)^n$ is uniformly distributed modulo one for almost every multiplier, and Koksma showed that $\theta^n$ is uniformly distributed for almost every $\theta\gt1$. But for no specific pair is anything known, and it is open whether $\{(\frac32)^n\}$ is dense in $[0,1]$, or whether $e^n$ is uniformly distributed. The Pisot numbers, such as the golden ratio, give $\|\theta^n\|\to0$. In a related metric question, Koukoulopoulos and Maynard proved in 2019 the Duffin–Schaeffer conjecture of 1941, which says that for any $\psi\ge0$, almost every $\alpha$ has infinitely many coprime approximations $|\alpha-\frac aq|\lt\frac{\psi(q)}q$ if and only if $\sum_q\frac{\varphi(q)\psi(q)}q=\infty$.</p></div></div>
+
+<div class="box rem" id="ex-26-4-1"><div class="bar"><span class="hd"><b>Example</b> (Primes times the square root of two)</span></div><div class="bd"><p>For the $78498$ primes below $10^6$, $\frac1{\pi(x)}|\sum_pe(p\sqrt2)|\approx7.6\times10^{-4}$, and the proportion of $\{p\sqrt2\}$ in $[0,\frac12)$ is $0.49952$. <a href="#t-vinpa">Theorem 26.9</a> says these tend to $0$ and $\frac12$.</p></div></div>
+<div class="box rem" id="ex-26-4-2"><div class="bar"><span class="hd"><b>Example</b> (Powers of two)</span></div><div class="bd"><p>Take $a_n=2^n$. <a href="#t-metric">Theorem 26.10</a> says $(2^n\alpha)$ is uniformly distributed for almost all $\alpha$, which says that almost every number is normal in base $2$. But for $\alpha=\frac13$ the fractional parts alternate $\frac23,\frac13,\dots$, so the exceptional set is nonempty.</p></div></div>
+<div class="box exr" id="sx-26-4-1"><div class="bar"><span class="hd"><b>Exercise 26.4.1</b></span></div><div class="bd"><p>Show that $(p/2)$ over primes $p$ is not uniformly distributed.</p></div>
+<details><summary>Solution</summary><div><p>For odd $p$, $\{p/2\}=\frac12$. So all but one term equal $\frac12$, and the interval $[0,\frac14)$ receives frequency tending to $0$. <a href="#t-vinpa">Theorem 26.9</a> requires $\alpha$ irrational.</p></div></details></div>
+<div class="box exr" id="sx-26-4-2"><div class="bar"><span class="hd"><b>Exercise 26.4.2</b></span></div><div class="bd"><p>Show $\int_0^1\bigl|\frac1N\sum_{n\le N}e(ha_n\alpha)\bigr|^2d\alpha=\frac1N$ for distinct integers $a_n$ and $h\ne0$.</p></div>
+<details><summary>Solution</summary><div><p>Expanding the square gives $\frac1{N^2}\sum_{m,n}\int_0^1e(h(a_m-a_n)\alpha)\,d\alpha$. The integral is $1$ if $a_m=a_n$, that is $m=n$, and $0$ otherwise. So the result is $\frac N{N^2}$.</p></div></details></div>
+<div class="box exr" id="sx-26-4-3"><div class="bar"><span class="hd"><b>Exercise 26.4.3</b></span></div><div class="bd"><p>Deduce from Exercise 26.4.2 that for almost every $\alpha$ the Weyl sums along $N=m^2$ tend to $0$.</p></div>
+<details><summary>Solution</summary><div><p>Let $W_N(\alpha)$ be the normalized Weyl sum. Then $\sum_m\int|W_{m^2}|^2=\sum_m\frac1{m^2}\lt\infty$, so $\sum_m|W_{m^2}(\alpha)|^2\lt\infty$ for almost every $\alpha$, forcing $W_{m^2}(\alpha)\to0$. For $m^2\le N\lt(m+1)^2$, $|W_N-W_{m^2}|\ll\frac{2m+1}{m^2}\to0$, which gives <a href="#t-metric">Theorem 26.10</a> for each $h$.</p></div></details></div>
+</section>
+
+<!-- 26.5 -->
+<section class="sec" id="kronecker" data-t="Kronecker sequences">
+<h2><span class="num">26.5</span>The discrepancy of $n\alpha$, and Koksma's inequality</h2>
+
+<p>The Erdős–Turán inequality turns the Diophantine properties of $\alpha$ into bounds for the discrepancy of $(n\alpha)$. A single rational approximation already gives a good bound, and a uniform lower bound for $\|k\alpha\|$ gives a nearly optimal one.</p>
+
+<div class="box thm" id="t-discna"><div class="bar"><span class="hd"><b>Theorem 26.11</b> (Discrepancy from one rational approximation)</span><span class="src"><a class="cite" href="#b-kn74">[KN74, Ch. 2]</a><a class="cite" href="#b-mon94">[Mon94, Ch. 1]</a></span></div><div class="bd">
+<p>Let $q\ge2$ and $(a,q)=1$, and suppose that $|\alpha-\frac aq|\le\frac1{q^2}$. Then for every $N\ge1$ the discrepancy of $\alpha,2\alpha,\ldots,N\alpha$ satisfies
+$$D_N\le\frac2q+\frac{12q}N.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The small multiples.</i> Let $K=\lfloor q/2\rfloor\ge1$ and $1\le k\le K$. Then $q\nmid ka$, so $\|ka/q\|\ge\frac1q$, and $|k\alpha-ka/q|\le\frac k{q^2}\le\frac1{2q}$. Hence $\|k\alpha\|\ge\|ka/q\|-\frac1{2q}\ge\frac12\|ka/q\|\gt0$. Write $r_k=q\|ka/q\|$, an integer in $[1,K]$. Since $k\mapsto ka$ is injective modulo $q$ for $1\le k\lt q$, and $\|ka/q\|=\|k'a/q\|$ forces $ka\equiv\pm k'a$, each value of $r_k$ is taken at most twice.</p>
+<p><i>Step 2. A weighted sum.</i> By Step 1, $\sum_{k\le K}\frac1{k\|k\alpha\|}\le2q\sum_{k\le K}\frac1{kr_k}$. The decreasing rearrangement of the numbers $1/r_k$ has $i$-th term at most $1/\lceil i/2\rceil\le2/i$, since each value is taken at most twice. By the rearrangement inequality the sum is largest when the two sequences are ordered alike, so
+$$\sum_{k\le K}\frac1{kr_k}\le\sum_{i\ge1}\frac1i\cdot\frac2i=\frac{\pi^2}3\le4.$$</p>
+<p><i>Step 3. Erdős–Turán.</i> For $k\alpha\notin\mathbb Z$, summing the geometric series gives $\bigl|\sum_{n\le N}e(kn\alpha)\bigr|\le\frac1{|\sin\pi k\alpha|}\le\frac1{2\|k\alpha\|}$. <a href="#t-et">Theorem 26.8</a> with this $K$ and Step 2 give
+$$D_N\le\frac1{K+1}+\frac3N\sum_{k\le K}\frac1{2k\|k\alpha\|}\le\frac1{K+1}+\frac{3\cdot8q}{2N},$$
+and $K+1\ge q/2$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Every irrational $\alpha$ has infinitely many such approximations, the convergents of its continued fraction, and choosing the convergent with $q$ near $\sqrt N$ gives $D_N\to0$ at a rate that depends on the growth of the denominators. For numbers whose partial quotients are bounded, a direct summation does much better.</p>
+
+<div class="box thm" id="t-bad"><div class="bar"><span class="hd"><b>Theorem 26.12</b> (Badly approximable $\alpha$)</span><span class="src"><a class="cite" href="#b-kn74">[KN74, Ch. 2]</a><a class="cite" href="#b-bug12">[Bug12, Ch. 1]</a></span></div><div class="bd">
+<p>Suppose that there is $c\gt0$ with $\|k\alpha\|\ge c/k$ for every integer $k\ge1$. Then for $N\ge2$ the discrepancy of $\alpha,\ldots,N\alpha$ satisfies
+$$D_N\ll\frac{(\log N)^2}{cN},$$
+with an absolute implied constant.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. One dyadic block.</i> Let $M\ge1$ and consider the points $y_k=\{k\alpha\}$ for $M\le k\lt2M$. For two of them, $\|y_k-y_{k'}\|=\|(k-k')\alpha\|\ge c/|k-k'|\gt c/M$, and each satisfies $\|y_k\|\ge c/k\gt c/(2M)$. The points with $y_k\le\frac12$ have distinct distances $\|y_k\|=y_k$ to $0$, which differ pairwise by more than $c/M$, so the $j$-th smallest is at least $c/(2M)+(j-1)c/M\ge jc/(2M)$. The same holds for the points with $y_k\gt\frac12$. Hence
+$$\sum_{M\le k\lt2M}\frac1{\|k\alpha\|}\le2\sum_{j=1}^M\frac{2M}{jc}\le\frac{4M}c(1+\log M).$$</p>
+<p><i>Step 2. Summing.</i> For $K\ge2$, splitting $[1,K]$ into the blocks $[2^i,2^{i+1})$ and using $\frac1k\le2^{-i}$ on each,
+$$\sum_{k\le K}\frac1{k\|k\alpha\|}\le\sum_{0\le i\le\log_2K}\frac4c\bigl(1+i\log2\bigr)\ll\frac{(\log K)^2}c.$$</p>
+<p><i>Step 3. Erdős–Turán.</i> As in Step 3 of the proof of <a href="#t-discna">Theorem 26.11</a>, <a href="#t-et">Theorem 26.8</a> with $K=N$ gives $D_N\le\frac1{N+1}+\frac3{2N}\sum_{k\le N}\frac1{k\|k\alpha\|}$, and Step 2 finishes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<p>The hypothesis holds exactly when the partial quotients of $\alpha$ are bounded, for instance for every quadratic irrational, and for the golden ratio $\varphi$ one may take $c=1/3$. Ostrowski's method, which expands $N$ in the denominators of the convergents and uses the structure behind <a href="#t-three">Theorem 26.4</a>, removes one logarithm and gives $D_N\ll(\log N)/N$, which is optimal by Schmidt's theorem quoted after <a href="#t-et">Theorem 26.8</a> [KN74, Ch. 2]. Discrepancy bounds control averages of smooth functions, through the following inequality. Let the <b>star discrepancy</b> of $x_1,\ldots,x_N\in[0,1)$ be
+$$D_N^*=\sup_{0\le t\le1}\Bigl|\frac1N\#\{n\le N\colon x_n\lt t\}-t\Bigr|,$$
+which satisfies $D_N^*\le D_N$, since it only uses the intervals $[0,t)$.</p>
+
+<div class="box thm" id="t-koksma"><div class="bar"><span class="hd"><b>Theorem 26.13</b> (Koksma's inequality, 1942)</span><span class="src"><a class="cite" href="#b-kn74">[KN74, Ch. 2]</a></span></div><div class="bd">
+<p>Let $f\colon[0,1]\to\mathbb C$ be continuously differentiable, and let $x_1,\ldots,x_N\in[0,1)$. Then
+$$\Bigl|\frac1N\sum_{n\le N}f(x_n)-\int_0^1f(t)\,dt\Bigr|\le D_N^*\int_0^1|f'(t)|\,dt.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $R(t)=\frac1N\#\{n\le N\colon x_n\lt t\}-t$, so that $|R(t)|\le D_N^*$. For each $n$, $f(x_n)=f(1)-\int_0^1f'(t)\mathbf 1_{t\gt x_n}\,dt$, and averaging over $n$,
+$$\frac1N\sum_{n\le N}f(x_n)=f(1)-\int_0^1f'(t)\,\frac1N\#\{n\colon x_n\lt t\}\,dt.$$
+Integration by parts gives $\int_0^1f(t)\,dt=f(1)-\int_0^1f'(t)\,t\,dt$. Subtracting, the difference in the theorem equals $-\int_0^1f'(t)R(t)\,dt$, whose absolute value is at most $D_N^*\int_0^1|f'|$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The same proof, with Stieltjes integrals, gives Koksma's inequality for every $f$ of bounded variation $V(f)$ in place of $\int|f'|$, and Hlawka extended it in 1961 to several variables, with the variation in the sense of Hardy and Krause. Combined with <a href="#t-bad">Theorem 26.12</a> it gives, for badly approximable $\alpha$ and $f$ of period $1$ with continuous derivative, the quadrature formula $\frac1N\sum_{n\le N}f(n\alpha)=\int_0^1f+O\bigl(\frac{(\log N)^2}N\bigr)$, which is the basis of quasi-Monte Carlo integration.</p>
+
+<div class="box rem" id="ex-26-5-1"><div class="bar"><span class="hd"><b>Example</b> (Two convergents of the square root of two)</span></div><div class="bd"><p>The convergent $\frac{99}{70}$ satisfies $|\sqrt2-\frac{99}{70}|\approx7.2\times10^{-5}\le\frac1{4900}$. For $N=10^5$ <a href="#t-discna">Theorem 26.11</a> gives $D_N\le\frac2{70}+\frac{12\cdot70}{10^5}\approx0.0370$. The actual discrepancy of $\{n\sqrt2\}$, $n\le10^5$, is about $5.3\times10^{-5}$, consistent with <a href="#t-bad">Theorem 26.12</a>.</p></div></div>
+<div class="box rem" id="ex-26-5-2"><div class="bar"><span class="hd"><b>Example</b> (The golden ratio is badly approximable)</span></div><div class="bd"><p>For $\phi=\frac{1+\sqrt5}2$ one has $\min_{k\le10^4}k\|k\phi\|\approx0.38197=\frac{3-\sqrt5}2$, attained at $k=1$. So <a href="#t-bad">Theorem 26.12</a> applies with $c\approx0.38$, giving $D_N\ll(\log N)^2/N$. In fact $k\|k\phi\|\to\frac1{\sqrt5}$ along Fibonacci $k$.</p></div></div>
+<div class="box exr" id="sx-26-5-1"><div class="bar"><span class="hd"><b>Exercise 26.5.1</b></span></div><div class="bd"><p>Apply <a href="#t-koksma">Theorem 26.13</a> to $f(t)=t$ and interpret.</p></div>
+<details><summary>Solution</summary><div><p>Here $\int_0^1|f'|=1$, so $|\frac1N\sum x_n-\frac12|\le D_N^*$. The average of the points is within the star discrepancy of $\frac12$.</p></div></details></div>
+<div class="box exr" id="sx-26-5-2"><div class="bar"><span class="hd"><b>Exercise 26.5.2</b></span></div><div class="bd"><p>For $x_n=\{n\sqrt2\}$, $n\le1000$, compare the error in $\frac1N\sum x_n^2\approx\frac13$ with Koksma's bound.</p></div>
+<details><summary>Solution</summary><div><p>Numerically $|\frac1N\sum x_n^2-\frac13|\approx1.9\times10^{-4}$ and $D_N^*\approx1.7\times10^{-3}$. Since $\int_0^1|2t|\,dt=1$, Koksma's bound is $1.7\times10^{-3}$, about nine times the actual error.</p></div></details></div>
+<div class="box exr" id="sx-26-5-3"><div class="bar"><span class="hd"><b>Exercise 26.5.3</b></span></div><div class="bd"><p>Use $\frac{355}{113}$ in <a href="#t-discna">Theorem 26.11</a> to bound the discrepancy of $n\pi$, $n\le10^6$.</p></div>
+<details><summary>Solution</summary><div><p>Since $|\pi-\frac{355}{113}|\approx2.7\times10^{-7}\le\frac1{113^2}\approx7.8\times10^{-5}$, the theorem gives $D_N\le\frac2{113}+\frac{12\cdot113}{10^6}\approx0.0177+0.0014=0.0191$.</p></div></details></div>
+</section>
+
+<!-- 26.6 -->
+<section class="sec" id="fejer" data-t="Fejér's theorem">
+<h2><span class="num">26.6</span>Slowly growing sequences and Fejér's theorem</h2>
+
+<p>Exercise 1 shows that $(\log n)$ is not uniformly distributed, because it grows too slowly. Fejér found the borderline. A smooth sequence whose increments $f'(n)$ tend to $0$ is uniformly distributed as soon as $nf'(n)\to\infty$, so that $(\log n)^2$, $n^c$ for $0\lt c\lt1$, and $n/\log n$ all qualify, while $\log n$ just fails.</p>
+
+<div class="box thm" id="t-fejer"><div class="bar"><span class="hd"><b>Theorem 26.14</b> (Fejér's theorem)</span><span class="src"><a class="cite" href="#b-kn74">[KN74, Ch. 1]</a></span></div><div class="bd">
+<p>Let $f\colon[1,\infty)\to\mathbb R$ be differentiable, with $f'$ monotone, $f'(x)\to0$ and $x|f'(x)|\to\infty$ as $x\to\infty$. Then $(f(n))_{n\ge1}$ is uniformly distributed modulo one.</p></div>
+<details><summary>Proof</summary><div>
+<p>A monotone function tending to $0$ has eventually constant sign, and replacing $f$ by $-f$, which does not affect uniform distribution, and discarding finitely many terms, we may assume that $f'$ is positive and decreasing on $[1,\infty)$. Fix an integer $h\ne0$. By <a href="#t-weyl">Theorem 26.2</a> it suffices to show that $\sum_{n\le N}e(hf(n))=o(N)$.</p>
+<p><i>Step 1. A discrete derivative.</i> By the mean value theorem, $f(n+1)-f(n)=f'(\xi_n)$ with $n\lt\xi_n\lt n+1$, so $f'(n+1)\le f(n+1)-f(n)\le f'(n)$, and in particular $|f(n+1)-f(n)-f'(n)|\le f'(n)-f'(n+1)$. For real $z$ we have $|e(z)-1-2\pi iz|\le2\pi^2z^2$. Applying this with $z=h(f(n+1)-f(n))$ and multiplying by $e(hf(n))$,
+$$e(hf(n+1))-e(hf(n))=2\pi ihf'(n)\,e(hf(n))+E_n,$$
+$$|E_n|\le2\pi|h|\bigl(f'(n)-f'(n+1)\bigr)+2\pi^2h^2f'(n)^2.$$</p>
+<p><i>Step 2. Summation by parts.</i> Divide by $2\pi ihf'(n)$ and sum over $1\le n\lt N$. With $c_n=e(hf(n))$, which has $|c_n|=1$, the main term is
+$$\frac1{2\pi ih}\sum_{n=1}^{N-1}\frac{c_{n+1}-c_n}{f'(n)}=\frac1{2\pi ih}\Bigl(\frac{c_N}{f'(N-1)}-\frac{c_1}{f'(1)}-\sum_{n=2}^{N-1}c_n\Bigl(\frac1{f'(n)}-\frac1{f'(n-1)}\Bigr)\Bigr).$$
+Since $1/f'$ is increasing, the last sum is at most $\frac1{f'(N-1)}-\frac1{f'(1)}$ in absolute value, so the main term is at most $\frac1{\pi|h|f'(N-1)}$.</p>
+<p><i>Step 3. The errors.</i> The terms $E_n/(2\pi ihf'(n))$ contribute at most
+$$\sum_{n\lt N}\Bigl(1-\frac{f'(n+1)}{f'(n)}\Bigr)+\pi|h|\sum_{n\lt N}f'(n)\le\log\frac{f'(1)}{f'(N)}+\pi|h|\bigl(f'(1)+f(N)-f(1)\bigr),$$
+using $1-y\le-\log y$ for $0\lt y\le1$, which makes the first sum telescope, and $\sum_{2\le n\lt N}f'(n)\le\int_1^Nf'$.</p>
+<p><i>Step 4. Conclusion.</i> Since $Nf'(N)\to\infty$, the main term is $o(N)$, and $f'(N)\ge1/N$ for large $N$, so $\log(f'(1)/f'(N))\le\log N+O(1)=o(N)$. Since $f'\to0$, also $f(N)=f(1)+\int_1^Nf'=o(N)$. Hence $\sum_{n\le N}e(hf(n))=o(N)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $f(x)=c\log x$ the hypothesis $x f'(x)\to\infty$ fails by a constant, and indeed $(c\log n)$ is not uniformly distributed for any $c$, by the argument of Exercise 1. For $f(x)=x^c$ with $c\gt1$ not an integer, or $f(x)=x\log x$, Fejér's theorem does not apply because $f'\to\infty$, and one needs the van der Corput estimates of Chapter 10 or <a href="#t-vdc">Theorem 26.5</a> instead. <a href="#t-fejer">Theorem 26.14</a> also shows that the uniform distribution of $(f(n))$ for slowly growing $f$ has nothing to do with arithmetic. The sequences $(p\alpha)$ of <a href="#t-vinpa">Theorem 26.9</a> and $(\alpha n^2)$ of <a href="#t-weylpoly">Theorem 26.6</a> grow linearly or faster, and there the arithmetic of $\alpha$ is decisive.</p>
+
+<div class="box hist" id="h-ud"><div class="bar"><span class="hd"><b>Historical note</b> (Weyl's 1916 memoir)</span></div><div class="bd">
+<p>Kronecker proved in 1884 that $\{n\alpha\}$ is dense for irrational $\alpha$, and Bohl, Sierpiński and Weyl proved its uniform distribution independently in 1909 and 1910, Bohl in connection with the secular perturbations of planetary orbits. Weyl's memoir “Über die Gleichverteilung von Zahlen mod. Eins” of 1916 introduced the criterion, the theorem on polynomials, the metric theorem and Weyl sums, and it is the starting point of both the theory of exponential sums and ergodic theory. Van der Corput's difference theorem appeared in 1931. Vinogradov proved <a href="#t-vinpa">Theorem 26.9</a> in 1937 as part of his work on the three primes problem. Erdős and Turán proved their inequality in 1948, and the extremal functions behind it were found by Beurling in 1938, in unpublished work, and by Selberg in the 1970s, who used them for his sharp form of the large sieve.</p></div></div>
+
+<div class="box rem" id="ex-26-6-1"><div class="bar"><span class="hd"><b>Example</b> (The logarithm is not uniformly distributed)</span></div><div class="bd"><p>For $f(x)=\log x$, $xf'(x)=1\not\to\infty$. Along $N=e^{k+1/2}$ the proportion of $n\le N$ with $\{\log n\}\lt\frac12$ tends to $\frac{e-\sqrt e}{e-1}\approx0.6225$, not $\frac12$, as the next exercises show.</p></div></div>
+<div class="box rem" id="ex-26-6-2"><div class="bar"><span class="hd"><b>Example</b> (Square roots)</span></div><div class="bd"><p>For $f(x)=\sqrt x$, $f'(x)=\frac1{2\sqrt x}$ decreases to $0$ and $xf'(x)=\frac{\sqrt x}2\to\infty$, so <a href="#t-fejer">Theorem 26.14</a> applies. Numerically the proportion of $n\le10^6$ with $\{\sqrt n\}\lt\frac12$ is $0.5005$.</p></div></div>
+<div class="box exr" id="sx-26-6-1"><div class="bar"><span class="hd"><b>Exercise 26.6.1</b></span></div><div class="bd"><p>Show that $(n^c)$ is uniformly distributed modulo one for $0\lt c\lt1$.</p></div>
+<details><summary>Solution</summary><div><p>With $f(x)=x^c$, $f'(x)=cx^{c-1}$ decreases to $0$, and $xf'(x)=cx^c\to\infty$. <a href="#t-fejer">Theorem 26.14</a> applies.</p></div></details></div>
+<div class="box exr" id="sx-26-6-2"><div class="bar"><span class="hd"><b>Exercise 26.6.2</b></span></div><div class="bd"><p>Prove the limit $\frac{e-\sqrt e}{e-1}$ for $\{\log n\}$ along $N=e^{k+1/2}$.</p></div>
+<details><summary>Solution</summary><div><p>The $n$ with $\{\log n\}\lt\frac12$ are those in $[e^j,e^{j+1/2})$. Up to $N=e^{k+1/2}$ their number is $\sum_{j\le k}e^j(\sqrt e-1)+O(k)=(\sqrt e-1)\frac{e^{k+1}}{e-1}+O(k)$. Dividing by $e^{k+1/2}$ gives $\frac{(\sqrt e-1)\sqrt e}{e-1}=\frac{e-\sqrt e}{e-1}$.</p></div></details></div>
+<div class="box exr" id="sx-26-6-3"><div class="bar"><span class="hd"><b>Exercise 26.6.3</b></span></div><div class="bd"><p>Is $(\log^2n)$ uniformly distributed modulo one?</p></div>
+<details><summary>Solution</summary><div><p>Yes. With $f(x)=\log^2x$, $f'(x)=\frac{2\log x}x$ is decreasing for $x\gt e$ and tends to $0$, while $xf'(x)=2\log x\to\infty$. <a href="#t-fejer">Theorem 26.14</a> applies (on $[e,\infty)$, finitely many terms not mattering).</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $(\log n)$ is not uniformly distributed modulo one.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $N_k=\lfloor e^{k+1/2}\rfloor$. The integers $n\le N_k$ with $\{\log n\}\in[0,\frac12)$ are those in the blocks $[e^j,e^{j+1/2})$ with $0\le j\le k$, and their number is $\sum_{j\le k}(e^{1/2}-1)e^j+O(k)=\frac{(e^{1/2}-1)e^{k}}{1-e^{-1}}+O(k)$. Dividing by $N_k$, the proportion tends to $\frac{1-e^{-1/2}}{1-e^{-1}}\approx0.623$, which is not $\frac12$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $(n^2\sqrt2+n/3)$ is uniformly distributed modulo one.</p></div>
+<details><summary>Solution</summary><div>
+<p>The polynomial $\sqrt2x^2+\frac13x$ has the irrational coefficient $\sqrt2$, so <a href="#t-weylpoly">Theorem 26.6</a> applies.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that if $\alpha=a/q$ in lowest terms, then the discrepancy of $\{n\alpha\}$, $0\le n\lt q$, is exactly $\frac1q$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The points are exactly $0,\frac1q,\ldots,\frac{q-1}q$. An interval $[a',b')$ contains between $q(b'-a')-1$ and $q(b'-a')+1$ of them, so $D\le\frac1q$, and an interval $[0,\frac1q-\varepsilon)$ contains one point against an expected $1-q\varepsilon$, so $D\ge\frac1q-\varepsilon$ for every $\varepsilon$, hence $D=\frac1q$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Show that $\bigl((\log n)^2\bigr)$ and $(\sqrt n)$ are uniformly distributed modulo one, and that $\bigl((\log n)^2\bigr)$ remains uniformly distributed when $n$ runs only over the powers of $2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $f(x)=(\log x)^2$ we have $f'(x)=2\log x/x$, which decreases to $0$ for $x\ge e$, and $xf'(x)=2\log x\to\infty$. For $f(x)=\sqrt x$, $f'(x)=\frac1{2\sqrt x}$ decreases to $0$ and $xf'(x)=\frac{\sqrt x}2\to\infty$. <a href="#t-fejer">Theorem 26.14</a> applies to both, after discarding the first two terms in the first case. Along $n=2^k$ the sequence is $(\log2)^2k^2$, a polynomial in $k$ whose leading coefficient is irrational, because $\log2$ is transcendental by the Hermite–Lindemann theorem. <a href="#t-weylpoly">Theorem 26.6</a> therefore applies.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Let $\alpha=\frac{\sqrt5-1}2\approx0.618$. List the arc lengths of <a href="#t-three">Theorem 26.4</a> for $N=4$ and $N=5$, and express them as powers of $\alpha$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $N=4$ the points $\{n\alpha\}$, $0\le n\le4$, sorted are $0,\,0.2361,\,0.4721,\,0.6180,\,0.8541$, and the five arcs have lengths
+$$0.2361,\ 0.2361,\ 0.1459,\ 0.2361,\ 0.1459,$$
+only two values. Adding $\{5\alpha\}\approx0.0902$ splits the arc $[0,0.2361]$ into $0.0902$ and $0.1459$, so for $N=5$ the six arcs take the three values $0.0902,\,0.1459,\,0.2361$, and $0.2361=0.0902+0.1459$, as the theorem asserts. Since $\alpha^2=1-\alpha$, the powers satisfy $\alpha^{k}=\alpha^{k+1}+\alpha^{k+2}$, and the three lengths are $\alpha^5\approx0.0902$, $\alpha^4\approx0.1459$ and $\alpha^3\approx0.2361$. For the golden ratio every new point splits a longest arc in the ratio $\alpha^2:\alpha$, the most even split possible, which keeps the points as evenly spread as possible.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that $\|k\sqrt2\|\ge\frac c k$ for all $k\ge1$ with $c=\frac1{2\sqrt2+1/2}\approx0.300$, so <a href="#t-bad">Theorem 26.12</a> applies to $\alpha=\sqrt2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $p$ be the integer nearest to $k\sqrt2$, so $\|k\sqrt2\|=|k\sqrt2-p|$ and $p\le k\sqrt2+\frac12$. Since $\sqrt2$ is irrational, $2k^2-p^2$ is a nonzero integer, so
+$$|k\sqrt2-p|=\frac{|2k^2-p^2|}{k\sqrt2+p}\ge\frac1{2\sqrt2\,k+\frac12}\ge\frac1{(2\sqrt2+\frac12)k}.$$
+Numerically $\min_{k\le10^4}k\|k\sqrt2\|\approx0.3431$, attained at $k=2$ with $\|2\sqrt2\|=3-2\sqrt2$. The same argument works for every quadratic irrational, so all of them are badly approximable and have discrepancy $O((\log N)^2/N)$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>For $\alpha=\sqrt2$ and $N=10^4$, find the best bound <a href="#t-discna">Theorem 26.11</a> gives using the convergents $\frac75,\frac{17}{12},\frac{41}{29},\frac{99}{70},\frac{239}{169}$, and compare with the true discrepancy $D_{10^4}\approx4.92\cdot10^{-4}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Each convergent satisfies $|\sqrt2-\frac aq|\le\frac1{q^2}$. The bound $\frac2q+\frac{12q}N$ equals approximately
+$$0.406,\quad0.181,\quad0.104,\quad0.113,\quad0.215\qquad(q=5,12,29,70,169).$$
+The best is $0.104$ at $q=29$, close to the optimum $q\approx\sqrt{N/6}\approx41$ of the expression. The true discrepancy of $\sqrt2,\ldots,10^4\sqrt2$, computed from the sorted points, is about $4.92\cdot10^{-4}$, two hundred times smaller. A single rational approximation gives only $D_N\ll N^{-1/2}$, while <a href="#t-bad">Theorem 26.12</a> with Exercise 6 uses all scales at once and gives $O((\log N)^2/N)$. The computed values $D_N\approx0.0250,\,0.00316,\,0.00049$ for $N=10^2,10^3,10^4$ indeed decrease roughly like $1/N$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Apply <a href="#t-koksma">Theorem 26.13</a> to $f(t)=t^2$ to bound $\bigl|\frac1N\sum_{n\le N}\{n\sqrt2\}^2-\frac13\bigr|$, and check it for $N=100$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $\int_0^1f=\frac13$ and $\int_0^1|f'(t)|\,dt=\int_0^12t\,dt=1$, so Koksma's inequality gives
+$$\Bigl|\frac1N\sum_{n\le N}\{n\sqrt2\}^2-\frac13\Bigr|\le D_N^*.$$
+For $N=100$ the star discrepancy is $D_{100}^*\approx0.0147$, and the left side is about $0.0030$, well within the bound. By Exercise 6 and <a href="#t-bad">Theorem 26.12</a>, the left side is $O((\log N)^2/N)$ for $\alpha=\sqrt2$, much better than the rate $N^{-1/2}$ of random points.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Explain why <a href="#t-vinpa">Theorem 26.9</a> needs $\alpha$ irrational, by describing the distribution of $\{p/3\}$, and of $\{p/q\}$ in general.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\alpha=\frac13$ the value $\{p/3\}$ is $\frac13$ if $p\equiv1\pmod3$, $\frac23$ if $p\equiv2\pmod3$, and $0$ for $p=3$. By the Prime Number Theorem in arithmetic progressions, half of the primes fall in each class, so the sequence concentrates on the two points $\frac13$ and $\frac23$ with weight $\frac12$ each. It is not uniformly distributed, since for example $[0,\frac14)$ contains only one term. For $\alpha=\frac aq$ in lowest terms, $\{pa/q\}$ is equidistributed on the $\varphi(q)$ points $\frac bq$ with $\gcd(b,q)=1$, by the same theorem, again a discrete limit. In Weyl's criterion the obstruction is visible at $h=q$, where $e(hp\alpha)=1$ for all $p$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p><a href="#t-metric">Theorem 26.10</a> with $a_n=2^n$ says that $(2^n\alpha)$ is uniformly distributed for almost every $\alpha$. Show that it fails for every rational $\alpha$, and relate the statement to binary digits.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $\alpha=\frac ab$, then $\{2^n\alpha\}$ takes values in $\{0,\frac1b,\ldots,\frac{b-1}b\}$, a finite set, so it cannot be uniformly distributed. For example $\alpha=\frac13$ gives $\{2^n/3\}=\frac23,\frac13,\frac23,\ldots$. In general, if $\alpha=0.d_1d_2d_3\ldots$ in base $2$, then $\{2^n\alpha\}=0.d_{n+1}d_{n+2}\ldots$. Uniform distribution of $(2^n\alpha)$ means that every block of binary digits occurs with the expected frequency, that is, $\alpha$ is normal in base $2$. <a href="#t-metric">Theorem 26.10</a> thus implies Borel's theorem that almost every real number is normal in base $2$, although for $\sqrt2$, $\pi$ or $e$ normality is unknown.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bug12">[Bug12] Y. Bugeaud, <i>Distribution Modulo One and Diophantine Approximation</i>, Cambridge Tracts in Mathematics 193, Cambridge University Press, 2012.</li>
+<li id="b-et48">[ET48] P. Erdős, P. Turán, On a problem in the theory of uniform distribution I, II, <i>Indag. Math.</i> 10 (1948), 370–378, 406–413.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., Oxford University Press, 2008.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-km20">[KM20] D. Koukoulopoulos, J. Maynard, On the Duffin–Schaeffer conjecture, <i>Ann. of Math.</i> 192 (2020), 251–307.</li>
+<li id="b-kn74">[KN74] L. Kuipers, H. Niederreiter, <i>Uniform Distribution of Sequences</i>, Wiley, 1974 (Dover reprint, 2006).</li>
+<li id="b-mon94">[Mon94] H. L. Montgomery, <i>Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis</i>, CBMS Regional Conference Series 84, American Mathematical Society, 1994.</li>
+<li id="b-sos58">[Sós58] V. T. Sós, On the distribution mod 1 of the sequence $n\alpha$, <i>Ann. Univ. Sci. Budapest. Eötvös Sect. Math.</i> 1 (1958), 127–134.</li>
+<li id="b-vaa85">[Vaa85] J. D. Vaaler, Some extremal functions in Fourier analysis, <i>Bull. Amer. Math. Soc.</i> 12 (1985), 183–216.</li>
+<li id="b-vau97">[Vau97] R. C. Vaughan, <i>The Hardy–Littlewood Method</i>, 2nd ed., Cambridge Tracts in Mathematics 125, Cambridge University Press, 1997.</li>
+<li id="b-vdc31">[vdC31] J. G. van der Corput, Diophantische Ungleichungen I. Zur Gleichverteilung Modulo Eins, <i>Acta Math.</i> 56 (1931), 373–456.</li>
+<li id="b-vin37">[Vin37] I. M. Vinogradov, Representation of an odd number as a sum of three primes, <i>Dokl. Akad. Nauk SSSR</i> 15 (1937), 291–294.</li>
+<li id="b-wey16">[Wey16] H. Weyl, Über die Gleichverteilung von Zahlen mod. Eins, <i>Math. Ann.</i> 77 (1916), 313–352.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+const AL26={g:(1+Math.sqrt(5))/2,s:Math.SQRT2,p:Math.PI,e:Math.E,r:0.501};
+/* ---------- 1. three gaps ---------- */
+{
+  const get=canvas('tgCv');const NM=60;
+  const w=widget('tgCv',t=>{const a=AL26[$('tgA').value];const N=Math.max(1,Math.round(t*NM));const [x,W,H]=get();const cx=W/2,cy=H/2,R=Math.min(W,H)/2-22;
+    const pts=[];for(let n=0;n<=N;n++)pts.push((n*a)%1);const s=[...pts].sort((u,v)=>u-v);const gaps=s.map((v,i)=>(i<s.length-1?s[i+1]:1+s[0])-v);
+    const ds=[];for(const g of gaps)if(!ds.some(d=>Math.abs(d-g)<1e-9))ds.push(g);ds.sort((u,v)=>u-v);const cols=[C.def,C.lem,C.thm];
+    const P=u=>[cx+R*Math.cos(2*Math.PI*u-Math.PI/2),cy+R*Math.sin(2*Math.PI*u-Math.PI/2)];
+    x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+    for(let i=0;i<s.length;i++){const k=ds.findIndex(d=>Math.abs(d-gaps[i])<1e-9);x.strokeStyle=cols[Math.min(2,k)];x.lineWidth=7;x.beginPath();x.arc(cx,cy,R,2*Math.PI*s[i]-Math.PI/2+0.004,2*Math.PI*(s[i]+gaps[i])-Math.PI/2-0.004);x.stroke()}
+    for(let n=0;n<=N;n++){const [u,v]=P(pts[n]);x.fillStyle=n===N?C.ink:C.mute;x.beginPath();x.arc(u,v,n===N?4.5:2.5,0,7);x.fill()}
+    const M=s.length;let dp=0,dm=0;for(let i=0;i<M;i++){dp=Math.max(dp,(i+1)/M-s[i]);dm=Math.max(dm,s[i]-i/M)}
+    $('tgOut').textContent=`N = ${N}, gap lengths ${ds.map(d=>d.toFixed(4)).join(', ')}, discrepancy ${(dp+dm).toFixed(4)}`;
+  });
+  const play=()=>anim('tg',7000,t=>{w.t=t;w.draw(t)});$('tgPlay').onclick=play;$('tgA').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. curlicues ---------- */
+{
+  const get=canvas('cuCv');const NM=2000;const cache={};
+  const data=k=>{if(cache[k])return cache[k];const a=AL26[k];const pts=[[0,0]];let re=0,im=0,ph=0;for(let n=1;n<=NM;n++){ph=(ph+((2*n-1)*a)%1)%1;re+=Math.cos(2*Math.PI*ph);im+=Math.sin(2*Math.PI*ph);pts.push([re,im])}return cache[k]=pts};
+  const w=widget('cuCv',t=>{const k=$('cuA').value;const D=data(k);const [x,W,H]=get();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of D){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+    const S=Math.min((W-28)/(x1-x0+1),(H-28)/(y1-y0+1)),cx=W/2-S*(x0+x1)/2,cy=H/2+S*(y0+y1)/2;x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(cx-6,cy);x.lineTo(cx+6,cy);x.moveTo(cx,cy-6);x.lineTo(cx,cy+6);x.stroke();
+    const K=Math.max(1,Math.round(t*NM));line(x,D.slice(0,K+1).map(p=>[cx+S*p[0],cy-S*p[1]]),C.def,1);
+    const l=D[K];x.fillStyle=C.thm;x.beginPath();x.arc(cx+S*l[0],cy-S*l[1],4,0,7);x.fill();
+    $('cuOut').textContent=`N = ${K}, |S_N| = ${Math.hypot(l[0],l[1]).toFixed(1)}, √N = ${Math.sqrt(K).toFixed(1)}`;
+  });
+  const play=()=>anim('cu',6000,t=>{w.t=t;w.draw(t)});$('cuPlay').onclick=play;$('cuA').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

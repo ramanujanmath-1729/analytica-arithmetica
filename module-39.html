@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 39</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 39: Diophantine approximation, Dirichlet's theorem, continued fractions, Hurwitz's theorem, Liouville and Roth, Thue equations, Schmidt's subspace theorem, Khintchine's metric theorem, the Gauss-Kuzmin law, the Duffin-Schaeffer theorem and Littlewood's conjecture, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md on"><a href="module-39.html#start"><b>39</b>Diophantine approximation</a><ol id="toc"></ol></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 39</p>
+<h1>Diophantine Approximation</h1>
+
+</div>
+<p class="lede">How well can a real number be approximated by rationals? Dirichlet's pigeonhole argument shows that every irrational $\alpha$ has infinitely many approximations $p/q$ with error less than $1/q^2$, and the continued fraction expansion produces them. Algebraic numbers cannot be approximated much better than this, by the theorems of Liouville and Roth, which is the source of the finiteness of solutions of many Diophantine equations. Almost all real numbers, in the sense of Lebesgue measure, behave in a way described precisely by Khintchine's theorem, and their continued fraction digits follow the Gauss–Kuzmin law.</p>
+<p>We prove Dirichlet's and Liouville's theorems, the basic theory of continued fractions, the optimality of Hurwitz's constant for the golden ratio, and the convergence half of Khintchine's theorem. Roth's theorem, the Gauss–Kuzmin theorem and the recent proof of the Duffin–Schaeffer conjecture are stated with their sources.</p>
+<p><i>Prerequisites.</i> Chapter 26 for uniform distribution, and basic measure theory.</p>
+</section>
+
+<!-- 39.1 -->
+<section class="sec" id="cf" data-t="Continued fractions">
+<h2><span class="num">39.1</span>Dirichlet's theorem and continued fractions</h2>
+
+<p>For a real number $x$ we write $\|x\|$ for the distance from $x$ to the nearest integer.</p>
+
+<div class="box thm" id="t-dir"><div class="bar"><span class="hd"><b>Theorem 39.1</b> (Dirichlet's approximation theorem, 1842)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. XI]</a><a class="cite" href="#b-sch80">[Sch80, Ch. I]</a></span></div><div class="bd">
+<p>For every real $\alpha$ and every integer $Q\ge1$ there is an integer $q$ with $1\le q\le Q$ and $\|q\alpha\|\le\frac1{Q+1}$. Consequently, if $\alpha$ is irrational, there are infinitely many fractions $p/q$ with
+$$\Bigl|\alpha-\frac pq\Bigr|\lt \frac1{q^2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Consider the $Q+2$ numbers $0,\{\alpha\},\{2\alpha\},\ldots,\{Q\alpha\},1$ in $[0,1]$, where $\{x\}$ is the fractional part. They divide $[0,1]$ into $Q+1$ gaps of total length $1$, so some gap has length at most $\frac1{Q+1}$. Its endpoints are two of the numbers, say $\{i\alpha\}$ and $\{j\alpha\}$ with $0\le i\lt j\le Q$, where $\{0\cdot\alpha\}$ stands for $0$ or for $1$. In each case, $q=j-i$ satisfies $1\le q\le Q$ and $\|q\alpha\|\le\frac1{Q+1}$.</p>
+<p>If $\alpha$ is irrational, then $\|q\alpha\|>0$ for all $q\ge1$. Choosing $p$ with $|q\alpha-p|=\|q\alpha\|$, we get $|\alpha-\frac pq|\le\frac1{q(Q+1)}\lt \frac1{q^2}$. As $Q\to\infty$, the bound $\frac1{Q+1}$ tends to $0$, and since each fixed $q$ has $\|q\alpha\|>0$, infinitely many distinct $q$ occur. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box def" id="d-cf"><div class="bar"><span class="hd"><b>Definition 39.2</b> (Continued fractions)</span><span class="src"><a class="cite" href="#b-khi64">[Khi64, Ch. I]</a><a class="cite" href="#b-hw08">[HW08, Ch. X]</a></span></div><div class="bd">
+<p>For irrational $\alpha$, define $\alpha_0=\alpha$, and recursively $a_n=\lfloor\alpha_n\rfloor$ and $\alpha_{n+1}=\frac1{\alpha_n-a_n}$. The integers $a_0\in\mathbb Z$ and $a_n\ge1$ for $n\ge1$ are the <b>partial quotients</b>, and we write $\alpha=[a_0;a_1,a_2,\ldots]$. The <b>convergents</b> $p_n/q_n$ are defined by $p_{-1}=1$, $q_{-1}=0$, $p_0=a_0$, $q_0=1$, and
+$$p_n=a_np_{n-1}+p_{n-2},\qquad q_n=a_nq_{n-1}+q_{n-2}\qquad(n\ge1),$$
+with $p_{-2}=0$ and $q_{-2}=1$.</p></div></div>
+
+<div class="box lem" id="l-cf"><div class="bar"><span class="hd"><b>Lemma 39.3</b> (Basic properties of convergents)</span><span class="src"><a class="cite" href="#b-khi64">[Khi64, Ch. I]</a><a class="cite" href="#b-hw08">[HW08, Ch. X]</a></span></div><div class="bd">
+<p>For all $n\ge0$,</p>
+<ol>
+<li>$\alpha=\dfrac{\alpha_{n+1}p_n+p_{n-1}}{\alpha_{n+1}q_n+q_{n-1}}$,</li>
+<li>$p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}$, so $\gcd(p_n,q_n)=1$,</li>
+<li>$\dfrac1{q_n(q_n+q_{n+1})}\lt \Bigl|\alpha-\dfrac{p_n}{q_n}\Bigr|\lt \dfrac1{q_nq_{n+1}}\le\dfrac1{a_{n+1}q_n^2}$.</li>
+</ol></div>
+<details><summary>Proof</summary><div>
+<p>For (1), induct on $n$. For $n=0$, $\alpha=a_0+\frac1{\alpha_1}=\frac{\alpha_1a_0+1}{\alpha_1}$, which is the claim since $p_{-1}=1$ and $q_{-1}=0$. If (1) holds for $n-1$, substitute $\alpha_n=a_n+\frac1{\alpha_{n+1}}$ into
+$$\alpha=\frac{\alpha_np_{n-1}+p_{n-2}}{\alpha_nq_{n-1}+q_{n-2}},$$
+multiply numerator and denominator by $\alpha_{n+1}$, and use the recurrences, which gives
+$$\alpha=\frac{\alpha_{n+1}(a_np_{n-1}+p_{n-2})+p_{n-1}}{\alpha_{n+1}(a_nq_{n-1}+q_{n-2})+q_{n-1}}=\frac{\alpha_{n+1}p_n+p_{n-1}}{\alpha_{n+1}q_n+q_{n-1}}.$$</p>
+<p>For (2), the recurrence gives $p_nq_{n-1}-p_{n-1}q_n=-(p_{n-1}q_{n-2}-p_{n-2}q_{n-1})$, and the value for $n=-1$ is $p_{-1}q_{-2}-p_{-2}q_{-1}=1$, so the value at $n$ is $(-1)^{n+1}=(-1)^{n-1}$.</p>
+<p>For (3), subtract $\frac{p_n}{q_n}$ from (1) and use (2),
+$$\alpha-\frac{p_n}{q_n}=\frac{q_n(\alpha_{n+1}p_n+p_{n-1})-p_n(\alpha_{n+1}q_n+q_{n-1})}{q_n(\alpha_{n+1}q_n+q_{n-1})}=\frac{(-1)^n}{q_n(\alpha_{n+1}q_n+q_{n-1})}.$$
+Since $a_{n+1}\lt \alpha_{n+1}\lt a_{n+1}+1$, the denominator lies strictly between $q_n(a_{n+1}q_n+q_{n-1})=q_nq_{n+1}$ and $q_n(q_{n+1}+q_n)$, which gives the two bounds, and $q_{n+1}\ge a_{n+1}q_n$ gives the last. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-leg"><div class="bar"><span class="hd"><b>Theorem 39.4</b> (Best approximations, Lagrange, Legendre)</span><span class="src"><a class="cite" href="#b-khi64">[Khi64, Ch. II]</a><a class="cite" href="#b-hw08">[HW08, Thm. 184]</a></span></div><div class="bd">
+<p>If $p/q$ is a fraction in lowest terms with $\bigl|\alpha-\frac pq\bigr|\lt \frac1{2q^2}$, then $p/q$ is a convergent of $\alpha$. Moreover, for every $n\ge1$ and every $q$ with $1\le q\lt q_{n+1}$, we have $\|q\alpha\|\ge\|q_n\alpha\|$, so the convergents are exactly the best approximations of the second kind.</p></div>
+<details><summary>Proof</summary><div>
+<p>We prove the second statement first, in the form that $|q\alpha-p|\ge|q_n\alpha-p_n|$ for all integers $p$ and $1\le q\lt q_{n+1}$. By <a href="#l-cf">Lemma 39.3</a>(2), the matrix with columns $(p_n,q_n)$ and $(p_{n+1},q_{n+1})$ has determinant $\pm1$, so there are integers $x,y$ with $p=xp_n+yp_{n+1}$ and $q=xq_n+yq_{n+1}$. If $y=0$, then $q=xq_n$ with $x\ne0$, and $|q\alpha-p|=|x||q_n\alpha-p_n|$. If $y\ne0$, then $x\ne0$, since $q\lt q_{n+1}$, and $x$ and $y$ have opposite signs, since $q=xq_n+yq_{n+1}>0$ and $q\lt q_{n+1}$. By <a href="#l-cf">Lemma 39.3</a>(3), $q_n\alpha-p_n$ and $q_{n+1}\alpha-p_{n+1}$ also have opposite signs, so the two terms of $q\alpha-p=x(q_n\alpha-p_n)+y(q_{n+1}\alpha-p_{n+1})$ have the same sign, and $|q\alpha-p|\ge|x||q_n\alpha-p_n|\ge|q_n\alpha-p_n|$.</p>
+<p>For the first statement, choose $n$ with $q_n\le q\lt q_{n+1}$. If $p/q\ne p_n/q_n$, then $|qp_n-pq_n|\ge1$, and by the second statement $|q_n\alpha-p_n|\le|q\alpha-p|\lt \frac1{2q}$. Hence
+$$\frac1{qq_n}\le\Bigl|\frac{p_n}{q_n}-\frac pq\Bigr|\le\Bigl|\alpha-\frac{p_n}{q_n}\Bigr|+\Bigl|\alpha-\frac pq\Bigr|\lt \frac1{2qq_n}+\frac1{2q^2},$$
+which gives $\frac1{2qq_n}\lt \frac1{2q^2}$, that is, $q\lt q_n$, a contradiction. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-hur"><div class="bar"><span class="hd"><b>Theorem 39.5</b> (Hurwitz's theorem, 1891)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Thm. 193–194]</a><a class="cite" href="#b-aig13">[Aig13, Ch. 1]</a></span></div><div class="bd">
+<p>For every irrational $\alpha$ there are infinitely many fractions with $\bigl|\alpha-\frac pq\bigr|\lt \frac1{\sqrt5\,q^2}$. The constant $\sqrt5$ cannot be replaced by any larger constant when $\alpha=\varphi=\frac{1+\sqrt5}2$.</p></div>
+<details><summary>Proof</summary><div>
+<p>For the first statement, we show that among any three consecutive convergents at least one satisfies the inequality. Suppose that $p_n/q_n$ and $p_{n+1}/q_{n+1}$ both fail it. By <a href="#l-cf">Lemma 39.3</a>, the errors $\alpha-\frac{p_n}{q_n}$ and $\alpha-\frac{p_{n+1}}{q_{n+1}}$ have opposite signs, so their absolute values add up to $\bigl|\frac{p_{n+1}}{q_{n+1}}-\frac{p_n}{q_n}\bigr|=\frac1{q_nq_{n+1}}$. Hence
+$$\frac1{q_nq_{n+1}}\ge\frac1{\sqrt5}\Bigl(\frac1{q_n^2}+\frac1{q_{n+1}^2}\Bigr),\qquad\text{that is,}\qquad\lambda+\frac1\lambda\le\sqrt5,\quad\lambda=\frac{q_{n+1}}{q_n}.$$
+This means $\varphi^{-1}\le\lambda\le\varphi$, and since $\lambda$ is rational, $\lambda\lt \varphi$ and $\lambda^{-1}>\varphi^{-1}=\varphi-1$. If $p_{n+2}/q_{n+2}$ also failed, the same argument would give $\frac{q_{n+2}}{q_{n+1}}\lt \varphi$. But
+$$\frac{q_{n+2}}{q_{n+1}}=a_{n+2}+\frac{q_n}{q_{n+1}}\ge1+\lambda^{-1}>1+(\varphi-1)=\varphi,$$
+a contradiction. So infinitely many convergents satisfy the inequality.</p>
+<p>For the optimality, let $c>\sqrt5$, and suppose $|\varphi-\frac pq|\lt \frac1{cq^2}$ for infinitely many $p/q$. Let $\bar\varphi=\frac{1-\sqrt5}2$, so that $\varphi+\bar\varphi=1$ and $\varphi\bar\varphi=-1$, and write $p=q\varphi+\frac\delta q$ with $|\delta|\lt \frac1c$. The integer
+$$p^2-pq-q^2=(p-q\varphi)(p-q\bar\varphi)=\frac\delta q\Bigl(q\sqrt5+\frac\delta q\Bigr)=\delta\sqrt5+\frac{\delta^2}{q^2}$$
+is nonzero, since $\varphi$ is irrational, so its absolute value is at least $1$. But for large $q$ its absolute value is at most $\frac{\sqrt5}c+\frac1{c^2q^2}\lt 1$, a contradiction. <span class="qed">∎</span></p></div></details></div>
+
+<p>The proof shows that the obstruction is the equation $p^2-pq-q^2=\pm1$, whose solutions are consecutive Fibonacci numbers, the convergents of $\varphi=[1;1,1,\ldots]$. If $\alpha$ is not equivalent to $\varphi$ under $\mathrm{PGL}_2(\mathbb Z)$, the constant improves to $\sqrt8$, and Markov showed in 1880 that the possible values below $3$ form a discrete sequence $\sqrt5,\sqrt8,\frac{\sqrt{221}}5,\ldots$ accumulating at $3$, indexed by the solutions of $x^2+y^2+z^2=3xyz$ [Aig13]. Figure 1 shows the quantity $q\|q\alpha\|$ for four numbers.</p>
+
+<figure class="viz" data-title="Rational approximation"><canvas id="dpCv" height="300" aria-label="The values of q times the distance from q alpha to the nearest integer, on a logarithmic scale in q"></canvas>
+<div class="ctl"><label>number <select id="dpA"><option value="phi" selected>golden ratio φ</option><option value="sqrt2">√2</option><option value="pi">π</option><option value="e">e</option></select></label> <button class="pri" id="dpPlay">Scan q</button><span class="out" id="dpOut"></span></div>
+<figcaption><b>Figure 1.</b> The values of $q\|q\alpha\|$ that lie below $0.6$, for $1\le q\le20000$, on a logarithmic scale in $q$, with the convergent denominators $q_n$ marked in magenta. By <a href="#t-leg">Theorem 39.4</a>, the record lows occur exactly at convergents, and by <a href="#l-cf">Lemma 39.3</a>, $q_n\|q_n\alpha\|$ is roughly $\frac1{a_{n+1}}$. The dashed line is $\frac1{\sqrt5}$. For $\varphi$ the convergent values tend to $\frac1{\sqrt5}$ from both sides, so <a href="#t-hur">Theorem 39.5</a> is sharp, for $\sqrt2=[1;2,2,\ldots]$ they tend to $\frac1{\sqrt8}$, for $\pi$ the partial quotient $a_4=292$ gives the deep minimum at $q=113$, and for $e=[2;1,2,1,1,4,1,1,6,\ldots]$ the minima tend to $0$ slowly.</figcaption></figure>
+
+<div class="box rem" id="ex-39-1-1"><div class="bar"><span class="hd"><b>Example</b> (The continued fraction of $\pi$)</span></div><div class="bd"><p>$\pi=[3;7,15,1,292,1,1,1,\ldots]$, with convergents $3$, $\frac{22}7$, $\frac{333}{106}$, $\frac{355}{113}$. The large quotient $292$ makes $\frac{355}{113}$ exceptionally good, with $|\pi-\frac{355}{113}|=2.67\cdot10^{-7}$, far below the Hurwitz level $\frac1{\sqrt5\cdot113^2}=3.50\cdot10^{-5}$.</p></div></div>
+<div class="box rem" id="ex-39-1-2"><div class="bar"><span class="hd"><b>Example</b> (Dirichlet's theorem for $\sqrt2$)</span></div><div class="bd"><p>With $Q=10$, <a href="#t-dir">Theorem 39.1</a> promises $q\le10$ with $\|q\sqrt2\|\le\frac1{11}=0.0909$. The value $q=5$ works, since $5\sqrt2=7.0711$ and $\|5\sqrt2\|=0.0711$. The fraction $\frac75$ is a convergent of $\sqrt2=[1;2,2,2,\ldots]$.</p></div></div>
+<div class="box exr" id="sx-39-1-1"><div class="bar"><span class="hd"><b>Exercise 39.1.1</b></span></div><div class="bd"><p>Compute the convergents of $\sqrt2$ up to $q=70$ and check $p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}$.</p></div>
+<details><summary>Solution</summary><div><p>They are $\frac11,\frac32,\frac75,\frac{17}{12},\frac{41}{29},\frac{99}{70}$. For example $99\cdot29-41\cdot70=2871-2870=1$ and $41\cdot12-17\cdot29=492-493=-1$, alternating as in <a href="#l-cf">Lemma 39.3</a>.</p></div></details></div>
+<div class="box exr" id="sx-39-1-2"><div class="bar"><span class="hd"><b>Exercise 39.1.2</b></span></div><div class="bd"><p>Show that the constant $\sqrt5$ in <a href="#t-hur">Theorem 39.5</a> cannot be improved for the golden ratio $\phi=[1;1,1,\ldots]$.</p></div>
+<details><summary>Solution</summary><div><p>The convergents are $F_{n+1}/F_n$, and $|\phi-\frac{F_{n+1}}{F_n}|=\frac1{F_n(\phi F_n+F_{n-1})}$. Since $F_{n-1}/F_n\to\phi^{-1}$, $q^2|\phi-\frac pq|\to\frac1{\phi+\phi^{-1}}=\frac1{\sqrt5}$. So any larger constant admits only finitely many solutions.</p></div></details></div>
+<div class="box exr" id="sx-39-1-3"><div class="bar"><span class="hd"><b>Exercise 39.1.3</b></span></div><div class="bd"><p>Find the first partial quotients of $e$ and describe the pattern.</p></div>
+<details><summary>Solution</summary><div><p>$e=[2;1,2,1,1,4,1,1,6,1,1,8,\ldots]$, with blocks $1,2k,1$. Unbounded partial quotients mean that $e$ is not badly approximable.</p></div></details></div>
+</section>
+<!-- 39.2 -->
+<section class="sec" id="algebraic" data-t="Algebraic numbers">
+<h2><span class="num">39.2</span>Approximation of algebraic numbers</h2>
+
+<div class="box thm" id="t-liou"><div class="bar"><span class="hd"><b>Theorem 39.6</b> (Liouville's theorem, 1844)</span><span class="src"><a class="cite" href="#b-liou44">[Liou44]</a><a class="cite" href="#b-hw08">[HW08, Ch. XI]</a></span></div><div class="bd">
+<p>Let $\alpha$ be a real algebraic number of degree $d\ge2$. There is a constant $c(\alpha)>0$ such that $\bigl|\alpha-\frac pq\bigr|\ge\frac{c(\alpha)}{q^d}$ for all integers $p$ and $q\ge1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $f\in\mathbb Z[x]$ be the minimal polynomial of $\alpha$ with integral coprime coefficients, of degree $d$. Since $f$ is irreducible of degree at least $2$, it has no rational root, so $f(p/q)\ne0$, and $q^df(p/q)$ is a nonzero integer, whence $|f(p/q)|\ge q^{-d}$. Let $M=\max\{|f'(x)|\colon|x-\alpha|\le1\}$, which is positive. If $|\alpha-\frac pq|\le1$, the mean value theorem gives a $\xi$ between $\alpha$ and $\frac pq$ with
+$$q^{-d}\le\Bigl|f\Bigl(\frac pq\Bigr)\Bigr|=\Bigl|f(\alpha)-f\Bigl(\frac pq\Bigr)\Bigr|=|f'(\xi)|\,\Bigl|\alpha-\frac pq\Bigr|\le M\Bigl|\alpha-\frac pq\Bigr|.$$
+If $|\alpha-\frac pq|>1$, then trivially $|\alpha-\frac pq|>q^{-d}$. So $c(\alpha)=\min(1,M^{-1})$ works. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="c-liou"><div class="bar"><span class="hd"><b>Corollary 39.7</b> (Liouville numbers are transcendental)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. XI]</a></span></div><div class="bd">
+<p>The number $\lambda=\sum_{k\ge1}10^{-k!}$ is transcendental.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $q_n=10^{n!}$ and $p_n=q_n\sum_{k\le n}10^{-k!}$, an integer. Then
+$$0\lt \lambda-\frac{p_n}{q_n}=\sum_{k>n}10^{-k!}\lt 2\cdot10^{-(n+1)!}=\frac2{q_n^{\,n+1}}.$$
+The number $\lambda$ is irrational, since its decimal expansion is not periodic. If it were algebraic of degree $d\ge2$, <a href="#t-liou">Theorem 39.6</a> would give $\frac{c}{q_n^d}\lt \frac2{q_n^{n+1}}$, that is, $q_n^{n+1-d}\lt \frac2c$ for all $n$, which fails for large $n$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-roth"><div class="bar"><span class="hd"><b>Theorem 39.8</b> (The Thue–Siegel–Roth theorem, 1955)</span><span class="src"><a class="cite" href="#b-rot55">[Rot55]</a><a class="cite" href="#b-sch80">[Sch80, Ch. V–VI]</a><a class="cite" href="#b-bug04">[Bug04, Ch. 2]</a></span></div><div class="bd">
+<p>Let $\alpha$ be a real algebraic irrational number and $\varepsilon>0$. Then there are only finitely many fractions $p/q$ with
+$$\Bigl|\alpha-\frac pq\Bigr|\lt \frac1{q^{2+\varepsilon}}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Suppose there are infinitely many such fractions. Choose $m$ large in terms of $\varepsilon$ and $d=\deg\alpha$, and fractions $p_1/q_1,\ldots,p_m/q_m$ among them with $q_1$ large and each $q_{h+1}$ much larger than $q_h$. By Siegel's lemma, a pigeonhole argument for linear systems with integer coefficients, there is a nonzero polynomial $P(x_1,\ldots,x_m)$ with integer coefficients of moderate size, of degree at most $r_h$ in $x_h$, with $r_hq_h$ roughly constant, which vanishes to a high weighted order, its index, at $(\alpha,\ldots,\alpha)$. Taylor expansion shows that a derivative of $P$ is then very small at $(p_1/q_1,\ldots,p_m/q_m)$, and since its value there is a rational number with denominator dividing $\prod q_h^{r_h}$, it must vanish. Roth's lemma, the deep step, shows that a polynomial with controlled degrees and coefficients cannot vanish to high index at a point whose coordinates have rapidly increasing heights, which contradicts the vanishing. See [Sch80, Ch. VI]. <span class="qed">∎</span></p></div></details></div>
+
+<p>The exponent $2$ is best possible by <a href="#t-dir">Theorem 39.1</a>. The proof is ineffective, since it gives a bound for the number of exceptional fractions but not for their size. The successive exponents were $d$ by Liouville in 1844, $\frac d2+1$ by Thue in 1909, $2\sqrt d$ by Siegel in 1921, $\sqrt{2d}$ by Dyson and Gelfond in 1947, and $2$ by Roth in 1955, for which Roth received the Fields Medal in 1958.</p>
+
+<div class="box lem" id="c-thue"><div class="bar"><span class="hd"><b>Corollary 39.9</b> (Thue equations)</span><span class="src"><a class="cite" href="#b-sch80">[Sch80, Ch. V]</a><a class="cite" href="#b-bug04">[Bug04, Ch. 2]</a></span></div><div class="bd">
+<p>Let $F(x,y)\in\mathbb Z[x,y]$ be a binary form of degree $d\ge3$ which is irreducible over $\mathbb Q$, and $m\ne0$ an integer. Then the equation $F(x,y)=m$ has only finitely many solutions in integers.</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $F(x,y)=a_0\prod_{i=1}^d(x-\alpha_iy)$, with distinct algebraic numbers $\alpha_i$ of degree $d$, and $a_0\ne0$ since $F$ is irreducible. For a solution with $y\ne0$, at least one factor satisfies $|x-\alpha_iy|\le(|m|/|a_0|)^{1/d}$. If $|y|$ is large, then for $j\ne i$ we have $|x-\alpha_jy|\ge|\alpha_i-\alpha_j||y|-|x-\alpha_iy|\ge c|y|$ with $c>0$ depending on $F$. Hence
+$$|x-\alpha_iy|=\frac{|m|}{|a_0|\prod_{j\ne i}|x-\alpha_jy|}\le\frac{C}{|y|^{d-1}},\qquad\Bigl|\alpha_i-\frac xy\Bigr|\le\frac C{|y|^d}.$$
+If $\alpha_i$ is not real, then $|x-\alpha_iy|\ge|\operatorname{Im}\alpha_i||y|$, which is incompatible with the last display for large $|y|$. If $\alpha_i$ is real, then since $d\ge3>2+\varepsilon$ with $\varepsilon=\frac12$, <a href="#t-roth">Theorem 39.8</a> allows only finitely many fractions $x/y$, and each fraction gives at most finitely many solutions, since $F(tx_0,ty_0)=t^dF(x_0,y_0)$. Finally, $y=0$ gives $a_0x^d=m$, with at most two solutions, and solutions with bounded $|y|$ have bounded $|x|$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-subspace"><div class="bar"><span class="hd"><b>Theorem 39.10</b> (Schmidt's subspace theorem, 1972)</span><span class="src"><a class="cite" href="#b-sch80">[Sch80, Ch. VI]</a><a class="cite" href="#b-bug04">[Bug04, Ch. 2]</a></span></div><div class="bd">
+<p>Let $L_1,\ldots,L_n$ be linearly independent linear forms in $n$ variables with real algebraic coefficients, and $\varepsilon>0$. Then the integer points $\mathbf x\in\mathbb Z^n\setminus\{0\}$ with
+$$|L_1(\mathbf x)\cdots L_n(\mathbf x)|\lt \|\mathbf x\|^{-\varepsilon}$$
+lie in finitely many proper linear subspaces of $\mathbb Q^n$.</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Run Roth's argument in all $n$ dimensions at once. Each solution makes a parallelepiped defined by the $L_i$ contain an unusually small lattice vector, Minkowski's theory turns this into a subspace spanned by small vectors, and an auxiliary polynomial with Roth's lemma shows that only finitely many such subspaces can occur.</p><div class="flow"><span>solution $\mathbf x$</span><span>small first minimum</span><span>gap in successive minima</span><span>subspace $S(Q)$</span><span>auxiliary polynomial</span><span class=goal>finitely many $S$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>Normalise so that $|\det(L_1,\ldots,L_n)|=1$. A solution $\mathbf x$ lies in the parallelepiped $\Pi(Q)=\{\mathbf y\,;\,|L_i(\mathbf y)|\le Q^{c_i}\}$, with $\sum_ic_i=-\delta$ and $Q$ of size $\|\mathbf x\|$, for one of finitely many choices of $(c_i)$</td><td>pigeonhole on the sizes of $|L_i(\mathbf x)|$</td></tr><tr><td>2</td><td>The successive minima of $\Pi(Q)$ satisfy $\lambda_1\cdots\lambda_n\asymp\operatorname{vol}(\Pi(Q))^{-1}\asymp Q^{\delta}$, so not all are at most $1$. If $k$ is the largest index with $\lambda_k\le1$, then $k\lt n$, and $\mathbf x$ lies in the rational subspace $S(Q)$ spanned by the first $k$ minimal vectors</td><td>Minkowski's second theorem, extending <a href="module-34.html#l-mink">Lemma 34.4</a></td></tr><tr><td>3</td><td>Passing to the $k$-th exterior power with Mahler's compound bodies reduces to the case where the gap is between $\lambda_{n-1}$ and $\lambda_n$, so $S(Q)$ is a hyperplane</td><td>Mahler's theory of compound bodies, Davenport's lemma</td></tr><tr><td>4</td><td>If infinitely many distinct hyperplanes $S(Q_1),\ldots,S(Q_m)$ occurred, with rapidly increasing $Q_h$, an auxiliary polynomial in $m$ blocks of $n$ variables with integer coefficients would vanish to high index along the $L_i$</td><td>Siegel's lemma, as in the proof of <a href="#t-roth">Theorem 39.8</a></td></tr><tr><td>5</td><td>Evaluating at the hyperplanes gives a nonzero integer smaller than $1$ unless the polynomial vanishes to high index there, which Roth's lemma forbids</td><td>Roth's lemma, or Faltings's product theorem</td></tr><tr><td>6</td><td>So the hyperplanes $S(Q)$ for large $Q$ take finitely many values, and the finitely many solutions of bounded norm lie in finitely many lines</td><td>Northcott type finiteness</td></tr></table><p class="idea"><b>Full proof.</b> [Sch80, Ch. VI] proves the theorem, and [BG06, Ch. 7] gives a proof through Faltings's product theorem. Schmidt's quantitative version of 1989 and Evertse's refinements bound the number of subspaces, but not their heights, so the theorem remains ineffective, like <a href="#t-roth">Theorem 39.8</a>.</p></div><p>The table shows how the subspace theorem is used.</p><table class="road"><tr><th>Consequence</th><th>Choice of forms</th></tr><tr><td>Roth's theorem 39.8</td><td>$n=2$, $L_1=x$, $L_2=\alpha x-y$</td></tr><tr><td>simultaneous approximation $|\alpha_i-p_i/q|\lt q^{-1-1/(n-1)-\varepsilon}$ has finitely many solutions when $1,\alpha_1,\ldots,\alpha_{n-1}$ are linearly independent algebraic numbers</td><td>$L_0=q$, $L_i=\alpha_iq-p_i$</td></tr><tr><td>unit equations $u_1+\cdots+u_n=1$ have finitely many non-degenerate solutions</td><td>$p$-adic version of Schlickewei, with coordinate forms at each place</td></tr><tr><td>Siegel's theorem on integral points</td><td>Corvaja and Zannier [CZ02], forms given by functions with poles at infinity</td></tr></table></div></details></div>
+
+<p>For $n=2$ and $L_1(x,y)=x$, $L_2(x,y)=\alpha x-y$, <a href="#t-subspace">Theorem 39.10</a> is Roth's theorem. Its $p$-adic extension by Schlickewei gives the finiteness of the number of non-degenerate solutions of unit equations, and with it results on linear recurrences, such as the Skolem–Mahler–Lech theorem, and on integral points on curves, Chapter 41.</p>
+
+<div class="box rem" id="ex-39-2-1"><div class="bar"><span class="hd"><b>Example</b> (Liouville's bound for $\sqrt[3]2$)</span></div><div class="bd"><p>For $\alpha=\sqrt[3]2=1.259921$ and $\frac pq=\frac54$, $|\alpha-\frac54|=0.00992$, and $q^3|\alpha-\frac pq|=0.635$. <a href="#t-liou">Theorem 39.6</a> asserts that this quantity stays above a positive constant for every $p/q$, while Roth's theorem gives $q^{2+\varepsilon}|\alpha-\frac pq|\to\infty$.</p></div></div>
+<div class="box rem" id="ex-39-2-2"><div class="bar"><span class="hd"><b>Example</b> (A Thue equation)</span></div><div class="bd"><p>The equation $x^3-2y^3=1$ has the solutions $(1,0)$ and $(-1,-1)$, and a search over $|x|,|y|\le50$ finds no others. <a href="#c-thue">Corollary 39.9</a> guarantees finiteness, since $x^3-2y^3$ is irreducible of degree $3$, and the full solution set is known to be just these two.</p></div></div>
+<div class="box exr" id="sx-39-2-1"><div class="bar"><span class="hd"><b>Exercise 39.2.1</b></span></div><div class="bd"><p>Prove the Liouville bound for $\alpha=\sqrt2$, with $c=\frac14$ for $q\ge1$ and $|\sqrt2-\frac pq|\le1$.</p></div>
+<details><summary>Solution</summary><div><p>$|p^2-2q^2|\ge1$ since $\sqrt2$ is irrational. So $|\sqrt2-\frac pq|\cdot|\sqrt2+\frac pq|\ge\frac1{q^2}$, and $|\sqrt2+\frac pq|\le2\sqrt2+1\lt4$. Hence $|\sqrt2-\frac pq|\gt\frac1{4q^2}$.</p></div></details></div>
+<div class="box exr" id="sx-39-2-2"><div class="bar"><span class="hd"><b>Exercise 39.2.2</b></span></div><div class="bd"><p>Explain why the Liouville number $\lambda=\sum10^{-k!}$ violates <a href="#t-liou">Theorem 39.6</a> for every degree.</p></div>
+<details><summary>Solution</summary><div><p>Truncating at $k=n$ gives $\frac p{q}$ with $q=10^{n!}$ and $|\lambda-\frac pq|\le2\cdot10^{-(n+1)!}=2q^{-(n+1)}$. For any $d$ and $c$, this is below $c/q^d$ once $n\ge d$ is large, so $\lambda$ cannot be algebraic.</p></div></details></div>
+<div class="box exr" id="sx-39-2-3"><div class="bar"><span class="hd"><b>Exercise 39.2.3</b></span></div><div class="bd"><p>Why does <a href="#t-roth">Theorem 39.8</a> not give a bound for the size of solutions of Thue equations?</p></div>
+<details><summary>Solution</summary><div><p>Roth's proof is ineffective, since it shows that two very good approximations cannot coexist, but gives no bound for the first one. Effective results for Thue equations come from Baker's theory of linear forms in logarithms.</p></div></details></div>
+</section>
+
+<!-- 39.3 -->
+<section class="sec" id="metric" data-t="Metric theory">
+<h2><span class="num">39.3</span>The metric theory</h2>
+
+<div class="box thm" id="t-khi"><div class="bar"><span class="hd"><b>Theorem 39.11</b> (Khintchine's theorem, 1924)</span><span class="src"><a class="cite" href="#b-khi24">[Khi24]</a><a class="cite" href="#b-khi64">[Khi64, Ch. III]</a></span></div><div class="bd">
+<p>Let $\psi\colon\mathbb N\to[0,\frac12]$, and let $W(\psi)$ be the set of $\alpha\in[0,1]$ with $\|q\alpha\|\lt \psi(q)$ for infinitely many $q$. If $\sum_q\psi(q)\lt \infty$, then $W(\psi)$ has Lebesgue measure $0$. If $\psi$ is nonincreasing and $\sum_q\psi(q)=\infty$, then $W(\psi)$ has measure $1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>We prove the first statement. Let $E_q=\{\alpha\in[0,1]\mid\|q\alpha\|\lt \psi(q)\}$. The condition says that $q\alpha$ lies within $\psi(q)$ of an integer $p$ with $0\le p\le q$, so $\alpha$ lies within $\psi(q)/q$ of $p/q$. Hence $E_q$ is covered by $q+1$ intervals of length $2\psi(q)/q$, of which the two at the endpoints $0$ and $1$ meet $[0,1]$ in half their length, so $|E_q|\le2\psi(q)$. Since $W(\psi)=\bigcap_{Q}\bigcup_{q\ge Q}E_q$, its measure is at most $\sum_{q\ge Q}2\psi(q)$ for every $Q$, which tends to $0$. This is the Borel–Cantelli lemma.</p>
+<p>The divergence half requires a quasi-independence of the sets $E_q$, which fails in general because of common factors, and Khintchine used the monotonicity of $\psi$ to restrict to $q$ in dyadic ranges where the overlaps can be controlled. See [Khi64, Ch. III]. <span class="qed">∎</span></p></div></details></div>
+
+<p>With $\psi(q)=q^{-1-\varepsilon}$, the first half shows that almost every $\alpha$ has only finitely many approximations with $|\alpha-\frac pq|\lt q^{-2-\varepsilon}$, the same conclusion as Roth's theorem for algebraic numbers. With $\psi(q)=\frac1{q\log q}$, the second half shows that almost every $\alpha$ has infinitely many approximations with $|\alpha-\frac pq|\lt \frac1{q^2\log q}$, so almost every number is better approximable than $\varphi$ and has unbounded partial quotients.</p>
+
+<div class="box thm" id="t-gk"><div class="bar"><span class="hd"><b>Theorem 39.12</b> (The Gauss–Kuzmin and Lévy theorems)</span><span class="src"><a class="cite" href="#b-khi64">[Khi64, Ch. III]</a><a class="cite" href="#b-ew11">[EW11, Ch. 3]</a></span></div><div class="bd">
+<p>For almost every $\alpha\in[0,1]$, with partial quotients $a_n$ and convergent denominators $q_n$,</p>
+<ol>
+<li>for each $k\ge1$, the proportion of $n\le N$ with $a_n=k$ tends to $\log_2\Bigl(1+\dfrac1{k(k+2)}\Bigr)$,</li>
+<li>$\dfrac1n\log q_n\to\dfrac{\pi^2}{12\log2}\approx1.18657$,</li>
+<li>the geometric mean $(a_1\cdots a_n)^{1/n}$ tends to Khinchin's constant $K_0=\prod_{k\ge1}\Bigl(1+\dfrac1{k(k+2)}\Bigr)^{\log_2k}\approx2.68545$.</li>
+</ol></div>
+<details><summary>Proof</summary><div>
+<p>The Gauss map $T(x)=\{1/x\}$ on $[0,1)$ shifts the continued fraction, $a_{n+1}(x)=a_1(T^nx)$, and preserves the probability measure $d\mu=\frac{dx}{(1+x)\log2}$, as one checks from the identity $\sum_{k\ge1}\frac1{(k+x)(k+x+1)}=\frac1{1+x}$. It is ergodic for $\mu$, by a bounded distortion argument on the cylinder sets of fixed initial quotients. Birkhoff's ergodic theorem applied to the indicator of $\{a_1=k\}=(\frac1{k+1},\frac1k]$, whose $\mu$-measure is $\log_2\frac{(k+1)^2}{k(k+2)}$, gives (1), and applied to $\log a_1$ gives (3). For (2), note that $\frac{q_{n-1}}{q_n}\approx T^nx$ up to bounded errors, so that $\log q_n\approx-\sum_{j\lt n}\log T^jx$, and the ergodic theorem gives $-\int_0^1\log x\,d\mu=\frac{\pi^2}{12\log2}$. See [EW11, Ch. 3]. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Gauss–Kuzmin"><canvas id="gkCv" height="300" aria-label="Frequencies of continued fraction partial quotients against the Gauss-Kuzmin law"></canvas>
+<div class="ctl"><button class="pri" id="gkPlay">Expand</button><span class="out" id="gkOut"></span></div>
+<figcaption><b>Figure 2.</b> The frequencies of the partial quotients $a_1,\ldots,a_8$ of up to $40000$ pseudorandom numbers in $[0,1]$, for $k=1,\ldots,12$, against the Gauss–Kuzmin law $\log_2\bigl(1+\frac1{k(k+2)}\bigr)$ (magenta). About $41.5\%$ of all partial quotients equal $1$. The small excess of ones in the data comes from the first quotient, which for a uniformly distributed number equals $k$ with probability $\frac1{k(k+1)}$, so that $a_1=1$ half the time, and the law of $a_n$ approaches the Gauss–Kuzmin law exponentially fast as $n$ grows. The readout also gives the geometric mean of the quotients, to be compared with Khinchin's constant. Only the first eight quotients are used, because each step of the expansion amplifies the rounding error of the floating point input.</figcaption></figure>
+
+<div class="box thm" id="t-ds"><div class="bar"><span class="hd"><b>Theorem 39.13</b> (The Duffin–Schaeffer theorem, Koukoulopoulos–Maynard, 2020)</span><span class="src"><a class="cite" href="#b-km20">[KM20]</a></span></div><div class="bd">
+<p>Let $\psi\colon\mathbb N\to[0,\infty)$ be any function. For almost every $\alpha$ there are infinitely many reduced fractions $a/q$ with $|\alpha-\frac aq|\lt \frac{\psi(q)}q$ if $\sum_q\frac{\psi(q)\varphi(q)}q=\infty$, and only finitely many if the sum converges.</p></div>
+<details><summary>Proof</summary><div>
+<p>The convergence half is the Borel–Cantelli argument of <a href="#t-khi">Theorem 39.11</a> with $\varphi(q)$ reduced fractions in place of $q+1$. For divergence, Gallagher's zero-one law reduces the problem to showing that the limsup set has positive measure, which by a second moment argument requires bounding the overlaps $|A_q\cap A_r|$ of the sets $A_q$ of good $\alpha$ on average. Koukoulopoulos and Maynard encoded the pairs $(q,r)$ with large overlap as edges of a graph with many common prime factors, and used an iterative compression argument on such graphs to show that they carry little weight. See [KM20]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-lit"><div class="bar"><span class="hd"><b>Conjecture 39.14</b> (Littlewood's conjecture, about 1930)</span><span class="src"><a class="cite" href="#b-ekl06">[EKL06]</a></span></div><div class="bd">
+<p>For all real $\alpha,\beta$, $\displaystyle\liminf_{q\to\infty}q\,\|q\alpha\|\,\|q\beta\|=0$.</p></div></div>
+
+<p>The conjecture holds if either $\alpha$ or $\beta$ has unbounded partial quotients, so the difficulty is in pairs of badly approximable numbers, such as $\sqrt2$ and $\sqrt3$. Einsiedler, Katok and Lindenstrauss proved in 2006, using measure rigidity for the action of the diagonal group on $\mathrm{SL}_3(\mathbb R)/\mathrm{SL}_3(\mathbb Z)$, that the set of exceptional pairs has Hausdorff dimension $0$ [EKL06].</p>
+
+<div class="box rem" id="ex-39-3-1"><div class="bar"><span class="hd"><b>Example</b> (Gauss–Kuzmin statistics for $\pi$)</span></div><div class="bd"><p>Among the first $999$ partial quotients of $\pi$ after $a_0$, the proportion of $1$'s is $0.412$ and of $2$'s is $0.178$, against $\log_2\frac43=0.415$ and $\log_2\frac98=0.170$. The geometric mean is $2.665$, near Khinchin's constant $2.685$, and $\frac1n\log q_n=1.179$, near Lévy's constant $1.187$. These agree with <a href="#t-gk">Theorem 39.12</a>, although $\pi$ is not known to be typical.</p></div></div>
+<div class="box rem" id="ex-39-3-2"><div class="bar"><span class="hd"><b>Example</b> (Littlewood's product for $\sqrt2$ and $\sqrt3$)</span></div><div class="bd"><p>The minimum of $q\|q\sqrt2\|\|q\sqrt3\|$ over $q\lt10^5$ is $0.00466$, attained at $q=10864$. Conjecture 39.14 asks that this tends to $0$ along a subsequence, which for pairs of quadratic irrationals in the same cubic field is a theorem of Cassels and Swinnerton-Dyer, but not here.</p></div></div>
+<div class="box exr" id="sx-39-3-1"><div class="bar"><span class="hd"><b>Exercise 39.3.1</b></span></div><div class="bd"><p>Decide whether almost every $\alpha$ has infinitely many $q$ with $\|q\alpha\|\lt\frac1{q\log q}$.</p></div>
+<details><summary>Solution</summary><div><p>$\sum_q\frac1{q\log q}$ diverges and $\psi$ is decreasing, so Khintchine's theorem gives full measure. For $\frac1{q\log^2q}$ the sum converges, and the set has measure $0$.</p></div></details></div>
+<div class="box exr" id="sx-39-3-2"><div class="bar"><span class="hd"><b>Exercise 39.3.2</b></span></div><div class="bd"><p>Compute the Gauss–Kuzmin probability that $a_n\ge3$.</p></div>
+<details><summary>Solution</summary><div><p>$1-\log_2\frac43-\log_2\frac98=1-\log_2\frac32=1-0.585=0.415$.</p></div></details></div>
+<div class="box exr" id="sx-39-3-3"><div class="bar"><span class="hd"><b>Exercise 39.3.3</b></span></div><div class="bd"><p>Show that Littlewood's conjecture holds when $\alpha$ has unbounded partial quotients.</p></div>
+<details><summary>Solution</summary><div><p>Then $\liminf q\|q\alpha\|=0$ along the convergents preceding large partial quotients, since $q_n\|q_n\alpha\|\lt\frac1{a_{n+1}}$. As $\|q\beta\|\le\frac12$, the product also tends to $0$ along these $q$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Continued fractions appear implicitly in the Euclidean algorithm and were used by Bombelli and Cataldi for square roots. Huygens used them around 1680 to design the gears of a planetarium, Euler developed their theory and expanded $e$, and Lagrange proved in 1770 that quadratic irrationals have periodic expansions. Dirichlet's approximation theorem of 1842 introduced the pigeonhole principle. Liouville constructed the first transcendental numbers in 1844, and Hurwitz proved his theorem in 1891.</p>
+<p>Gauss stated the limiting distribution of partial quotients in a letter to Laplace in 1812, and Kuzmin proved it in 1928, with an exponential rate of convergence. Khintchine founded the metric theory in 1924. The Duffin–Schaeffer conjecture of 1941 was proved by Koukoulopoulos and Maynard in 2020, and Maynard's work on it was cited in his Fields Medal of 2022.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\sqrt2=[1;2,2,2,\ldots]$, and that the convergents $p_n/q_n$ satisfy $p_n^2-2q_n^2=\pm1$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\sqrt2=1+(\sqrt2-1)$ and $\frac1{\sqrt2-1}=\sqrt2+1=2+(\sqrt2-1)$, so $\alpha_n=\sqrt2+1$ and $a_n=2$ for all $n\ge1$. The convergents satisfy $p_n+q_n\sqrt2=(1+\sqrt2)^{n+1}$, by induction from the recurrences, and taking norms gives $p_n^2-2q_n^2=(-1)^{n+1}$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Use <a href="#c-thue">Corollary 39.9</a> to show that $x^3-2y^3=m$ has finitely many integer solutions for every $m\ne0$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The form $x^3-2y^3$ has degree $3$ and is irreducible over $\mathbb Q$, since $X^3-2$ has no rational root and is therefore irreducible, being of degree $3$. <a href="#c-thue">Corollary 39.9</a> applies.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Use <a href="#t-khi">Theorem 39.11</a> to show that for almost every $\alpha$ the inequality $\|q\alpha\|\lt \frac1{q(\log q)^2}$ has only finitely many solutions, while $\|q\alpha\|\lt \frac1{q\log q}$ has infinitely many.</p></div>
+<details><summary>Solution</summary><div>
+<p>The series $\sum_{q\ge2}\frac1{q(\log q)^2}$ converges and $\sum_{q\ge2}\frac1{q\log q}$ diverges, by the integral test, and both functions are nonincreasing. The two halves of <a href="#t-khi">Theorem 39.11</a> apply.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>The continued fraction of $\pi$ begins $[3;7,15,1,292,1,\ldots]$. Compute the convergents up to $\frac{355}{113}$ and explain, with <a href="#l-cf">Lemma 39.3</a>, why $\frac{355}{113}$ is so accurate.</p></div>
+<details><summary>Solution</summary><div>
+<p>From $p_{-1}=1$, $q_{-1}=0$, $p_0=3$, $q_0=1$ and the recursion of <a href="#d-cf">Definition 39.2</a>,
+$$\frac{p_1}{q_1}=\frac{22}7,\qquad\frac{p_2}{q_2}=\frac{15\cdot22+3}{15\cdot7+1}=\frac{333}{106},\qquad\frac{p_3}{q_3}=\frac{333+22}{106+7}=\frac{355}{113}.$$
+The errors are $|\pi-\frac{22}7|\approx1.26\cdot10^{-3}$, $|\pi-\frac{333}{106}|\approx8.32\cdot10^{-5}$ and $|\pi-\frac{355}{113}|\approx2.67\cdot10^{-7}$. By <a href="#l-cf">Lemma 39.3</a> the error of $\frac{p_n}{q_n}$ is less than $\frac1{q_nq_{n+1}}$, and the next partial quotient $a_4=292$ makes $q_4=292\cdot113+106=33102$ very large. Hence $|\pi-\frac{355}{113}|\lt\frac1{113\cdot33102}\approx2.67\cdot10^{-7}$, and $113^2|\pi-\frac{355}{113}|\approx0.0034$, far below the generic $\frac1{\sqrt5}$ of Hurwitz.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Show that the constant $\sqrt5$ in <a href="#t-hur">Theorem 39.5</a> is best possible, by computing $q_n^2|\varphi-\frac{p_n}{q_n}|$ for the golden ratio $\varphi=[1;1,1,\ldots]$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The convergents of $\varphi$ are ratios of consecutive Fibonacci numbers, $\frac{F_{n+1}}{F_n}$. By Binet's formula, $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$ with $\psi=-1/\varphi$, and one finds $F_n^2\bigl|\varphi-\frac{F_{n+1}}{F_n}\bigr|=F_n|F_n\varphi-F_{n+1}|=F_n|\psi|^n\to\frac1{\sqrt5}$. Numerically the values for $F_n=8,89,10946,832040$ are $0.44582$, $0.44722$, $0.447213596$ and $0.4472135955$, approaching $\frac1{\sqrt5}\approx0.4472135955$. Since every $p/q$ with $|\varphi-\frac pq|\lt\frac1{2q^2}$ is a convergent by <a href="#t-leg">Theorem 39.4</a>, for every $c\gt\sqrt5$ only finitely many $p/q$ satisfy $|\varphi-\frac pq|\lt\frac1{cq^2}$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Prove the explicit Liouville bound $\bigl|\sqrt[3]2-\frac pq\bigr|\ge\frac1{10q^3}$ for all integers $p$ and $q\ge1$, and compare with <a href="#t-roth">Theorem 39.8</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Put $c=\sqrt[3]2\approx1.26$. If $|c-\frac pq|\ge1$ there is nothing to prove. Otherwise $0\lt\frac pq\lt c+1$, and $p^3-2q^3$ is a nonzero integer because $c$ is irrational. Hence
+$$1\le|p^3-2q^3|=q^3\Bigl|c-\frac pq\Bigr|\Bigl(\frac{p^2}{q^2}+\frac pqc+c^2\Bigr)\le q^3\Bigl|c-\frac pq\Bigr|\bigl(3c^2+3c+1\bigr),$$
+and $3c^2+3c+1\approx9.54\lt10$, which proves the claim. Near $\frac pq\approx c$ the factor is about $3c^2\approx4.76$, so the true constant is close to $\frac1{3\sqrt[3]4}\approx0.21$, and a search over $q\lt10^5$ finds $\min q^3|c-\frac pq|\approx0.26$. Roth's theorem gives much more, $|c-\frac pq|\gt q^{-2-\varepsilon}$ for large $q$, but with no computable constant, while Liouville's exponent $3$ is effective.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Compute the Gauss–Kuzmin probabilities in <a href="#t-gk">Theorem 39.12</a> for $k=1,2,3$, show that they sum to $1$ over all $k$, and find the median of $a_n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The probabilities are $\log_2\frac43\approx0.4150$, $\log_2\frac98\approx0.1699$ and $\log_2\frac{16}{15}\approx0.0931$. Since $1+\frac1{k(k+2)}=\frac{(k+1)^2}{k(k+2)}$, the product over $k\le K$ telescopes to $\frac{2(K+1)}{K+2}$, so
+$$\sum_{k\le K}\log_2\Bigl(1+\frac1{k(k+2)}\Bigr)=\log_2\frac{2(K+1)}{K+2}\longrightarrow\log_22=1.$$
+For $K=1$ the cumulative probability is $0.415\lt\frac12$, and for $K=2$ it is $\log_2\frac32\approx0.585\gt\frac12$, so the median of a typical partial quotient is $2$. The tail is heavy, $\mathbb P(a_n\gt K)=\log_2\frac{K+2}{K+1}\approx\frac1{K\log2}$, so the mean of $a_n$ is infinite, which is why Khinchin's constant uses the geometric mean.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Compare the Lévy constant $\frac{\pi^2}{12\log2}$ of <a href="#t-gk">Theorem 39.12</a> with $\lim\frac1n\log q_n$ for the golden ratio, and explain what the comparison says.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\varphi$ the denominators are Fibonacci numbers, $q_n=F_{n+1}\sim\frac{\varphi^{n+1}}{\sqrt5}$, so $\frac1n\log q_n\to\log\varphi\approx0.4812$. The Lévy constant is $\frac{\pi^2}{12\log2}\approx1.1866$, so for typical $\alpha$ the denominators grow like $e^{1.1866n}\approx3.276^n$, against $1.618^n$ for $\varphi$. Since $q_n\ge F_{n+1}$ for every $\alpha$ by the recursion with $a_n\ge1$, the golden ratio has the slowest possible growth. Its continued fraction, with all $a_n=1$, is far from typical, consistent with the Gauss–Kuzmin law, under which $a_n=1$ only $41.5\%$ of the time. The golden ratio belongs to the null set excluded in <a href="#t-gk">Theorem 39.12</a>.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Show that Conjecture 39.14 holds whenever $\alpha$ has unbounded partial quotients, so that only pairs of badly approximable numbers are in question.</p></div>
+<details><summary>Solution</summary><div>
+<p>For the convergent denominators $q_n$ of $\alpha$, <a href="#l-cf">Lemma 39.3</a> gives $\|q_n\alpha\|=|q_n\alpha-p_n|\lt\frac1{q_{n+1}}$, and $q_{n+1}\ge a_{n+1}q_n$, so $q_n\|q_n\alpha\|\lt\frac1{a_{n+1}}$. Since $\|q_n\beta\|\le\frac12$ for every $\beta$,
+$$q_n\|q_n\alpha\|\,\|q_n\beta\|\lt\frac1{2a_{n+1}}.$$
+If the $a_n$ are unbounded, the right side has $\liminf$ equal to $0$, and so does the left side, along a subsequence of $q=q_n\to\infty$. The same holds if $\beta$ has unbounded partial quotients. So a counterexample would need both $\alpha$ and $\beta$ to have bounded partial quotients. Einsiedler, Katok and Lindenstrauss showed that the exceptional set of pairs has Hausdorff dimension $0$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-aig13">[Aig13] M. Aigner, <i>Markov's Theorem and 100 Years of the Uniqueness Conjecture</i>, Springer, 2013.</li>
+<li id="b-bg06">[BG06] E. Bombieri, W. Gubler, <i>Heights in Diophantine Geometry</i>, Cambridge University Press, 2006.</li>
+<li id="b-bug04">[Bug04] Y. Bugeaud, <i>Approximation by Algebraic Numbers</i>, Cambridge Tracts in Mathematics 160, Cambridge University Press, 2004.</li>
+<li id="b-cz02">[CZ02] P. Corvaja, U. Zannier, A subspace theorem approach to integral points on curves, <i>C. R. Math. Acad. Sci. Paris</i> 334 (2002), 267–271.</li>
+<li id="b-ekl06">[EKL06] M. Einsiedler, A. Katok, E. Lindenstrauss, Invariant measures and the set of exceptions to Littlewood's conjecture, <i>Ann. of Math.</i> 164 (2006), 513–560.</li>
+<li id="b-ew11">[EW11] M. Einsiedler, T. Ward, <i>Ergodic Theory with a view towards Number Theory</i>, Graduate Texts in Mathematics 259, Springer, 2011.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., revised by D. R. Heath-Brown and J. H. Silverman, Oxford University Press, 2008.</li>
+<li id="b-khi24">[Khi24] A. Khintchine, Einige Sätze über Kettenbrüche, mit Anwendungen auf die Theorie der Diophantischen Approximationen, <i>Math. Ann.</i> 92 (1924), 115–125.</li>
+<li id="b-khi64">[Khi64] A. Ya. Khinchin, <i>Continued Fractions</i>, University of Chicago Press, 1964.</li>
+<li id="b-km20">[KM20] D. Koukoulopoulos, J. Maynard, On the Duffin–Schaeffer conjecture, <i>Ann. of Math.</i> 192 (2020), 251–307.</li>
+<li id="b-liou44">[Liou44] J. Liouville, Sur des classes très-étendues de quantités dont la valeur n'est ni algébrique, ni même réductible à des irrationnelles algébriques, <i>C. R. Acad. Sci. Paris</i> 18 (1844), 883–885.</li>
+<li id="b-rot55">[Rot55] K. F. Roth, Rational approximations to algebraic numbers, <i>Mathematika</i> 2 (1955), 1–20.</li>
+<li id="b-sch80">[Sch80] W. M. Schmidt, <i>Diophantine Approximation</i>, Lecture Notes in Mathematics 785, Springer, 1980.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- 1. q||q alpha|| ---------- */
+{
+  const get=canvas('dpCv');const QM=20000;const cache={};
+  const VAL={phi:(1+Math.sqrt(5))/2,sqrt2:Math.SQRT2,pi:Math.PI,e:Math.E};
+  const data=k=>{if(cache[k])return cache[k];const a=VAL[k];const v=new Float64Array(QM+1);for(let q=1;q<=QM;q++){const t=q*a;v[q]=q*Math.abs(t-Math.round(t))}
+    const cv=[];let x=a,pm=1,qm=0,p0=Math.floor(a),q0=1;cv.push(1);let r=x-Math.floor(x);for(let n=0;n<30;n++){if(r<1e-12)break;x=1/r;const an=Math.floor(x);r=x-an;const p1=an*p0+pm,q1=an*q0+qm;pm=p0;qm=q0;p0=p1;q0=q1;if(q1>QM)break;cv.push(q1)}
+    return cache[k]={v,cv}};
+  const w=widget('dpCv',t=>{const k=$('dpA').value;const D=data(k);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const lx=xmap(L,R,0,Math.log10(QM)),PX=q=>lx(Math.log10(q)),PY=xmap(B,Tp,0,0.6);
+    axes(x,L,R,Tp,B,[1,10,100,1000,10000].map(v=>[PX(v),String(v)]),[0,0.2,0.4,0.6].map(v=>[PY(v),String(v)]));line(x,[[L,PY(1/Math.sqrt(5))],[R,PY(1/Math.sqrt(5))]],C.ink,1.2,[6,5]);
+    const QK=Math.max(1,Math.round(Math.pow(QM,t)));x.fillStyle=alpha(C.def,0.5);for(let q=1;q<=QK;q++){if(D.v[q]>0.6)continue;x.fillRect(PX(q)-1,PY(D.v[q])-1,2,2)}
+    x.fillStyle=C.thm;let last=null;for(const q of D.cv){if(q>QK)break;x.beginPath();x.arc(PX(q),PY(Math.min(0.6,D.v[q])),3.2,0,7);x.fill();last=q}
+    $('dpOut').textContent=`q ≤ ${QK}, convergent denominators ${D.cv.filter(q=>q<=QK).join(', ')}`+(last?`, last value q‖qα‖ = ${D.v[last].toFixed(4)}`:'');
+  });
+  const play=()=>anim('dp',6000,t=>{w.t=t;w.draw(t)});$('dpPlay').onclick=play;$('dpA').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. Gauss-Kuzmin ---------- */
+{
+  const get=canvas('gkCv');const NS=40000,NQ=8,KM=12;let S=null;
+  const data=()=>{if(S)return S;let seed=987654321;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return (seed+0.5)/2147483648};const A=[];
+    for(let i=0;i<NS;i++){let x=rnd();const row=[];for(let n=0;n<NQ;n++){if(x<1e-12)break;const y=1/x;const a=Math.floor(y);row.push(a);x=y-a}A.push(row)}return S=A};
+  const w=widget('gkCv',t=>{const A=data();const [x,W,H]=get();const L=48,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0.5,KM+0.5),PY=xmap(B,Tp,0,0.45);
+    axes(x,L,R,Tp,B,[1,2,3,4,6,8,10,12].map(v=>[PX(v),'k = '+v]),[0,0.1,0.2,0.3,0.4].map(v=>[PY(v),v.toFixed(1)]));
+    const K=Math.max(1,Math.round(t*NS));const c=new Float64Array(KM+1);let tot=0,lg=0;for(let i=0;i<K;i++)for(const a of A[i]){tot++;lg+=Math.log(a);if(a<=KM)c[a]++}
+    for(let k=1;k<=KM;k++){const f=c[k]/tot;x.fillStyle=alpha(C.def,0.75);x.fillRect(PX(k)-14,PY(f),28,B-PY(f));const g=Math.log2(1+1/(k*(k+2)));line(x,[[PX(k)-20,PY(g)],[PX(k)+20,PY(g)]],C.thm,2.2)}
+    $('gkOut').textContent=`${K} numbers, ${tot} quotients, frequency of 1 is ${(c[1]/tot).toFixed(4)} (law 0.4150), of 2 is ${(c[2]/tot).toFixed(4)} (law 0.1699), geometric mean ${Math.exp(lg/tot).toFixed(3)} (K₀ = 2.685)`;
+  });
+  const play=()=>anim('gk',5000,t=>{w.t=t;w.draw(t)});$('gkPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

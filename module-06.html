@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 6</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 6: Dirichlet L-functions, the non-vanishing of L(1, chi), Dirichlet's theorem on primes in arithmetic progressions, the functional equation of L(s, chi), and Chebyshev's bias, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md on"><a href="module-06.html#start"><b>6</b>Dirichlet L-functions</a><ol id="toc"></ol></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 6</p>
+<h1>Dirichlet L-functions</h1>
+
+</div>
+<p class="lede">In 1837 Dirichlet proved that every arithmetic progression $a,\ a+q,\ a+2q,\dots$ with $(a,q)=1$ contains infinitely many primes. His proof combined Euler's analytic method with the characters of Chapter 5, and it marks the beginning of analytic number theory as a discipline. The decisive point, and the only hard one, is that the series $L(1,\chi)=\sum\chi(n)/n$ does not vanish for any non-principal character $\chi$.</p>
+<p>This chapter defines the Dirichlet $L$-functions, establishes their elementary analytic properties, proves that $L(1,\chi)\ne0$, and deduces Dirichlet's theorem in the quantitative form of Mertens. We then prove the functional equation of $L(s,\chi)$ for primitive $\chi$, following the theta-function method of Chapter 3, and close with the curious asymmetries between residue classes first noticed by Chebyshev.</p>
+<p><i>Prerequisites.</i> Chapters 1, 2 and 5, and <a href="module-03.html#t-fe">Theorem 3.11</a> for comparison.</p>
+</section>
+
+<!-- 6.1 DIRICHLET L-FUNCTIONS -->
+<section class="sec" id="lfun" data-t="Dirichlet L-functions">
+<h2><span class="num">6.1</span>Dirichlet L-functions</h2>
+
+<div class="box def" id="d-lfun"><div class="bar"><span class="hd"><b>Definition 6.1</b> (Dirichlet L-functions)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 4]</a><a class="cite" href="#b-ap76">[Ap76, Ch. 6]</a></span></div><div class="bd">
+<p>Let $\chi$ be a Dirichlet character modulo $q$. The <b>Dirichlet $L$-function</b> of $\chi$ is the function defined, for complex $s$ with $\operatorname{Re}s>1$, by the series
+$$L(s,\chi)=\sum_{n=1}^{\infty}\frac{\chi(n)}{n^{s}}.$$
+As in earlier chapters, we write $s=\sigma+it$ with $\sigma$ and $t$ real.</p></div></div>
+
+<p>All the analysis of non-principal characters rests on one simple fact. By <a href="module-05.html#c-dorth">Corollary 5.5</a>, a non-principal character sums to zero over every complete period, so its partial sums $A(x)=\sum_{n\le x}\chi(n)$ are bounded, and in fact $|A(x)|\le\varphi(q)\le q$, because $A(x)$ is a sum over fewer than one full period. The next lemma turns this into a bound for weighted sums.</p>
+
+<div class="box lem" id="l-tail"><div class="bar"><span class="hd"><b>Lemma 6.2</b> (Sums of a character against a decreasing weight)</span><span class="src"><a class="cite" href="#b-ap76">[Ap76, Ch. 6]</a><a class="cite" href="#b-mv07">[MV07, Ch. 4]</a></span></div><div class="bd">
+<p>Let $\chi$ be a non-principal character modulo $q$, let $z\ge1$, and let $f$ be a non-negative, non-increasing function on $[z,\infty)$. Then, for every $w>z$,
+$$\Bigl|\sum_{z\lt n\le w}\chi(n)\,f(n)\Bigr|\le2q\,f(z).$$
+In particular, the series $\sum_n\chi(n)f(n)$ converges whenever $f(x)\to0$, and its tail beyond $z$ is at most $2q\,f(z)$ in absolute value.</p></div>
+<details><summary>Proof</summary><div>
+<p>Put $M=\lfloor z\rfloor$ and $N=\lfloor w\rfloor$. If $N\le M$ the sum is empty, so we assume $N>M$. Writing $\chi(n)=A(n)-A(n-1)$ and summing by parts, we obtain
+$$\begin{aligned}\sum_{n=M+1}^{N}\chi(n)f(n)&=\sum_{n=M+1}^{N}\bigl(A(n)-A(n-1)\bigr)f(n)\\&=A(N)f(N)-A(M)f(M+1)\\&\qquad+\sum_{n=M+1}^{N-1}A(n)\bigl(f(n)-f(n+1)\bigr).\end{aligned}$$
+Each difference $f(n)-f(n+1)$ is non-negative, since $f$ is non-increasing, and $|A(n)|\le q$ for every $n$. Hence the absolute value of the right-hand side is at most
+$$q\,f(N)+q\,f(M+1)+q\bigl(f(M+1)-f(N)\bigr)=2q\,f(M+1).$$
+Finally $M+1>z$, so $f(M+1)\le f(z)$. The statement about convergence follows from the Cauchy criterion, since $2q\,f(z)\to0$ as $z\to\infty$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-lbasic"><div class="bar"><span class="hd"><b>Theorem 6.3</b> (Basic analytic properties)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 4]</a><a class="cite" href="#b-mv07">[MV07, Ch. 4]</a><a class="cite" href="#b-ap76">[Ap76, Ch. 11]</a></span></div><div class="bd">
+<p>Let $\chi$ be a character modulo $q$.</p>
+<p>(i) The series for $L(s,\chi)$ converges absolutely for $\sigma>1$, and there it has the Euler product
+$$L(s,\chi)=\prod_{p}\Bigl(1-\frac{\chi(p)}{p^{s}}\Bigr)^{-1}.$$
+(ii) For the principal character,
+$$L(s,\chi_0)=\zeta(s)\prod_{p\mid q}\Bigl(1-\frac1{p^{s}}\Bigr),$$
+so $L(s,\chi_0)$ continues to a meromorphic function on $\mathbb C$ whose only pole is a simple pole at $s=1$, with residue $\varphi(q)/q$.</p>
+<p>(iii) If $\chi$ is non-principal, the series for $L(s,\chi)$ converges for $\sigma>0$, uniformly on compact subsets of that half-plane, and so $L(s,\chi)$ is analytic for $\sigma>0$.</p>
+<p>(iv) If $\chi$ is induced by the primitive character $\chi^*$, then for $\sigma>1$,
+$$L(s,\chi)=L(s,\chi^*)\prod_{p\mid q}\Bigl(1-\frac{\chi^*(p)}{p^{s}}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Absolute convergence and the Euler product.</i> Since $|\chi(n)|\le1$, the series is dominated by $\sum n^{-\sigma}$, which converges for $\sigma>1$. The function $\chi$ is completely multiplicative, by <a href="module-05.html#d-dchar">Definition 5.4</a>, so <a href="module-03.html#t-euler">Theorem 3.6</a> gives the Euler product, each local factor being the geometric series
+$$\sum_{k\ge0}\chi(p)^kp^{-ks}=\bigl(1-\chi(p)p^{-s}\bigr)^{-1}.$$</p>
+<p><i>Step 2. The principal character.</i> For $\chi=\chi_0$, the local factor is $(1-p^{-s})^{-1}$ when $p\nmid q$ and $1$ when $p\mid q$. Comparing with the Euler product of $\zeta$, we find that $L(s,\chi_0)$ equals $\zeta(s)$ multiplied by the finite product $\prod_{p\mid q}(1-p^{-s})$. This product is entire, so the continuation of $\zeta$ (<a href="module-03.html#t-zcont">Theorem 3.8</a>) continues $L(s,\chi_0)$. At $s=1$ the residue of $\zeta$ is $1$, and the finite product equals $\prod_{p\mid q}(1-1/p)=\varphi(q)/q$.</p>
+<p><i>Step 3. Convergence for $\sigma>0$.</i> Fix $\delta>0$ and $R>0$, and consider the compact set $K=\{s:\ \sigma\ge\delta,\ |s|\le R\}$. For $s\in K$ and $N\ge1$, partial summation with $A(x)=\sum_{n\le x}\chi(n)$ gives
+$$\sum_{N\lt n\le N'}\frac{\chi(n)}{n^{s}}=\frac{A(N')}{N'^{\,s}}-\frac{A(N)}{N^{s}}+s\int_{N}^{N'}\frac{A(x)}{x^{s+1}}\,dx.$$
+Since $|A(x)|\le q$, the absolute value of the right-hand side is at most
+$$\frac{q}{N'^{\,\delta}}+\frac q{N^{\delta}}+Rq\int_N^\infty\frac{dx}{x^{\delta+1}}=\frac{q}{N'^{\,\delta}}+\frac q{N^{\delta}}+\frac{Rq}{\delta N^{\delta}}.$$
+This tends to $0$ as $N\to\infty$, uniformly for $s\in K$ and $N'>N$. So the partial sums, which are entire functions, converge uniformly on $K$, and the limit is analytic in the interior of $K$ by Weierstrass's theorem. Since every point with $\sigma>0$ lies in the interior of such a set, $L(s,\chi)$ is analytic for $\sigma>0$.</p>
+<p><i>Step 4. Imprimitive characters.</i> By <a href="module-05.html#t-cond">Theorem 5.8</a>, $\chi(n)=\chi^*(n)\chi_0(n)$. So for $p\nmid q$ the local factors of $L(s,\chi)$ and $L(s,\chi^*)$ coincide, while for $p\mid q$ the factor of $L(s,\chi)$ is $1$ and that of $L(s,\chi^*)$ is $(1-\chi^*(p)p^{-s})^{-1}$. Multiplying $L(s,\chi^*)$ by the inverses of these finitely many factors gives $L(s,\chi)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Part (iv) reduces almost every question about $L(s,\chi)$ to the primitive case, because the finite product that separates the two functions is entire and has no zeros with $\sigma>0$. We shall use this reduction for the functional equation in Section 6.4.</p>
+
+<div class="box rem" id="ex-6-1-1"><div class="bar"><span class="hd"><b>Example</b> (The Leibniz series as an L-value)</span></div><div class="bd"><p>For the non-principal character $\chi_{-4}$ modulo $4$, $L(1,\chi_{-4})=1-\frac13+\frac15-\cdots=\frac\pi4=0.785398\ldots$ The partial sum up to $n=99$ equals $0.780399$, an error of $0.0049995$. <a href="#l-tail">Lemma 6.2</a> with $f(x)=1/x$ and $z=100$ bounds the tail by $2q\,f(z)=0.08$, which is crude but uniform in $\chi$.</p></div></div>
+<div class="box rem" id="ex-6-1-2"><div class="bar"><span class="hd"><b>Example</b> (Passing to the primitive character)</span></div><div class="bd"><p>The principal character modulo $12$ is induced by the trivial character, so <a href="#t-lbasic">Theorem 6.3</a> (iv) gives $L(s,\chi_0)=\zeta(s)(1-2^{-s})(1-3^{-s})$. At the pole the residue is $(1-\frac12)(1-\frac13)=\frac13=\varphi(12)/12$, as in <a href="#t-lbasic">Theorem 6.3</a> (ii).</p></div></div>
+<div class="box exr" id="sx-6-1-1"><div class="bar"><span class="hd"><b>Exercise 6.1.1</b></span></div><div class="bd"><p>Show that $L(2,\chi_{-4})\,L(2,\chi_0)=\frac{\pi^2}8\,G$ for the principal character $\chi_0$ modulo $4$, where $G=0.9159656\ldots$ is Catalan's constant $L(2,\chi_{-4})$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-lbasic">Theorem 6.3</a> (ii), $L(2,\chi_0)=\zeta(2)(1-\frac14)=\frac34\cdot\frac{\pi^2}6=\frac{\pi^2}8$. Multiplying gives $\frac{\pi^2}8G=1.130027\ldots$</p></div></details></div>
+<div class="box exr" id="sx-6-1-2"><div class="bar"><span class="hd"><b>Exercise 6.1.2</b></span></div><div class="bd"><p>Let $\chi_5$ be the real character modulo $5$ with $\chi_5(2)=-1$. Use <a href="#l-tail">Lemma 6.2</a> to show that $\sum_{n\le N}\chi_5(n)/n$ is within $0.1$ of $L(1,\chi_5)$ once $N\ge100$.</p></div>
+<details><summary>Solution</summary><div><p>The tail beyond $z=N$ is at most $2q/N=10/N\le0.1$. The true value is $L(1,\chi_5)=\frac{2}{\sqrt5}\log\frac{1+\sqrt5}2=0.430409\ldots$, and since the partial sums over a full period vanish, the error is in fact of order $1/N$ with a small constant.</p></div></details></div>
+<div class="box exr" id="sx-6-1-3"><div class="bar"><span class="hd"><b>Exercise 6.1.3</b></span></div><div class="bd"><p>Write the Euler factor of $L(s,\chi_{-4})$ at $p=2,3,5$.</p></div>
+<details><summary>Solution</summary><div><p><a href="#t-lbasic">Theorem 6.3</a> (i) gives the factors $(1-\chi(p)p^{-s})^{-1}$, namely $1$ at $p=2$, $(1+3^{-s})^{-1}$ at $p=3$ and $(1-5^{-s})^{-1}$ at $p=5$.</p></div></details></div>
+</section>
+
+<!-- 6.2 NON-VANISHING -->
+<section class="sec" id="nonvan" data-t="The non-vanishing of L(1, χ)">
+<h2><span class="num">6.2</span>The non-vanishing of $L(1,\chi)$</h2>
+
+<p>The proof divides according to whether $\chi$ is complex, meaning that $\chi\ne\bar\chi$, or real. Complex characters are handled by a positivity argument with all the $L$-functions at once. Real characters are harder, since for them the positivity argument gives nothing, and Dirichlet himself needed his class number formula to treat them. We give instead an elementary argument with the divisor-type function $\sum_{d\mid n}\chi(d)$, which is due in essence to Mertens and appears in this form in Apostol's and in Montgomery and Vaughan's books.</p>
+
+<div class="box lem" id="l-prod"><div class="bar"><span class="hd"><b>Lemma 6.4</b> (The product of all L-functions)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 4]</a><a class="cite" href="#b-ser73">[Ser73, Ch. VI]</a></span></div><div class="bd">
+<p>For real $\sigma>1$,
+$$\prod_{\chi\bmod q}L(\sigma,\chi)=\exp\Biggl(\varphi(q)\sum_{\substack{p,\ k\ge1\\ p^k\equiv1\ (\mathrm{mod}\ q)}}\frac1{k\,p^{k\sigma}}\Biggr)\ \ge\ 1.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>For $|z|\lt 1$ we have $(1-z)^{-1}=\exp\bigl(\sum_{k\ge1}z^k/k\bigr)$, since the series is the principal branch of $-\log(1-z)$. Applying this with $z=\chi(p)p^{-\sigma}$ to each factor of the Euler product in <a href="#t-lbasic">Theorem 6.3</a>, and using the absolute convergence of
+$$\sum_p\sum_{k\ge1}\frac{|\chi(p)|^k}{k\,p^{k\sigma}}\le\sum_{n\ge2}\frac1{n^\sigma}\lt \infty,$$
+we may write
+$$L(\sigma,\chi)=\exp\Biggl(\sum_p\sum_{k\ge1}\frac{\chi(p^k)}{k\,p^{k\sigma}}\Biggr).$$
+Multiplying over all $\chi$ modulo $q$ adds the exponents. By <a href="module-05.html#c-dorth">Corollary 5.5</a> with $a=1$, the sum $\sum_\chi\chi(p^k)$ equals $\varphi(q)$ if $p^k\equiv1\pmod q$ and $0$ otherwise. This gives the formula. Every term of the exponent is non-negative, so the exponential is at least $1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-nvc"><div class="bar"><span class="hd"><b>Theorem 6.5</b> (Complex characters)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 4]</a><a class="cite" href="#b-ser73">[Ser73, Ch. VI]</a></span></div><div class="bd">
+<p>If $\chi$ is a character modulo $q$ with $\chi\ne\bar\chi$, then $L(1,\chi)\ne0$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Suppose, for a contradiction, that $L(1,\chi)=0$. Since the coefficients of $L(s,\bar\chi)$ are the complex conjugates of those of $L(s,\chi)$, we have $L(\bar s,\bar\chi)=\overline{L(s,\chi)}$, and so $L(1,\bar\chi)=0$ as well. The characters $\chi$ and $\bar\chi$ are distinct and both non-principal, since $\chi_0=\bar\chi_0$.</p>
+<p>We now estimate the product of <a href="#l-prod">Lemma 6.4</a> as $\sigma\to1^+$. There is a constant $c$, depending only on $q$, such that for $1\lt \sigma\le2$ the following three bounds hold.</p>
+<p><i>The principal character.</i> By <a href="#t-lbasic">Theorem 6.3</a>(ii), $L(\sigma,\chi_0)$ has a simple pole at $1$, so $|L(\sigma,\chi_0)|\le c/(\sigma-1)$.</p>
+<p><i>The characters $\chi$ and $\bar\chi$.</i> Each is analytic at $1$, by <a href="#t-lbasic">Theorem 6.3</a>(iii), and vanishes there, so $|L(\sigma,\chi)|\le c(\sigma-1)$ and $|L(\sigma,\bar\chi)|\le c(\sigma-1)$.</p>
+<p><i>The remaining characters.</i> Each is analytic, and hence bounded, on $[1,2]$, so $|L(\sigma,\psi)|\le c$.</p>
+<p>Multiplying these bounds, we obtain
+$$1\le\prod_{\psi\bmod q}|L(\sigma,\psi)|\le\frac{c}{\sigma-1}\cdot c^2(\sigma-1)^2\cdot c^{\varphi(q)-3}=c^{\varphi(q)}(\sigma-1),$$
+and the right-hand side tends to $0$ as $\sigma\to1^+$. This is the desired contradiction. <span class="qed">∎</span></p></div></details></div>
+
+<p>The argument fails for real $\chi$ because then $\chi=\bar\chi$, and a simple zero of $L(s,\chi)$ at $s=1$ would merely cancel the pole of $L(s,\chi_0)$, leaving a product that stays bounded. Something genuinely new is needed.</p>
+
+<div class="box thm" id="t-nvr"><div class="bar"><span class="hd"><b>Theorem 6.6</b> (Real characters)</span><span class="src"><a class="cite" href="#b-ap76">[Ap76, Ch. 6]</a><a class="cite" href="#b-mv07">[MV07, Ch. 4]</a></span></div><div class="bd">
+<p>If $\chi$ is a real non-principal character modulo $q$, then $L(1,\chi)\ne0$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. An auxiliary function.</i> Define $r(n)=\sum_{d\mid n}\chi(d)$. This is a multiplicative function, being the convolution $\chi*1$ of two multiplicative functions. Its value at a prime power is
+$$r(p^k)=\sum_{j=0}^{k}\chi(p)^j=\begin{cases}k+1,&\chi(p)=1,\\1,&\chi(p)=0,\\1,&\chi(p)=-1\text{ and }k\text{ even},\\0,&\chi(p)=-1\text{ and }k\text{ odd},\end{cases}$$
+where we have used that $\chi(p)\in\{-1,0,1\}$, because $\chi$ is real. In every case $r(p^k)\ge0$, and $r(p^k)\ge1$ when $k$ is even. By multiplicativity, $r(n)\ge0$ for all $n$, and $r(m^2)\ge1$ for all $m$.</p>
+<p><i>Step 2. A lower bound.</i> Let $x\ge4$ and consider
+$$S(x)=\sum_{n\le x}\frac{r(n)}{\sqrt n}.$$
+Discarding all terms except those at squares, and using $r(m^2)\ge1$, we find
+$$S(x)\ge\sum_{m\le\sqrt x}\frac{r(m^2)}{m}\ge\sum_{m\le\sqrt x}\frac1m\ge\log\sqrt x=\frac12\log x.$$</p>
+<p><i>Step 3. The hyperbola method.</i> We now evaluate $S(x)$ in a second way. Put $y=\sqrt x$. Expanding $r(n)$ and writing $n=dm$, Dirichlet's hyperbola method (as in the proof of the divisor problem in Chapter 1) splits the pairs $(d,m)$ with $dm\le x$ into those with $d\le y$ and those with $d>y$, which then have $m\lt y$. This gives
+$$\begin{aligned}S(x)&=\sum_{dm\le x}\frac{\chi(d)}{\sqrt d}\cdot\frac1{\sqrt m}\\&=\sum_{d\le y}\frac{\chi(d)}{\sqrt d}\sum_{m\le x/d}\frac1{\sqrt m}\ +\ \sum_{m\lt y}\frac1{\sqrt m}\sum_{y\lt d\le x/m}\frac{\chi(d)}{\sqrt d}\\&=S_1+S_2.\end{aligned}$$</p>
+<p><i>Step 4. The second sum.</i> By <a href="#l-tail">Lemma 6.2</a> with $f(t)=t^{-1/2}$ and $z=y$, each inner sum in $S_2$ is at most $2q\,y^{-1/2}$ in absolute value. Since $\sum_{m\lt y}m^{-1/2}\le2\sqrt y$, we get
+$$|S_2|\le2\sqrt y\cdot\frac{2q}{\sqrt y}=4q.$$</p>
+<p><i>Step 5. The first sum.</i> Comparing the sum with an integral, there is an absolute constant $c_0$ such that, for $u\ge1$,
+$$\sum_{m\le u}\frac1{\sqrt m}=2\sqrt u+c_0+O\Bigl(\frac1{\sqrt u}\Bigr).$$
+Inserting this with $u=x/d$, we obtain
+$$\begin{aligned}S_1&=2\sqrt x\sum_{d\le y}\frac{\chi(d)}{d}+c_0\sum_{d\le y}\frac{\chi(d)}{\sqrt d}\\&\qquad+O\Bigl(\sum_{d\le y}\frac{1}{\sqrt d}\cdot\frac{\sqrt d}{\sqrt x}\Bigr).\end{aligned}$$
+By <a href="#l-tail">Lemma 6.2</a> with $f(t)=1/t$, the first sum equals $L(1,\chi)+O(q/y)$. By <a href="#l-tail">Lemma 6.2</a> with $f(t)=t^{-1/2}$ and $z=1$, the second sum is $O(q)$. The error term is $O(y/\sqrt x)=O(1)$. Since $\sqrt x/y=1$, we conclude that
+$$S_1=2\sqrt x\,L(1,\chi)+O(q).$$</p>
+<p><i>Step 6. Conclusion.</i> Combining Steps 3 to 5, $S(x)=2\sqrt x\,L(1,\chi)+O(q)$, with an implied constant independent of $x$. If $L(1,\chi)$ were $0$, then $S(x)$ would be bounded, contradicting the lower bound $S(x)\ge\frac12\log x$ of Step 2. <span class="qed">∎</span></p></div></details></div>
+
+<p>The proof shows a little more. Since $S(x)>0$, the formula of Step 6 forces $L(1,\chi)\ge0$, and so in fact $L(1,\chi)>0$ for every real non-principal $\chi$. It gives no useful lower bound, however, and the question of how small $L(1,\chi)$ can be, which is the question of Siegel zeros, occupies Chapter 7.</p>
+
+<div class="box rem" id="ex-6-2-1"><div class="bar"><span class="hd"><b>Example</b> (Lemma 6.4 modulo four)</span></div><div class="bd"><p>For $q=4$ and $\sigma=2$, the product of the two $L$-functions is $\frac{\pi^2}8G=1.130027$, and this is $\exp\bigl(2\sum 1/(kp^{2k})\bigr)$ over prime powers $p^k\equiv1\pmod4$. The leading terms are $p^k=5,9,13$, giving $2(\frac1{25}+\frac1{2\cdot81}+\frac1{169})=0.1042$, already close to $\log1.130027=0.1222$.</p></div></div>
+<div class="box rem" id="ex-6-2-2"><div class="bar"><span class="hd"><b>Example</b> (A complex character modulo five)</span></div><div class="bd"><p>Let $\chi(2)=i$ modulo $5$, so $\chi(1),\chi(2),\chi(3),\chi(4)=1,i,-i,-1$. Numerically $L(1,\chi)=0.864806+0.204153\,i\ne0$, as <a href="#t-nvc">Theorem 6.5</a> asserts. Its conjugate $L(1,\bar\chi)$ is the complex conjugate number, and <a href="#t-nvc">Theorem 6.5</a> rules out a common zero of the pair because it would produce a double zero against the single pole of $L(s,\chi_0)$ in <a href="#l-prod">Lemma 6.4</a>.</p></div></div>
+<div class="box exr" id="sx-6-2-1"><div class="bar"><span class="hd"><b>Exercise 6.2.1</b></span></div><div class="bd"><p>Use the class number formula $L(1,\chi_d)=2\pi h(d)/(w_d\sqrt{|d|})$ with $h=1$ to evaluate $L(1,\chi_d)$ for $d=-3,-4,-8$, where $w_{-3}=6$, $w_{-4}=4$, $w_{-8}=2$.</p></div>
+<details><summary>Solution</summary><div><p>One gets $\frac{\pi}{3\sqrt3}=0.604600$, $\frac\pi4=0.785398$ and $\frac{\pi}{2\sqrt2}=1.110721$, all positive, in agreement with <a href="#t-nvr">Theorem 6.6</a>.</p></div></details></div>
+<div class="box exr" id="sx-6-2-2"><div class="bar"><span class="hd"><b>Exercise 6.2.2</b></span></div><div class="bd"><p>For the real character $\chi_8$ modulo $8$ with $\chi_8(3)=\chi_8(5)=-1$, $\chi_8(7)=1$, the value is $L(1,\chi_8)=\frac{\log(1+\sqrt2)}{\sqrt2}$. Evaluate it and explain why it is positive without computation.</p></div>
+<details><summary>Solution</summary><div><p>$L(1,\chi_8)=0.623225$. Positivity also follows from <a href="#t-nvr">Theorem 6.6</a>, because $L(1,\chi_8)$ is real, non-zero, and the limit of $L(\sigma,\chi_8)\gt0$ as $\sigma\to1^+$ (each Euler factor is positive for real $\sigma\gt1$).</p></div></details></div>
+<div class="box exr" id="sx-6-2-3"><div class="bar"><span class="hd"><b>Exercise 6.2.3</b></span></div><div class="bd"><p>Show that the product in <a href="#l-prod">Lemma 6.4</a> for $q=3$ at $\sigma=2$ is at least $1+\frac1{16}$.</p></div>
+<details><summary>Solution</summary><div><p>The prime powers $\equiv1\pmod3$ include $p^k=4$ (from $p=2$, $k=2$), and $\varphi(3)=2$, so the exponent is at least $2\cdot\frac1{2\cdot16}=\frac1{16}$. Adding $p=7$ gives a further $\frac{2}{49}$. Thus the product exceeds $e^{1/16}\gt1+\frac1{16}$, and certainly exceeds $1$.</p></div></details></div>
+</section>
+
+<!-- 6.3 DIRICHLET'S THEOREM -->
+<section class="sec" id="dirichlet" data-t="Dirichlet's theorem">
+<h2><span class="num">6.3</span>Dirichlet's theorem</h2>
+
+<div class="box lem" id="l-chiprime"><div class="bar"><span class="hd"><b>Lemma 6.7</b> (Prime sums twisted by a character)</span><span class="src"><a class="cite" href="#b-ap76">[Ap76, Ch. 7]</a><a class="cite" href="#b-mv07">[MV07, Ch. 4]</a></span></div><div class="bd">
+<p>Let $\chi$ be a non-principal character modulo $q$. Then, for $x\ge2$,
+$$\sum_{n\le x}\frac{\chi(n)\Lambda(n)}{n}=O_q(1)\qquad\text{and}\qquad\sum_{p\le x}\frac{\chi(p)\log p}{p}=O_q(1).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Two expressions for a weighted sum.</i> Consider
+$$T(x)=\sum_{n\le x}\frac{\chi(n)\log n}{n}.$$
+By <a href="module-01.html#c-ids">Corollary 1.8</a>(b), $\log n=\sum_{d\mid n}\Lambda(d)$. Writing $n=dm$ and using the complete multiplicativity of $\chi$, we get
+$$T(x)=\sum_{d\le x}\frac{\chi(d)\Lambda(d)}{d}\sum_{m\le x/d}\frac{\chi(m)}{m}.$$</p>
+<p><i>Step 2. The inner sum.</i> By <a href="#l-tail">Lemma 6.2</a> with $f(t)=1/t$ and $z=x/d$, the inner sum equals $L(1,\chi)+R_d$, where $|R_d|\le2qd/x$. (When $x/d\lt 1$ the inner sum is empty, but then $d>x$, which does not occur.) Hence
+$$T(x)=L(1,\chi)\sum_{d\le x}\frac{\chi(d)\Lambda(d)}{d}+E,\qquad |E|\le\frac{2q}{x}\sum_{d\le x}\Lambda(d)=\frac{2q\,\psi(x)}{x}.$$
+By Chebyshev's bound, <a href="module-01.html#t-cheb">Theorem 1.15</a>, $\psi(x)\ll x$, so $E=O(q)$.</p>
+<p><i>Step 3. $T(x)$ is bounded.</i> Let $f(t)=(\log t)/t$ for $t\ge3$ and $f(t)=(\log3)/3$ for $2\le t\lt 3$. This function is non-increasing, because the derivative of $(\log t)/t$ is $(1-\log t)/t^2\lt 0$ for $t>e$. <a href="#l-tail">Lemma 6.2</a> with $z=2$ bounds the terms of $T(x)$ with $n\ge3$ by $2q(\log3)/3\lt q$. The term $n=2$ is at most $\frac12\log2$. So $T(x)=O(q)$.</p>
+<p><i>Step 4. Conclusion.</i> From Steps 2 and 3,
+$$|L(1,\chi)|\,\Bigl|\sum_{d\le x}\frac{\chi(d)\Lambda(d)}{d}\Bigr|\le|T(x)|+|E|\ll q.$$
+By Theorems 6.5 and 6.6, $L(1,\chi)\ne0$, so we may divide, which proves the first estimate. For the second, the two sums differ by the contribution of prime powers $p^k$ with $k\ge2$, which is at most
+$$\sum_p\sum_{k\ge2}\frac{\log p}{p^k}=\sum_p\frac{\log p}{p(p-1)}\le\sum_{n\ge2}\frac{\log n}{n(n-1)}\lt \infty.$$
+<span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-dirichlet"><div class="bar"><span class="hd"><b>Theorem 6.8</b> (Dirichlet's theorem (1837), in Mertens' form)</span><span class="src"><a class="cite" href="#b-dir37">[Dir37]</a><a class="cite" href="#b-ap76">[Ap76, Ch. 7]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 4]</a></span></div><div class="bd">
+<p>Let $q\ge1$ and let $a$ be an integer coprime to $q$. Then, for $x\ge2$,
+$$\sum_{\substack{p\le x\\ p\equiv a\ (\mathrm{mod}\ q)}}\frac{\log p}{p}=\frac{1}{\varphi(q)}\log x+O_q(1).$$
+In particular, there are infinitely many primes $p\equiv a\pmod q$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="module-05.html#c-dorth">Corollary 5.5</a>, the indicator of $p\equiv a\pmod q$ equals $\frac1{\varphi(q)}\sum_\chi\bar\chi(a)\chi(p)$. Multiplying by $(\log p)/p$ and summing over $p\le x$, we obtain
+$$\sum_{\substack{p\le x\\ p\equiv a\ (\mathrm{mod}\ q)}}\frac{\log p}{p}=\frac1{\varphi(q)}\sum_{\chi\bmod q}\bar\chi(a)\sum_{p\le x}\frac{\chi(p)\log p}{p}.$$
+The principal character contributes
+$$\frac1{\varphi(q)}\sum_{\substack{p\le x\\ p\nmid q}}\frac{\log p}{p}=\frac1{\varphi(q)}\Bigl(\log x+O(1)-\sum_{p\mid q}\frac{\log p}{p}\Bigr)=\frac{\log x}{\varphi(q)}+O_q(1),$$
+by Mertens' first theorem, <a href="module-01.html#t-mertens">Theorem 1.16</a>(i). Each of the $\varphi(q)-1$ non-principal characters contributes $O_q(1)$, by <a href="#l-chiprime">Lemma 6.7</a>, since $|\bar\chi(a)|=1$. Adding these contributions gives the formula. The right-hand side tends to infinity with $x$, so the sum on the left has infinitely many terms. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-equi"><div class="bar"><span class="hd"><b>Corollary 6.9</b> (The primes are evenly spread in the mean)</span><span class="src"><a class="cite" href="#b-ap76">[Ap76, Ch. 7]</a></span></div><div class="bd">
+<p>Let $(a,q)=1$. Then, as $x\to\infty$,
+$$\sum_{\substack{p\le x\\ p\equiv a\ (\mathrm{mod}\ q)}}\frac{\log p}{p}\ \sim\ \frac1{\varphi(q)}\sum_{p\le x}\frac{\log p}{p},$$
+so, measured with the weight $(\log p)/p$, each of the $\varphi(q)$ admissible residue classes receives the same share of the primes.</p></div>
+<details><summary>Proof</summary><div>
+<p>Divide the formula of <a href="#t-dirichlet">Theorem 6.8</a> by $\frac1{\varphi(q)}\log x$, and the formula of <a href="module-01.html#t-mertens">Theorem 1.16</a>(i) by $\log x$. Both quotients tend to $1$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The corresponding statement for the counting function itself, $\pi(x;q,a)\sim\pi(x)/\varphi(q)$, is the prime number theorem for arithmetic progressions. It requires the zero-free region for $L(s,\chi)$, which Chapter 7 establishes by the method of <a href="module-04.html#t-zfr">Theorem 4.15</a>, together with the uniformity in $q$ that is the real difficulty of the subject. Figure 1 shows how evenly the primes up to a million are in fact distributed.</p>
+
+<figure class="viz" data-title="Primes across residue classes">
+<canvas id="apCv" height="300" aria-label="Counts of primes in each reduced residue class as x grows"></canvas>
+<div class="ctl">$q=$ <select id="apQ"></select><button class="pri" id="apPlay">Animate</button><span class="out" id="apOut"></span></div>
+<figcaption><b>Figure 1.</b> The primes $p\le x$ sorted by their residue $a$ modulo $q$, as $x$ grows to $10^6$. Each bar shows how far the count $\pi(x;q,a)$ lies above or below the mean count over the $\varphi(q)$ classes, which is essentially $\pi(x)/\varphi(q)$ and is given in the readout. Bars of residues that are squares modulo $q$ are drawn in one colour, and bars of non-squares in another. The deviations are tiny compared with the counts themselves, and the readout shows the ratio of the largest count to the smallest, which tends to $1$ by the prime number theorem for arithmetic progressions. Yet the non-squares tend to be ahead, which is the subject of Section 6.5.</figcaption>
+</figure>
+
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Dirichlet, 1837)</span></div><div class="bd"><p>Legendre assumed the theorem on progressions in his attempted proof of quadratic reciprocity (1785), and stated it as a conjecture in 1798. Peter Gustav Lejeune Dirichlet presented his proof to the Berlin Academy on 27 July 1837, and published the details in the <i>Abhandlungen</i> of 1839. He first treated prime moduli, introducing the characters of $(\mathbb Z/p\mathbb Z)^\times$, and then general moduli. For real characters he proved $L(1,\chi)\ne0$ by identifying $L(1,\chi)$ with a positive multiple of a class number of binary quadratic forms, which is his celebrated class number formula. The elementary proof of <a href="#t-nvr">Theorem 6.6</a> goes back to Mertens (1895) and was simplified by many later authors.</p></div></div>
+
+<div class="box rem" id="ex-6-3-1"><div class="bar"><span class="hd"><b>Example</b> (Theorem 6.8 at one million)</span></div><div class="bd"><p>For $x=10^6$ and $q=4$, $\sum\log p/p$ over $p\le x$ with $p\equiv1$ equals $5.7957$, and with $p\equiv3$ it equals $6.3413$. The main term $\frac12\log x=6.9078$ exceeds both by a bounded amount, as <a href="#t-dirichlet">Theorem 6.8</a> predicts, and the difference of the two sums is the $O_q(1)$ quantity of <a href="#l-chiprime">Lemma 6.7</a>.</p></div></div>
+<div class="box rem" id="ex-6-3-2"><div class="bar"><span class="hd"><b>Example</b> (Lemma 6.7 for the character modulo four)</span></div><div class="bd"><p>With the numbers of the previous example, $\sum_{p\le10^6}\chi_{-4}(p)\log p/p=5.7957-6.3413=-0.5455$. The sum stays bounded because $L(1,\chi_{-4})=\pi/4\ne0$, so $-L'/L(s,\chi_{-4})$ has no pole at $s=1$.</p></div></div>
+<div class="box exr" id="sx-6-3-1"><div class="bar"><span class="hd"><b>Exercise 6.3.1</b></span></div><div class="bd"><p>Check <a href="#c-equi">Corollary 6.9</a> numerically at $x=10^6$ and $q=4$, given $\sum_{p\le10^6}\log p/p=12.4836$.</p></div>
+<details><summary>Solution</summary><div><p>The two ratios are $5.7957/12.4836=0.464$ and $6.3413/12.4836=0.508$. Both tend to $\frac12$, but only at the rate $O(1/\log x)$, which explains the visible gap.</p></div></details></div>
+<div class="box exr" id="sx-6-3-2"><div class="bar"><span class="hd"><b>Exercise 6.3.2</b></span></div><div class="bd"><p>Show that $\sum_{p\le x}\log p/p-\log x$ is bounded, using the value $12.4836$ at $x=10^6$.</p></div>
+<details><summary>Solution</summary><div><p>This is <a href="#t-dirichlet">Theorem 6.8</a> with $q=1$, that is, Mertens' theorem. At $x=10^6$ the difference is $12.4836-13.8155=-1.3319$, close to the limiting constant $-1.3325\ldots$</p></div></details></div>
+<div class="box exr" id="sx-6-3-3"><div class="bar"><span class="hd"><b>Exercise 6.3.3</b></span></div><div class="bd"><p>Use Dirichlet's theorem to show that there are infinitely many primes whose last decimal digit is $7$.</p></div>
+<details><summary>Solution</summary><div><p>These are the primes $p\equiv7\pmod{10}$, and $(7,10)=1$. By <a href="#t-dirichlet">Theorem 6.8</a> the sum of $\log p/p$ over them grows like $\frac14\log x$, since $\varphi(10)=4$, so it diverges and the set is infinite.</p></div></details></div>
+</section>
+
+<!-- 6.4 FUNCTIONAL EQUATION -->
+<section class="sec" id="fe" data-t="The functional equation">
+<h2><span class="num">6.4</span>The functional equation</h2>
+
+<p>Throughout this section $\chi$ is a primitive character modulo $q>1$. We put $\mathfrak a=0$ if $\chi$ is even and $\mathfrak a=1$ if $\chi$ is odd, so that $\chi(-1)=(-1)^{\mathfrak a}$. The method is Riemann's, as in <a href="module-03.html#t-fe">Theorem 3.11</a>, and the new ingredient is that the theta function attached to $\chi$ transforms into the theta function attached to $\bar\chi$, with a Gauss sum as the constant of proportionality.</p>
+
+<div class="box lem" id="l-thchi"><div class="bar"><span class="hd"><b>Lemma 6.10</b> (The theta function of a character)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 9]</a><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a></span></div><div class="bd">
+<p>For $x>0$ define
+$$\theta(x,\chi)=\sum_{n\in\mathbb Z}n^{\mathfrak a}\,\chi(n)\,e^{-\pi n^2x/q}.$$
+Then
+$$\theta(x,\chi)=\varepsilon(\chi)\,x^{-\mathfrak a-1/2}\,\theta\Bigl(\frac1x,\bar\chi\Bigr),\qquad\text{where}\qquad \varepsilon(\chi)=\frac{\tau(\chi)}{i^{\mathfrak a}\sqrt q}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A shifted theta relation.</i> Fix $t>0$ and $\alpha\in\mathbb R$. Apply Poisson summation, <a href="module-02.html#t-poisson">Theorem 2.10</a>, to $f(u)=e^{-\pi tu^2}$ at the point $\alpha$. By <a href="module-02.html#l-gauss">Lemma 2.11</a>, $\hat f(k)=t^{-1/2}e^{-\pi k^2/t}$, and both $f$ and $\hat f$ lie in $\mathcal S$. Hence
+$$\sum_{n\in\mathbb Z}e^{-\pi t(n+\alpha)^2}=t^{-1/2}\sum_{k\in\mathbb Z}e^{-\pi k^2/t}\,e(k\alpha).\tag{1}$$
+Both sides may be differentiated term by term in $\alpha$, since the differentiated series converge uniformly on compact sets, thanks to the Gaussian factors. Differentiating and dividing by $-2\pi t$, we get
+$$\sum_{n\in\mathbb Z}(n+\alpha)\,e^{-\pi t(n+\alpha)^2}=\frac{t^{-3/2}}{i}\sum_{k\in\mathbb Z}k\,e^{-\pi k^2/t}\,e(k\alpha).\tag{2}$$</p>
+<p><i>Step 2. Splitting into residue classes.</i> Write $n=b+mq$, with $1\le b\le q$ and $m\in\mathbb Z$. Since $\chi$ has period $q$,
+$$\begin{aligned}\theta(x,\chi)&=\sum_{b=1}^{q}\chi(b)\sum_{m\in\mathbb Z}(b+mq)^{\mathfrak a}\,e^{-\pi(b+mq)^2x/q}\\&=q^{\mathfrak a}\sum_{b=1}^{q}\chi(b)\sum_{m\in\mathbb Z}\Bigl(m+\frac bq\Bigr)^{\mathfrak a}e^{-\pi qx(m+b/q)^2}.\end{aligned}$$</p>
+<p><i>Step 3. Applying the shifted relation.</i> Use (1) if $\mathfrak a=0$, and (2) if $\mathfrak a=1$, with $t=qx$ and $\alpha=b/q$. In both cases the inner sum over $m$ equals
+$$\frac{(qx)^{-\mathfrak a-1/2}}{i^{\mathfrak a}}\sum_{k\in\mathbb Z}k^{\mathfrak a}e^{-\pi k^2/(qx)}\,e\Bigl(\frac{kb}{q}\Bigr).$$
+Inserting this and summing over $b$ first, we meet the Gauss sum
+$$\sum_{b=1}^{q}\chi(b)\,e\Bigl(\frac{kb}q\Bigr)=\tau(\chi,k)=\bar\chi(k)\,\tau(\chi),$$
+by <a href="module-05.html#t-gauss">Theorem 5.10</a>, which applies because $\chi$ is primitive. Therefore
+$$\begin{aligned}\theta(x,\chi)&=q^{\mathfrak a}\,\frac{(qx)^{-\mathfrak a-1/2}}{i^{\mathfrak a}}\,\tau(\chi)\sum_{k\in\mathbb Z}k^{\mathfrak a}\,\bar\chi(k)\,e^{-\pi k^2/(qx)}\\&=\frac{\tau(\chi)}{i^{\mathfrak a}\sqrt q}\,x^{-\mathfrak a-1/2}\,\theta\Bigl(\frac1x,\bar\chi\Bigr).\end{aligned}$$
+<span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-fechi"><div class="bar"><span class="hd"><b>Theorem 6.11</b> (The functional equation of L(s, χ))</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 9]</a><a class="cite" href="#b-mv07">[MV07, Ch. 10]</a><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a></span></div><div class="bd">
+<p>Let $\chi$ be a primitive character modulo $q>1$, and define the <b>completed $L$-function</b>
+$$\Lambda(s,\chi)=\Bigl(\frac q\pi\Bigr)^{(s+\mathfrak a)/2}\,\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr)\,L(s,\chi).$$
+Then $\Lambda(s,\chi)$ extends to an entire function of $s$, and
+$$\Lambda(s,\chi)=\varepsilon(\chi)\,\Lambda(1-s,\bar\chi),$$
+where $\varepsilon(\chi)=\tau(\chi)/(i^{\mathfrak a}\sqrt q)$ has absolute value $1$. In particular, $L(s,\chi)$ is entire.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A Mellin integral.</i> Since $q>1$ we have $\chi(0)=0$, and since $n^{\mathfrak a}\chi(n)$ is an even function of $n$, we have $\theta(x,\chi)=2\omega(x,\chi)$, where
+$$\omega(x,\chi)=\sum_{n\ge1}n^{\mathfrak a}\chi(n)\,e^{-\pi n^2x/q}.$$
+For each $n\ge1$ and $\sigma>1$, the substitution $u=\pi n^2x/q$ in the integral defining $\Gamma$ gives
+$$\int_0^\infty n^{\mathfrak a}e^{-\pi n^2x/q}\,x^{(s+\mathfrak a)/2}\,\frac{dx}{x}=\Bigl(\frac q\pi\Bigr)^{(s+\mathfrak a)/2}\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr)\,n^{-s}.$$
+Multiplying by $\chi(n)$ and summing over $n$, which is permitted because the sum of the absolute values of the integrals is a constant multiple of $\sum n^{-\sigma}\lt \infty$, we find, for $\sigma>1$,
+$$\Lambda(s,\chi)=\int_0^\infty\omega(x,\chi)\,x^{(s+\mathfrak a)/2}\,\frac{dx}{x}.$$</p>
+<p><i>Step 2. Folding the integral.</i> Split the integral at $x=1$, and in the part over $(0,1)$ substitute $x\mapsto1/x$. <a href="#l-thchi">Lemma 6.10</a>, divided by $2$, gives $\omega(1/x,\chi)=\varepsilon(\chi)\,x^{\mathfrak a+1/2}\,\omega(x,\bar\chi)$. Hence
+$$\begin{aligned}\int_0^1\omega(x,\chi)\,x^{(s+\mathfrak a)/2}\,\frac{dx}x&=\int_1^\infty\omega\Bigl(\frac1x,\chi\Bigr)x^{-(s+\mathfrak a)/2}\,\frac{dx}x\\&=\varepsilon(\chi)\int_1^\infty\omega(x,\bar\chi)\,x^{(1-s+\mathfrak a)/2}\,\frac{dx}x.\end{aligned}$$
+Therefore, for $\sigma>1$,
+$$\Lambda(s,\chi)=\int_1^\infty\omega(x,\chi)\,x^{(s+\mathfrak a)/2}\,\frac{dx}x+\varepsilon(\chi)\int_1^\infty\omega(x,\bar\chi)\,x^{(1-s+\mathfrak a)/2}\,\frac{dx}x.\tag{3}$$</p>
+<p><i>Step 3. Continuation.</i> For $x\ge1$ we have
+$$|\omega(x,\chi)|\le\sum_{n\ge1}n\,e^{-\pi nx/q}\ll_q e^{-\pi x/q},$$
+and the same bound holds for $\bar\chi$. So both integrals in (3) converge absolutely and uniformly for $s$ in any compact set, and they define entire functions of $s$. This gives the continuation of $\Lambda(s,\chi)$ to an entire function. Unlike the case of $\zeta$ in <a href="module-03.html#t-fe">Theorem 3.11</a>, no polar terms appear, because $\theta(x,\chi)$ has no constant term.</p>
+<p><i>Step 4. The functional equation.</i> The character $\bar\chi$ is primitive modulo $q$, with the same parity $\mathfrak a$. So (3) holds with $\chi$ replaced by $\bar\chi$ and $s$ by $1-s$, which gives
+$$\Lambda(1-s,\bar\chi)=\int_1^\infty\omega(x,\bar\chi)\,x^{(1-s+\mathfrak a)/2}\,\frac{dx}x+\varepsilon(\bar\chi)\int_1^\infty\omega(x,\chi)\,x^{(s+\mathfrak a)/2}\,\frac{dx}x.$$
+Now
+$$\varepsilon(\chi)\,\varepsilon(\bar\chi)=\frac{\tau(\chi)\,\tau(\bar\chi)}{i^{2\mathfrak a}\,q}=\frac{\chi(-1)\,q}{(-1)^{\mathfrak a}\,q}=1,$$
+by Exercise 3 of Chapter 5 and the definition of $\mathfrak a$. Multiplying the last display by $\varepsilon(\chi)$ therefore reproduces (3), that is, $\varepsilon(\chi)\Lambda(1-s,\bar\chi)=\Lambda(s,\chi)$. Finally $|\varepsilon(\chi)|=|\tau(\chi)|/\sqrt q=1$, by <a href="module-05.html#t-gauss">Theorem 5.10</a>.</p>
+<p><i>Step 5. $L(s,\chi)$ is entire.</i> We have $L(s,\chi)=\Lambda(s,\chi)\,(\pi/q)^{(s+\mathfrak a)/2}/\Gamma\bigl(\frac{s+\mathfrak a}2\bigr)$, and $1/\Gamma$ is entire, by <a href="module-02.html#t-refl">Theorem 2.7</a>. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-trivz"><div class="bar"><span class="hd"><b>Corollary 6.12</b> (Trivial zeros and the critical strip)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 9]</a></span></div><div class="bd">
+<p>Let $\chi$ be primitive modulo $q>1$. Then $L(s,\chi)$ has no zeros with $\sigma>1$. Its zeros in the region consisting of the half-plane $\sigma\lt 0$ and the point $s=0$ are exactly the <b>trivial zeros</b> $s=-\mathfrak a-2k$ with $k=0,1,2,\dots$, all of them simple. In particular $s=0$ is a zero when $\chi$ is even and not when $\chi$ is odd. The remaining zeros, the <b>non-trivial zeros</b>, lie in the strip $0\le\sigma\le1$, and $\rho$ is one of them if and only if $1-\bar\rho$ is.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The half-plane $\sigma>1$.</i> There the Euler product converges absolutely and its factors are non-zero, so $L(s,\chi)\ne0$. Since $\Gamma$ has no zeros, by <a href="module-02.html#t-refl">Theorem 2.7</a>, also $\Lambda(s,\chi)\ne0$ for $\sigma>1$.</p>
+<p><i>Step 2. The half-plane $\sigma\lt 0$.</i> By the functional equation, $\Lambda(s,\chi)=\varepsilon(\chi)\Lambda(1-s,\bar\chi)$, and $\operatorname{Re}(1-s)>1$, so $\Lambda(s,\chi)\ne0$ by Step 1 applied to $\bar\chi$. Since
+$$L(s,\chi)=\Lambda(s,\chi)\Bigl(\frac\pi q\Bigr)^{(s+\mathfrak a)/2}\Big/\,\Gamma\Bigl(\frac{s+\mathfrak a}2\Bigr),$$
+the zeros of $L(s,\chi)$ with $\sigma\lt 0$ are exactly the poles of $\Gamma\bigl(\frac{s+\mathfrak a}2\bigr)$ there, which are the points $s=-\mathfrak a-2k$. Each pole of $\Gamma$ is simple, so each of these zeros is simple.</p>
+<p><i>Step 3. The point $s=0$.</i> If $\chi$ is odd, $\Gamma\bigl(\frac{s+1}2\bigr)$ is finite at $s=0$, and $\Lambda(0,\chi)=\varepsilon(\chi)\Lambda(1,\bar\chi)$ is a non-zero multiple of $L(1,\bar\chi)$, which is non-zero by Theorems 6.5 and 6.6. So $L(0,\chi)\ne0$. If $\chi$ is even, the same reasoning shows $\Lambda(0,\chi)\ne0$, while $\Gamma(s/2)$ has a simple pole at $s=0$, so $L(s,\chi)$ has a simple zero there.</p>
+<p><i>Step 4. Symmetry.</i> A zero $\rho$ with $0\le\operatorname{Re}\rho\le1$ is a zero of $\Lambda(s,\chi)$, since $\Gamma\bigl(\frac{s+\mathfrak a}2\bigr)$ has no poles in the strip other than at $s=0$, which has been treated. By the functional equation, $\Lambda(\rho,\chi)=0$ if and only if $\Lambda(1-\rho,\bar\chi)=0$. Taking complex conjugates of the Dirichlet series and of the Gamma factor, $\Lambda(1-\rho,\bar\chi)=\overline{\Lambda(1-\bar\rho,\chi)}$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Unlike $\zeta$, the function $L(s,\chi)$ for complex $\chi$ does not take real values on the real axis, and its non-trivial zeros need not be symmetric about the real axis. They are symmetric about the line $\sigma=\frac12$ only after $\chi$ is replaced by $\bar\chi$. Chapter 7 shows that no zeros lie on the lines $\sigma=0$ and $\sigma=1$. The generalised Riemann hypothesis asserts that all the non-trivial zeros lie on $\sigma=\frac12$.</p>
+
+<div class="box rem" id="ex-6-4-1"><div class="bar"><span class="hd"><b>Example</b> (The functional equation for the character modulo four)</span></div><div class="bd"><p>For $\chi_{-4}$ we have $\mathfrak a=1$ and $\tau(\chi_{-4})=e(\frac14)-e(\frac34)=2i$, so $\varepsilon(\chi_{-4})=\frac{2i}{i\cdot2}=1$. <a href="#t-fechi">Theorem 6.11</a> then says $\Lambda(0,\chi_{-4})=\Lambda(1,\chi_{-4})$. Indeed $\Lambda(1)=\frac4\pi\Gamma(1)\frac\pi4=1$ and $\Lambda(0)=\frac2{\sqrt\pi}\Gamma(\frac12)L(0,\chi_{-4})=2\cdot\frac12=1$, using $L(0,\chi_{-4})=\frac12$.</p></div></div>
+<div class="box rem" id="ex-6-4-2"><div class="bar"><span class="hd"><b>Example</b> (A root number that is not real)</span></div><div class="bd"><p>For the odd character $\chi$ modulo $5$ with $\chi(2)=i$, one finds $\tau(\chi)=-1.175571+1.902113\,i$, of absolute value $\sqrt5$. Then $\varepsilon(\chi)=\tau(\chi)/(i\sqrt5)=0.850651+0.525731\,i$, a complex number of absolute value $1$, as <a href="#t-fechi">Theorem 6.11</a> requires.</p></div></div>
+<div class="box exr" id="sx-6-4-1"><div class="bar"><span class="hd"><b>Exercise 6.4.1</b></span></div><div class="bd"><p>For $\chi_{-3}$, with $\tau(\chi_{-3})=i\sqrt3$ and $L(1,\chi_{-3})=\frac\pi{3\sqrt3}$, deduce $L(0,\chi_{-3})$ from <a href="#t-fechi">Theorem 6.11</a>.</p></div>
+<details><summary>Solution</summary><div><p>Here $\mathfrak a=1$ and $\varepsilon=1$. Then $\Lambda(1)=\frac3\pi\cdot\frac{\pi}{3\sqrt3}=\frac1{\sqrt3}$, and $\Lambda(0)=\sqrt{3/\pi}\,\sqrt\pi\,L(0,\chi_{-3})=\sqrt3\,L(0,\chi_{-3})$. Equating gives $L(0,\chi_{-3})=\frac13$.</p></div></details></div>
+<div class="box exr" id="sx-6-4-2"><div class="bar"><span class="hd"><b>Exercise 6.4.2</b></span></div><div class="bd"><p>For the even character $\chi_5$, show that $L(0,\chi_5)=0$ and that $L'(0,\chi_5)=\log\frac{1+\sqrt5}2$.</p></div>
+<details><summary>Solution</summary><div><p>With $\mathfrak a=0$ the factor $\Gamma(s/2)$ has a pole at $s=0$, while $\Lambda(0,\chi_5)=\Lambda(1,\chi_5)$ is finite, so $L(0,\chi_5)=0$, the trivial zero of <a href="#c-trivz">Corollary 6.12</a>. Near $0$, $\Gamma(s/2)\sim2/s$, so $\Lambda(0)=2L'(0,\chi_5)$. Since $\tau(\chi_5)=\sqrt5$ and $\varepsilon=1$, this equals $\Lambda(1)=\sqrt5\,L(1,\chi_5)=2\log\frac{1+\sqrt5}2$, giving $L'(0,\chi_5)=\log\frac{1+\sqrt5}2=0.481212$.</p></div></details></div>
+<div class="box exr" id="sx-6-4-3"><div class="bar"><span class="hd"><b>Exercise 6.4.3</b></span></div><div class="bd"><p>Which of $L(-1,\chi_{-4})$ and $L(-2,\chi_{-4})$ vanishes?</p></div>
+<details><summary>Solution</summary><div><p>Since $\chi_{-4}$ is odd, its trivial zeros are at $s=-1,-3,-5,\dots$ by <a href="#c-trivz">Corollary 6.12</a>. So $L(-1,\chi_{-4})=0$, while $L(-2,\chi_{-4})=-\frac12\ne0$.</p></div></details></div>
+</section>
+
+<!-- 6.5 CHEBYSHEV'S BIAS -->
+<section class="sec" id="bias" data-t="Chebyshev's bias">
+<h2><span class="num">6.5</span>Chebyshev's bias</h2>
+
+<p>In a letter to Fuss of 1853, Chebyshev remarked that there seem to be more primes of the form $4k+3$ than of the form $4k+1$. Indeed $\pi(x;4,3)\ge\pi(x;4,1)$ for every $x\lt 26861$, and the first reversal, at $x=26861$, was found by Leech in 1957. Littlewood proved in 1914 that the difference $\pi(x;4,3)-\pi(x;4,1)$ changes sign infinitely often. So neither class wins forever, yet one is ahead far more often than the other.</p>
+
+<p>The explanation, made precise by Rubinstein and Sarnak in 1994, comes from the prime squares. Every odd square is $\equiv1\pmod4$. Counting prime powers with the weight $\Lambda$ treats the two classes symmetrically up to the zeros of $L(s,\chi_4)$, where $\chi_4$ is the non-principal character modulo $4$. Passing from prime powers back to primes removes the squares of primes, about $\pi(\sqrt x)$ of them, all from the class of $1$. Assuming the generalised Riemann hypothesis for $L(s,\chi_4)$, the normalised difference
+$$\frac{\log x}{\sqrt x}\bigl(\pi(x;4,3)-\pi(x;4,1)\bigr)$$
+is therefore a constant bias $1$ plus an oscillating sum over the zeros of $L(s,\chi_4)$, of mean zero. Under the further hypothesis that the ordinates of these zeros are linearly independent over $\mathbb Q$, Rubinstein and Sarnak computed that the set of $x$ with $\pi(x;4,3)>\pi(x;4,1)$ has logarithmic density $0.9959\ldots$ In general, non-squares modulo $q$ are favoured over squares.</p>
+
+<figure class="viz" data-title="Chebyshev's prime race">
+<canvas id="cbCv" height="300" aria-label="The difference between counts of primes in two residue classes"></canvas>
+<div class="ctl">Race <select id="cbR"><option value="4">mod 4, 3 against 1</option><option value="3">mod 3, 2 against 1</option></select> up to <select id="cbX"><option value="30000">30 000</option><option value="100000">100 000</option><option value="1000000" selected>1 000 000</option></select><button class="pri" id="cbPlay">Animate</button><span class="out" id="cbOut"></span></div>
+<figcaption><b>Figure 2.</b> The difference $\pi(x;q,b)-\pi(x;q,1)$, where $b=3$ for $q=4$ and $b=2$ for $q=3$, drawn up to the chosen limit. Points where the class of $1$ is ahead are drawn as red dots. Modulo $4$ the first such point is $x=26861$, visible in the range up to $30\,000$, and there are only a handful of such stretches below $10^6$. Modulo $3$ no such point occurs below $10^6$, and the first one, found by Bays and Hudson in 1978, is $x=608\,981\,813\,029$.</figcaption>
+</figure>
+
+<div class="box fr" id="fr-linnik"><div class="bar"><span class="hd"><b>Open problem</b> (The least prime in a progression)</span><span class="tag2">Open problem</span></div><div class="bd">
+<p>Let $P(q,a)$ be the least prime $p\equiv a\pmod q$. Linnik proved in 1944 that $P(q,a)\ll q^{L}$ for an absolute constant $L$, and the best value known, $L=5$, is due to Xylouris (2011), refining Heath-Brown's $L=5.5$ of 1992. The generalised Riemann hypothesis gives $P(q,a)\ll\varphi(q)^2\log^2q$, and it is conjectured that $P(q,a)\ll_\varepsilon q^{1+\varepsilon}$. Even the existence of a prime $p\le q^{2}$ in every admissible class lies beyond present methods.</p></div></div>
+
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (The functional equation and prime races)</span></div><div class="bd"><p>The functional equation of $L(s,\chi)$ for primitive characters was proved by Hurwitz (1882) for real characters and in general by de la Vallée Poussin, who used it in 1896 to prove the prime number theorem for arithmetic progressions. The theta-function proof given here follows Riemann's second proof for $\zeta$ and is the one in Davenport's <i>Multiplicative Number Theory</i>. Prime races between residue classes were studied systematically by Knapowski and Turán in a series of papers from 1962, and the modern theory begins with Rubinstein and Sarnak's paper of 1994. An accessible survey is Granville and Martin's <i>Prime number races</i> (2006).</p></div></div>
+
+<div class="box rem" id="ex-6-5-1"><div class="bar"><span class="hd"><b>Example</b> (The race modulo three)</span></div><div class="bd"><p>Counting primes up to $x$ in the classes $1$ and $2$ modulo $3$ gives $(11,13)$ at $x=100$, $(80,87)$ at $10^3$, $(611,617)$ at $10^4$ and $(39231,39266)$ at $10^6$. The non-square class $2$ leads throughout, and Figure 2 shows that it does so up to $10^6$.</p></div></div>
+<div class="box rem" id="ex-6-5-2"><div class="bar"><span class="hd"><b>Example</b> (Size of the bias)</span></div><div class="bd"><p>At $x=10^6$ the predicted bias $\sqrt x/\log x$ equals $1000/13.8155=72.4$. The actual difference $\pi(x;4,3)-\pi(x;4,1)=39322-39175=147$, so the normalised difference is $147\cdot13.8155/1000=2.03$, which is the constant $1$ plus the oscillating sum over zeros.</p></div></div>
+<div class="box exr" id="sx-6-5-1"><div class="bar"><span class="hd"><b>Exercise 6.5.1</b></span></div><div class="bd"><p>Show that every odd square is $\equiv1\pmod8$, and predict which class modulo $8$ trails in the race among $1,3,5,7$.</p></div>
+<details><summary>Solution</summary><div><p>$(2m+1)^2=4m(m+1)+1$ and $m(m+1)$ is even. So $1$ is the only square class modulo $8$, and it should trail. Indeed, up to $10^6$ the counts are $19552,19653,19623,19669$ for $a=1,3,5,7$.</p></div></details></div>
+<div class="box exr" id="sx-6-5-2"><div class="bar"><span class="hd"><b>Exercise 6.5.2</b></span></div><div class="bd"><p>Explain why $\pi(\sqrt x)$ measures the size of the bias in $\pi(x;4,3)-\pi(x;4,1)$.</p></div>
+<details><summary>Solution</summary><div><p>In $\psi(x;4,a)$ each prime square $p^2\le x$ counts with weight $\log p$, and all odd ones lie in the class $1$. Their total weight is $\theta(\sqrt x)\approx\sqrt x$. Dividing by $\log x$ converts weights $\log p$ back to counts, giving a shift of about $\sqrt x/\log x$, of the same order as $\pi(\sqrt x)$, in favour of the class $3$ in prime counts.</p></div></details></div>
+<div class="box exr" id="sx-6-5-3"><div class="bar"><span class="hd"><b>Exercise 6.5.3</b></span></div><div class="bd"><p>What does a logarithmic density $0.9959$ mean for the race modulo four?</p></div>
+<details><summary>Solution</summary><div><p>It means that $\frac1{\log X}\int_{2}^{X}\mathbf 1[\pi(x;4,3)\gt\pi(x;4,1)]\,\frac{dx}x\to0.9959$. The class $3$ leads for all but a small logarithmic proportion of $x$, although by Littlewood's theorem the lead changes infinitely often.</p></div></details></div>
+</section>
+
+<!-- 6.6 SELBERG-DELANGE -->
+<section class="sec" id="sd" data-t="Sums of two squares">
+<h2><span class="num">6.6</span>Sums of two squares and the Selberg–Delange method</h2>
+<p>Which proportion of integers are sums of two squares? Fermat's two squares theorem says that $n$ is a sum of two squares exactly when every prime $p\equiv3\pmod4$ divides $n$ to an even power. So the indicator function $b(n)$ of these integers is multiplicative, and its Dirichlet series is
+$$F(s)=\sum_{n\ge1}\frac{b(n)}{n^s}=\Bigl(1-\frac1{2^s}\Bigr)^{-1}\prod_{p\equiv1\,(4)}\Bigl(1-\frac1{p^s}\Bigr)^{-1}\prod_{p\equiv3\,(4)}\Bigl(1-\frac1{p^{2s}}\Bigr)^{-1}.$$
+Comparing with the Euler products of $\zeta(s)$ and $L(s,\chi_4)$, where $\chi_4$ is the non-principal character modulo $4$, one finds
+$$F(s)^2=\zeta(s)L(s,\chi_4)H(s),\qquad H(s)=\Bigl(1-\frac1{2^s}\Bigr)^{-1}\prod_{p\equiv3\,(4)}\Bigl(1-\frac1{p^{2s}}\Bigr)^{-1},$$
+and $H$ is given by an absolutely convergent Euler product for $\sigma\gt\frac12$. So $F$ behaves near $s=1$ like $\zeta(s)^{1/2}$, a function with a branch point rather than a pole, and the method of <a href="module-04.html#t-pnterr">Theorem 4.17</a>, which relies on residues, does not apply directly. The Selberg–Delange method handles complex powers of $\zeta$.</p>
+
+<div class="box lem" id="l-hankel"><div class="bar"><span class="hd"><b>Lemma 6.13</b> (Hankel's formula)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. II.0]</a><a class="cite" href="#b-ww27">[WW27, Ch. 12]</a></span></div><div class="bd">
+<p>Let $\mathcal H$ be the path that comes from $-\infty$ along the lower side of the negative real axis to $-1$, goes once round the circle $|w|=1$ counterclockwise, and returns to $-\infty$ along the upper side. With $w^{-z}=e^{-z\log w}$ and $|\arg w|\lt\pi$ on the path,
+$$\frac1{2\pi i}\int_{\mathcal H}w^{-z}e^w\,dw=\frac1{\Gamma(z)}\qquad(z\in\mathbb C).$$
+Moreover, if $\mathcal H(X)$ is the part of $\mathcal H$ with $\operatorname{Re}w\ge-X$, where $X\ge1$, then the part with $\operatorname{Re}w\lt-X$ contributes at most $\frac{e^{\pi|\operatorname{Im}z|}}{\pi}\int_X^\infty u^{|z|}e^{-u}du$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Both sides are entire in $z$.</i> On the path, $|e^w|=e^{\operatorname{Re}w}$ decays exponentially, while $|w^{-z}|\le|w|^{|z|}e^{\pi|\operatorname{Im}z|}$, so the integral converges locally uniformly in $z$ and is entire. The right side is entire by <a href="module-02.html#t-refl">Theorem 2.7</a>. So it is enough to prove the identity for real $0\lt z\lt1$.</p>
+<p><i>Step 2. Collapsing the circle.</i> For $0\lt z\lt1$, the integrand is integrable at $w=0$, so we may shrink the circle to radius $\varepsilon\to0$, which contributes $O(\varepsilon^{1-z})\to0$. On the lower side $w=ue^{-i\pi}$ and on the upper side $w=ue^{i\pi}$, with $u\gt0$, so $w^{-z}=u^{-z}e^{\pm i\pi z}$. The lower side is traversed from $u=\infty$ to $u=0$ and the upper side from $0$ to $\infty$, and $dw=-du$ on both. Hence
+$$\frac1{2\pi i}\int_{\mathcal H}w^{-z}e^w\,dw=\frac{e^{i\pi z}-e^{-i\pi z}}{2\pi i}\int_0^\infty u^{-z}e^{-u}\,du=\frac{\sin\pi z}\pi\,\Gamma(1-z)=\frac1{\Gamma(z)},$$
+by the reflection formula of <a href="module-02.html#t-refl">Theorem 2.7</a>.</p>
+<p><i>Step 3. The tail.</i> The two rays with $\operatorname{Re}w\lt-X$ each contribute at most $\frac1{2\pi}\int_X^\infty u^{|z|}e^{\pi|\operatorname{Im}z|}e^{-u}du$ in absolute value.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="t-sd"><div class="bar"><span class="hd"><b>Theorem 6.14</b> (The Selberg–Delange theorem, 1954, 1971)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. II.5]</a><a class="cite" href="#b-mv07">[MV07, Ch. 7]</a></span></div><div class="bd">
+<p>Let $z\gt0$ be real, and let $f$ be an arithmetic function with $|f(n)|\le1$ whose Dirichlet series satisfies, for $\sigma\gt1$,
+$$\sum_{n\ge1}\frac{f(n)}{n^s}=\zeta(s)^z\,G(s),$$
+where $\zeta(s)^z$ is the branch that is positive for real $s\gt1$, and $G$ extends holomorphically to the region $\mathcal R=\{\sigma\ge1-\frac{c_0}{\log(|t|+3)}\}$ with $|G(s)|\le M\log^A(|t|+3)$ there, for some constants $c_0,M,A\gt0$. Then, for $x\ge3$,
+$$\sum_{n\le x}f(n)=\frac{G(1)}{\Gamma(z)}\,x\,(\log x)^{z-1}+O\bigl(x(\log x)^{z-2}\bigr),$$
+with an implied constant depending only on $z,c_0,M,A$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 0. A zero-free region with bounds.</i> By <a href="module-04.html#t-zfr">Theorem 4.15</a> and <a href="module-03.html#c-zbound">Corollary 3.10</a>(b), after shrinking $c_0$ we may assume that $\zeta$ has no zeros in $\mathcal R$, that $|\zeta(s)|\le C\log(|t|+3)$ for $s\in\mathcal R$ with $|t|\ge3$, and that the disc $|s-1|\le c_2$ lies in $\mathcal R$ for some $c_2\gt0$. The function $E(s)=(s-1)\zeta(s)$ is holomorphic and zero-free on the part $\mathcal R_T$ of $\mathcal R$ with $|t|\le T+1$, which is simply connected, and $E(1)=1$. So $E^z=e^{z\log E}$, with $\log E(1)=0$, is holomorphic there, and for $\sigma\gt1$
+$$F(s):=\sum_n\frac{f(n)}{n^s}=(s-1)^{-z}H(s),\qquad H(s)=E(s)^zG(s),$$
+where $(s-1)^{-z}$ is the principal branch, holomorphic off the half-line $(-\infty,1]$. This formula continues $F$ to $\mathcal R_T$ minus that half-line. Note that $H(1)=G(1)$, and that $|F(s)|=|\zeta(s)|^z|G(s)|$.</p>
+<p><i>Step 1. Perron's formula.</i> Let $x\ge3$ be large, $\kappa=1+\frac1{\log x}$, and $T=\exp(\sqrt{\log x})$. Applying <a href="module-02.html#l-perron">Lemma 2.15</a> with $y=x/n$ to each term, and using $|f(n)|\le1$ exactly as in Step 2 of the proof of <a href="module-04.html#t-pnterr">Theorem 4.17</a>, with $\zeta(\kappa)\ll\log x$ in place of $-\frac{\zeta'}\zeta(c_0)$, we get
+$$\sum_{n\le x}f(n)=\frac1{2\pi i}\int_{\kappa-iT}^{\kappa+iT}F(s)\frac{x^s}s\,ds+O\Bigl(\frac{x\log x}T+1\Bigr).$$</p>
+<p><i>Step 2. The new contour.</i> Let $\sigma_1=1-\frac{c_0}{\log(T+3)}$, so that the segment $\sigma=\sigma_1$, $|t|\le T$, lies in $\mathcal R$. Deform the segment $[\kappa-iT,\kappa+iT]$ into the path made of the horizontal segment from $\kappa-iT$ to $\sigma_1-iT$, the vertical segment from $\sigma_1-iT$ up to $\sigma_1$, a loop $\mathcal L$ that goes along the lower side of the cut from $\sigma_1$ to $1-\frac1{\log x}$, round the circle $|s-1|=\frac1{\log x}$ counterclockwise, and back along the upper side to $\sigma_1$, then the vertical segment from $\sigma_1$ up to $\sigma_1+iT$, and the horizontal segment to $\kappa+iT$. The two integrals are equal by the residue theorem, Theorem A.8, because the integrand is holomorphic in the region between the two paths.</p>
+<p><i>Step 3. Horizontal and vertical segments.</i> On the horizontal segments, $|F(s)|\le(C\log T)^zM\log^A T$ and $|x^s/s|\le ex/T$, so they contribute $\ll x(\log T)^{z+A}/T$. On the vertical segments, $|x^s|=x^{\sigma_1}=x\exp\bigl(-\frac{c_0\log x}{\log(T+3)}\bigr)$. For $3\le|t|\le T$ we have $|F|\ll(\log T)^{z+A}$. For $|t|\le3$ we have $|s-1|\ge1-\sigma_1$, so $|\zeta(s)|\le\frac1{1-\sigma_1}+O(1)\ll\log T$ and again $|F|\ll(\log T)^{z+A}$. Integrating $\frac{|dt|}{|s|}$ gives a factor $O(\log T)$. Since $\log T=\sqrt{\log x}$, both contributions are
+$$\ll x\,(\log x)^{(z+A+1)/2}\exp\bigl(-\tfrac{c_0}2\sqrt{\log x}\bigr)\ll x(\log x)^{z-2}.$$</p>
+<p><i>Step 4. The loop.</i> Write $K(s)=H(s)/s$, which is holomorphic on the disc $|s-1|\le c_2$, with $K(1)=G(1)$. By Cauchy's estimate on that disc, $|K(s)-K(1)|\le C'|s-1|$ for $|s-1|\le\frac{c_2}2$, and $|K|\ll\log^{z+A}x$ on the rest of the loop. Substitute $s=1+\frac w{\log x}$, so that $x^s=xe^w$, $ds=\frac{dw}{\log x}$ and $(s-1)^{-z}=(\log x)^zw^{-z}$. The loop $\mathcal L$ becomes the truncated Hankel path $\mathcal H(X)$ of <a href="#l-hankel">Lemma 6.13</a>, with $X=(1-\sigma_1)\log x\asymp\sqrt{\log x}$. Hence
+$$\frac1{2\pi i}\int_{\mathcal L}F(s)\frac{x^s}s\,ds=x(\log x)^{z-1}\,\frac1{2\pi i}\int_{\mathcal H(X)}w^{-z}e^w\,K\Bigl(1+\frac w{\log x}\Bigr)dw.$$
+Replace $K(1+\frac w{\log x})$ by $K(1)$. The error, on the part with $|w|\le\frac{c_2}2\log x$, is at most $\frac{C'|w|}{\log x}$, and $\frac1{2\pi}\int_{\mathcal H}|w|^{1-z}e^{\operatorname{Re}w}|dw|$ is a finite constant, so this part contributes $\ll x(\log x)^{z-2}$. The part with $|w|\gt\frac{c_2}2\log x$ is empty once $X\lt\frac{c_2}2\log x$, which holds for large $x$. Finally <a href="#l-hankel">Lemma 6.13</a> gives
+$$\frac1{2\pi i}\int_{\mathcal H(X)}w^{-z}e^w\,dw=\frac1{\Gamma(z)}+O\bigl(X^{z}e^{-X}\bigr)=\frac1{\Gamma(z)}+O\Bigl(\frac1{\log x}\Bigr).$$</p>
+<p><i>Step 5. Conclusion.</i> The loop contributes $\frac{G(1)}{\Gamma(z)}x(\log x)^{z-1}+O(x(\log x)^{z-2})$, and Steps 1 and 3 contribute $O(x(\log x)^{z-2})$, since $\frac{x\log x}T=x\log x\,e^{-\sqrt{\log x}}$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="rem-sdcomplex"><div class="bar"><span class="hd"><b>Remark</b> (Complex $z$ and divisor-bounded coefficients)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. II.5]</a></span></div><div class="bd">
+<p>The same proof works for complex $z$, uniformly for $|z|\le R$, once one has the bound $|\log\zeta(s)|\le\log\log(|t|+3)+O(1)$ in the zero-free region, which controls $|\zeta(s)^z|$ when $z$ is not real. With $|f(n)|\le d_k(n)$ instead of $|f|\le1$, Step 1 needs a bound for $d_k$ on short intervals. Tenenbaum also obtains a full asymptotic expansion in powers of $\frac1{\log x}$, whose second term gives the Ramanujan–Shanks constant of Figure 3. Taking $f(n)=y^{\omega(n)}$, with $G$ depending on $y$, and extracting the coefficient of $y^k$, gives the Sathe–Selberg asymptotic formula for the number of $n\le x$ with exactly $k$ prime factors, uniformly for $k\le(2-\varepsilon)\log\log x$.</p></div></div>
+
+
+<div class="box thm" id="c-landauram"><div class="bar"><span class="hd"><b>Corollary 6.15</b> (The Landau–Ramanujan theorem, 1908)</span><span class="src"><a class="cite" href="#b-lan08">[Lan08]</a><a class="cite" href="#b-ten15">[Ten15, Ch. II.5]</a><a class="cite" href="#b-mv07">[MV07, Ch. 7]</a></span></div><div class="bd">
+<p>Let $B(x)$ be the number of $n\le x$ that are sums of two squares. Then
+$$B(x)=\frac{K\,x}{\sqrt{\log x}}\Bigl(1+O\Bigl(\frac1{\log x}\Bigr)\Bigr),\qquad K=\frac1{\sqrt2}\prod_{p\equiv3\,(4)}\Bigl(1-\frac1{p^2}\Bigr)^{-1/2}=0.764223653\ldots$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The hypotheses.</i> Take $z=\frac12$, note that $0\le b(n)\le1$, and take $G(s)=\bigl(L(s,\chi_4)H(s)\bigr)^{1/2}$, with the branch that is positive for real $s\gt1$. By Theorem 7.4, applied to the single character $\chi_4$, which has no real zero close to $1$ because $L(\sigma,\chi_4)=1-3^{-\sigma}+5^{-\sigma}-\dots\gt0$ for $\sigma\gt0$, the function $L(s,\chi_4)$ has no zeros in a region $\sigma\ge1-\frac c{\log(|t|+3)}$. There its logarithm, and hence $G$, is holomorphic, and $G\ll\log(|t|+3)$ follows from <a href="module-03.html#c-zbound">Corollary 3.10</a> for $L$. The function $H$ is bounded for $\sigma\ge\frac34$. Finally $0\le b(n)\le1$.</p>
+<p><i>Step 2. The constant.</i> <a href="#t-sd">Theorem 6.14</a> gives $B(x)\sim\frac{G(1)}{\Gamma(1/2)}\frac x{\sqrt{\log x}}$ with $\Gamma(\frac12)=\sqrt\pi$. Since $L(1,\chi_4)=1-\frac13+\frac15-\dots=\frac\pi4$, and $H(1)=2\prod_{p\equiv3\,(4)}(1-p^{-2})^{-1}$,
+$$\frac{G(1)}{\sqrt\pi}=\frac1{\sqrt\pi}\Bigl(\frac\pi4\cdot2\prod_{p\equiv3\,(4)}\Bigl(1-\frac1{p^2}\Bigr)^{-1}\Bigr)^{1/2}=\frac1{\sqrt2}\prod_{p\equiv3\,(4)}\Bigl(1-\frac1{p^2}\Bigr)^{-1/2}.$$
+The numerical value follows by computing the product over $p\le10^6$ and bounding the tail by $\sum_{p\gt10^6}p^{-2}\lt10^{-6}$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<figure class="viz" data-title="Sums of two squares"><canvas id="lrCv" height="300" aria-label="ratio of the count of sums of two squares to the Landau Ramanujan approximation"></canvas>
+<div class="ctl"><label>Range up to $10^{k}$, $k=$ <input type="range" id="lrK" min="2" max="7" step="0.05" value="7"></label><button class="pri" id="lrPlay">Extend</button><span class="out" id="lrOut"></span></div>
+<figcaption><b>Figure 3.</b> In red, the ratio of $B(x)$ to the first approximation $Kx/\sqrt{\log x}$, on a logarithmic $x$-axis, computed in the page by marking all $a^2+b^2\le10^7$. In blue, the ratio to the second approximation $\frac{Kx}{\sqrt{\log x}}\bigl(1+\frac{C}{\log x}\bigr)$, with the Ramanujan–Shanks constant $C=0.5819486593\ldots$, which comes from the next term of the Selberg–Delange expansion. The first ratio approaches $1$ only at the slow rate $1+\frac C{\log x}$, and is still $1.043$ at $x=10^7$, where $B(x)=1\,985\,459$. The second ratio is $1.0067$ there, and the remaining gap is of order $\frac1{\log^2x}$. Landau proved the first approximation in 1908, and Ramanujan stated it independently in his letter of 1913 to Hardy, together with an error term that was much too optimistic.</figcaption></figure>
+
+<div class="box rem" id="ex-6-6-1"><div class="bar"><span class="hd"><b>Example</b> (Hankel's formula at integers)</span></div><div class="bd"><p>For $z=1$, the integrand $w^{-1}e^w$ has a simple pole at $0$ with residue $1$, and the two rays cancel, so <a href="#l-hankel">Lemma 6.13</a> gives $1=1/\Gamma(1)$. For $z=0$ or $z=-1$ the integrand $e^w$ or $we^w$ is entire with primitive $e^w$ or $(w-1)e^w$, which vanishes at both ends, matching $1/\Gamma(0)=1/\Gamma(-1)=0$.</p></div></div>
+<div class="box rem" id="ex-6-6-2"><div class="bar"><span class="hd"><b>Example</b> (Landau–Ramanujan in numbers)</span></div><div class="bd"><p>The count of sums of two squares is $B(100)=43$, $B(10^4)=2749$ and $B(10^6)=216341$. The main term $Kx/\sqrt{\log x}$ of <a href="#c-landauram">Corollary 6.15</a> gives $35.6$, $2518.2$ and $205606.6$. The ratio at $10^6$ is $1.052$, consistent with a correction factor $1+c/\log x$ where $c\approx0.72$.</p></div></div>
+<div class="box exr" id="sx-6-6-1"><div class="bar"><span class="hd"><b>Exercise 6.6.1</b></span></div><div class="bd"><p>Apply <a href="#t-sd">Theorem 6.14</a> to $f=\mu^2$ and compare with a count up to $10^5$.</p></div>
+<details><summary>Solution</summary><div><p>$\sum\mu^2(n)n^{-s}=\zeta(s)/\zeta(2s)$, so $z=1$ and $G(s)=1/\zeta(2s)$, with $G(1)=6/\pi^2$. The theorem gives $\frac6{\pi^2}x+O(x/\log x)$. There are $60794$ squarefree $n\le10^5$, against $60792.7$.</p></div></details></div>
+<div class="box exr" id="sx-6-6-2"><div class="bar"><span class="hd"><b>Exercise 6.6.2</b></span></div><div class="bd"><p>Show that $G(1)=K\sqrt\pi$ in the application of <a href="#t-sd">Theorem 6.14</a> to sums of two squares, and evaluate it.</p></div>
+<details><summary>Solution</summary><div><p><a href="#t-sd">Theorem 6.14</a> with $z=\frac12$ gives the main term $\frac{G(1)}{\Gamma(1/2)}x(\log x)^{-1/2}$, and $\Gamma(\frac12)=\sqrt\pi$. Comparing with <a href="#c-landauram">Corollary 6.15</a>, $G(1)=K\sqrt\pi=0.764224\cdot1.772454=1.354551$.</p></div></details></div>
+<div class="box exr" id="sx-6-6-3"><div class="bar"><span class="hd"><b>Exercise 6.6.3</b></span></div><div class="bd"><p>For which $n\le20$ is $n$ a sum of two squares, and how does this compare with $Kx/\sqrt{\log x}$ at $x=20$?</p></div>
+<details><summary>Solution</summary><div><p>They are $1,2,4,5,8,9,10,13,16,17,18,20$, twelve numbers. The formula gives $0.7642\cdot20/\sqrt{2.9957}=8.83$, low by the factor $1+O(1/\log x)$ that is large at such a small $x$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2><span class="num">6.7</span>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Let $\chi_4$ be the non-principal character modulo $4$. Show that $L(1,\chi_4)=1-\frac13+\frac15-\cdots=\frac\pi4$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $K\ge0$ and $0\le u\le1$, summing a geometric series gives
+$$\sum_{k=0}^{K}(-1)^ku^{2k}=\frac{1-(-u^2)^{K+1}}{1+u^2}.$$
+Integrating from $0$ to $1$, we obtain
+$$\sum_{k=0}^{K}\frac{(-1)^k}{2k+1}=\int_0^1\frac{du}{1+u^2}-(-1)^{K+1}\int_0^1\frac{u^{2K+2}}{1+u^2}\,du.$$
+The first integral is $\arctan1=\frac\pi4$. The second is at most $\int_0^1u^{2K+2}\,du=\frac1{2K+3}$ in absolute value, which tends to $0$. Since the partial sums of $L(1,\chi_4)$ in the order of the integers are the partial sums above, possibly with one extra term that tends to $0$, the series converges to $\frac\pi4$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Let $(a,q)=1$. Deduce from <a href="#t-dirichlet">Theorem 6.8</a> that
+$$\sum_{\substack{p\le x\\ p\equiv a\ (\mathrm{mod}\ q)}}\frac1p=\frac{1}{\varphi(q)}\log\log x+O_q(1),$$
+so that the sum of the reciprocals of the primes in any admissible class diverges.</p></div>
+<details><summary>Solution</summary><div>
+<p>Put $A(t)=\sum_{p\le t,\ p\equiv a}(\log p)/p$, so that $A(t)=\frac{\log t}{\varphi(q)}+R(t)$ with $|R(t)|\le C$ for $t\ge2$, by <a href="#t-dirichlet">Theorem 6.8</a>. By Abel summation, <a href="module-01.html#t-abel">Theorem 1.9</a>, with the weight $1/\log t$,
+$$\sum_{\substack{p\le x\\ p\equiv a}}\frac1p=\frac{A(x)}{\log x}+\int_2^x\frac{A(t)}{t\log^2t}\,dt.$$
+The first term is $\frac1{\varphi(q)}+O(1/\log x)$. In the integral, the main part of $A(t)$ contributes
+$$\frac1{\varphi(q)}\int_2^x\frac{dt}{t\log t}=\frac1{\varphi(q)}\bigl(\log\log x-\log\log2\bigr),$$
+and $R(t)$ contributes at most $C\int_2^\infty\frac{dt}{t\log^2t}=\frac{C}{\log2}$ in absolute value. Adding these gives the formula.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $\chi$ be a real non-principal character. Show directly, without the formula of <a href="#t-nvr">Theorem 6.6</a>, that $L(1,\chi)\ge0$, and deduce from <a href="#t-nvr">Theorem 6.6</a> that $L(1,\chi)>0$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For real $\sigma>1$, each Euler factor $(1-\chi(p)p^{-\sigma})^{-1}$ is a positive real number, since $\chi(p)\in\{-1,0,1\}$ and $p^{-\sigma}\lt 1$. The Euler product converges, so $L(\sigma,\chi)>0$ for $\sigma>1$. The function $L(\sigma,\chi)$ is continuous on $(0,\infty)$, by <a href="#t-lbasic">Theorem 6.3</a>(iii), so letting $\sigma\to1^+$ gives $L(1,\chi)\ge0$. Since $L(1,\chi)\ne0$ by <a href="#t-nvr">Theorem 6.6</a>, we conclude that $L(1,\chi)>0$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Give elementary proofs, in the style of Euclid, that there are infinitely many primes $p\equiv3\pmod4$ and infinitely many primes $p\equiv1\pmod4$.</p></div>
+<details><summary>Solution</summary><div>
+<p><i>The class of $3$.</i> Suppose $p_1,\dots,p_k$ are all the primes $\equiv3\pmod4$, and put $N=4p_1\cdots p_k-1$. Then $N\equiv3\pmod4$ and $N$ is odd, so not all of its prime factors are $\equiv1\pmod4$, because a product of such primes is $\equiv1\pmod4$. Some prime factor $p\equiv3\pmod4$ of $N$ is therefore one of the $p_i$, and then $p$ divides $4p_1\cdots p_k-N=1$, which is absurd.</p>
+<p><i>The class of $1$.</i> Suppose $p_1,\dots,p_k$ are all the primes $\equiv1\pmod4$, and put $N=(2p_1\cdots p_k)^2+1$. Let $p$ be a prime factor of $N$. Then $p$ is odd and $-1\equiv(2p_1\cdots p_k)^2\pmod p$ is a quadratic residue modulo $p$, so $p\equiv1\pmod4$ by Euler's criterion, <a href="module-05.html#l-euler">Lemma 5.12</a>, which gives $\bigl(\frac{-1}p\bigr)=(-1)^{(p-1)/2}$. Hence $p$ is one of the $p_i$, and $p$ divides $N-(2p_1\cdots p_k)^2=1$, which is absurd. Such arguments exist exactly for the classes $a$ with $a^2\equiv1\pmod q$, by a theorem of Murty (1988), so they cannot replace Dirichlet's method in general.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Let $\chi$ be the non-principal character modulo $3$. Show that
+$$L(1,\chi)=\sum_{k\ge0}\Bigl(\frac1{3k+1}-\frac1{3k+2}\Bigr)=\int_0^1\frac{dx}{1+x+x^2}=\frac{\pi}{3\sqrt3},$$
+and check the value numerically.</p></div>
+<details><summary>Solution</summary><div>
+<p>The grouping is allowed because the series of <a href="#t-lbasic">Theorem 6.3</a>(iii) converges at $s=1$. Since $\frac1{3k+1}-\frac1{3k+2}=\int_0^1(x^{3k}-x^{3k+1})\,dx$ and the terms are positive, monotone convergence gives
+$$L(1,\chi)=\int_0^1\frac{1-x}{1-x^3}\,dx=\int_0^1\frac{dx}{1+x+x^2}.$$
+Completing the square, $1+x+x^2=(x+\frac12)^2+\frac34$, so the integral is $\frac2{\sqrt3}\bigl(\arctan\sqrt3-\arctan\frac1{\sqrt3}\bigr)=\frac2{\sqrt3}\cdot\frac\pi6=\frac\pi{3\sqrt3}\approx0.604600$. The partial sum with $10^6$ pairs is $0.6045997$, in agreement. This confirms <a href="#t-nvr">Theorem 6.6</a> for $q=3$ by direct computation.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Use <a href="#l-prod">Lemma 6.4</a> to prove that at most one character $\chi$ modulo $q$ can have $L(1,\chi)=0$, and that such a character would have to be real. This is the heart of <a href="#t-nvc">Theorem 6.5</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $P(\sigma)=\prod_\chi L(\sigma,\chi)$ for real $\sigma\gt1$. The factor $L(\sigma,\chi_0)$ has a simple pole at $\sigma=1$ by <a href="#t-lbasic">Theorem 6.3</a>(ii), and the other factors are analytic near $1$ by <a href="#t-lbasic">Theorem 6.3</a>(iii). If $L(1,\chi)=0$ for some $\chi\ne\bar\chi$, then also $L(1,\bar\chi)=\overline{L(1,\chi)}=0$, and the product has at least two zero factors against one pole. Then $P(\sigma)=O(\sigma-1)\to0$ as $\sigma\to1^+$, contradicting $P(\sigma)\ge1$. The same argument excludes two different real characters with $L(1,\chi)=0$. So at most one $\chi$ can vanish at $1$, and it is real. <a href="#l-prod">Lemma 6.4</a> cannot exclude this one case, because one zero against one pole leaves a finite limit, and <a href="#t-nvr">Theorem 6.6</a> needs a separate argument.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Let $\chi$ be the character modulo $15$ induced by the non-principal character $\chi^*$ modulo $3$. Show that $L(s,\chi)$ vanishes at $s=\pm\frac{\pi i}{\log5}\approx\pm1.952\,i$. Why does this not contradict <a href="#c-trivz">Corollary 6.12</a>?</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-lbasic">Theorem 6.3</a>(iv), $L(s,\chi)=L(s,\chi^*)\bigl(1-\chi^*(5)5^{-s}\bigr)$, since $\chi^*(3)=0$. Here $\chi^*(5)=\chi^*(2)=-1$, so the extra factor is $1+5^{-s}$, which vanishes when $5^{-s}=-1$, that is, at $s=\frac{(2k+1)\pi i}{\log5}$ for $k\in\mathbb Z$. Since $L(s,\chi^*)$ is entire by <a href="#t-fechi">Theorem 6.11</a>, the product vanishes wherever the factor does. Thus $L(s,\chi)$ has infinitely many zeros on the line $\sigma=0$, at none of the points $-\mathfrak a-2k$. <a href="#c-trivz">Corollary 6.12</a> is stated for primitive characters only, and this example shows that the hypothesis is needed. In zero counting one always passes to the primitive character, which changes $\log L$ by $O(\omega(q))$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>For the non-principal character $\chi_4$ modulo $4$, compute $\varepsilon(\chi_4)$ in <a href="#t-fechi">Theorem 6.11</a> and use the functional equation and Exercise 1 to find $L(0,\chi_4)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The character is odd, so $\mathfrak a=1$. Its Gauss sum is $\tau(\chi_4)=e(\frac14)-e(\frac34)=i-(-i)=2i$, so $\varepsilon(\chi_4)=\frac{2i}{i\cdot2}=1$. Since $\chi_4$ is real, <a href="#t-fechi">Theorem 6.11</a> reads $\Lambda(0,\chi_4)=\Lambda(1,\chi_4)$. Now
+$$\begin{aligned}\Lambda(1,\chi_4)&=\frac4\pi\,\Gamma(1)\,L(1,\chi_4)=\frac4\pi\cdot\frac\pi4=1,\\ \Lambda(0,\chi_4)&=\Bigl(\frac4\pi\Bigr)^{1/2}\Gamma\Bigl(\frac12\Bigr)L(0,\chi_4)=2L(0,\chi_4).\end{aligned}$$
+Hence $L(0,\chi_4)=\frac12$. This agrees with <a href="#c-trivz">Corollary 6.12</a>, which says that $s=0$ is not a zero for odd characters. It also matches the formula $L(0,\chi)=-\frac1q\sum_{a=1}^qa\chi(a)$, which here gives $-\frac14(1-3)=\frac12$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Chebyshev's bias. The difference $\pi(x;4,3)-\pi(x;4,1)$ equals $7$, $10$, $25$, $147$ and $218$ at $x=10^3,\dots,10^7$, and it is first negative at $x=26861$. Explain heuristically, with the explicit formula for $\psi(x,\chi_4)$, why the class $3$ is usually ahead.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\theta(x;4,3)-\theta(x;4,1)=-\sum_{p\le x}\chi_4(p)\log p$. The prime squares satisfy $\chi_4(p^2)=1$, so
+$$\psi(x,\chi_4)=\sum_{p\le x}\chi_4(p)\log p+\theta(\sqrt x)+O(x^{1/3}).$$
+The explicit formula gives $\psi(x,\chi_4)=-\sum_\rho\frac{x^\rho}\rho+O(\log x)$, a sum over the zeros of $L(s,\chi_4)$, which under the Generalised Riemann Hypothesis is $\sqrt x$ times an oscillating function of mean $0$. Since $\theta(\sqrt x)\sim\sqrt x$, we get
+$$\frac{\theta(x;4,3)-\theta(x;4,1)}{\sqrt x}=1+\sum_\rho\frac{x^{i\gamma}}{\rho}+o(1).$$
+The mean of the right side is $1$, a positive bias coming from the prime squares, all of which are $\equiv1\pmod4$. The sum over zeros is rarely below $-1$, since the first zero has $\gamma\approx6.02$ and the terms are small. This is why the class $3$ leads for most $x$, with exceptions such as $x=26861$. Rubinstein and Sarnak showed that the logarithmic density of $\{x:\pi(x;4,3)\gt\pi(x;4,1)\}$ is about $0.9959$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>For $q=5$ and $x=10^6$ the sums $\sum_{p\le x,\,p\equiv a\,(5)}\frac{\log p}p$ are about $2.814$, $3.394$, $3.269$ and $2.686$ for $a=1,2,3,4$, against $\frac14\log x\approx3.454$. Reconcile this with <a href="#t-dirichlet">Theorem 6.8</a> and <a href="#c-equi">Corollary 6.9</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p><a href="#t-dirichlet">Theorem 6.8</a> says each sum is $\frac14\log x+O(1)$, and the prime number theorem for progressions shows that the difference tends to a constant $c_a$ depending on the class. The differences here are about $-0.64$, $-0.06$, $-0.19$ and $-0.77$, which are such constants. <a href="#c-equi">Corollary 6.9</a> concerns only the ratio, and the ratios $2.814/3.454\approx0.81$ up to $3.394/3.454\approx0.98$ tend to $1$ only like $1+O(1/\log x)$. The classes $1$ and $4$ are the squares modulo $5$, and they lag for the reason in the previous exercise. The constants $c_a$ involve the values $\frac{L'}{L}(1,\chi)$ weighted by $\bar\chi(a)$, together with a correction for prime powers. The prime squares all lie in the classes $1$ and $4$ and are missing from sums over primes, which is one reason why these two classes come out lower.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>Let $B(x)$ be as in <a href="#c-landauram">Corollary 6.15</a>. Numerically $B(10^6)=216341$, $B(10^7)=1985459$ and $B(10^8)=18457847$. Compute the ratios $B(x)\sqrt{\log x}/(Kx)$, and show that the indicator $b(n)$ of sums of two squares has $\sum b(n)n^{-s}=\zeta(s)^{1/2}G(s)$ as <a href="#t-sd">Theorem 6.14</a> requires.</p></div>
+<details><summary>Solution</summary><div>
+<p>By Fermat's two-squares theorem, $b$ is multiplicative, with $b(p^k)=1$ for $p=2$ and $p\equiv1\pmod4$, and for $p\equiv3\pmod4$ only when $k$ is even. Hence
+$$\sum_n\frac{b(n)}{n^s}=(1-2^{-s})^{-1}\prod_{p\equiv1}(1-p^{-s})^{-1}\prod_{p\equiv3}(1-p^{-2s})^{-1},$$
+and its square is $\zeta(s)L(s,\chi_4)(1-2^{-s})^{-1}\prod_{p\equiv3}(1-p^{-2s})^{-1}$. So $z=\frac12$ and $G(s)^2=L(s,\chi_4)(1-2^{-s})^{-1}\prod_{p\equiv3}(1-p^{-2s})^{-1}$, which is holomorphic and of polynomial growth in the zero-free region of $L(s,\chi_4)$. <a href="#t-sd">Theorem 6.14</a> then gives $B(x)\sim\frac{G(1)}{\Gamma(1/2)}\frac{x}{\sqrt{\log x}}$, and $\frac{G(1)}{\sqrt\pi}=K$.</p><p>The ratios are $1.0522$, $1.0430$ and $1.0366$. Multiplying the excess by $\log x$ gives $0.721$, $0.694$ and $0.674$, which slowly approach the Ramanujan–Shanks constant $0.5819$ of the second-order term. The error term $O(1/\log x)$ of <a href="#c-landauram">Corollary 6.15</a> is therefore of the true size, and convergence is slow.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-ap76">[Ap76] T. M. Apostol, <i>Introduction to Analytic Number Theory</i>, Springer Undergraduate Texts in Mathematics, 1976.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Springer GTM 74, 2000. <a href="https://doi.org/10.1007/978-1-4757-5927-3">doi:10.1007/978-1-4757-5927-3</a>.</li>
+<li id="b-dir37">[Dir37] P. G. L. Dirichlet, Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enthält, <i>Abh. Königl. Preuss. Akad. Wiss.</i> (1837), 45–81, published 1839.</li>
+<li id="b-gm06">[GM06] A. Granville, G. Martin, Prime number races, <i>Amer. Math. Monthly</i> 113 (2006), 1–33. <a href="https://doi.org/10.1080/00029890.2006.11920275">doi:10.1080/00029890.2006.11920275</a>.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-lan08">[Lan08] E. Landau, Über die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate, <i>Arch. Math. Phys.</i> (3) 13 (1908), 305–312.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.</li>
+<li id="b-rs94">[RS94] M. Rubinstein, P. Sarnak, Chebyshev's bias, <i>Experiment. Math.</i> 3 (1994), 173–197. <a href="https://doi.org/10.1080/10586458.1994.10504289">doi:10.1080/10586458.1994.10504289</a>.</li>
+<li id="b-ser73">[Ser73] J.-P. Serre, <i>A Course in Arithmetic</i>, Springer GTM 7, 1973.</li>
+<li id="b-ten15">[Ten15] G. Tenenbaum, <i>Introduction to Analytic and Probabilistic Number Theory</i>, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.</li>
+<li id="b-ww27">[WW27] E. T. Whittaker, G. N. Watson, <i>A Course of Modern Analysis</i>, 4th ed., Cambridge University Press, 1927.</li>
+<li id="b-xyl11">[Xyl11] T. Xylouris, On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions, <i>Acta Arith.</i> 150 (2011), 65–91. <a href="https://doi.org/10.4064/aa150-1-4">doi:10.4064/aa150-1-4</a>.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const NMAX=1000000;const SV=new Uint8Array(NMAX+1);SV[0]=SV[1]=1;for(let i=2;i*i<=NMAX;i++)if(!SV[i])for(let j=i*i;j<=NMAX;j+=i)SV[j]=1;
+const PRIMES=[];for(let i=2;i<=NMAX;i++)if(!SV[i])PRIMES.push(i);
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+/* ---------- 1. primes across residue classes ---------- */
+{
+  const get=canvas('apCv');const QS=[3,4,5,7,8,9,10,12,13,30];
+  $('apQ').innerHTML=QS.map(q=>`<option${q===10?' selected':''}>${q}</option>`).join('');
+  const w=widget('apCv',t=>{const q=+$('apQ').value;const [x,W,H]=get();const L=58,R=W-12,T=14,B=H-30;
+    const X=Math.max(100,Math.round(NMAX*t*t));const res=[];for(let a=1;a<q;a++)if(gcd(a,q)===1)res.push(a);
+    const cnt=new Array(q).fill(0);let tot=0;for(const p of PRIMES){if(p>X)break;cnt[p%q]++;tot++}
+    const n=res.length,mean=res.reduce((s,a)=>s+cnt[a],0)/n;const dv=res.map(a=>cnt[a]-mean);const mx=Math.max(4,...dv.map(Math.abs))*1.15;const PY=xmap(B,T,-mx,mx);
+    axes(x,L,R,T,B,[],[-Math.round(mx),0,Math.round(mx)].map(v=>[PY(v),String(v)]));
+    line(x,[[L,PY(0)],[R,PY(0)]],C.ink,1.2,[6,5]);
+    const bw=(R-L)/n;x.font='600 12px Inter,sans-serif';x.textAlign='center';
+    res.forEach((a,i)=>{const h=dv[i];x.fillStyle=(a*a)%q===1%q?C.thm:C.def;const y0=PY(0),y1=PY(h);x.fillRect(L+i*bw+bw*0.15,Math.min(y0,y1),bw*0.7,Math.abs(y1-y0));x.fillStyle=C.mute;x.fillText(String(a),L+i*bw+bw/2,B+16)});
+    const vals=res.map(a=>cnt[a]);const lo=Math.min(...vals),hi=Math.max(...vals);
+    $('apOut').textContent=`x = ${X.toLocaleString('en-US')}; π(x) = ${tot}; φ(q) = ${n}; mean ${mean.toFixed(1)}; largest/smallest = ${lo?(hi/lo).toFixed(4):'–'}`;
+  });
+  const play=()=>anim('ap',5000,t=>{w.t=t;w.draw(t)});$('apPlay').onclick=play;$('apQ').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. Chebyshev's race ---------- */
+{
+  const get=canvas('cbCv');
+  const w=widget('cbCv',t=>{const q=+$('cbR').value,b=q===4?3:2,XM=+$('cbX').value;const [x,W,H]=get();const L=50,R=W-12,T=12,B=H-26;
+    const X=Math.max(50,Math.round(XM*t));const D=[];let d=0,neg=0,first=0,lo=0,hi=0;
+    for(const p of PRIMES){if(p>XM)break;const r=p%q;if(r===b)d++;else if(r===1)d--;D.push([p,d]);if(d<lo)lo=d;if(d>hi)hi=d;if(d<0){neg++;if(!first)first=p}}
+    const top=Math.max(hi,4)*1.1,bot=Math.min(lo,-2)*1.1-1;const PX=xmap(L,R,0,XM),PY=xmap(B,T,bot,top);
+    axes(x,L,R,T,B,[0,XM/2,XM].map(v=>[PX(v),v.toLocaleString('en-US')]),[[0,'0'],[Math.round(top),String(Math.round(top))]].concat(PY(bot)-PY(0)>16?[[Math.round(bot),String(Math.round(bot))]]:[]).map(([v,l])=>[PY(v),l]));
+    x.strokeStyle=C.line;x.beginPath();x.moveTo(L,PY(0));x.lineTo(R,PY(0));x.stroke();
+    const cols=new Map();for(const [p,v] of D){if(p>X)break;const c=Math.round(PX(p));const e=cols.get(c);if(!e)cols.set(c,[v,v]);else{if(v<e[0])e[0]=v;if(v>e[1])e[1]=v}}
+    x.strokeStyle=C.thm;x.lineWidth=1.5;x.beginPath();for(const [c,[a,z]] of cols){x.moveTo(c,PY(a));x.lineTo(c,PY(z)+0.5)}x.stroke();
+    x.fillStyle='#d03030';for(const [c,[a]] of cols)if(a<0){x.beginPath();x.arc(c,PY(a),2.6,0,7);x.fill()}
+    $('cbOut').textContent=`up to ${XM.toLocaleString('en-US')}, the class of 1 leads at ${neg} primes`+(first?`, first at ${first}`:'')+`; largest lead of ${b} is ${hi}`;
+  });
+  const play=()=>anim('cb',5000,t=>{w.t=t;w.draw(t)});$('cbPlay').onclick=play;
+  ['cbR','cbX'].forEach(id=>$(id).addEventListener('change',()=>{w.t=1;w.draw(1)}));w.autoplay=play;
+}
+
+/* ---------- 3. Landau-Ramanujan ---------- */
+{
+  const get=canvas('lrCv');let D=null;const X=1e7;const K=0.7642236535892206,Cc=0.5819486593;
+  const data=()=>{if(D)return D;const m=new Uint8Array(X+1);for(let a=0;a*a<=X;a++){const a2=a*a;for(let b=a;a2+b*b<=X;b++)m[a2+b*b]=1}
+    const NS=1200;const xs=[];for(let i=0;i<=NS;i++)xs.push(Math.floor(Math.pow(10,2+5*i/NS)));let c=0,k=0;D=[];
+    for(let n=1;n<=X;n++){c+=m[n];while(k<=NS&&xs[k]===n){D.push([n,c]);k++}}return D};
+  const w=widget('lrCv',()=>{const P=data();const Kx=+$('lrK').value;const [x,W,H]=get();const L0=52,R=W-12,Tp=12,B0=H-28;const PX=xmap(L0,R,2,Kx),PY=xmap(B0,Tp,0.95,1.3);
+    const xt=[];for(let k=2;k<=Math.floor(Kx);k++)xt.push([PX(k),'1e'+k]);
+    axes(x,L0,R,Tp,B0,xt,[1,1.05,1.1,1.15,1.2,1.25,1.3].map(v=>[PY(v),v.toFixed(2)]));
+    line(x,[[PX(2),PY(1)],[PX(Kx),PY(1)]],C.mute,1,[4,4]);
+    const a=[],b=[];let la=0,lb=0;for(const [n,c] of P){const u=Math.log10(n);if(u>Kx)break;const L=Math.log(n);const m1=K*n/Math.sqrt(L);la=c/m1;lb=c/(m1*(1+Cc/L));a.push([PX(u),PY(la)]);b.push([PX(u),PY(lb)])}
+    line(x,a,C.thm,1.8);line(x,b,C.def,1.8);
+    $('lrOut').textContent=`x = 10^${Kx.toFixed(2)}: B(x)/(Kx/√log x) = ${la.toFixed(4)}, with the second term ${lb.toFixed(4)}, predicted first ratio 1 + C/log x = ${(1+Cc/(Kx*Math.LN10)).toFixed(4)}`;
+  });
+  $('lrK').oninput=()=>w.draw();
+  const play=()=>anim('lr',6000,t=>{$('lrK').value=String(2+5*t);w.draw()});$('lrPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

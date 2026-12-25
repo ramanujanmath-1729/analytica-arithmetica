@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 45</title>
+<meta name="claude:search" content="Proof assistants, the formalization of the prime number theorem and of Fermat's Last Theorem, the abc conjecture, how claims are checked, Vinogradov's mean value theorem, Kelley–Meka and Guth–Maynard">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md on"><a href="module-45.html#start"><b>45</b>Formalized number theory and recent claims</a><ol id="toc"></ol></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 45</p>
+<h1>Formalized Number Theory and Recent Claims</h1>
+
+</div>
+<p class="lede">A theorem is accepted when the experts who have read its proof are convinced, and for most of the history of mathematics there was no other test. Two developments of the last two decades have changed this. Proof assistants can now check long arguments in analytic number theory down to the axioms, and the speed of communication means that a claimed proof of a famous conjecture is examined by many people within days. This chapter describes both, with an emphasis on what each kind of verification does and does not guarantee.</p>
+<p><i>Prerequisites.</i> The prime number theorem of Chapter 4, the zero-density estimates of Chapter 11, Roth's theorem from Chapter 20, and elliptic curves from Chapter 37.</p>
+</section>
+
+<!-- 45.1 -->
+<section class="sec" id="formal" data-t="Proof assistants">
+<h2><span class="num">45.1</span>What a proof assistant checks</h2>
+
+<p>A proof assistant is a program that accepts definitions, statements and proofs written in a formal language, and checks each inference against the rules of a fixed logical foundation. In Lean, which is the system used for most current work in number theory, the foundation is a dependent type theory with three additional axioms, namely propositional extensionality, the existence of quotient types, and a form of the axiom of choice. The part of the program that performs the final check, the kernel, is small, and it has been reimplemented independently several times, so that an error in the check itself is very unlikely.</p>
+
+<p>The guarantee has two limits. First, the system checks that the formal proof establishes the formal statement, and it says nothing about whether the formal statement means what its author intended. A definition of $\pi(x)$ that accidentally counted the integers up to $x$ would make the prime number theorem false and its formal proof impossible, but a subtler error, for instance in the definition of a modular form or of a Galois representation, might make a formal theorem true for a trivial reason. Second, a formal proof may depend on unproved statements introduced as axioms or as placeholders, and these must be inspected. For both reasons, the statement of a formalized theorem and the list of axioms it uses are read by people, while the proof itself is read only by the machine.</p>
+
+<p>The large library Mathlib, maintained collaboratively since 2017, contains the basic theory of number fields, $p$-adic numbers, Dirichlet characters, the Riemann zeta function and Dirichlet $L$-functions with their analytic continuation and functional equation, and modular forms for congruence subgroups. Formal proofs are usually organized around a blueprint, a document in ordinary mathematical language in which each definition and lemma is linked to its formal counterpart, so that the progress of a project can be followed and contributors can work on separate lemmas in parallel.</p>
+
+<div class="box rem" id="ex-45-1-1"><div class="bar"><span class="hd"><b>Example</b> (Truncated subtraction)</span></div><div class="bd"><p>In Lean the natural numbers carry truncated subtraction, so $3-5=0$ in $\mathbb N$. The statement $(a-b)+b=a$ is then false for $a=3$, $b=5$, since the left side is $5$. A formal statement that uses subtraction on $\mathbb N$ must therefore add the hypothesis $b\le a$, or be stated in $\mathbb Z$.</p></div></div>
+<div class="box rem" id="ex-45-1-2"><div class="bar"><span class="hd"><b>Example</b> (Division by zero)</span></div><div class="bd"><p>Mathlib defines $x/0=0$ for real $x$. So the formal statement $\frac{x}{x}=1$ needs the hypothesis $x\ne0$, while $\frac{0}{0}=0$ is a theorem. A formal version of $\frac{\pi(x)\log x}{x}\to1$ is unaffected, because the quotient is only evaluated for $x\gt1$ in the limit.</p></div></div>
+<div class="box exr" id="sx-45-1-1"><div class="bar"><span class="hd"><b>Exercise 45.1.1</b></span></div><div class="bd"><p>Suppose $\pi(x)$ were formalized by mistake as $\lfloor x\rfloor$. Show that the formal prime number theorem would then be false, using $x=100$ and $x=10^4$.</p></div>
+<details><summary>Solution</summary><div><p>The ratio $\lfloor x\rfloor\log x/x$ equals $\log100=4.61$ and $\log10^4=9.21$, and it tends to infinity, not to $1$. So no formal proof of the mistaken statement could exist, which is the easy kind of error described in Section 45.1.</p></div></details></div>
+<div class="box exr" id="sx-45-1-2"><div class="bar"><span class="hd"><b>Exercise 45.1.2</b></span></div><div class="bd"><p>Give an example of a definitional slip that would make a famous open statement formally provable.</p></div>
+<details><summary>Solution</summary><div><p>If "$p$ and $p+2$ are both prime“ were mistyped as ”$p$ and $p+0$ are both prime", the formal twin prime conjecture would follow at once from Euclid's theorem. The kernel would accept the proof, and only a reader of the statement would notice that it is not the twin prime conjecture.</p></div></details></div>
+<div class="box exr" id="sx-45-1-3"><div class="bar"><span class="hd"><b>Exercise 45.1.3</b></span></div><div class="bd"><p>Why is the size of the kernel important for trust?</p></div>
+<details><summary>Solution</summary><div><p>Every formal proof is ultimately checked by the kernel, so an error there could validate false proofs. A small kernel can be read, and reimplemented independently, which reduces the chance of such an error to a negligible level.</p></div></details></div>
+</section>
+
+<!-- 45.2 -->
+<section class="sec" id="milestones" data-t="Formalized theorems">
+<h2><span class="num">45.2</span>Milestones in formalized number theory</h2>
+
+<p>The following list records, in order, formalizations that bear on the subject of this book. In each case the entire argument, including the analysis, was checked to the foundations of the system named.</p>
+<ol>
+<li>In 2004, Avigad, Donnelly, Gray and Raff completed a formal proof of the prime number theorem in Isabelle, following the elementary proof of Selberg and Erdős.</li>
+<li>In 2008, Harrison formalized the analytic proof of the prime number theorem in HOL Light, following Newman's argument, which is the one given in Chapter 4.</li>
+<li>In 2018, Eberl and Paulson formalized in Isabelle the prime number theorem with Newman's proof, Dirichlet's theorem on primes in arithmetic progressions, and the analytic continuation of the Hurwitz zeta function.</li>
+<li>In 2023, Brasca, Nuccio and others completed in Lean the proof of Fermat's Last Theorem for regular primes, following Kummer, and Tao led a group which formalized the polynomial Freiman–Ruzsa theorem of Gowers, Green, Manners and Tao within three weeks of its announcement.</li>
+<li>In 2024, the project led by Kontorovich and Tao reached in Lean the prime number theorem itself together with its form in arithmetic progressions, and Dirichlet's theorem on primes in arithmetic progressions was added to Mathlib. Buzzard began a project, planned to last five years, to formalize Fermat's Last Theorem in Lean, following a modern version of the proof of Wiles and Taylor.</li>
+<li>In 2025, the strong form of the prime number theorem, with the classical error term $O\bigl(x\exp(-c\sqrt{\log x})\bigr)$ of de la Vallée Poussin, was formalized in Lean by Math Inc., with most of the statements and proofs produced by an automated formalization system. A formal proof of the irrationality of $\zeta(3)$, along the lines of <a href="module-40.html#t-apery">Theorem 40.12</a>, was completed in Lean by Liu, Zhang and Zhi.</li>
+<li>In September 2026, Anthropic reported a complete Lean proof of Fermat's Last Theorem, produced over eleven days by AI agents running Claude, with occasional high-level instructions from people. It follows the simplified proof of Darmon, Diamond and Taylor, uses only Lean's standard axioms, and adapts parts of Buzzard's project and of the regular-primes formalization. Buzzard reviewed the result. The formal proof is about thirteen million lines long, which its authors describe as much longer than necessary.</li>
+</ol>
+
+<p>Two lessons may be drawn from this list. First, the effort needed to formalize analytic arguments has fallen by orders of magnitude, so that a formal check is becoming a realistic requirement for results of exceptional importance or exceptional complexity. Second, the bottleneck has moved from the proofs to the statements, and to the library of definitions on which they rest. In the case of Fermat's Last Theorem, the value of the formalization lies largely in the fact that the final statement is the standard one in Mathlib, in which the meaning of each symbol is transparent, while the definitions of Galois representations, Hecke algebras and automorphic forms used along the way need not be audited for the conclusion to be trusted.</p>
+
+<div class="box rem" id="ex-45-2-1"><div class="bar"><span class="hd"><b>Example</b> (Selberg's symmetry formula numerically)</span></div><div class="bd"><p>The elementary proof formalized in 2004 rests on $\sum_{p\le x}\log^2p+\sum_{pq\le x}\log p\log q=2x\log x+O(x)$, with $(p,q)$ ordered. At $x=10^4$ the left side is $137777$ and $2x\log x=184207$, a difference of $-4.6x$, within the $O(x)$ allowed but showing how large the lower order term is at this height.</p></div></div>
+<div class="box rem" id="ex-45-2-2"><div class="bar"><span class="hd"><b>Example</b> (Regular primes below one hundred)</span></div><div class="bd"><p>The formalization of Fermat's Last Theorem for regular primes covers every odd prime below $100$ except $37$, $59$ and $67$, the irregular ones found in Chapter 35. So it proves $x^p+y^p=z^p$ impossible for $21$ of the $24$ odd primes below $100$.</p></div></div>
+<div class="box exr" id="sx-45-2-1"><div class="bar"><span class="hd"><b>Exercise 45.2.1</b></span></div><div class="bd"><p>Which exponents $3\le n\le10$ are covered by Fermat's case $n=4$ together with the regular primes?</p></div>
+<details><summary>Solution</summary><div><p>A solution for exponent $n=de$ gives the solution $(x^e,y^e,z^e)$ for exponent $d$, so impossibility for a divisor $d\ge3$ implies impossibility for $n$. Every $n$ from $3$ to $10$ is divisible by $4$ or by one of the regular primes $3,5,7$, so all are covered.</p></div></details></div>
+<div class="box exr" id="sx-45-2-2"><div class="bar"><span class="hd"><b>Exercise 45.2.2</b></span></div><div class="bd"><p>Which proof of the prime number theorem is easiest to formalize, and why?</p></div>
+<details><summary>Solution</summary><div><p>Newman's proof in Chapter 4 needs only Cauchy's theorem on a fixed contour and the non-vanishing of $\zeta$ on $\operatorname{Re}s=1$, with no growth estimates of $\zeta$ in the critical strip. This short analytic input is why it was chosen in 2008 and 2018.</p></div></details></div>
+<div class="box exr" id="sx-45-2-3"><div class="bar"><span class="hd"><b>Exercise 45.2.3</b></span></div><div class="bd"><p>What is the role of a blueprint in a formalization project?</p></div>
+<details><summary>Solution</summary><div><p>It is a human-readable proof in which each definition and lemma is linked to its formal counterpart. It shows which lemmas are formalized, which remain, and how they depend on each other, so contributors can work in parallel.</p></div></details></div>
+</section>
+
+<!-- 45.3 -->
+<section class="sec" id="abc" data-t="The abc conjecture">
+<h2><span class="num">45.3</span>The abc conjecture</h2>
+
+<p>For a nonzero integer $n$, the radical $\operatorname{rad}(n)$ is the product of the distinct primes dividing $n$. The abc conjecture asserts that if $a+b=c$ with coprime positive integers, then $c$ is rarely much larger than $\operatorname{rad}(abc)$.</p>
+
+<div class="box thm" id="t-abc"><div class="bar"><span class="hd"><b>Conjecture 45.1</b> (The abc conjecture, Masser, Oesterlé 1985)</span><span class="src"><a class="cite" href="#b-gt02">[GT02]</a><a class="cite" href="#b-bg06">[BG06, Ch. 12]</a></span></div><div class="bd">
+<p>For every $\varepsilon>0$ there is a constant $K(\varepsilon)$ such that every triple of coprime positive integers with $a+b=c$ satisfies
+$$c\lt K(\varepsilon)\operatorname{rad}(abc)^{1+\varepsilon}.$$</p></div></div>
+
+<p>The exponent $1+\varepsilon$ cannot be replaced by $1$. Indeed, for $a=1$ and $c=3^{2^k}$, the number $b=c-1$ factors as
+$$3^{2^k}-1=(3-1)(3+1)(3^2+1)(3^4+1)\cdots(3^{2^{k-1}}+1),$$
+a product of $k+1$ even factors, one of which, $3+1$, is divisible by $4$, so $2^{k+2}$ divides $b$. Hence $\operatorname{rad}(b)\le2b/2^{k+2}$, and $\operatorname{rad}(abc)\le3\cdot b/2^{k+1}\lt 3c/2^{k+1}$, so $c/\operatorname{rad}(abc)$ is unbounded. The quality of a triple is $q=\log c/\log\operatorname{rad}(abc)$, and the conjecture says that, for each $\varepsilon>0$, only finitely many triples have $q>1+\varepsilon$. The largest quality known is that of Reyssat's triple
+$$2+3^{10}\cdot109=23^5,\qquad q=\frac{\log 6436343}{\log15042}=1.62991\ldots.$$</p>
+
+<p>The conjecture would imply a large part of Diophantine analysis in a few lines. Here is the simplest instance.</p>
+
+<div class="box thm" id="t-abcflt"><div class="bar"><span class="hd"><b>Proposition 45.2</b> (abc implies the asymptotic Fermat theorem)</span><span class="src"><a class="cite" href="#b-gt02">[GT02]</a></span></div><div class="bd">
+<p>Assume Conjecture 45.1. Then there is an $n_0$ such that $x^n+y^n=z^n$ has no solution in positive integers for $n\ge n_0$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Take $\varepsilon=1$ in the conjecture, with the constant $K=K(1)$. Suppose that $x^n+y^n=z^n$ with positive integers, and after dividing by the greatest common divisor, with $x,y,z$ pairwise coprime. Then $z\ge3$, since $z=2$ would force $x=y=1$ and $2=2^n$. Apply the conjecture with $a=x^n$, $b=y^n$, $c=z^n$. Since $\operatorname{rad}(x^ny^nz^n)=\operatorname{rad}(xyz)\le xyz\lt z^3$, we obtain
+$$z^n\lt K\,\bigl(z^3\bigr)^{2}=Kz^6.$$
+Hence $(n-6)\log z\lt \log K$, and since $\log z\ge\log3>1$, this gives $n\lt 6+\log K$. Any $n_0\ge6+\log K$ therefore works. <span class="qed">∎</span></p></div></details></div>
+
+<p>An explicit form of the conjecture, with $K(\varepsilon)$ computable, would similarly give effective versions of Faltings's theorem from Chapter 41, as Elkies showed in 1991, and of Roth's theorem from Chapter 39, as Bombieri showed in 1994. Granville and Stark showed that a uniform version over number fields would rule out Siegel zeros for the characters of imaginary quadratic fields, and Granville showed that it would give the expected density of squarefree values of polynomials. Figure 1 shows the triples with $q>1$.</p>
+
+<figure class="viz" data-title="abc triples"><canvas id="abCv" height="300" aria-label="Triples a plus b equals c with quality greater than one"></canvas>
+<div class="ctl"><button class="pri" id="abPlay">Search the triples</button><span class="out" id="abOut"></span></div>
+<figcaption><b>Figure 1.</b> All coprime triples $a+b=c$ with $a\lt b$, $c\le4000$ and quality $q>1$, plotted with $\log c$ horizontally and $q$ vertically. The animation increases the bound for $c$. There are $71$ such triples, and their qualities stay below $1.5$ in this range. The highest point is $1+2400=2401$, that is $1+2^5\cdot3\cdot5^2=7^4$, with quality $1.4557$, followed by $3+125=128$, with quality $1.4266$.</figcaption></figure>
+
+<p>In 2012, Mochizuki released a series of papers on inter-universal Teichmüller theory, claiming a proof of the conjecture. They were published in 2021, in a journal of which he is the chief editor. In 2018, Scholze and Stix visited Mochizuki and argued that the inequality labelled <a href="module-03.html#c-fe">Corollary 3.12</a> in the third paper does not follow from the preceding arguments, and they wrote a report explaining why they believe that the proof contains a gap that cannot be filled. Mochizuki and his collaborators disagree. As of the writing of this book, the conjecture is not regarded as proved by most experts in the field, and no explicit consequence of it, such as an effective form of <a href="#t-abcflt">Proposition 45.2</a> with a numerical value of $n_0$, has been obtained from the claimed proof. The case illustrates the limits of verification by reading, and it has been proposed as a candidate for formalization, which would settle the question if the formal statement were recognized by both sides as the conjecture.</p>
+
+<div class="box rem" id="ex-45-3-1"><div class="bar"><span class="hd"><b>Example</b> (High quality triples)</span></div><div class="bd"><p>For $1+8=9$, $\operatorname{rad}(1\cdot8\cdot9)=6$ and the quality $\frac{\log c}{\log\operatorname{rad}(abc)}$ is $\frac{\log9}{\log6}=1.2263$. The record triple $2+3^{10}\cdot109=23^5$ has $c=6436343$, radical $2\cdot3\cdot109\cdot23=15042$ and quality $1.6299$.</p></div></div>
+<div class="box rem" id="ex-45-3-2"><div class="bar"><span class="hd"><b>Example</b> (Typical triples)</span></div><div class="bd"><p>For $5+27=32$, the radical is $30$ and the quality is $1.019$, barely above $1$. For most coprime triples $\operatorname{rad}(abc)$ exceeds $c$, and Conjecture 45.1 says that the quality can exceed $1+\varepsilon$ only finitely often.</p></div></div>
+<div class="box exr" id="sx-45-3-1"><div class="bar"><span class="hd"><b>Exercise 45.3.1</b></span></div><div class="bd"><p>Compute the quality of $1+80=81$.</p></div>
+<details><summary>Solution</summary><div><p>$\operatorname{rad}(1\cdot80\cdot81)=\operatorname{rad}(2^4\cdot3^4\cdot5)=30$, and $\frac{\log81}{\log30}=1.2920$.</p></div></details></div>
+<div class="box exr" id="sx-45-3-2"><div class="bar"><span class="hd"><b>Exercise 45.3.2</b></span></div><div class="bd"><p>Show that the triples $1+(9^k-1)=9^k$ with $k=2^m$ have $c/\operatorname{rad}(abc)\to\infty$, so the conjecture fails with $\varepsilon=0$.</p></div>
+<details><summary>Solution</summary><div><p>By lifting the exponent, $2^{m+3}$ divides $9^{2^m}-1$, as $9-1=8$ and each squaring $9^{2^i}+1\equiv2\pmod 8$ adds one factor $2$. So $\operatorname{rad}(9^k-1)\le\frac{2(9^k-1)}{2^{m+3}}$ and $\operatorname{rad}(abc)\le\frac{6c}{2^{m+3}}$. Hence $c/\operatorname{rad}(abc)\ge\frac{2^{m+3}}6\to\infty$.</p></div></details></div>
+<div class="box exr" id="sx-45-3-3"><div class="bar"><span class="hd"><b>Exercise 45.3.3</b></span></div><div class="bd"><p>Deduce <a href="#t-abcflt">Proposition 45.2</a> from the conjecture with $\varepsilon=1$.</p></div>
+<details><summary>Solution</summary><div><p>For $x^n+y^n=z^n$ with coprime $x,y,z$, $\operatorname{rad}(x^ny^nz^n)\le xyz\lt z^3$. Conjecture 45.1 gives $z^n\le K(1)z^{6}$, so $n\le6+\frac{\log K(1)}{\log z}$, and with $z\ge3$ this bounds $n$.</p></div></details></div>
+</section>
+
+<!-- 45.4 -->
+<section class="sec" id="claims" data-t="How claims are checked">
+<h2><span class="num">45.4</span>How claims are checked</h2>
+
+<p>The ordinary process works well for results that are surprising but within reach of existing methods. When Zhang posted his proof of bounded gaps between primes in 2013, from a nearly unknown author, the experts to whom the editors of the <i>Annals</i> sent it confirmed the argument within three weeks, and the Polymath project then reworked every step in public, reducing the bound from $70$ million to $246$ in combination with Maynard's method of Chapter 18. Helfgott's proof of the ternary Goldbach conjecture in 2013 was checked in a similar way, its numerical part being supported by Platt's verification of the generalized Riemann hypothesis for small conductors and by the verification of the binary Goldbach conjecture up to $4\cdot10^{18}$ by Oliveira e Silva, Herzog and Pardi.</p>
+
+<p>Claims of proofs of the central conjectures are a different matter. In 2018, Atiyah announced a short proof of the Riemann hypothesis, based on a function which he called the Todd function, and the argument was quickly found to rest on properties that this function cannot have. In 2022, Yitang Zhang posted a long manuscript claiming a proof of a weak form of the Landau–Siegel conjecture, namely $L(1,\chi_D)\gg(\log|D|)^{-2022}$ for real characters. Readers identified places where the argument seemed to need correction, the author circulated revisions, and the claim has not been confirmed. Neither case is unusual. Experience suggests the following signs, which indicate that a claimed proof of a famous problem deserves close scrutiny before acceptance.</p>
+<ol>
+<li>The method, if correct, would prove statements known to be false. A proof of the Riemann hypothesis that does not use the functional equation in an essential way would also apply to Dirichlet series without it, such as the Davenport–Heilbronn function of Chapter 31, which has zeros off the critical line.</li>
+<li>The method gives no new information on easier problems. Every substantial advance on $\zeta$ in the last century first improved zero-free regions, moments or zero-density estimates, the subjects of Chapters 4, 11 and 12, before it said anything about the Riemann hypothesis itself.</li>
+<li>The argument cannot be made quantitative. A proof of a qualitative statement such as the Landau–Siegel conjecture usually yields an explicit constant when made effective, and a proof that resists this, as Siegel's theorem of Chapter 7 does, requires an explanation of why.</li>
+</ol>
+
+<div class="box rem" id="ex-45-4-1"><div class="bar"><span class="hd"><b>Example</b> (The improvement of bounded gaps)</span></div><div class="bd"><p>Zhang's bound of $70{,}000{,}000$ in 2013 was reduced by the Polymath project and Maynard's method to $246$. In terms of Chapter 18, this replaced an admissible tuple of size $k_0=3{,}500{,}000$ by one of size $50$.</p></div></div>
+<div class="box rem" id="ex-45-4-2"><div class="bar"><span class="hd"><b>Example</b> (A claimed lower bound for $L(1,\chi_D)$)</span></div><div class="bd"><p>A bound $L(1,\chi_D)\gg(\log|D|)^{-2022}$ would be far stronger than Siegel's ineffective $|D|^{-\varepsilon}$. For $D=-163$, $L(1,\chi_D)=0.2461$ while $(\log163)^{-2022}$ is about $10^{-1430}$, so the claim is consistent with data, and checks of such claims must come from the argument, not from numerics.</p></div></div>
+<div class="box exr" id="sx-45-4-1"><div class="bar"><span class="hd"><b>Exercise 45.4.1</b></span></div><div class="bd"><p>Verify Goldbach's conjecture for the even numbers from $4$ to $20$.</p></div>
+<details><summary>Solution</summary><div><p>$4=2+2$, $6=3+3$, $8=3+5$, $10=5+5$, $12=5+7$, $14=7+7$, $16=5+11$, $18=7+11$, $20=7+13$.</p></div></details></div>
+<div class="box exr" id="sx-45-4-2"><div class="bar"><span class="hd"><b>Exercise 45.4.2</b></span></div><div class="bd"><p>Why does a claimed proof of RH that never uses the functional equation deserve scrutiny?</p></div>
+<details><summary>Solution</summary><div><p>The Davenport–Heilbronn function of Chapter 31 satisfies a functional equation but has no Euler product, and other Dirichlet series have Euler products but no functional equation, and some of these have zeros off the line. An argument using neither property would apply to them too, and so would prove something false.</p></div></details></div>
+<div class="box exr" id="sx-45-4-3"><div class="bar"><span class="hd"><b>Exercise 45.4.3</b></span></div><div class="bd"><p>Compute $\log_{10}\bigl((\log163)^{2022}\bigr)$.</p></div>
+<details><summary>Solution</summary><div><p>$\log163=5.0938$ and $\log_{10}5.0938=0.7070$, so the value is $2022\cdot0.7070=1429.6$. So $(\log163)^{-2022}\approx10^{-1430}$, the figure used in the example.</p></div></details></div>
+</section>
+
+<!-- 45.5 -->
+<section class="sec" id="recent" data-t="Recent breakthroughs">
+<h2><span class="num">45.5</span>Recent breakthroughs</h2>
+
+<p>We record three results of the last decade, each of which improved a bound that had been stuck for decades and each of which was verified quickly, because the new ideas, once understood, were transparent.</p>
+
+<div class="box thm" id="t-vmvt"><div class="bar"><span class="hd"><b>Theorem 45.3</b> (Vinogradov's mean value theorem, Bourgain–Demeter–Guth 2016, Wooley)</span><span class="src"><a class="cite" href="#b-bdg16">[BDG16]</a><a class="cite" href="#b-woo19">[Woo19]</a></span></div><div class="bd">
+<p>For integers $s,k\ge1$ and $N\ge1$, let $J_{s,k}(N)$ be the number of solutions of the system
+$$x_1^j+\cdots+x_s^j=y_1^j+\cdots+y_s^j\qquad(1\le j\le k)$$
+in integers $1\le x_i,y_i\le N$. Then, for every $\varepsilon>0$,
+$$J_{s,k}(N)\ll_{s,k,\varepsilon}N^{s+\varepsilon}+N^{2s-k(k+1)/2+\varepsilon}.$$</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> $J_{s,k}(N)$ is the $2s$-th moment of the Weyl sum $f(\alpha)=\sum_{x\le N}e(\alpha_1x+\cdots+\alpha_kx^k)$, whose frequencies lie on the moment curve $(t,t^2,\ldots,t^k)$. Decoupling says that, at the critical exponent $2s=k(k+1)$, the pieces of such a function attached to short arcs of the curve behave as if they were orthogonal, up to a loss $N^\varepsilon$.</p><div class="flow"><span>$J_{s,k}=\int|f|^{2s}$</span><span>critical $s=\frac{k(k+1)}2$</span><span>decoupling for the moment curve</span><span>rescale to $f$</span><span>$J_{s,k}\ll N^{s+\varepsilon}$</span><span class=goal>all $s$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$J_{s,k}(N)=\int_{[0,1)^k}|f(\alpha)|^{2s}d\alpha$</td><td>orthogonality, $\int_0^1e(m\alpha)d\alpha=\delta_{m,0}$</td></tr><tr><td>2</td><td>It suffices to treat $s_0=\frac{k(k+1)}2$. For $s\lt s_0$ Hölder's inequality gives $N^{s+\varepsilon}$, and for $s\gt s_0$ the bound $|f|\le N$ gives $N^{2s-s_0+\varepsilon}$</td><td>Hölder's inequality</td></tr><tr><td>3</td><td>If $\hat g$ is supported in the $\delta$-neighbourhood of the moment curve $\Gamma_k$, split into pieces $g_\theta$ over arcs of length $\delta^{1/k}$. For $p=k(k+1)$, $\|g\|_{L^p}\ll_\varepsilon\delta^{-\varepsilon}\bigl(\sum_\theta\|g_\theta\|_{L^p}^2\bigr)^{1/2}$</td><td>decoupling theorem of Bourgain, Demeter and Guth, by induction on scales, multilinear Kakeya and induction on $k$</td></tr><tr><td>4</td><td>Apply Step 3 to $f$ rescaled, with $x/N$ in place of $x$ and $\delta=N^{-k}$. Each piece is a single exponential of modulus $1$, so the right side is $N^{1/2}$ times a normalising volume, and the inequality reads $\int|f|^{p}\ll N^{p/2+\varepsilon}$</td><td>periodicity of $f$ and parabolic rescaling</td></tr><tr><td>5</td><td>Efficient congruencing gives a second proof. Solutions with all $x_i$ in one class modulo $p^a$ satisfy, after translation, congruences modulo $p^{ka}$, and iterating this concentration shows that any excess over $N^{s+\varepsilon}$ would grow without bound</td><td>translation invariance, Hensel lifting, Hölder's inequality [Woo19]</td></tr><tr><td>6</td><td>The bound gives sharp estimates for Weyl sums on minor arcs, the Vinogradov–Korobov bound, and the best bounds in Waring's problem</td><td><a href="module-04.html#t-richert">Theorem 4.23</a>, Chapter 19</td></tr></table><p class="idea"><b>Full proof.</b> [BDG16] and [Woo19]. [Pie19] explains both proofs side by side, and [Dem20] is a textbook account of decoupling.</p></div><p>The table shows how the number of variables needed for the sharp bound came down.</p><table class="road"><tr><th>Year</th><th>Who</th><th>Sharp bound $J_{s,k}\ll N^{2s-k(k+1)/2+\varepsilon}$ for</th><th>Method</th></tr><tr><td>1935</td><td>Vinogradov [Vau97, Ch. 5]</td><td>about $k^2\log k$ variables, with a small loss</td><td>recursion modulo primes</td></tr><tr><td>2012</td><td>Wooley [Woo12]</td><td>$s\ge k(k+1)$</td><td>efficient congruencing</td></tr><tr><td>2016</td><td>Wooley [Woo16]</td><td>$k=3$, all $s$</td><td>efficient congruencing</td></tr><tr><td>2016</td><td>Bourgain, Demeter, Guth [BDG16]</td><td>all $k$ and $s$</td><td>decoupling</td></tr><tr><td>2019</td><td>Wooley [Woo19]</td><td>all $k$ and $s$</td><td>nested efficient congruencing</td></tr></table></div></details></div>
+
+<p>The bound is optimal up to the factor $N^\varepsilon$, as the following elementary argument shows.</p>
+
+<div class="box thm" id="t-vmvtlb"><div class="bar"><span class="hd"><b>Proposition 45.4</b> (The lower bound)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 5]</a></span></div><div class="bd">
+<p>For all $s,k,N\ge1$,
+$$J_{s,k}(N)\ge\max\Bigl(N^s,\ \frac{N^{2s}}{s^kN^{k(k+1)/2}}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>For an integer vector $v=(v_1,\dots,v_k)$, let $r(v)$ be the number of $s$-tuples $x\in\{1,\dots,N\}^s$ with $\sum_ix_i^j=v_j$ for $1\le j\le k$. A solution of the system is a pair of tuples with the same vector, so $J_{s,k}(N)=\sum_vr(v)^2$. The diagonal solutions $y=x$ give $J\ge N^s$. For the second bound, note that $\sum_vr(v)=N^s$, and that $r(v)\ne0$ only when $s\le v_j\le sN^j$ for each $j$, which allows at most $\prod_{j=1}^k sN^j=s^kN^{k(k+1)/2}$ vectors. By the Cauchy–Schwarz inequality,
+$$N^{2s}=\Bigl(\sum_vr(v)\Bigr)^2\le s^kN^{k(k+1)/2}\sum_vr(v)^2=s^kN^{k(k+1)/2}J_{s,k}(N). \qquad\text{∎}$$</p></div></details></div>
+
+<p>Vinogradov's original bound, from 1935, had a loss of a power of $N$ in the critical range $s\approx k^2/2$. Wooley's efficient congruencing proved the theorem for $k=3$ in 2016 and for all $k$ in 2019, and Bourgain, Demeter and Guth proved it for all $k$ in 2016 by the decoupling inequality for the moment curve in harmonic analysis. Both proofs were checked quickly. The consequences include the best known zero-free region for $\zeta$ of Vinogradov–Korobov type with improved constants, and the best bounds in Waring's problem from Chapter 19.</p>
+
+<div class="box thm" id="t-km"><div class="bar"><span class="hd"><b>Theorem 45.5</b> (Kelley–Meka, 2023)</span><span class="src"><a class="cite" href="#b-km23">[KM23]</a><a class="cite" href="#b-bs23">[BS23]</a></span></div><div class="bd">
+<p>There is a constant $c>0$ such that every subset of $\{1,\dots,N\}$ with no three-term arithmetic progression has at most
+$$N\exp\bigl(-c(\log N)^{1/12}\bigr)$$
+elements. Bloom and Sisask improved the exponent $1/12$ to $1/9$.</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> If a set $A$ of density $\alpha$ has far fewer three-term progressions than a random set, then $A$ has density at least $(1+c)\alpha$ on a large structured set. The new point is to detect this through high $L^p$ norms of the convolution $1_A*1_A$ with $p\asymp\log\frac1\alpha$, which gives the increment on a Bohr set of small rank.</p><div class="flow"><span>few 3-APs</span><span>large $L^p$ norm, $p\asymp\log\frac1\alpha$</span><span>sifting</span><span>almost periodicity</span><span>density increment on a Bohr set</span><span class=goal>iterate</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>If $A\subset\mathbb Z/N\mathbb Z$ has density $\alpha$ and fewer than $\frac12\alpha^3N^2$ progressions, then $\|\mu_A*\mu_A-1\|_{L^p}\ge\frac12$ for some $p\ll\log\frac2\alpha$, where $\mu_A=\alpha^{-1}1_A$</td><td>Hölder's inequality</td></tr><tr><td>2</td><td>Then $\|\mu_A\circ\mu_A\|_{L^p}\ge1+c$ for some $p\ll\log\frac2\alpha$, a statement about the difference convolution, whose Fourier transform is non-negative</td><td>spectral positivity, unbalancing</td></tr><tr><td>3</td><td>There are large sets $A_1,A_2$ such that $A$ has density at least $(1+c)\alpha$ on average over $A_1-A_2$</td><td>sifting, a dependent random choice argument</td></tr><tr><td>4</td><td>The function $1_{A_1}*1_{A_2}*1_A$ is almost invariant under a Bohr set $B$ of rank polynomial in $\log\frac2\alpha$, so $A$ has density at least $(1+\frac c2)\alpha$ on a translate of $B$</td><td>Croot–Sisask almost periodicity [CS10]</td></tr><tr><td>5</td><td>Repeat inside $B$, as in Roth's argument. After $O(\log\frac2\alpha)$ increments the density would exceed $1$, so some step must fail, which is possible only if $N\le\exp\bigl(C\log^{12}\frac2\alpha\bigr)$</td><td><a href="module-20.html#l-rothinc">Lemma 20.11</a>, regular Bohr sets</td></tr><tr><td>6</td><td>Inverting the last inequality gives $\alpha\le\exp\bigl(-c(\log N)^{1/12}\bigr)$</td><td>bookkeeping</td></tr></table><p class="idea"><b>Full proof.</b> [KM23], and [BS23] gives a streamlined account with the exponent $\frac19$.</p></div><p>The table lists the upper bounds for the largest subset of $\{1,\ldots,N\}$ with no three-term progression.</p><table class="road"><tr><th>Year</th><th>Who</th><th>Bound</th></tr><tr><td>1953</td><td>Roth [Rot53]</td><td>$N/\log\log N$</td></tr><tr><td>1999</td><td>Bourgain [Bou99]</td><td>$N\bigl(\log\log N/\log N\bigr)^{1/2}$</td></tr><tr><td>2011</td><td>Sanders [San11]</td><td>$N(\log\log N)^6/\log N$</td></tr><tr><td>2020</td><td>Bloom, Sisask [BS20]</td><td>$N/(\log N)^{1+c}$</td></tr><tr><td>2023</td><td>Kelley, Meka [KM23]</td><td>$N\exp\bigl(-c(\log N)^{1/12}\bigr)$</td></tr><tr><td>2023</td><td>Bloom, Sisask [BS23]</td><td>$N\exp\bigl(-c(\log N)^{1/9}\bigr)$</td></tr><tr><td>1946</td><td>Behrend [Beh46], lower bound</td><td>$N\exp\bigl(-c'(\log N)^{1/2}\bigr)$</td></tr></table></div></details></div>
+
+<p>Before this, the best bounds, of Bloom and Sisask from 2020, were of the form $N/(\log N)^{1+c}$, and Behrend's construction of <a href="module-20.html#t-behrend">Theorem 20.8</a> shows that one cannot do better than $N\exp(-c'(\log N)^{1/2})$. Kelley and Meka replaced the density increment on Bohr sets by a sifting argument for almost periodicity in $L^p$ norms with large $p$, and the result, posted in February 2023, was accepted by experts within weeks.</p>
+
+<div class="box thm" id="t-gm"><div class="bar"><span class="hd"><b>Theorem 45.6</b> (Guth–Maynard, 2024)</span><span class="src"><a class="cite" href="#b-gm24">[GM24]</a></span></div><div class="bd">
+<p>For $\tfrac12\le\sigma\le1$ and $T\ge2$, the number $N(\sigma,T)$ of zeros $\rho=\beta+i\gamma$ of $\zeta$ with $\beta\ge\sigma$ and $|\gamma|\le T$ satisfies
+$$N(\sigma,T)\ll_\varepsilon T^{30(1-\sigma)/13+\varepsilon}.$$
+Consequently, for every $\varepsilon>0$, the interval $(x,x+x^{17/30+\varepsilon}]$ contains $\sim x^{17/30+\varepsilon}/\log x$ primes for all large $x$, and the intervals $(x,x+x^{2/15+\varepsilon}]$ contain the expected number of primes for almost all $x$.</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> A zero of $\zeta$ to the right of $\sigma$ forces a Dirichlet polynomial $D(t)=\sum_{n\sim N}b_nn^{-it}$ to be large at its ordinate, so a density estimate follows from a bound for the number of large values of $D$. Guth and Maynard prove a new such bound in the critical case where the classical bounds of Montgomery and Huxley coincide.</p><div class="flow"><span>zero $\rho=\beta+i\gamma$</span><span>$|D(\gamma)|\ge V$</span><span>count $R$ of large values</span><span>new bound for $R$</span><span>$N(\sigma,T)\ll T^{30(1-\sigma)/13+\varepsilon}$</span><span class=goal>primes in short intervals</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>Each zero with $\beta\ge\sigma$ and $|\gamma|\le T$ gives a well spaced point $t_r$ where a polynomial of length $N$ with $|b_n|\le1$ satisfies $|D(t_r)|\ge V=N^{\sigma-\varepsilon}$</td><td>zero detection with a mollifier, as in <a href="module-11.html#t-ingham">Theorem 11.10</a></td></tr><tr><td>2</td><td>The classical bounds are $R\ll(N+T)NV^{-2}$ and $R\ll N^2V^{-2}+TN^4V^{-6}$</td><td>mean value theorem, <a href="module-11.html#t-mvt11">Theorem 11.2</a>, and the Halász–Montgomery inequality, <a href="module-23.html#l-hm">Lemma 23.9</a></td></tr><tr><td>3</td><td>Guth and Maynard prove $R\ll T^{\varepsilon}\bigl(N^2V^{-2}+N^{18/5}V^{-4}+TN^{12/5}V^{-4}\bigr)$. At $V=N^{3/4}$, $T=N^{6/5}$ it gives $N^{3/5}$ instead of $N^{7/10}$</td><td>[GM24]</td></tr><tr><td>4</td><td>The proof studies the matrix $M=(n^{-it_r})$ through powers of $MM^*$. Poisson summation turns its entries into short dual sums, and large entries force additive structure in the set of $t_r$, which is then counted by a separate Fourier argument</td><td>Poisson summation, <a href="module-02.html#t-poisson">Theorem 2.10</a>, additive energy</td></tr><tr><td>5</td><td>Combined with the classical bounds this gives $N(\sigma,T)\ll T^{15(1-\sigma)/(3+5\sigma)+\varepsilon}$ for $\frac7{10}\le\sigma\le\frac8{10}$. Ingham's exponent $\frac{3}{2-\sigma}$ equals $\frac{30}{13}$ at $\sigma=\frac7{10}$, and the maximum of the exponent over all $\sigma$ is now $\frac{30}{13}$</td><td><a href="module-11.html#t-ingham">Theorem 11.10</a> for $\sigma\le\frac7{10}$, Huxley's bound for $\sigma\ge\frac8{10}$</td></tr><tr><td>6</td><td>A density exponent $A$ gives primes in all intervals $(x,x+x^{1-1/A+\varepsilon}]$ and in almost all intervals $(x,x+x^{1-2/A+\varepsilon}]$, here $1-\frac{13}{30}=\frac{17}{30}$ and $1-\frac{26}{30}=\frac2{15}$</td><td><a href="module-23.html#t-hoheisel">Theorem 23.6</a>, Chapter 11</td></tr></table><p class="idea"><b>Full proof.</b> [GM24], about fifty pages. The deduction of Steps 5 and 6 is the argument of Chapter 11.</p></div><table class="road"><tr><th>Year</th><th>Who</th><th>Density exponent $A$</th><th>Primes in $(x,x+x^\theta]$, $\theta=$</th></tr><tr><td>1937</td><td>Ingham, <a href="module-11.html#t-ingham">Theorem 11.10</a></td><td>$3$</td><td>$\frac58$</td></tr><tr><td>1972</td><td>Huxley [Hux72]</td><td>$\frac{12}5$</td><td>$\frac7{12}$</td></tr><tr><td>2024</td><td>Guth, Maynard [GM24]</td><td>$\frac{30}{13}$</td><td>$\frac{17}{30}$</td></tr><tr><td>conjecture</td><td>density hypothesis</td><td>$2$</td><td>$\frac12$</td></tr></table></div></details></div>
+
+<p>The deduction of the consequences from the density estimate is the argument of Chapter 11, with $A=30/13$ in place of Huxley's $12/5$. The new ingredient is a bound for the number of large values of Dirichlet polynomials, proved by Fourier analytic arguments that exploit the structure of the matrix of values $n^{it}$ through a careful analysis of its powers. Figure 2 compares the density exponents.</p>
+
+<figure class="viz" data-title="Zero-density exponents"><canvas id="zdCv" height="300" aria-label="Zero density exponents of Ingham, Huxley and Guth–Maynard"></canvas>
+<div class="ctl"><label>$\sigma$ <input type="range" id="zdS" min="0.5" max="1" step="0.005" value="0.73"></label><button class="pri" id="zdPlay">Sweep $\sigma$</button><span class="out" id="zdOut"></span></div>
+<figcaption><b>Figure 2.</b> The exponent $A(\sigma)$ in bounds of the form $N(\sigma,T)\ll T^{A(\sigma)(1-\sigma)+\varepsilon}$, according to Ingham, $A=3/(2-\sigma)$, Huxley, $A=3/(3\sigma-1)$, and Guth–Maynard, $A=30/13$, with the minimum of the three drawn thick and the density hypothesis $A=2$ drawn dashed. The maximum of the thick curve is what matters for primes in short intervals. It was $12/5$, attained at $\sigma=3/4$, and is now $30/13$, attained on the interval $0.7\le\sigma\le0.7\overline{6}$. Other estimates, which are better near $\sigma=1$, are not shown.</figcaption></figure>
+
+<div class="box rem" id="ex-45-5-1"><div class="bar"><span class="hd"><b>Example</b> (Vinogradov's system for $k=2$)</span></div><div class="bd"><p>For $s=2$, the solutions of $x_1+x_2=y_1+y_2$, $x_1^2+x_2^2=y_1^2+y_2^2$ are the diagonal ones, and $J_{2,2}(10)=2\cdot10^2-10=190$. For $s=3$, a computer count gives $J_{3,2}(10)=5788$, against the lower bound $\max(10^3,\frac{10^6}{9\cdot10^3})=1000$ of <a href="#t-vmvtlb">Proposition 45.4</a>. <a href="#t-vmvt">Theorem 45.3</a> gives $N^{3+\varepsilon}$ in both cases, since $2s-3\le s$.</p></div></div>
+<div class="box rem" id="ex-45-5-2"><div class="bar"><span class="hd"><b>Example</b> (Three-term progressions)</span></div><div class="bd"><p>The largest subsets of $\{1,\dots,N\}$ without a three-term arithmetic progression have sizes $1,2,2,3,4,4,4,4,5,5,6,6,7,8,8,8,8,8,8,9$ for $N=1,\dots,20$. For example $\{1,2,4,5,10,11,13,14\}$ works for $N=14$. <a href="#t-km">Theorem 45.5</a> says that such sets have density at most $\exp(-c(\log N)^{1/12})$.</p></div></div>
+<div class="box exr" id="sx-45-5-1"><div class="bar"><span class="hd"><b>Exercise 45.5.1</b></span></div><div class="bd"><p>Show that the solutions of $x_1+x_2=y_1+y_2$, $x_1^2+x_2^2=y_1^2+y_2^2$ are diagonal.</p></div>
+<details><summary>Solution</summary><div><p>From the two equations, $2x_1x_2=2y_1y_2$, so $\{x_1,x_2\}$ and $\{y_1,y_2\}$ are the roots of the same quadratic. So $(y_1,y_2)$ is $(x_1,x_2)$ or $(x_2,x_1)$, giving $2N^2-N$ solutions.</p></div></details></div>
+<div class="box exr" id="sx-45-5-2"><div class="bar"><span class="hd"><b>Exercise 45.5.2</b></span></div><div class="bd"><p>Compare the exponents in <a href="#t-gm">Theorem 45.6</a> with Ingham's <a href="module-11.html#t-ingham">Theorem 11.10</a>.</p></div>
+<details><summary>Solution</summary><div><p>Ingham has $N(\sigma,T)\ll T^{\frac{12}5(1-\sigma)+\varepsilon}$, Guth–Maynard $T^{\frac{30}{13}(1-\sigma)+\varepsilon}$, and $\frac{30}{13}=2.308\lt2.4$. The short interval exponents are $1-\frac1A$, that is $\frac7{12}=0.583$ for $A=\frac{12}5$ and $\frac{17}{30}=0.567$ for $A=\frac{30}{13}$.</p></div></details></div>
+<div class="box exr" id="sx-45-5-3"><div class="bar"><span class="hd"><b>Exercise 45.5.3</b></span></div><div class="bd"><p>Why is $J_{s,k}(N)\ge N^s$?</p></div>
+<details><summary>Solution</summary><div><p>The diagonal solutions $y_i=x_i$ number $N^s$.</p></div></details></div>
+</section>
+
+<section class="sec" id="sec-claims" data-t="The claims of 2026">
+<h2><span class="num">45.6</span>The claimed proofs of 2026</h2>
+<p>In the autumn of 2026 several of the central problems of this book were claimed to be solved, each time with large help from AI systems and, in most cases, with a proof written in the Lean language of Section 45.1. The table records them as of 21 December 2026, with the dates of release. None has been refereed, and the book treats every one of them as an <i>unverified claim</i>. Each claim has a box at the place in the book where its subject is developed, listing what would follow if it is correct.</p>
+<div class="scroll"><table class="road"><tr><th>Date</th><th>Claim</th><th>Who</th><th>Form</th><th>Machine check</th><th>Human check</th><th>Here</th></tr><tr><td>30 Sep 2026</td><td>No zeros of Dirichlet $L$-functions with $\operatorname{Re}s\gt\frac78$</td><td>OpenAI</td><td>manuscript and Lean statement</td><td>not complete</td><td>none</td><td>Section 4.8</td></tr><tr><td>1 Oct 2026</td><td>No Landau–Siegel zeros</td><td>OpenAI</td><td>manuscript and Lean statement</td><td>comparator run, statement not yet matched</td><td>detailed proof by Banks</td><td>Section 7.3</td></tr><tr><td>20 Nov 2026</td><td>Riemann hypothesis, and GRH for Dirichlet $L$-functions</td><td>L. Alpöge, with Claude</td><td>short note and Lean</td><td>accepted by several independent checkers</td><td>partial accounts</td><td>Problem 46.1</td></tr><tr><td>12 Dec 2026</td><td>Extended Riemann hypothesis for Dedekind zeta functions</td><td>OpenAI</td><td>145 pages and Lean</td><td>accepted by two independent runs</td><td>none</td><td>Problem 46.3</td></tr><tr><td>19 Dec 2026</td><td>Rank part of Birch and Swinnerton-Dyer</td><td>OpenAI</td><td>896 pages and Lean files</td><td>one outside replay reported</td><td>none</td><td>Section 37.3</td></tr><tr><td>2012 to 2025</td><td>abc conjecture</td><td>S. Mochizuki, later K. Joshi</td><td>about 500 pages</td><td>none</td><td>disputed (Scholze and Stix)</td><td>Section 45.3</td></tr><tr><td>12 Dec 2026</td><td>abc conjecture</td><td>OpenAI</td><td>manuscript and Lean</td><td>outside replay reported</td><td>none</td><td>Problem 46.21</td></tr></table></div>
+<p>Two features are new. First, a machine check can confirm, with very high confidence, that a formal statement follows from the axioms, which settles the question of correctness discussed in Section 45.4, but it does not show that the formal statement says what the paper says, and it does not explain the proof. For the Riemann hypothesis the formal statement already existed in Mathlib, written years before, which removes the first doubt. Second, no human has yet given an account of why the arguments work. The usual path, from a preprint to understanding to refereed publication, has been reversed, and under the rules of the Clay Mathematics Institute a prize needs publication in a refereed journal and two years of general acceptance.</p>
+<div class="box rem"><div class="bar"><span class="hd"><b>How this book treats the claims</b></span></div><div class="bd"><p>Results proved in the book never depend on these claims. Where a statement is conditional on the Riemann hypothesis, on GRH or on the conjecture of Birch and Swinnerton-Dyer, it stays conditional, and the boxes marked <i>Unverified claim</i> describe only what would change. This section will be revised as the claims are refereed.</p></div></div>
+
+<div class="box rem" id="ex-45-6-1"><div class="bar"><span class="hd"><b>Example</b> (What RH would give for $\pi(x)$)</span></div><div class="bd"><p>Under RH, Schoenfeld's bound $|\pi(x)-\operatorname{li}(x)|\lt\frac{\sqrt x\log x}{8\pi}$ holds for $x\ge2657$. At $x=10^6$ the bound is $549.7$, and the actual difference $\operatorname{li}(10^6)-\pi(10^6)=129.5$.</p></div></div>
+<div class="box rem" id="ex-45-6-2"><div class="bar"><span class="hd"><b>Example</b> (GRH and the least nonresidue)</span></div><div class="bd"><p>Under GRH, the least quadratic nonresidue modulo $p$ is at most $2\log^2p$, as Bach showed. For primes $p\lt10^4$ the largest least nonresidue is $19$, attained at $p=9239$, while $2\log^29239=166.8$.</p></div></div>
+<div class="box exr" id="sx-45-6-1"><div class="bar"><span class="hd"><b>Exercise 45.6.1</b></span></div><div class="bd"><p>Which part of the Birch–Swinnerton-Dyer claim in the table is beyond <a href="module-37.html#t-gzk">Theorem 37.12</a>?</p></div>
+<details><summary>Solution</summary><div><p><a href="module-37.html#t-gzk">Theorem 37.12</a> already gives rank $=\operatorname{ord}_{s=1}L(E,s)$ when the order is at most $1$. The claim matters for curves of analytic rank $2$ or more.</p></div></details></div>
+<div class="box exr" id="sx-45-6-2"><div class="bar"><span class="hd"><b>Exercise 45.6.2</b></span></div><div class="bd"><p>What would an unconditional zero-free region $\operatorname{Re}s\gt\frac78$ for Dirichlet $L$-functions give for primes in progressions?</p></div>
+<details><summary>Solution</summary><div><p>By the explicit formula, $\psi(x;q,a)=\frac x{\varphi(q)}+O(x^{7/8+\varepsilon})$ uniformly for $q$ up to a small power of $x$, a power saving instead of the $e^{-c\sqrt{\log x}}$ of <a href="module-07.html#t-sw">Theorem 7.10</a>.</p></div></details></div>
+<div class="box exr" id="sx-45-6-3"><div class="bar"><span class="hd"><b>Exercise 45.6.3</b></span></div><div class="bd"><p>Why does a machine check not settle whether a formal statement says what the paper says?</p></div>
+<details><summary>Solution</summary><div><p>The kernel checks that the formal proof establishes the formal statement. Whether the formal statement matches the intended mathematics depends on the definitions, which must be read by people, as explained in Section 45.1.</p></div></details></div>
+</section>
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>The idea of a mechanical check of proofs goes back to Leibniz, and the first proof assistants, de Bruijn's Automath and Milner's LCF, date from the late 1960s and early 1970s. The first major formal proofs in number theory were those of the prime number theorem in 2004 and 2008, described above, and the Feit–Thompson odd order theorem, completed in Coq by Gonthier and his team in 2012, showed that a proof of several hundred pages could be formalized completely. Hales's Flyspeck project, completed in 2014, formally verified his proof of the Kepler conjecture after referees had declared themselves only ninety-nine percent certain of it. Masser and Oesterlé formulated the abc conjecture in 1985, motivated by Mason's theorem for polynomials, which is the analogue of the conjecture over function fields, with $\varepsilon=0$ and an elementary proof.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+<div class="box exr" id="x45-1"><div class="bar"><span class="hd"><b>Exercise 45.1</b></span></div><div class="bd"><p>Prove Mason's theorem in the following special case. If $a,b,c\in\mathbb C[t]$ are coprime, not all constant, and $a+b=c$, then $\max(\deg a,\deg b,\deg c)\le n_0(abc)-1$, where $n_0$ denotes the number of distinct roots.</p></div>
+<details><summary>Solution</summary><div><p>Differentiating, $a'+b'=c'$, so $ab'-a'b=ac'-a'c$. Write $W=ab'-a'b$, which is not zero, since otherwise $a/b$ would be constant, contradicting coprimality unless both are constant. If $\alpha$ is a root of $a$ of multiplicity $m$, then $\alpha$ is a root of $W$ of multiplicity at least $m-1$, and similarly for the roots of $b$ and of $c$, using $W=ac'-a'c$. Since $a,b,c$ are coprime, these roots are distinct, so $\deg a+\deg b+\deg c-n_0(abc)\le\deg W\le\deg a+\deg b-1$. Hence $\deg c\le n_0(abc)-1$, and by symmetry the same holds for $a$ and $b$.</p></div></details></div>
+
+<div class="box exr" id="x45-2"><div class="bar"><span class="hd"><b>Exercise 45.2</b></span></div><div class="bd"><p>Show that the abc conjecture implies that there are only finitely many $n$ for which $n!+1$ is a perfect square, which is Brocard's problem.</p></div>
+<details><summary>Solution</summary><div><p>Suppose $n!+1=m^2$, and apply the conjecture with $\varepsilon=\tfrac12$ to the coprime triple $1+n!=m^2$. Every prime factor of $n!$ is at most $n$, so $\operatorname{rad}(n!)\le\prod_{p\le n}p\lt 4^n$ by <a href="module-44.html#l-4x">Lemma 44.1</a>, and $\operatorname{rad}(m^2)\le m$. Hence
+$$m^2\lt K\bigl(4^nm\bigr)^{3/2},\qquad\text{that is}\qquad m^{1/2}\lt K\cdot8^n.$$
+On the other hand, $m>\sqrt{n!}\ge(n/e)^{n/2}$, so $(n/e)^{n/4}\lt K\cdot8^n$, which fails as soon as $n/e>8^4K^{4/n}$, in particular for all large $n$. This argument is due to Overholt.</p></div></details></div>
+
+<div class="box exr" id="x45-3"><div class="bar"><span class="hd"><b>Exercise 45.3</b></span></div><div class="bd"><p>Verify that $J_{s,k}(N)=N^s$ is impossible when $s\ge2$ and $N\ge2$, by finding a non-diagonal solution for $k=1$.</p></div>
+<details><summary>Solution</summary><div><p>For $k=1$ the system is $x_1+\cdots+x_s=y_1+\cdots+y_s$, and any permutation of $x$ gives a solution, so for $x=(1,2,1,\dots,1)$ and $y=(2,1,1,\dots,1)$ we get a solution with $y\ne x$. Hence $J_{s,1}(N)>N^s$. In fact $J_{s,k}(N)\ge s!\,N^s(1+o(1))$ for any $k$, from the permutations of tuples with distinct entries.</p></div></details></div>
+
+<div class="box exr" id="x45-4"><div class="bar"><span class="hd"><b>Exercise 45.4</b></span></div><div class="bd"><p>Compute the quality $q=\log c/\log\operatorname{rad}(abc)$ of the triples $1+8=9$, $5+27=32$ and $1+4374=4375$.</p></div>
+<details><summary>Solution</summary><div><p>For $1+8=9$ we have $abc=2^3\cdot3^2$, so $\operatorname{rad}(abc)=6$ and $q=\log9/\log6=1.2263$.</p><p>For $5+27=32$ we have $abc=5\cdot3^3\cdot2^5$, so $\operatorname{rad}(abc)=30$ and $q=\log32/\log30=1.0190$.</p><p>For $1+4374=4375$, note $4374=2\cdot3^7$ and $4375=5^4\cdot7$. Then $\operatorname{rad}(abc)=2\cdot3\cdot5\cdot7=210$ and $q=\log4375/\log210=1.5679$. High quality needs $a$, $b$ and $c$ to be divisible by large powers of small primes, and the abc conjecture says that for each $\varepsilon>0$ only finitely many triples reach $q\gt1+\varepsilon$.</p></div></details></div>
+
+<div class="box exr" id="x45-5"><div class="bar"><span class="hd"><b>Exercise 45.5</b></span></div><div class="bd"><p>Show that the triples $1+(3^{2^k}-1)=3^{2^k}$ satisfy $c\gt\frac{2^{k+1}}3\operatorname{rad}(abc)$. Deduce that Conjecture 45.1 would be false with $\varepsilon=0$.</p></div>
+<details><summary>Solution</summary><div><p>We show by induction that $2^{k+2}$ divides $3^{2^k}-1$ for $k\ge1$. For $k=1$ we have $3^2-1=8$. If $2^{k+2}\mid3^{2^k}-1$, then $3^{2^{k+1}}-1=(3^{2^k}-1)(3^{2^k}+1)$, and the second factor is even, so $2^{k+3}$ divides the product.</p><p>Write $b=3^{2^k}-1=2^{k+2}m$. Then $\operatorname{rad}(b)\le2m=b/2^{k+1}$, and since $a=1$ and $c=3^{2^k}$,
+$$\begin{aligned}\operatorname{rad}(abc)=3\operatorname{rad}(b)\le\frac{3b}{2^{k+1}}\lt\frac{3c}{2^{k+1}}.\end{aligned}$$
+For example, for $k=3$ we get $c/\operatorname{rad}(abc)=5.334$, compared with $2^4/3=5.333$. Since $2^{k+1}/3\to\infty$, no constant $K$ can satisfy $c\lt K\operatorname{rad}(abc)$ for all triples, so the exponent $1+\varepsilon$ with $\varepsilon\gt0$ in Conjecture 45.1 is necessary.</p></div></details></div>
+
+<div class="box exr" id="x45-6"><div class="bar"><span class="hd"><b>Exercise 45.6</b></span></div><div class="bd"><p>Show that $J_{2,1}(N)=\frac{2N^3+N}3$, and compare with <a href="#t-vmvt">Theorem 45.3</a> and <a href="#t-vmvtlb">Proposition 45.4</a> for $s=2$, $k=1$.</p></div>
+<details><summary>Solution</summary><div><p>For $k=1$ we count solutions of $x_1+x_2=y_1+y_2$. Let $r(m)$ be the number of pairs $(x_1,x_2)$ in $[1,N]^2$ with sum $m$, so $r(m)=m-1$ for $2\le m\le N+1$ and $r(m)=2N+1-m$ for $N+1\le m\le2N$. Then
+$$\begin{aligned}J_{2,1}(N)=\sum_mr(m)^2=2\sum_{j=1}^{N-1}j^2+N^2=\frac{(N-1)N(2N-1)}3+N^2=\frac{2N^3+N}3.\end{aligned}$$
+For example $J_{2,1}(10)=670$, which agrees with a direct count.</p><p><a href="#t-vmvt">Theorem 45.3</a> gives $J_{2,1}(N)\ll N^{2+\varepsilon}+N^{3+\varepsilon}$, and the second term is of the right size. <a href="#t-vmvtlb">Proposition 45.4</a> gives the lower bound $N^4/(2N)=\frac12N^3$, so the truth $\frac23N^3$ lies between the two bounds, and here the $\varepsilon$ in <a href="#t-vmvt">Theorem 45.3</a> is not needed.</p></div></details></div>
+
+<div class="box exr" id="x45-7"><div class="bar"><span class="hd"><b>Exercise 45.7</b></span></div><div class="bd"><p>Show that $J_{2,2}(N)=2N^2-N$, so that only diagonal solutions exist when $s=2$ and $k=2$.</p></div>
+<details><summary>Solution</summary><div><p>If $x_1+x_2=y_1+y_2=e_1$ and $x_1^2+x_2^2=y_1^2+y_2^2$, then $x_1x_2=\frac12\bigl(e_1^2-(x_1^2+x_2^2)\bigr)=y_1y_2$. So $\{x_1,x_2\}$ and $\{y_1,y_2\}$ are both the root sets of the same polynomial $T^2-e_1T+x_1x_2$, hence equal as multisets.</p><p>Therefore $(y_1,y_2)$ is $(x_1,x_2)$ or $(x_2,x_1)$. These are two solutions when $x_1\ne x_2$ and one when $x_1=x_2$, so
+$$\begin{aligned}J_{2,2}(N)=2\bigl(N^2-N\bigr)+N=2N^2-N.\end{aligned}$$
+For $N=10$ this gives $190$. <a href="#t-vmvt">Theorem 45.3</a> gives $N^{2+\varepsilon}$, and since $2s-k(k+1)/2=1\lt s$ the diagonal term dominates. The same argument with Newton's identities shows that $J_{s,k}(N)=s!\,N^s+O(N^{s-1})$ whenever $s\le k$.</p></div></details></div>
+
+<div class="box exr" id="x45-8"><div class="bar"><span class="hd"><b>Exercise 45.8</b></span></div><div class="bd"><p>Let $A_k$ be the set of integers $n$ with $1\le n\le3^k$ such that $n-1$ has only the digits $0$ and $1$ in base $3$. Show that $A_k$ contains no three-term arithmetic progression and has $2^k$ elements. Compare its size with the bound of <a href="#t-km">Theorem 45.5</a>.</p></div>
+<details><summary>Solution</summary><div><p>Suppose that $x+z=2y$ with $x,y,z\in A_k$ and $x\ne z$. Subtracting $2$ from both sides, we get $(x-1)+(z-1)=2(y-1)$. The digits of $x-1$ and $z-1$ are $0$ or $1$, so adding them digit by digit produces no carry, and the digits of the sum are in $\{0,1,2\}$. The number $2(y-1)$ has digits $0$ or $2$, again with no carry. Comparing digits, each digit of $x-1$ plus the corresponding digit of $z-1$ is $0$ or $2$, so the two digits agree. Hence $x=z$, a contradiction.</p><p>There are $2$ choices for each of $k$ digits, so $|A_k|=2^k=N^{\log2/\log3}=N^{0.6309}$ with $N=3^k$. For $k=3$ the set is $\{1,2,4,5,10,11,13,14\}$. <a href="#t-km">Theorem 45.5</a> allows sets as large as $N\exp(-c(\log N)^{1/12})$, which is much larger than any fixed power $N^{1-\delta}$. Behrend's construction improves this example to size $N\exp(-C\sqrt{\log N})$, so the truth lies between $\exp(-C(\log N)^{1/2})$ and $\exp(-c(\log N)^{1/12})$ times $N$.</p></div></details></div>
+
+<div class="box exr" id="x45-9"><div class="bar"><span class="hd"><b>Exercise 45.9</b></span></div><div class="bd"><p>A zero density estimate $N(\sigma,T)\ll T^{A(1-\sigma)+\varepsilon}$ gives the expected number of primes in $(x,x+x^\theta]$ for $\theta\gt1-1/A$. Check that <a href="#t-gm">Theorem 45.6</a> gives the exponent $17/30$, and compute the exponents for Huxley's value $A=12/5$ and for the density hypothesis $A=2$.</p></div>
+<details><summary>Solution</summary><div><p><a href="#t-gm">Theorem 45.6</a> has $A=30/13$, and $1-\frac{13}{30}=\frac{17}{30}=0.5667$. Huxley's estimate $A=\frac{12}5$ of 1972 gives $1-\frac5{12}=\frac7{12}=0.5833$, which stood for fifty years. The density hypothesis $A=2$ would give $\theta\gt\frac12$, the same range that the Riemann hypothesis gives up to logarithmic factors.</p><p>The reason for the formula is the explicit formula for $\psi(x+h)-\psi(x)$, where a zero $\rho=\beta+i\gamma$ with $|\gamma|\le T$ contributes about $hx^{\beta-1}$. Summing over zeros with $\beta\ge\sigma$ and using the density estimate with $T=x/h$ gives a total of size $h\,x^{\sigma-1}T^{A(1-\sigma)}$. For $h=x^\theta$ this is $h\,x^{(1-\sigma)(A(1-\theta)-1)}$, which is $o(h)$ uniformly in $\sigma$ exactly when $A(1-\theta)\lt1$, provided zeros very close to $\sigma=1$ are excluded by the zero-free region. So the improvement from $12/5$ to $30/13$ in <a href="#t-gm">Theorem 45.6</a> translates directly into shorter intervals.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p>Granville's survey explains the consequences of the abc conjecture, and Vaughan's book treats Vinogradov's mean value theorem as it stood before the work of Wooley and of Bourgain, Demeter and Guth. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bdg16">[BDG16] J. Bourgain, C. Demeter, L. Guth, Proof of the main conjecture in Vinogradov's mean value theorem for degrees higher than three, <i>Ann. of Math.</i> 184 (2016), 633–682.</li>
+<li id="b-beh46">[Beh46] F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, <i>Proc. Nat. Acad. Sci. USA</i> 32 (1946), 331–332.</li>
+<li id="b-bg06">[BG06] E. Bombieri, W. Gubler, <i>Heights in Diophantine Geometry</i>, Cambridge University Press, 2006.</li>
+<li id="b-bou99">[Bou99] J. Bourgain, On triples in arithmetic progression, <i>Geom. Funct. Anal.</i> 9 (1999), 968–984.</li>
+<li id="b-bs20">[BS20] T. F. Bloom, O. Sisask, Breaking the logarithmic barrier in Roth's theorem on arithmetic progressions, preprint, arXiv:2007.03528, 2020.</li>
+<li id="b-bs23">[BS23] T. F. Bloom, O. Sisask, The Kelley–Meka bounds for sets free of three-term arithmetic progressions, <i>Essent. Number Theory</i> 2 (2023), 15–44.</li>
+<li id="b-cs10">[CS10] E. Croot, O. Sisask, A probabilistic technique for finding almost-periods of convolutions, <i>Geom. Funct. Anal.</i> 20 (2010), 1367–1396.</li>
+<li id="b-dem20">[Dem20] C. Demeter, <i>Fourier Restriction, Decoupling, and Applications</i>, Cambridge Studies in Advanced Mathematics 184, Cambridge University Press, 2020.</li>
+<li id="b-gm24">[GM24] L. Guth, J. Maynard, New large value estimates for Dirichlet polynomials, preprint, arXiv:2405.20552, 2024.</li>
+<li id="b-gt02">[GT02] A. Granville, T. J. Tucker, It's as easy as abc, <i>Notices Amer. Math. Soc.</i> 49 (2002), 1224–1231.</li>
+<li id="b-hux72">[Hux72] M. N. Huxley, On the difference between consecutive primes, <i>Invent. Math.</i> 15 (1972), 164–170.</li>
+<li id="b-km23">[KM23] Z. Kelley, R. Meka, Strong bounds for 3-progressions, in <i>2023 IEEE 64th Annual Symposium on Foundations of Computer Science</i>, IEEE, 2023.</li>
+<li id="b-pie19">[Pie19] L. B. Pierce, The Vinogradov mean value theorem [after Wooley, and Bourgain, Demeter and Guth], Séminaire Bourbaki, Exp. No. 1134, <i>Astérisque</i> 407 (2019), 479–564.</li>
+<li id="b-rot53">[Rot53] K. F. Roth, On certain sets of integers, <i>J. London Math. Soc.</i> 28 (1953), 104–109.</li>
+<li id="b-san11">[San11] T. Sanders, On Roth's theorem on progressions, <i>Ann. of Math.</i> (2) 174 (2011), 619–636.</li>
+<li id="b-vau97">[Vau97] R. C. Vaughan, <i>The Hardy–Littlewood Method</i>, 2nd ed., Cambridge Tracts in Mathematics 125, Cambridge University Press, 1997.</li>
+<li id="b-woo12">[Woo12] T. D. Wooley, Vinogradov's mean value theorem via efficient congruencing, <i>Ann. of Math.</i> (2) 175 (2012), 1575–1627.</li>
+<li id="b-woo16">[Woo16] T. D. Wooley, The cubic case of the main conjecture in Vinogradov's mean value theorem, <i>Adv. Math.</i> 294 (2016), 532–561.</li>
+<li id="b-woo19">[Woo19] T. D. Wooley, Nested efficient congruencing and relatives of Vinogradov's mean value theorem, <i>Proc. London Math. Soc.</i> (3) 118 (2019), 942–1016.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- 1. abc triples ---------- */
+{
+  const get=canvas('abCv');const N=4000;let S=null;
+  const data=()=>{if(S)return S;const spf=new Int32Array(N+1);for(let i=2;i<=N;i++)if(!spf[i])for(let j=i;j<=N;j+=i)if(!spf[j])spf[j]=i;
+    const rad=n=>{let r=1,l=0;while(n>1){const p=spf[n];if(p!==l){r*=p;l=p}n/=p}return r};const R=new Float64Array(N+1);for(let i=1;i<=N;i++)R[i]=rad(i);
+    const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};const T=[];
+    for(let c=3;c<=N;c++)for(let a=1;2*a<c;a++){const b=c-a;const r=R[a]*R[b]*R[c];if(r<c&&gcd(a,b)===1)T.push({a,b,c,q:Math.log(c)/Math.log(r)})}
+    return S=T};
+  const w=widget('abCv',t=>{const D=data();const [x,W,H]=get();const L0=48,R=W-12,Tp=12,B0=H-28;const PX=xmap(L0,R,Math.log(3),Math.log(N)),PY=xmap(B0,Tp,1,1.5);
+    axes(x,L0,R,Tp,B0,[10,100,1000,4000].map(v=>[PX(Math.log(v)),'c = '+v]),[1,1.1,1.2,1.3,1.4,1.5].map(v=>[PY(v),v.toFixed(1)]));
+    const cm=Math.exp(Math.log(3)+(t??1)*(Math.log(N)-Math.log(3)));let best=null,k=0;
+    for(const q of D){if(q.c>cm+1e-6)continue;k++;if(!best||q.q>best.q)best=q;x.fillStyle=q.q>1.3?C.thm:C.def;x.beginPath();x.arc(PX(Math.log(q.c)),PY(q.q),q.q>1.3?4.5:3,0,7);x.fill()}
+    if(best){x.font='12px system-ui';x.textAlign='left';x.fillStyle=C.ink;const X=Math.min(PX(Math.log(best.c))+8,R-150);x.fillText(`${best.a} + ${best.b} = ${best.c}`,X,PY(best.q)+4)}
+    $('abOut').textContent=`c ≤ ${Math.round(cm)}, ${k} triples with quality above 1${best?`, best ${best.a} + ${best.b} = ${best.c} with q = ${best.q.toFixed(4)}`:''}`;
+  });
+  const play=()=>anim('ab',5000,t=>{w.t=t;w.draw(t)});$('abPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- 2. zero density ---------- */
+{
+  const get=canvas('zdCv');
+  const I=s=>3/(2-s),Hx=s=>3/(3*s-1),G=()=>30/13;
+  const w=widget('zdCv',()=>{const sg=+$('zdS').value;const [x,W,H]=get();const L0=48,R=W-12,Tp=12,B0=H-28;const PX=xmap(L0,R,0.5,1),PY=xmap(B0,Tp,1.4,3.1);
+    axes(x,L0,R,Tp,B0,[0.5,0.6,0.7,0.8,0.9,1].map(v=>[PX(v),'σ = '+v]),[1.5,2,2.5,3].map(v=>[PY(v),v.toFixed(1)]));
+    const sp=f=>{const p=[];for(let i=0;i<=300;i++){const s=0.5+0.5*i/300;p.push([PX(s),PY(f(s))])}return p};
+    line(x,sp(I),C.def,1.2,[3,3]);line(x,sp(Hx),C.lem,1.2,[3,3]);line(x,sp(G),C.mute,1.2,[3,3]);line(x,[[L0,PY(2)],[R,PY(2)]],C.ink,1,[7,5]);
+    line(x,sp(s=>Math.min(I(s),Hx(s),G())),C.thm,3);
+    x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(PX(sg),Tp);x.lineTo(PX(sg),B0);x.stroke();
+    x.font='12px system-ui';x.textAlign='left';x.fillStyle=C.def;x.fillText('Ingham',PX(0.86),PY(I(0.86))-8);x.fillStyle=C.lem;x.fillText('Huxley',PX(0.665)+8,PY(Hx(0.665)));x.fillStyle=C.mute;x.fillText('Guth–Maynard 30/13',PX(0.52),PY(30/13)-6);x.fillStyle=C.ink;x.fillText('density hypothesis',PX(0.52),PY(2)+14);
+    const b=Math.min(I(sg),Hx(sg),G());const who=b===G()?'Guth–Maynard':b===I(sg)?'Ingham':'Huxley';
+    $('zdOut').textContent=`σ = ${sg.toFixed(3)}, Ingham ${I(sg).toFixed(4)}, Huxley ${Hx(sg).toFixed(4)}, Guth–Maynard ${G().toFixed(4)}, best of the three ${b.toFixed(4)} (${who}), exponent of T is ${(b*(1-sg)).toFixed(4)}`;
+  });
+  $('zdS').oninput=()=>w.draw();
+  const play=()=>anim('zd',5000,t=>{$('zdS').value=String(0.5+0.5*t);w.draw()});$('zdPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

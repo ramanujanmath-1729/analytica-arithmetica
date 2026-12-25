@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 13</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 13: the circular unitary ensemble, determinantal correlations, Toeplitz determinants, Montgomery's pair correlation theorem and the statistics of zeros of zeta, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md on"><a href="module-13.html#start"><b>13</b>Random matrix theory</a><ol id="toc"></ol></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 13</p>
+<h1>Random Matrix Theory</h1>
+
+</div>
+<p class="lede">In 1972 Montgomery found that, on the Riemann hypothesis, the zeros of $\zeta(s)$ repel each other in a precise way, with a pair correlation density $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$. Dyson recognised this function at once as the pair correlation of eigenvalues of a large random unitary matrix. Since then random matrix theory has become the main source of conjectures about zeros and values of $L$-functions, including the moment conjecture of Section 12.4.</p>
+<p>The first section develops the circular unitary ensemble from its eigenvalue density, with complete proofs of the determinantal formula for its correlation functions and of the Heine identity for averages of products. The second section states Montgomery's theorem and the conjectures that follow from it, and compares them with numerical zeros of $\zeta$.</p>
+<p><i>Prerequisites.</i> Chapters 3, 5 and 12, and basic linear algebra.</p>
+</section>
+
+<!-- 13.1 CUE -->
+<section class="sec" id="cue" data-t="The circular unitary ensemble">
+<h2><span class="num">13.1</span>The circular unitary ensemble</h2>
+
+<p>The unitary group $U(N)$ carries a unique probability measure invariant under left and right multiplication, its Haar measure. The eigenvalues of a unitary matrix lie on the unit circle, and Weyl's integration formula computes their joint distribution when the matrix is chosen according to Haar measure. We take that distribution as our starting point.</p>
+
+<div class="box def" id="d-cue"><div class="bar"><span class="hd"><b>Definition 13.1</b> (The circular unitary ensemble)</span><span class="src"><a class="cite" href="#b-meh04">[Meh04, Ch. 11]</a><a class="cite" href="#b-mec19">[Mec19, Ch. 3]</a></span></div><div class="bd">
+<p>Let $N\ge1$. The <b>circular unitary ensemble</b> of dimension $N$, abbreviated CUE, is the probability measure on $[0,2\pi)^N$ with density
+$$P_N(\theta_1,\ldots,\theta_N)=\frac{1}{(2\pi)^NN!}\prod_{1\le j\lt k\le N}\bigl|e^{i\theta_j}-e^{i\theta_k}\bigr|^2$$
+with respect to Lebesgue measure. That $P_N$ has total mass $1$ is part of <a href="#t-detcorr">Theorem 13.4</a> below. We write $\mathbb E$ for expectation with respect to this measure. For a random point $\theta$, the numbers $e^{i\theta_1},\ldots,e^{i\theta_N}$ are called its <b>eigenvalues</b>, and
+$$\Lambda(\theta)=\prod_{j=1}^N\bigl(1-e^{i\theta_j}\bigr)$$
+is called its <b>characteristic polynomial at $1$</b>.</p></div></div>
+
+<p>By Weyl's integration formula, the eigenangles of a Haar-random matrix $U\in U(N)$, listed in a uniformly random order, have exactly the law of <a href="#d-cue">Definition 13.1</a>, and then $\Lambda=\det(I-U)$ and $\sum_je^{ik\theta_j}=\operatorname{Tr}U^k$ [Meh04, Ch. 11], [Mec19, Ch. 3]. Nothing below uses this fact, which serves only as motivation. The factor $|e^{i\theta_j}-e^{i\theta_k}|^2$ vanishes when two eigenvalues coincide, and this is the source of the repulsion between eigenvalues.</p>
+
+<p>Throughout this section, we put
+$$K_N(\theta)=\sum_{m=0}^{N-1}e^{im\theta},\qquad\text{so that}\qquad|K_N(\theta)|=\Bigl|\frac{\sin(N\theta/2)}{\sin(\theta/2)}\Bigr|\quad(\theta\notin2\pi\mathbb Z).$$
+The second formula follows from summing the geometric series, $K_N(\theta)=\frac{e^{iN\theta}-1}{e^{i\theta}-1}$, and taking absolute values, using $|e^{ix}-1|=2|\sin(x/2)|$.</p>
+
+<div class="box lem" id="l-vdm"><div class="bar"><span class="hd"><b>Lemma 13.2</b> (The Vandermonde determinant as a Gram determinant)</span><span class="src"><a class="cite" href="#b-meh04">[Meh04, Ch. 5]</a><a class="cite" href="#b-agz10">[AGZ10, Ch. 3]</a></span></div><div class="bd">
+<p>For all real $\theta_1,\ldots,\theta_N$,
+$$\prod_{1\le j\lt k\le N}\bigl|e^{i\theta_j}-e^{i\theta_k}\bigr|^2=\det\bigl[K_N(\theta_j-\theta_k)\bigr]_{j,k=1}^N.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Put $z_j=e^{i\theta_j}$, and let $V$ be the $N\times N$ matrix with entries $V_{jm}=z_j^{m}$, for $1\le j\le N$ and $0\le m\le N-1$. By the classical evaluation of the Vandermonde determinant, $\det V=\prod_{j\lt k}(z_k-z_j)$. Hence
+$$\prod_{j\lt k}|z_j-z_k|^2=|\det V|^2=\det V\cdot\overline{\det V}=\det\bigl(V\,\overline V^{\,\mathsf T}\bigr).$$
+The $(j,k)$ entry of $V\overline V^{\,\mathsf T}$ is
+$$\sum_{m=0}^{N-1}z_j^m\,\bar z_k^{\,m}=\sum_{m=0}^{N-1}e^{im(\theta_j-\theta_k)}=K_N(\theta_j-\theta_k),$$
+since $\bar z_k=e^{-i\theta_k}$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The next lemma, due to Gaudin, is the engine of the theory. It applies to any kernel that behaves like the kernel of an orthogonal projection of rank $N$.</p>
+
+<div class="box lem" id="l-gaudin"><div class="bar"><span class="hd"><b>Lemma 13.3</b> (Gaudin's integration lemma)</span><span class="src"><a class="cite" href="#b-meh04">[Meh04, Ch. 5]</a><a class="cite" href="#b-agz10">[AGZ10, Ch. 3]</a></span></div><div class="bd">
+<p>Let $(X,\mu)$ be a measure space, and let $K\colon X\times X\to\mathbb C$ be a bounded measurable function such that, for all $x,z\in X$,
+$$\int_XK(x,y)K(y,z)\,d\mu(y)=K(x,z),\qquad\int_XK(y,y)\,d\mu(y)=N,$$
+where $\mu(X)\lt \infty$. Then for every $n\ge1$ and all $x_1,\ldots,x_{n-1}\in X$,
+$$\int_X\det\bigl[K(x_i,x_j)\bigr]_{i,j=1}^{n}\,d\mu(x_n)=(N-n+1)\det\bigl[K(x_i,x_j)\bigr]_{i,j=1}^{n-1},$$
+where the determinant of size $0$ is interpreted as $1$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Expansion.</i> By the Leibniz formula,
+$$\det\bigl[K(x_i,x_j)\bigr]_{i,j=1}^n=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^nK\bigl(x_i,x_{\sigma(i)}\bigr).$$
+We integrate each term in $x_n$, and split the permutations into those that fix $n$ and those that do not.</p>
+<p><i>Step 2. Permutations fixing $n$.</i> If $\sigma(n)=n$, the variable $x_n$ occurs only in the factor $K(x_n,x_n)$, whose integral is $N$. The restriction $\sigma'$ of $\sigma$ to $\{1,\ldots,n-1\}$ is a permutation with the same sign, and every $\sigma'\in S_{n-1}$ arises once. So these terms contribute $N\det[K(x_i,x_j)]_{i,j=1}^{n-1}$.</p>
+<p><i>Step 3. Permutations moving $n$.</i> If $\sigma(n)=j\ne n$, let $k\ne n$ be the index with $\sigma(k)=n$. The variable $x_n$ occurs in exactly two factors, $K(x_k,x_n)$ and $K(x_n,x_j)$, and by the reproducing property,
+$$\int_XK(x_k,x_n)K(x_n,x_j)\,d\mu(x_n)=K(x_k,x_j).$$
+The result is the term of the permutation $\sigma'\in S_{n-1}$ defined by $\sigma'(k)=j$ and $\sigma'(i)=\sigma(i)$ for $i\ne k$. Now $\sigma\circ(k\;n)$ fixes $n$ and restricts to $\sigma'$, so $\operatorname{sgn}\sigma'=-\operatorname{sgn}\sigma$. Conversely, a pair $(\sigma',k)$ with $\sigma'\in S_{n-1}$ and $1\le k\le n-1$ determines $\sigma$, through $\sigma(k)=n$, $\sigma(n)=\sigma'(k)$, and $\sigma(i)=\sigma'(i)$ otherwise. So each $\sigma'$ arises from exactly $n-1$ permutations $\sigma$, and these terms contribute $-(n-1)\det[K(x_i,x_j)]_{i,j=1}^{n-1}$.</p>
+<p><i>Step 4. Conclusion.</i> Adding Steps 2 and 3 gives the factor $N-(n-1)=N-n+1$. All integrals converge absolutely, since $K$ is bounded and $\mu(X)\lt \infty$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-detcorr"><div class="bar"><span class="hd"><b>Theorem 13.4</b> (Determinantal correlations, Dyson, Gaudin)</span><span class="src"><a class="cite" href="#b-meh04">[Meh04, Ch. 11]</a><a class="cite" href="#b-agz10">[AGZ10, Ch. 3]</a><a class="cite" href="#b-mec19">[Mec19, Ch. 3]</a></span></div><div class="bd">
+<p>The density $P_N$ has total mass $1$. Moreover, for $1\le n\le N$ and every bounded measurable function $f$ on $[0,2\pi)^n$,
+$$\mathbb E\sum_{\substack{j_1,\ldots,j_n\\\text{distinct}}}f\bigl(\theta_{j_1},\ldots,\theta_{j_n}\bigr)=\int_{[0,2\pi)^n}f(\varphi)\,R_n(\varphi)\,d\varphi,\qquad R_n(\varphi)=\det\Bigl[\frac{K_N(\varphi_a-\varphi_b)}{2\pi}\Bigr]_{a,b=1}^n.$$
+The function $R_n$ is called the <b>$n$-point correlation function</b> of the CUE.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The kernel.</i> Let $X=[0,2\pi)$ with Lebesgue measure, and $K(x,y)=\frac1{2\pi}K_N(x-y)$. Then $K(y,y)=\frac N{2\pi}$, so $\int_XK(y,y)\,dy=N$. For the reproducing property, we expand both factors and use the orthogonality relation $\int_0^{2\pi}e^{i(m'-m)y}dy=2\pi\delta_{mm'}$, to get
+$$\int_0^{2\pi}K(x,y)K(y,z)\,dy=\frac{1}{4\pi^2}\sum_{m,m'=0}^{N-1}e^{imx}e^{-im'z}\int_0^{2\pi}e^{i(m'-m)y}dy=\frac1{2\pi}\sum_{m=0}^{N-1}e^{im(x-z)}=K(x,z).$$
+So <a href="#l-gaudin">Lemma 13.3</a> applies.</p>
+<p><i>Step 2. The normalisation.</i> By <a href="#l-vdm">Lemma 13.2</a>, $P_N(\theta)=\frac1{N!}\det[K(\theta_j,\theta_k)]_{j,k=1}^N$, because the factor $(2\pi)^{-N}$ can be distributed over the $N$ rows. Integrating out $\theta_N,\theta_{N-1},\ldots,\theta_{n+1}$ in turn and applying <a href="#l-gaudin">Lemma 13.3</a> at each step, we get factors $1,2,\ldots,N-n$, so that
+$$\int_{[0,2\pi)^{N-n}}P_N(\theta)\,d\theta_{n+1}\cdots d\theta_N=\frac{(N-n)!}{N!}\det\bigl[K(\theta_a,\theta_b)\bigr]_{a,b=1}^n.\tag{13.1}$$
+For $n=0$ this says that the total mass is $\frac{N!}{N!}=1$.</p>
+<p><i>Step 3. The correlation functions.</i> The density $P_N$ is symmetric under permutations of the variables, so each of the $\frac{N!}{(N-n)!}$ ordered choices of distinct indices $(j_1,\ldots,j_n)$ gives the same expectation as $(1,\ldots,n)$. Hence, by (13.1),
+$$\mathbb E\sum_{\text{distinct}}f\bigl(\theta_{j_1},\ldots,\theta_{j_n}\bigr)=\frac{N!}{(N-n)!}\int f(\theta_1,\ldots,\theta_n)\,\frac{(N-n)!}{N!}\det\bigl[K(\theta_a,\theta_b)\bigr]_{a,b=1}^n\,d\theta_1\cdots d\theta_n,$$
+which is the claim. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-pair"><div class="bar"><span class="hd"><b>Corollary 13.5</b> (Pair correlation and traces)</span><span class="src"><a class="cite" href="#b-ds94">[DS94]</a><a class="cite" href="#b-meh04">[Meh04, Ch. 11]</a></span></div><div class="bd">
+<p>(i) The pair correlation function of the CUE is
+$$R_2(\varphi_1,\varphi_2)=\frac{N^2}{4\pi^2}\Bigl(1-\Bigl(\frac{\sin(N\varphi/2)}{N\sin(\varphi/2)}\Bigr)^2\Bigr),\qquad\varphi=\varphi_1-\varphi_2.$$
+In particular, for fixed real $u\ne0$, on the scale of the mean spacing $\frac{2\pi}N$,
+$$\Bigl(\frac{2\pi}{N}\Bigr)^2R_2\Bigl(\frac{2\pi u}N,0\Bigr)\longrightarrow1-\Bigl(\frac{\sin\pi u}{\pi u}\Bigr)^2\qquad(N\to\infty).$$
+(ii) For every integer $k\ge1$,
+$$\mathbb E\Bigl|\sum_{j=1}^Ne^{ik\theta_j}\Bigr|^2=\min(k,N).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Part (i).</i> By <a href="#t-detcorr">Theorem 13.4</a> with $n=2$,
+$$R_2(\varphi_1,\varphi_2)=\frac1{4\pi^2}\Bigl(K_N(0)^2-K_N(\varphi)K_N(-\varphi)\Bigr)=\frac{1}{4\pi^2}\Bigl(N^2-|K_N(\varphi)|^2\Bigr),$$
+since $K_N(-\varphi)=\overline{K_N(\varphi)}$. Inserting the formula for $|K_N|$ gives the first claim. For the limit, put $\varphi=\frac{2\pi u}N$. Then $\sin(N\varphi/2)=\sin\pi u$, and $N\sin(\varphi/2)=N\sin\frac{\pi u}N\to\pi u$.</p>
+<p><i>Part (ii).</i> Expanding the square,
+$$\Bigl|\sum_je^{ik\theta_j}\Bigr|^2=N+\sum_{j\ne l}e^{ik(\theta_j-\theta_l)}.$$
+By <a href="#t-detcorr">Theorem 13.4</a> with $n=2$ and $f(\varphi_1,\varphi_2)=e^{ik(\varphi_1-\varphi_2)}$, the expectation of the second sum is
+$$\frac1{4\pi^2}\int_0^{2\pi}\!\!\int_0^{2\pi}e^{ik(\varphi_1-\varphi_2)}\Bigl(N^2-\sum_{m,m'=0}^{N-1}e^{i(m-m')(\varphi_1-\varphi_2)}\Bigr)d\varphi_1\,d\varphi_2.$$
+The double integral of $e^{ia(\varphi_1-\varphi_2)}$ equals $4\pi^2$ if $a=0$ and $0$ otherwise. Since $k\ne0$, the term $N^2$ contributes nothing, and the double sum contributes $-1$ for each pair with $m'=m+k$, that is, for each $m$ with $0\le m\le N-1-k$. There are $\max(N-k,0)$ such $m$, so
+$$\mathbb E\Bigl|\sum_je^{ik\theta_j}\Bigr|^2=N-\max(N-k,0)=\min(k,N).$$
+<span class="qed">∎</span></p></div></details></div>
+
+<p>Part (ii) is a theorem of Diaconis and Shahshahani (1994), who used it to show that the traces $\operatorname{Tr}U^k$ are asymptotically independent complex Gaussians. For independent uniform angles, the same expectation would be $N$ for every $k$. The value $\min(k,N)$ expresses rigidity, since large-scale fluctuations of the eigenvalues are suppressed.</p>
+
+<div class="box thm" id="t-heine"><div class="bar"><span class="hd"><b>Theorem 13.6</b> (Heine's identity and Andreief's formula)</span><span class="src"><a class="cite" href="#b-agz10">[AGZ10, Ch. 3]</a><a class="cite" href="#b-sim05">[Sim05, Ch. 1]</a></span></div><div class="bd">
+<p>Let $f$ be a bounded measurable $2\pi$-periodic function, with Fourier coefficients $\hat f(m)=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{-im\theta}d\theta$. Then
+$$\mathbb E\prod_{j=1}^Nf(\theta_j)=\det\bigl[\hat f(k-j)\bigr]_{j,k=0}^{N-1}.$$
+The right side is the <b>Toeplitz determinant</b> of size $N$ with symbol $f$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Andreief's formula.</i> Let $(X,\mu)$ be a finite measure space, and let $\phi_0,\ldots,\phi_{N-1}$ and $\psi_0,\ldots,\psi_{N-1}$ be bounded measurable functions on $X$. We claim that
+$$\int_{X^N}\det\bigl[\phi_m(x_j)\bigr]\det\bigl[\psi_m(x_j)\bigr]\prod_{j=1}^Nd\mu(x_j)=N!\,\det\Bigl[\int_X\phi_m\psi_{m'}\,d\mu\Bigr]_{m,m'=0}^{N-1},$$
+where the determinants on the left have rows indexed by $j$ and columns by $m$. Expanding both determinants by the Leibniz formula, the left side is
+$$\sum_{\sigma,\tau}\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)\prod_{j=1}^N\int_X\phi_{\sigma(j)}\psi_{\tau(j)}\,d\mu,$$
+where $\sigma$ and $\tau$ run over bijections from $\{1,\ldots,N\}$ to $\{0,\ldots,N-1\}$, with signs taken relative to $j\mapsto j-1$. Writing $A_{mm'}=\int\phi_m\psi_{m'}d\mu$ and $\rho=\tau\circ\sigma^{-1}$, the product equals $\prod_mA_{m,\rho(m)}$, and $\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)=\operatorname{sgn}(\rho)$. Each permutation $\rho$ of $\{0,\ldots,N-1\}$ arises from exactly $N!$ pairs $(\sigma,\tau)$, one for each $\sigma$. So the sum is $N!\sum_\rho\operatorname{sgn}(\rho)\prod_mA_{m,\rho(m)}=N!\det A$.</p>
+<p><i>Step 2. Application.</i> By the proof of <a href="#l-vdm">Lemma 13.2</a>,
+$$P_N(\theta)=\frac{1}{(2\pi)^NN!}\det\bigl[e^{im\theta_j}\bigr]\det\bigl[e^{-im\theta_j}\bigr].$$
+Apply Step 1 with $X=[0,2\pi)$, $d\mu=\frac{1}{2\pi}f(\theta)\,d\theta$, $\phi_m(\theta)=e^{im\theta}$ and $\psi_m(\theta)=e^{-im\theta}$. The factor $N!$ cancels, and
+$$A_{mm'}=\frac1{2\pi}\int_0^{2\pi}f(\theta)e^{i(m-m')\theta}d\theta=\hat f(m'-m).$$
+Hence $\mathbb E\prod f(\theta_j)=\det[\hat f(m'-m)]_{m,m'}$, which is the claim. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-ks1"><div class="bar"><span class="hd"><b>Corollary 13.7</b> (The second moment of the characteristic polynomial)</span><span class="src"><a class="cite" href="#b-ks00">[KS00]</a></span></div><div class="bd">
+<p>For the CUE of dimension $N$,
+$$\mathbb E\,|\Lambda(\theta)|^2=N+1.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>We have $|\Lambda(\theta)|^2=\prod_jf(\theta_j)$, with
+$$f(\theta)=|1-e^{i\theta}|^2=2-e^{i\theta}-e^{-i\theta},$$
+so that $\hat f(0)=2$, $\hat f(\pm1)=-1$, and $\hat f(m)=0$ for $|m|\ge2$. By <a href="#t-heine">Theorem 13.6</a>, $\mathbb E|\Lambda|^2=D_N$, the determinant of the tridiagonal $N\times N$ matrix with $2$ on the diagonal and $-1$ next to it. Expanding along the first row gives $D_N=2D_{N-1}-D_{N-2}$ for $N\ge3$, with $D_1=2$ and $D_2=3$. So $D_N-D_{N-1}=1$ for all $N\ge2$, and $D_N=N+1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="r-ks"><div class="bar"><span class="hd"><b>Remark</b> (The Keating–Snaith formula)</span><span class="src"><a class="cite" href="#b-ks00">[KS00]</a><a class="cite" href="#b-mec19">[Mec19, Ch. 7]</a></span></div><div class="bd">
+<p>Using Selberg's integral, Keating and Snaith computed all moments,
+$$\mathbb E\,|\Lambda(\theta)|^{2k}=\prod_{j=0}^{N-1}\frac{\Gamma(j+1)\,\Gamma(j+2k+1)}{\Gamma(j+k+1)^2}\sim\frac{G(k+1)^2}{G(2k+1)}\,N^{k^2}\qquad(N\to\infty),$$
+for $\operatorname{Re}k>-\frac12$, where $G$ is Barnes' $G$-function. For $k=1$ the product telescopes to $N+1$, in agreement with <a href="#c-ks1">Corollary 13.7</a>. The mean density of zeros of $\zeta(\frac12+it)$ at height $T$ is $\frac1{2\pi}\log\frac T{2\pi}$, and that of $N$ eigenangles is $\frac N{2\pi}$. Matching the two suggests the dictionary $N\leftrightarrow\log\frac T{2\pi}$, under which $N^{k^2}$ becomes $(\log T)^{k^2}$, and $\frac{G(k+1)^2}{G(2k+1)}$ becomes the factor $\frac{g_k}{\Gamma(k^2+1)}$ of the moment conjecture of Section 12.4. The arithmetic factor $a_k$ is invisible to random matrices and comes from the primes.</p></div></div>
+
+<div class="box rem" id="ex-13-1-1"><div class="bar"><span class="hd"><b>Example</b> (Moments of the characteristic polynomial by simulation)</span></div><div class="bd"><p>Sampling $200000$ Haar random matrices in $U(4)$ gives $\mathbb E|\Lambda(0)|^2\approx4.992\pm0.020$ and $\mathbb E|\Lambda(0)|^4\approx104.7$. <a href="#c-ks1">Corollary 13.7</a> predicts $N+1=5$, and the Keating–Snaith formula with $k=2$ gives
+$$\prod_{j=0}^{3}\frac{\Gamma(j+1)\Gamma(j+5)}{\Gamma(j+3)^2}=\frac{(N+1)(N+2)^2(N+3)}{12}\Big|_{N=4}=105.$$</p></div></div>
+<div class="box rem" id="ex-13-1-2"><div class="bar"><span class="hd"><b>Example</b> (Level repulsion)</span></div><div class="bd"><p>On the scale of the mean spacing, <a href="#c-pair">Corollary 13.5</a> gives the limiting pair correlation $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$. At $u=\frac12$ this is $1-\frac4{\pi^2}\approx0.595$, and as $u\to0$ it vanishes like $\frac{\pi^2u^2}3$. Eigenvalues of random unitary matrices repel each other, unlike independent points, whose pair correlation is $1$.</p></div></div>
+<div class="box exr" id="sx-13-1-1"><div class="bar"><span class="hd"><b>Exercise 13.1.1</b></span></div><div class="bd"><p>Verify <a href="#c-ks1">Corollary 13.7</a> for $N=1$ directly.</p></div>
+<details><summary>Solution</summary><div><p>For $N=1$ the CUE is the uniform measure on $[0,2\pi)$ and $\Lambda(\theta)=1-e^{i(\theta_1-\theta)}$. Then $|\Lambda|^2=2-2\cos(\theta_1-\theta)$, whose average is $2=N+1$.</p></div></details></div>
+<div class="box exr" id="sx-13-1-2"><div class="bar"><span class="hd"><b>Exercise 13.1.2</b></span></div><div class="bd"><p>Use <a href="#t-heine">Theorem 13.6</a> to prove <a href="#c-ks1">Corollary 13.7</a> for all $N$.</p></div>
+<details><summary>Solution</summary><div><p>Take $f(\varphi)=|1-e^{i(\varphi-\theta)}|^2=2-e^{i(\varphi-\theta)}-e^{-i(\varphi-\theta)}$. Its Fourier coefficients are $\hat f(0)=2$, $|\hat f(\pm1)|=1$, and $0$ otherwise. The Toeplitz determinant $D_N$ is tridiagonal, and expanding along the last row gives $D_N=2D_{N-1}-D_{N-2}$ with $D_0=1$, $D_1=2$. Hence $D_N=N+1$.</p></div></details></div>
+<div class="box exr" id="sx-13-1-3"><div class="bar"><span class="hd"><b>Exercise 13.1.3</b></span></div><div class="bd"><p>Show that the second moment $\mathbb E|\Lambda|^4$ equals $6$ for $N=1$, in agreement with the Keating–Snaith formula.</p></div>
+<details><summary>Solution</summary><div><p>For $N=1$, $|\Lambda|^4=(2-2\cos t)^2=4-8\cos t+4\cos^2t$ with $t$ uniform, whose mean is $4+2=6$. The formula gives the single factor $\frac{\Gamma(1)\Gamma(5)}{\Gamma(3)^2}=\frac{24}4=6$.</p></div></details></div>
+</section>
+
+<!-- 13.2 ZEROS AND RANDOM MATRICES -->
+<section class="sec" id="montgomery" data-t="Montgomery's pair correlation theorem">
+<h2><span class="num">13.2</span>Montgomery's pair correlation theorem</h2>
+
+<p>Write the nontrivial zeros of $\zeta$ as $\rho=\frac12+i\gamma$, with $\gamma$ real if the Riemann hypothesis holds. By the Riemann–von Mangoldt formula (Chapter 4), the number of zeros with $0\lt \gamma\le T$ is $N(T)=\frac T{2\pi}\log\frac T{2\pi e}+O(\log T)$, so the mean spacing between consecutive ordinates near height $T$ is $\frac{2\pi}{\log(T/2\pi)}$. Montgomery studied the distribution of the differences $\gamma-\gamma'$ on this scale through the following function.</p>
+
+<div class="box def" id="d-montF"><div class="bar"><span class="hd"><b>Definition 13.8</b> (Montgomery's function F(α))</span><span class="src"><a class="cite" href="#b-mon73">[Mon73]</a><a class="cite" href="#b-mv07">[MV07, Ch. 14]</a></span></div><div class="bd">
+<p>For real $\alpha$ and $T\ge2$, let
+$$F(\alpha)=F(\alpha,T)=\frac{2\pi}{T\log T}\sum_{0\lt \gamma,\gamma'\le T}T^{i\alpha(\gamma-\gamma')}\,w(\gamma-\gamma'),\qquad w(u)=\frac4{4+u^2},$$
+where both sums run over ordinates of nontrivial zeros, counted with multiplicity.</p></div></div>
+
+<p>If $r$ is an integrable function whose Fourier transform $\hat r(\alpha)=\int_{-\infty}^\infty r(u)e^{-2\pi i\alpha u}du$ is also integrable, then Fourier inversion gives
+$$\sum_{0\lt \gamma,\gamma'\le T}r\Bigl((\gamma-\gamma')\frac{\log T}{2\pi}\Bigr)w(\gamma-\gamma')=\frac{T\log T}{2\pi}\int_{-\infty}^\infty F(\alpha)\,\hat r(\alpha)\,d\alpha,\tag{13.2}$$
+because $T^{i\alpha(\gamma-\gamma')}=e^{2\pi i\alpha u}$ with $u=(\gamma-\gamma')\frac{\log T}{2\pi}$. So knowledge of $F$ on the support of $\hat r$ determines weighted counts of pairs of zeros at distance $u$ mean spacings.</p>
+
+<div class="box thm" id="t-montgomery"><div class="bar"><span class="hd"><b>Theorem 13.9</b> (Montgomery's pair correlation theorem, 1973)</span><span class="src"><a class="cite" href="#b-mon73">[Mon73]</a><a class="cite" href="#b-mv07">[MV07, Ch. 14]</a><a class="cite" href="#b-ik04">[IK04, Ch. 25]</a></span></div><div class="bd">
+<p>Assume the Riemann hypothesis. Then $F(\alpha)$ is real, $F(-\alpha)=F(\alpha)$, and $F(\alpha)\ge0$. Moreover, for each fixed $\varepsilon>0$, as $T\to\infty$,
+$$F(\alpha)=\bigl(1+o(1)\bigr)T^{-2\alpha}\log T+\alpha+o(1),$$
+uniformly for $0\le\alpha\le1-\varepsilon$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Positivity, an exact identity.</i> For real $a,b$, a residue computation, or partial fractions, gives
+$$\int_{-\infty}^\infty\frac{dt}{\bigl(1+(t-a)^2\bigr)\bigl(1+(t-b)^2\bigr)}=\frac{2\pi}{4+(a-b)^2}=\frac\pi2\,w(a-b).$$
+Multiplying by $T^{i\alpha(a-b)}$ and summing over $a=\gamma$ and $b=\gamma'$, we get
+$$F(\alpha)=\frac{4}{T\log T}\int_{-\infty}^\infty\Bigl|\sum_{0\lt \gamma\le T}\frac{T^{i\alpha\gamma}}{1+(t-\gamma)^2}\Bigr|^2dt.\tag{13.3}$$
+Here we used that the ordinates $\gamma$ are real, which is the Riemann hypothesis. The right side is real and nonnegative. Since $F(-\alpha)$ is obtained from $F(\alpha)$ by exchanging $\gamma$ and $\gamma'$, and $w$ is even, $F(-\alpha)=\overline{F(\alpha)}=F(\alpha)$. For the asymptotic formula fix $\varepsilon\gt0$, let $0\le\alpha\le1-\varepsilon$, put $x=T^\alpha$, and write $\tau=|t|+2$. All implied constants below depend at most on $\varepsilon$.</p>
+<p><i>Step 2. The explicit formula of Montgomery.</i> We show that for $x\ge1$ and real $t$
+$$L(t):=2\sum_\gamma\frac{x^{i\gamma}}{1+(t-\gamma)^2}=-P(t)+x^{-1+it}G(t)+E(t),\tag{13.4}$$
+where the sum runs over all zeros, $E(t)\ll x^{1/2}\tau^{-2}$, $G(t)=-\frac{\zeta'}\zeta(-\frac12+it)$, and
+$$P(t)=x^{it}\sum_{n\ge1}b_nn^{-it},\qquad b_n=\begin{cases}\Lambda(n)\,n^{1/2}x^{-1},&n\le x,\\\Lambda(n)\,x\,n^{-3/2},&n\gt x.\end{cases}$$
+Let $s=\frac12+it$ and $\frac12\lt c\lt1$. Since $\frac2{1-w^2}=\frac1{1-w}+\frac1{1+w}$, shifting the line of integration to the right or to the left gives $\frac1{2\pi i}\int_{(c)}y^w\frac{2\,dw}{1-w^2}=\min(y,y^{-1})$ for $y\gt0$. Applying this with $y=x/n$ to the absolutely convergent Dirichlet series of $-\frac{\zeta'}\zeta(s+w)$,
+$$\sum_{n\ge1}\frac{\Lambda(n)}{n^s}\min\Bigl(\frac xn,\frac nx\Bigr)=\frac1{2\pi i}\int_{(c)}\Bigl(-\frac{\zeta'}\zeta(s+w)\Bigr)x^w\frac{2\,dw}{1-w^2}.$$
+Move the line of integration to $\operatorname{Re}w=-U$ with $U=2K+1$, $K\to\infty$, along horizontal segments at heights chosen as in Step 2 of the proof of <a href="module-04.html#t-explicit">Theorem 4.18</a>. By Step 4 of that proof, $\frac{\zeta'}\zeta\ll\log^2$ of the height on these segments and $\frac{\zeta'}\zeta(s+w)\ll\log(|w|+2)$ on the far left line, while $x^w\frac2{1-w^2}\ll|w|^{-2}$ there, so the new contours contribute nothing in the limit. The residues are $\frac{2x^{1-s}}{1-(1-s)^2}$ at $w=1-s$, $-\frac{2x^{\rho-s}}{1-(\rho-s)^2}$ at $w=\rho-s$ for each zero, $-\frac{2x^{-2q-s}}{1-(2q+s)^2}$ at $w=-2q-s$, $q\ge1$, and $-\frac{\zeta'}\zeta(s-1)x^{-1}$ at $w=-1$. On the Riemann hypothesis $\rho-s=i(\gamma-t)$, so $1-(\rho-s)^2=1+(t-\gamma)^2$. Multiplying by $x^{it}$, using $x^{it}n^{-1/2-it}\min(\frac xn,\frac nx)=x^{it}n^{-it}b_n/\Lambda(n)$, and rearranging gives (13.4) with
+$$E(t)=\frac{2x^{1/2}}{1-(\frac12-it)^2}-2\sum_{q\ge1}\frac{x^{-2q-1/2}}{1-(2q+\frac12+it)^2}.$$
+Since $|1-(\frac12-it)^2|=|\frac34+t^2+it|\gg\tau^2$, and $|1-(a+it)^2|\ge a^2-1+t^2$ for $a\ge1$, we get $E(t)\ll x^{1/2}\tau^{-2}$. By the functional equation in the form of Step 4 of the proof of <a href="module-04.html#t-explicit">Theorem 4.18</a>, together with $\frac{\Gamma'}\Gamma(z)=\log z+O(1/|z|)$, we have $G(t)=\log\tau+G_1(t)$ with $G_1(t)\ll1$.</p>
+<p><i>Step 3. Completing the sum over zeros.</i> By <a href="module-04.html#t-localzeros">Theorem 4.7</a> and the symmetry $\gamma\mapsto-\gamma$, there are $O(\log(|u|+2))$ ordinates in every interval $[u,u+1]$, hence $\sum_\gamma(1+(t-\gamma)^2)^{-1}\ll\log\tau$. Splitting into unit intervals, $\sum_{\gamma\le0}(1+(t-\gamma)^2)^{-1}\ll\frac{\log\tau}{1+t}$ for $t\ge0$, and $\sum_{\gamma\gt T}(1+(t-\gamma)^2)^{-1}\ll\frac{\log T}{1+T-t}$ for $0\le t\le T$. Write $\sum_\gamma=A(t)+B(t)$, with $A$ the sum over $0\lt\gamma\le T$ of $\frac{x^{i\gamma}}{1+(t-\gamma)^2}$ and $B$ the rest. Then $|A|,|B|\ll\log T$ on $[0,T]$ and $\int_0^T|B|\,dt\ll\log^2T$, so $\int_0^T|A+B|^2dt=\int_0^T|A|^2dt+O(\log^3T)$. Also $|A(t)|\ll\frac{\log(|t|+2)}{1+|t|}$ for $t\lt0$ and $|A(t)|\ll\frac{\log T}{1+t-T}$ for $t\gt T$, so $\int_{\mathbb R\setminus[0,T]}|A|^2dt\ll\log^2T$. With (13.3) and $x=T^\alpha$ this gives
+$$F(\alpha)=\frac1{T\log T}\int_0^T|L(t)|^2\,dt+O\Bigl(\frac{\log^2T}T\Bigr).\tag{13.5}$$</p>
+<p><i>Step 4. The prime sums.</i> From the Prime Number Theorem with error term, <a href="module-04.html#t-pnterr">Theorem 4.17</a>, $\psi(y)=y+O(y/\log y)$, and partial summation gives $\sum_{n\le y}\Lambda(n)\log n=y\log y+O(y)$. The prime powers $p^k$ with $k\ge2$ change this by $O(\sqrt y\log^2y)$ when $\Lambda(n)\log n$ is replaced by $\Lambda(n)^2$, so $S(y)=\sum_{n\le y}\Lambda(n)^2=y\log y+O(y)$. By partial summation,
+$$\sum_{n\le x}\Lambda(n)^2n=\frac{x^2\log x}2+O(x^2),\qquad\sum_{n\gt x}\frac{\Lambda(n)^2}{n^3}=\frac{\log x}{2x^2}+O(x^{-2}),$$
+hence $\sum_nb_n^2=\log x+O(1)$. By Chebyshev's bound $\psi(y)\ll y$, also $\sum_n|b_n|\ll x^{1/2}$, and $\sum_{M\lt n\le2M}b_n^2\ll x^2M^{-2}\log M$ for $M\ge x$.</p>
+<p><i>Step 5. The mean square of $P$.</i> Let $N_1=T^{1-\varepsilon/2}$, which exceeds $x$, and split $P=P_1+P_2$ according to $n\le N_1$ and $n\gt N_1$. For a finite sum,
+$$\int_0^T\Bigl|\sum_{n\le N}a_nn^{-it}\Bigr|^2dt=T\sum_{n\le N}|a_n|^2+\sum_{m\ne n}a_m\overline{a_n}\,\frac{(n/m)^{iT}-1}{i\log(n/m)},$$
+and since $|\log(n/m)|\ge|n-m|/N$ and $|a_ma_n|\le\frac12(|a_m|^2+|a_n|^2)$, the double sum is at most $2N\sum_m|a_m|^2\sum_{n\ne m}|n-m|^{-1}\le4N(1+\log N)\sum|a_n|^2$. With Step 4 this gives $\int_0^T|P_1|^2dt=T\log x+O(T)+O(N_1\log^2T)=\alpha T\log T+O(T)$. For $P_2$, <a href="module-11.html#t-mvt11">Theorem 11.2</a> on each block $2^kN_1\lt n\le2^{k+1}N_1$, Step 4, and Minkowski's inequality give
+$$\begin{aligned}\Bigl(\int_0^T|P_2|^2dt\Bigr)^{1/2}&\ll\sum_{k\ge0}\bigl(T+2^kN_1\bigr)^{1/2}\frac{x\log^{1/2}(2^{k+1}N_1)}{2^kN_1}\\&\ll\Bigl(\frac{T^{1/2}x}{N_1}+\frac x{N_1^{1/2}}\Bigr)\log T\ll T^{\frac12-\frac\varepsilon2}\log T.\end{aligned}$$
+Hence, by the Cauchy–Schwarz inequality, $\int_0^T|P|^2dt=\alpha T\log T+O(T)$.</p>
+<p><i>Step 6. The remaining terms.</i> Put $Q_0(t)=x^{-1+it}\log\tau$ and $Q_1(t)=x^{-1+it}G_1(t)$. Then $\int_0^T|Q_0|^2dt=x^{-2}\bigl(T\log^2T+O(T)\bigr)$, while $\int_0^T|Q_1|^2dt\ll Tx^{-2}$ and $\int_0^T|E|^2dt\ll x$. For the cross term of $P$ and $Q_0$, integration by parts gives $\int_0^Tn^{-it}\log(t+2)\,dt\ll\frac{\log T}{\log n}$ for $n\ge2$, so
+$$\int_0^TP\,\overline{Q_0}\,dt=x^{-1}\sum_nb_n\int_0^Tn^{-it}\log(t+2)\,dt\ll x^{-1}\log T\sum_n|b_n|\ll x^{-1/2}\log T.$$
+The other products are bounded by the Cauchy–Schwarz inequality and Step 5,
+$$\begin{aligned}&\int_0^T\bigl(|PQ_1|+|PE|+|Q_0E|+|Q_1E|\bigr)\,dt+\int_0^T|E|^2\,dt\\&\qquad\ll Tx^{-1}\log^{1/2}T+(xT\log T)^{1/2}+x^{-1/2}T^{1/2}\log T+x=o(T\log T),\end{aligned}$$
+using $1\le x\le T^{1-\varepsilon}$, and $\int_0^T(|Q_0Q_1|+|Q_1|^2)\,dt\ll Tx^{-2}\log T$. Since $L=-P+Q_0+Q_1+E$ by (13.4), collecting terms gives
+$$\int_0^T|L(t)|^2dt=\alpha T\log T+T^{1-2\alpha}\log^2T\,\bigl(1+O(\tfrac1{\log T})\bigr)+o(T\log T).$$
+Dividing by $T\log T$ and using (13.5) gives $F(\alpha)=\alpha+\bigl(1+O(\frac1{\log T})\bigr)T^{-2\alpha}\log T+o(1)$, uniformly for $0\le\alpha\le1-\varepsilon$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The term $T^{-2\alpha}\log T$ is a narrow spike at $\alpha=0$ of total mass about $1$, which reflects the diagonal $\gamma=\gamma'$. Away from $0$, $F(\alpha)\approx|\alpha|$ on $[-1,1]$. Montgomery conjectured that $F(\alpha)=1+o(1)$ for $|\alpha|\ge1$, uniformly on bounded intervals. Since the Fourier transform of $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$ is $\delta(\alpha)-\max(1-|\alpha|,0)$, the conjecture and (13.2) together predict the following.</p>
+
+<div class="box def" id="cj-pair"><div class="bar"><span class="hd"><b>Conjecture</b> (The pair correlation conjecture, Montgomery, 1973)</span><span class="src"><a class="cite" href="#b-mon73">[Mon73]</a></span></div><div class="bd">
+<p>For fixed $0\lt a\lt b$, as $T\to\infty$,
+$$\#\Bigl\{(\gamma,\gamma')\colon0\lt \gamma,\gamma'\le T,\ \frac{2\pi a}{\log T}\le\gamma-\gamma'\le\frac{2\pi b}{\log T}\Bigr\}\sim N(T)\int_a^b\Bigl(1-\Bigl(\frac{\sin\pi u}{\pi u}\Bigr)^2\Bigr)du.$$</p></div></div>
+
+<p>Comparison with <a href="#c-pair">Corollary 13.5</a>(i) shows that the conjectured pair correlation of zeros of $\zeta$, measured in units of the mean spacing, is exactly the limiting pair correlation of CUE eigenvalues. Already in the proved range $|\alpha|\lt 1$, Montgomery deduced from <a href="#t-montgomery">Theorem 13.9</a> and (13.2), with $\hat r(\alpha)=\max(1-|\alpha|,0)$ suitably rescaled, that on the Riemann hypothesis at least two thirds of the zeros are simple, and that infinitely often the gap between consecutive zeros is less than $0.68$ times the mean spacing.</p>
+
+<figure class="viz" data-title="Pair correlation of zeros of ζ">
+<canvas id="pcCv" height="320" aria-label="Histogram of normalized differences of zeta zeros against the sine kernel prediction"></canvas>
+<div class="ctl">height <select id="pcT"><option value="1000">T = 1 000</option><option value="10000" selected>T = 10 000</option><option value="100000">T = 100 000</option></select><button class="pri" id="pcPlay">Animate</button><span class="out" id="pcOut"></span></div>
+<figcaption><b>Figure 1.</b> About $2000$ consecutive zeros of $\zeta(\frac12+it)$ above height $T$ are located by sign changes of $Z(t)$ and bisection, and unfolded by $x=\frac{\gamma}{2\pi}\log\frac{\gamma}{2\pi e}$ so that their mean spacing is $1$. The histogram shows all differences $x'-x\in(0,3]$ between pairs of unfolded zeros, normalised as a density. The solid curve is the GUE prediction $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$, and the dashed line is the value $1$ for independent points. The deficit near $u=0$ is the repulsion between zeros.</figcaption>
+</figure>
+
+<figure class="viz" data-title="Spacings between consecutive zeros">
+<canvas id="nnCv" height="300" aria-label="Histogram of nearest neighbour spacings of zeta zeros against the Wigner surmise and the exponential distribution"></canvas>
+<div class="ctl">height <select id="nnT"><option value="1000">T = 1 000</option><option value="10000" selected>T = 10 000</option><option value="100000">T = 100 000</option></select><button class="pri" id="nnPlay">Animate</button><span class="out" id="nnOut"></span></div>
+<figcaption><b>Figure 2.</b> The distribution of the gaps $x_{n+1}-x_n$ between consecutive unfolded zeros, for the same zeros as in Figure 1. The solid curve is the Wigner surmise $\frac{32}{\pi^2}s^2e^{-4s^2/\pi}$, a close approximation to the exact GUE spacing density, and the dashed curve is the density $e^{-s}$ of gaps between independent random points. Small gaps are rare for zeros, as the factor $s^2$ predicts.</figcaption>
+</figure>
+
+<div class="box thm" id="r-beyond"><div class="bar"><span class="hd"><b>Remark</b> (Beyond pair correlation)</span><span class="src"><a class="cite" href="#b-rs96">[RS96]</a><a class="cite" href="#b-ks99">[KS99]</a><a class="cite" href="#b-odl87">[Odl87]</a></span></div><div class="bd">
+<p>Rudnick and Sarnak (1996) proved, on the Riemann hypothesis, that the $n$-level correlations of zeros of any primitive automorphic $L$-function agree with the GUE determinantal correlations of <a href="#t-detcorr">Theorem 13.4</a>, for test functions whose Fourier transforms have restricted support. Katz and Sarnak (1999) showed that zeros of $L$-functions near the central point, averaged over a family, follow the statistics of one of the classical compact groups, unitary, symplectic or orthogonal, determined by the symmetry of the family, and Iwaniec, Luo and Sarnak (2000) verified this for families of modular $L$-functions in restricted ranges. Bogomolny and Keating (1996) recovered the lower order arithmetic corrections to pair correlation from the Hardy–Littlewood conjectures on prime pairs, which explains why random matrix theory sees only the leading term.</p></div></div>
+
+<div class="box hist" id="h-tea"><div class="bar"><span class="hd"><b>Historical note</b> (Tea at the Institute)</span></div><div class="bd">
+<p>In April 1972 Montgomery visited the Institute for Advanced Study in Princeton to discuss his work on pair correlation. At afternoon tea Chowla introduced him to Dyson, and when Montgomery described the density $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$, Dyson recognised it as the pair correlation of eigenvalues of random Hermitian matrices, which he had studied in nuclear physics a decade earlier. Hilbert and Pólya had suggested, according to later recollections, that the zeros might be the eigenvalues of a self-adjoint operator, and Montgomery's discovery gave this vague idea a statistical form. In 1987 Odlyzko computed $10^5$ zeros near the $10^{12}$-th zero and found agreement with GUE statistics to within the accuracy of the data, and his later computations near the $10^{20}$-th and $10^{22}$-nd zeros confirmed it with great precision.</p></div></div>
+
+<div class="box rem" id="ex-13-2-1"><div class="bar"><span class="hd"><b>Example</b> (The shape of F)</span></div><div class="bd"><p>By <a href="#t-montgomery">Theorem 13.9</a>, $F(\alpha)\approx\alpha+T^{-2\alpha}\log T$ for $0\le\alpha\lt1$. At $T=10^6$, $\log T\approx13.8$, so $F(0)\approx13.8+0$, $F(0.1)\approx0.1+13.8\cdot10^{-1.2}\approx0.97$, and $F(\frac12)\approx0.5+1.4\times10^{-5}$. The spike near $\alpha=0$ reflects the diagonal $\gamma=\gamma'$, and the linear part encodes the correlations.</p></div></div>
+<div class="box rem" id="ex-13-2-2"><div class="bar"><span class="hd"><b>Example</b> (The Fourier dictionary)</span></div><div class="bd"><p>The function $\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2$ has Fourier transform $\max(1-|\alpha|,0)$. Hence the pair correlation density $1-(\frac{\sin\pi u}{\pi u})^2$ corresponds to $\delta(\alpha)$ minus the tent. Montgomery's $F(\alpha)=|\alpha|$ for $|\alpha|\lt1$ together with the conjecture $F(\alpha)=1$ for $|\alpha|\ge1$ is exactly the Fourier side of this density, up to the diagonal term.</p></div></div>
+<div class="box exr" id="sx-13-2-1"><div class="bar"><span class="hd"><b>Exercise 13.2.1</b></span></div><div class="bd"><p>Show that $\int_{\mathbb R}\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2e(-\alpha u)\,du=\max(1-|\alpha|,0)$.</p></div>
+<details><summary>Solution</summary><div><p>The Fourier transform of $\mathbf 1_{[-1/2,1/2]}$ is $\frac{\sin\pi u}{\pi u}$, so the transform of its square is the convolution $\mathbf 1_{[-1/2,1/2]}*\mathbf 1_{[-1/2,1/2]}(\alpha)$, the length of the overlap of two unit intervals at distance $|\alpha|$, which is $\max(1-|\alpha|,0)$.</p></div></details></div>
+<div class="box exr" id="sx-13-2-2"><div class="bar"><span class="hd"><b>Exercise 13.2.2</b></span></div><div class="bd"><p>Show that $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2=\frac{\pi^2u^2}3+O(u^4)$.</p></div>
+<details><summary>Solution</summary><div><p>From $\sin x=x-\frac{x^3}6+O(x^5)$ with $x=\pi u$, $\frac{\sin x}x=1-\frac{x^2}6+O(x^4)$, and squaring gives $1-\frac{x^2}3+O(x^4)$.</p></div></details></div>
+<div class="box exr" id="sx-13-2-3"><div class="bar"><span class="hd"><b>Exercise 13.2.3</b></span></div><div class="bd"><p>Explain why $F(\alpha)\ge0$ in <a href="#t-montgomery">Theorem 13.9</a>.</p></div>
+<details><summary>Solution</summary><div><p>The weight $w(u)=\frac4{4+u^2}$ is the Fourier transform of $e^{-2|t|}$ up to a constant, namely $w(u)=\int_{\mathbb R}e^{-2|t|}e^{iut}\,dt$. Inserting this, $F(\alpha)$ becomes a positive multiple of $\int e^{-2|t|}\bigl|\sum_{0\lt\gamma\le T}T^{i\alpha\gamma}e^{i\gamma t}\bigr|^2dt\ge0$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Let $N=2$. Compute $\mathbb E|e^{i\theta_1}+e^{i\theta_2}|^2$ directly from <a href="#d-cue">Definition 13.1</a>, and compare with <a href="#c-pair">Corollary 13.5</a>(ii).</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $P_2=\frac1{8\pi^2}|e^{i\theta_1}-e^{i\theta_2}|^2=\frac1{8\pi^2}(2-2\cos\varphi)$, with $\varphi=\theta_1-\theta_2$, and $|e^{i\theta_1}+e^{i\theta_2}|^2=2+2\cos\varphi$. Since $\int_0^{2\pi}\!\int_0^{2\pi}\cos\varphi\,d\theta_1d\theta_2=0$ and $\int_0^{2\pi}\!\int_0^{2\pi}\cos^2\varphi\,d\theta_1d\theta_2=2\pi^2$, we get $\mathbb E\cos\varphi=\frac{1}{8\pi^2}(-2\cdot2\pi^2)=-\frac12$. Hence the expectation is $2-1=1=\min(1,2)$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Use <a href="#t-heine">Theorem 13.6</a> to show that $\mathbb E\,\Lambda(\theta)=1$ for every $N$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $f(\theta)=1-e^{i\theta}$, so that $\hat f(0)=1$, $\hat f(1)=-1$, and $\hat f(m)=0$ otherwise. The Toeplitz matrix $[\hat f(k-j)]$ has entries $1$ on the diagonal, $-1$ on the superdiagonal $k=j+1$, and $0$ elsewhere. It is upper triangular, so its determinant is $1$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $I\subset[0,2\pi)$ be an interval of length $L$, and let $n_I$ be the number of $j$ with $\theta_j\in I$. Use <a href="#t-detcorr">Theorem 13.4</a> to show that $\mathbb En_I=\frac{NL}{2\pi}$ and
+$$\operatorname{Var}n_I=\frac{NL}{2\pi}-\frac1{4\pi^2}\int_I\!\int_I|K_N(x-y)|^2\,dx\,dy.$$</p></div>
+<details><summary>Solution</summary><div>
+<p>With $n=1$ and $f=\mathbf 1_I$, <a href="#t-detcorr">Theorem 13.4</a> gives $\mathbb En_I=\int_IR_1=\frac{N}{2\pi}L$. With $n=2$ and $f=\mathbf 1_I\otimes\mathbf 1_I$, it gives $\mathbb E\,n_I(n_I-1)=\int_I\int_IR_2$, and by <a href="#c-pair">Corollary 13.5</a>(i) this equals $\frac{N^2L^2}{4\pi^2}-\frac1{4\pi^2}\int_I\int_I|K_N(x-y)|^2dx\,dy$. Then $\operatorname{Var}n_I=\mathbb E\,n_I(n_I-1)+\mathbb En_I-(\mathbb En_I)^2$, which is the formula. One can show that the variance grows only like $\frac1{\pi^2}\log N$ for fixed $L$, in contrast with the variance $\frac{NL}{2\pi}(1-\frac L{2\pi})$ for independent points.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Evaluate the Keating–Snaith product for $k=2$ in closed form, check it for $N=1$ directly, and confirm the asymptotic constant $\frac{G(3)^2}{G(5)}=\frac1{12}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $k=2$ each factor is $\frac{\Gamma(j+1)\Gamma(j+5)}{\Gamma(j+3)^2}=\frac{(j+3)(j+4)}{(j+1)(j+2)}$. Taking the product over $0\le j\le N-1$,
+$$\begin{aligned}\mathbb E|\Lambda(\theta)|^4&=\frac{(N+2)!/2!}{N!}\cdot\frac{(N+3)!/3!}{(N+1)!}=\frac{(N+1)(N+2)}2\cdot\frac{(N+2)(N+3)}6\\&=\frac{(N+1)(N+2)^2(N+3)}{12}.\end{aligned}$$
+For $N=1$ this is $\frac{2\cdot9\cdot4}{12}=6$, and directly $\mathbb E|1-e^{i\theta}|^4=\frac1{2\pi}\int_0^{2\pi}(2-2\cos\theta)^2d\theta=4+2=6$. As $N\to\infty$ the formula is $\sim\frac{N^4}{12}$, and with Barnes' function $G(3)=1$, $G(5)=1!\,2!\,3!=12$, which matches $\frac{G(3)^2}{G(5)}N^{k^2}$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Use the tridiagonal structure of the Toeplitz matrix in <a href="#t-heine">Theorem 13.6</a> to compute $\mathbb E|\Lambda(\theta)|^2$, recovering <a href="#c-ks1">Corollary 13.7</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $f(\theta)=|1-e^{i\theta}|^2=2-e^{i\theta}-e^{-i\theta}$. Its Fourier coefficients are $\hat f(0)=2$, $\hat f(\pm1)=-1$ and $\hat f(m)=0$ otherwise. By <a href="#t-heine">Theorem 13.6</a>, $\mathbb E|\Lambda|^2=D_N$, the determinant of the $N\times N$ tridiagonal matrix with $2$ on the diagonal and $-1$ next to it. Expanding along the first row gives $D_N=2D_{N-1}-D_{N-2}$, with $D_1=2$ and $D_2=3$, so $D_N=N+1$ by induction. This agrees with <a href="#c-ks1">Corollary 13.7</a> and with the case $k=1$ of the Keating–Snaith formula.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that the limiting pair correlation in <a href="#c-pair">Corollary 13.5</a>(i) satisfies $1-\bigl(\frac{\sin\pi u}{\pi u}\bigr)^2=\frac{\pi^2u^2}3+O(u^4)$, and interpret this as repulsion between eigenvalues.</p></div>
+<details><summary>Solution</summary><div>
+<p>From $\frac{\sin x}x=1-\frac{x^2}6+O(x^4)$ we get $\bigl(\frac{\sin x}x\bigr)^2=1-\frac{x^2}3+O(x^4)$. With $x=\pi u$ the claim follows. The pair correlation density is the density of pairs of eigenangles at distance $u$ mean spacings. For independent uniform points it would be identically $1$. Here it vanishes to second order at $u=0$, so the expected number of pairs at distance at most $\delta$ spacings is about $\int_{-\delta}^\delta\frac{\pi^2u^2}3du=\frac{2\pi^2\delta^3}9$ per eigenvalue, instead of $2\delta$. Eigenvalues of random unitary matrices, and conjecturally zeros of $\zeta$, rarely come close together.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Assume <a href="#t-montgomery">Theorem 13.9</a>. Using the Fejér kernel $r(\alpha)=(1-|\alpha|/a)_+$ with $a=1-\varepsilon$, whose Fourier transform $\hat r(u)=a\bigl(\frac{\sin\pi au}{\pi au}\bigr)^2$ is nonnegative, show that at least $\frac23-o(1)$ of the zeros of $\zeta$ up to height $T$ are simple, in the limit $\varepsilon\to0$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Integrating <a href="#d-montF">Definition 13.8</a> against $r$ gives
+$$\int_{\mathbb R}F(\alpha)r(\alpha)\,d\alpha=\frac{2\pi}{T\log T}\sum_{0\lt\gamma,\gamma'\le T}\hat r\Bigl(\frac{(\gamma-\gamma')\log T}{2\pi}\Bigr)w(\gamma-\gamma').$$
+All terms are nonnegative, and the terms with $\gamma=\gamma'$ contribute $\hat r(0)w(0)=a$ each. If $m_\rho$ is the multiplicity of $\rho$, there are $\sum_\rho m_\rho^2$ such pairs, the sum running over distinct zeros. By <a href="#t-montgomery">Theorem 13.9</a> and $F(-\alpha)=F(\alpha)$, the left side is
+$$2\int_0^a\Bigl(T^{-2\alpha}\log T+\alpha\Bigr)\Bigl(1-\frac\alpha a\Bigr)d\alpha+o(1)=1+\frac{a^2}3+o(1).$$
+Since $N(T)\sim\frac{T\log T}{2\pi}$, this gives $\sum_\rho m_\rho^2\le\bigl(\frac1a+\frac a3+o(1)\bigr)N(T)$, and letting $a\to1$ gives $\frac43$. The number of simple zeros is at least $\sum_\rho m_\rho(2-m_\rho)$, since $m(2-m)\le0$ for $m\ge2$ and equals $1$ for $m=1$. Hence it is at least $2N(T)-\frac43N(T)=\frac23N(T)$, up to $o(N(T))$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Check the variance formula of Exercise 3 when $I$ is the whole circle, and explain the answer.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $I=[0,2\pi)$ we have $n_I=N$ always, so the variance must be $0$. Since $K_N(\theta)=\sum_{m=0}^{N-1}e^{im\theta}$, Parseval gives $\int_0^{2\pi}|K_N(x-y)|^2dx=2\pi N$ for every $y$, so
+$$\frac{N\cdot2\pi}{2\pi}-\frac1{4\pi^2}\int_0^{2\pi}2\pi N\,dy=N-N=0.$$
+For short intervals the variance grows only like $\frac1{\pi^2}\log(NL)$, much less than the mean $\frac{NL}{2\pi}$, which is another expression of the rigidity of the spectrum.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Under the dictionary $N\leftrightarrow\log\frac T{2\pi}$ of the remark after <a href="#c-ks1">Corollary 13.7</a>, which matrix size corresponds to the zeros of $\zeta$ near $T=10^{22}$? What does the Keating–Snaith formula then predict for the growth of the fourth moment of $\zeta$?</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\log\frac{10^{22}}{2\pi}\approx48.82$, so the zeros near height $10^{22}$, whose mean spacing is $2\pi/\log\frac T{2\pi}\approx0.129$, should be modelled by unitary matrices of size about $49$. The fourth moment corresponds to $k=2$. By Exercise 4, $\mathbb E|\Lambda|^4\sim\frac{N^4}{12}$, so the dictionary predicts $\frac1T\int_0^T|\zeta(\frac12+it)|^4dt\sim\frac{a_2}{12}(\log T)^4$, with the arithmetic factor
+$$a_2=\prod_p\Bigl(1-\frac1p\Bigr)^4\sum_{m\ge0}\frac{(m+1)^2}{p^m}=\prod_p\Bigl(1-\frac1p\Bigr)^4\frac{1+1/p}{(1-1/p)^3}=\prod_p\Bigl(1-\frac1{p^2}\Bigr)=\frac6{\pi^2}.
+$$Then $\frac{a_2}{12}=\frac1{2\pi^2}$. Ingham's theorem $\frac1T\int_0^T|\zeta|^4\sim\frac{(\log T)^4}{2\pi^2}$ is one of the two cases where the prediction is a theorem.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-agz10">[AGZ10] G. W. Anderson, A. Guionnet, O. Zeitouni, <i>An Introduction to Random Matrices</i>, Cambridge Studies in Advanced Mathematics 118, Cambridge University Press, 2010.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.</li>
+<li id="b-ds94">[DS94] P. Diaconis, M. Shahshahani, On the eigenvalues of random matrices, <i>J. Appl. Probab.</i> 31A (1994), 49–62.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-ks99">[KS99] N. M. Katz, P. Sarnak, <i>Random Matrices, Frobenius Eigenvalues, and Monodromy</i>, AMS Colloquium Publications 45, 1999.</li>
+<li id="b-ks00">[KS00] J. P. Keating, N. C. Snaith, Random matrix theory and ζ(1/2+it), <i>Comm. Math. Phys.</i> 214 (2000), 57–89.</li>
+<li id="b-mec19">[Mec19] E. S. Meckes, <i>The Random Matrix Theory of the Classical Compact Groups</i>, Cambridge Tracts in Mathematics 218, Cambridge University Press, 2019.</li>
+<li id="b-meh04">[Meh04] M. L. Mehta, <i>Random Matrices</i>, 3rd ed., Pure and Applied Mathematics 142, Elsevier, 2004.</li>
+<li id="b-mon73">[Mon73] H. L. Montgomery, The pair correlation of zeros of the zeta function, in <i>Analytic Number Theory</i>, Proc. Sympos. Pure Math. 24, AMS, 1973, 181–193.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge University Press, 2007.</li>
+<li id="b-odl87">[Odl87] A. M. Odlyzko, On the distribution of spacings between zeros of the zeta function, <i>Math. Comp.</i> 48 (1987), 273–308.</li>
+<li id="b-rs96">[RS96] Z. Rudnick, P. Sarnak, Zeros of principal L-functions and random matrix theory, <i>Duke Math. J.</i> 81 (1996), 269–322.</li>
+<li id="b-sim05">[Sim05] B. Simon, <i>Orthogonal Polynomials on the Unit Circle, Part 1</i>, AMS Colloquium Publications 54, 2005.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const TH=t=>t/2*Math.log(t/(2*Math.PI))-t/2-Math.PI/8+1/(48*t)+7/(5760*t*t*t);
+const ZRS=t=>{const r=Math.sqrt(t/(2*Math.PI)),m=Math.floor(r),p=r-m,T=TH(t);let s=0;for(let n=1;n<=m;n++)s+=Math.cos(T-t*Math.log(n))/Math.sqrt(n);
+  let c=Math.cos(2*Math.PI*p);if(Math.abs(c)<1e-6)c=1e-6;const C0=Math.cos(2*Math.PI*(p*p-p-1/16))/c;return 2*s+((m-1)%2?-1:1)*Math.pow(t/(2*Math.PI),-0.25)*C0};
+
+/* ---------- zeros of zeta near height T ---------- */
+const ZC={};
+function zerosNear(T,out,done){if(ZC[T]){done(ZC[T]);return}
+  const W=2000*2*Math.PI/Math.log(T/(2*Math.PI)),h=0.04,n=Math.ceil(W/h);const zs=[];let k=0,prev=ZRS(T);
+  const step=()=>{const e=Math.min(n,k+4000);for(;k<e;k++){const a=T+k*h,b=a+h,zb=ZRS(b);
+      if(prev*zb<0){let lo=a,hi=b,fl=prev;for(let it=0;it<30;it++){const m=(lo+hi)/2,fm=ZRS(m);if(fm*fl<0)hi=m;else{lo=m;fl=fm}}zs.push((lo+hi)/2)}prev=zb}
+    if(k<n){$(out).textContent=`locating zeros … ${Math.round(100*k/n)}%`;setTimeout(step,0)}
+    else{const x=zs.map(g=>g/(2*Math.PI)*Math.log(g/(2*Math.PI*Math.E)));ZC[T]={zs,x};done(ZC[T])}};step()}
+let GM=0;
+const sinc2=u=>{if(Math.abs(u)<1e-9)return 0;const s=Math.sin(Math.PI*u)/(Math.PI*u);return 1-s*s};
+
+function histFig(id,sel,playId,out,kind){
+  const get=canvas(id);let D=null;const BW=0.1;
+  const stats=Z=>{const x=Z.x,n=x.length;if(kind==='pc'){const NB=30,h=new Float64Array(NB);for(let i=0;i<n;i++)for(let j=i+1;j<n&&x[j]-x[i]<=3;j++){const b=Math.floor((x[j]-x[i])/BW);if(b<NB)h[b]++}
+      return {h:Array.from(h,v=>v/(n*BW)),n}}
+    const NB=30,h=new Float64Array(NB);let mn=9;for(let i=0;i+1<n;i++){const s=x[i+1]-x[i];mn=Math.min(mn,s);const b=Math.floor(s/BW);if(b<NB)h[b]++}return {h:Array.from(h,v=>v/((n-1)*BW)),n,mn}};
+  const w=widget(id,t=>{const [c,W,H]=get();const L=40,R=W-12,Tp=12,B=H-26;const top=kind==='pc'?1.5:1.1;
+    const PX=xmap(L,R,0,3),PY=xmap(B,Tp,0,top);axes(c,L,R,Tp,B,[0,1,2,3].map(v=>[PX(v),String(v)]),[0,0.5,1].map(v=>[PY(v),String(v)]));
+    if(!D)return;const S=D.s;const nb=Math.round(t*S.h.length);
+    for(let b=0;b<nb;b++){c.fillStyle=alpha(C.def,0.35);const x0=PX(b*BW),x1=PX((b+1)*BW);c.fillRect(x0+1,PY(Math.min(S.h[b],top)),x1-x0-2,B-PY(Math.min(S.h[b],top)))}
+    const th=[],po=[];for(let u=0;u<=3.0001;u+=0.02){if(kind==='pc'){th.push([PX(u),PY(sinc2(u))]);po.push([PX(u),PY(1)])}else{th.push([PX(u),PY(32/(Math.PI*Math.PI)*u*u*Math.exp(-4*u*u/Math.PI))]);po.push([PX(u),PY(Math.exp(-u))])}}
+    line(c,po,C.ink,1.3,[6,5]);line(c,th,C.thm,2.4);
+    const z=D.Z.zs;$(out).textContent=`${S.n} zeros in [${z[0].toFixed(1)}, ${z[z.length-1].toFixed(1)}]`+(kind==='nn'?`; smallest normalised gap ${S.mn.toFixed(3)}`:`; mass in (0, 0.5] ${(S.h.slice(0,5).reduce((a,b)=>a+b,0)*BW).toFixed(3)}, GUE ${GM.toFixed(3)}`);
+  });
+  const go=a=>{const T=+$(sel).value;zerosNear(T,out,Z=>{D={Z,s:stats(Z)};if(a)anim(id,4000,t=>{w.t=t;w.draw(t)});else{w.t=1;w.draw(1)}})};
+  $(playId).onclick=()=>go(true);$(sel).addEventListener('change',()=>go(false));w.autoplay=()=>go(true);
+}
+{let a=0;const d=0.0005;for(let u=d/2;u<0.5;u+=d)a+=sinc2(u)*d;GM=a}
+histFig('pcCv','pcT','pcPlay','pcOut','pc');
+histFig('nnCv','nnT','nnPlay','nnOut','nn');
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

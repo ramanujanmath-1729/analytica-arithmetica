@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 19</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 19: the Hardy-Littlewood circle method, major and minor arcs, Vinogradov's estimate via Vaughan's identity, the singular series, the three primes theorem, and Waring's problem, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md on"><a href="module-19.html#start"><b>19</b>The circle method</a><ol id="toc"></ol></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 19</p>
+<h1>The Circle Method</h1>
+
+</div>
+<p class="lede">The number of ways of writing $N$ as a sum of three primes is an integral over the circle $\mathbb R/\mathbb Z$ of the cube of the exponential sum $S(\alpha)=\sum_{p\le N}(\log p)\,e(p\alpha)$. Hardy and Littlewood observed in 1918 to 1923 that $S(\alpha)$ is large only near rationals $a/q$ with small denominator, the <i>major arcs</i>, where its behaviour is governed by the distribution of primes in residue classes modulo $q$. On the rest of the circle, the <i>minor arcs</i>, $S(\alpha)$ should be small. Vinogradov proved this in 1937, unconditionally, and so proved that every sufficiently large odd number is a sum of three primes.</p>
+<p>This chapter gives a complete proof of Vinogradov's theorem, with the minor arc estimate derived from Vaughan's identity (<a href="module-09.html#t-vaughan">Theorem 9.1</a>) and the major arcs from the Siegel–Walfisz theorem (<a href="module-07.html#t-sw">Theorem 7.10</a>). The last section describes the method for Waring's problem.</p>
+<p><i>Prerequisites.</i> Theorems 7.10 and 9.1, and Chapter 10.</p>
+</section>
+
+<!-- 19.1 -->
+<section class="sec" id="setup" data-t="The circle method for three primes">
+<h2><span class="num">19.1</span>The circle method for three primes</h2>
+
+<p>Throughout, $N$ is a large integer, and
+$$S(\alpha)=\sum_{n\le N}\Lambda(n)\,e(n\alpha),\qquad r(N)=\sum_{n_1+n_2+n_3=N}\Lambda(n_1)\Lambda(n_2)\Lambda(n_3).$$
+By orthogonality, $\int_0^1e(m\alpha)\,d\alpha$ equals $1$ if $m=0$ and $0$ otherwise, and so
+$$r(N)=\int_0^1S(\alpha)^3e(-N\alpha)\,d\alpha.\tag{19.1}$$
+Also, by Parseval's identity and Chebyshev's bound,
+$$\int_0^1|S(\alpha)|^2\,d\alpha=\sum_{n\le N}\Lambda(n)^2\le\log N\sum_{n\le N}\Lambda(n)\ll N\log N.\tag{19.2}$$</p>
+
+<div class="box def" id="d-arcs"><div class="bar"><span class="hd"><b>Definition 19.1</b> (Major and minor arcs)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 3]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 26]</a></span></div><div class="bd">
+<p>Let $B\gt0$ and $P=(\log N)^B$. For $1\le a\le q\le P$ with $(a,q)=1$, the <b>major arc</b> $\mathfrak M(q,a)$ is the set of $\alpha\in[0,1)$, taken modulo $1$, with $|\alpha-\frac aq|\le\frac PN$. The union of the major arcs is $\mathfrak M$, and the <b>minor arcs</b> are $\mathfrak m=[0,1)\setminus\mathfrak M$.</p></div></div>
+
+<p>For large $N$ the major arcs are pairwise disjoint, since two distinct fractions with denominators at most $P$ differ by at least $\frac1{P^2}$, which exceeds $\frac{2P}N$. Their total measure is at most $\sum_{q\le P}q\cdot\frac{2P}{N}\le\frac{2P^3}N$.</p>
+
+<p>Every $\alpha$ has a good rational approximation. By Dirichlet's theorem, for $Q=N/P$ there are coprime $a,q$ with $1\le q\le Q$ and $|\alpha-\frac aq|\le\frac{1}{qQ}$. If $q\le P$, then $|\alpha-\frac aq|\le\frac1{qQ}\le\frac PN$, and $\alpha\in\mathfrak M$. Hence every $\alpha\in\mathfrak m$ has such an approximation with $P\lt q\le Q$, and in particular $|\alpha-\frac aq|\le\frac1{q^2}$.</p>
+
+<div class="box rem" id="ex-19-1-1"><div class="bar"><span class="hd"><b>Example</b> (Small odd numbers as sums of three primes)</span></div><div class="bd"><p>The odd number $21$ has the unordered representations $2+2+17$, $3+5+13$, $3+7+11$, $5+5+11$, $7+7+7$ and $3+3+15$ is excluded since $15$ is not prime. Counting ordered triples of primes, $21=p_1+p_2+p_3$ has $3+6+6+3+1=19$ solutions. The weighted count $r(N)$ of (19.1) also includes prime powers and weights each solution by $\log p_1\log p_2\log p_3$.</p></div></div>
+<div class="box rem" id="ex-19-1-2"><div class="bar"><span class="hd"><b>Example</b> (How small the major arcs are)</span></div><div class="bd"><p>With $P=(\log N)^B$ the total measure of $\mathfrak M$ is at most $\sum_{q\le P}\varphi(q)\frac{2P}N\le\frac{2P^3}N$. For $N=10^{20}$ and $B=2$, $P\approx2121$ and the measure is below $2\times10^{-10}$. Yet these tiny arcs carry the main term, because $S(\alpha)$ is of size $N/\varphi(q)$ there and much smaller elsewhere.</p></div></div>
+<div class="box exr" id="sx-19-1-1"><div class="bar"><span class="hd"><b>Exercise 19.1.1</b></span></div><div class="bd"><p>Prove (19.1).</p></div>
+<details><summary>Solution</summary><div><p>Cubing $S(\alpha)=\sum_{n\le N}\Lambda(n)e(n\alpha)$ gives $\sum_{n_1,n_2,n_3}\Lambda(n_1)\Lambda(n_2)\Lambda(n_3)e((n_1+n_2+n_3)\alpha)$. Multiplying by $e(-N\alpha)$ and integrating over $[0,1]$ keeps exactly the terms with $n_1+n_2+n_3=N$, by orthogonality.</p></div></details></div>
+<div class="box exr" id="sx-19-1-2"><div class="bar"><span class="hd"><b>Exercise 19.1.2</b></span></div><div class="bd"><p>Show that the major arcs are pairwise disjoint when $N\gt2P^3$.</p></div>
+<details><summary>Solution</summary><div><p>For distinct fractions $\frac aq\ne\frac{a'}{q'}$ with $q,q'\le P$, $|\frac aq-\frac{a'}{q'}|\ge\frac1{qq'}\ge\frac1{P^2}$. The arcs have radius $\frac PN$, so they are disjoint if $\frac{2P}N\lt\frac1{P^2}$, that is $N\gt2P^3$.</p></div></details></div>
+<div class="box exr" id="sx-19-1-3"><div class="bar"><span class="hd"><b>Exercise 19.1.3</b></span></div><div class="bd"><p>Why does <a href="#t-ternary">Theorem 19.8</a> say nothing for even $N$?</p></div>
+<details><summary>Solution</summary><div><p>For even $N$ the factor at $p=2$ in <a href="#d-singser">Definition 19.7</a> is $1-\frac1{(2-1)^2}=0$, so $\mathfrak S(N)=0$ and the main term vanishes. This reflects parity, since three odd primes have odd sum, and the representations of even $N$ need a prime $2$, giving only $O(N\log N)$ weighted solutions.</p></div></details></div>
+</section>
+
+<!-- 19.2 -->
+<section class="sec" id="minor" data-t="The minor arcs">
+<h2><span class="num">19.2</span>The minor arcs</h2>
+
+<div class="box lem" id="l-vinomin"><div class="bar"><span class="hd"><b>Lemma 19.2</b> (Vinogradov's lemma)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 25]</a><a class="cite" href="#b-vau97">[Vau97, Ch. 2]</a></span></div><div class="bd">
+<p>Let $(a,q)=1$, $q\ge1$, and $|\alpha-\frac aq|\le\frac1{q^2}$. Then for $M\ge1$ and $X\ge1$,
+$$\sum_{m\le M}\min\Bigl(\frac Xm,\frac1{\|\alpha m\|}\Bigr)\ll\Bigl(\frac Xq+M+q\Bigr)\log(2qM).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Spacing within a block.</i> Write $\alpha=\frac aq+\frac\theta{q^2}$ with $|\theta|\le1$. Consider a block of $q$ consecutive integers $m=hq+r$, $1\le r\le q$. Then
+$$\alpha m=\alpha hq+\frac{ar}q+\delta_r,\qquad|\delta_r|=\frac{|\theta| r}{q^2}\le\frac1q.$$
+As $r$ runs from $1$ to $q$, the numbers $\frac{ar}q$ run over all multiples of $\frac1q$ modulo $1$, since $(a,q)=1$. So the points $c+\frac{ar}q$, with $c=\alpha hq$, form a translate of the grid $\frac1q\mathbb Z$ modulo $1$, and at most $2j$ of them lie within distance $\frac jq$ of an integer, for each $j\ge1$. Since each point moves by at most $\frac1q$, at most $2j+2$ of the numbers $\alpha m$ in the block satisfy $\|\alpha m\|\lt\frac jq$.</p>
+<p><i>Step 2. One block.</i> In a block with $h\ge1$, every $m$ satisfies $\frac Xm\le\frac X{hq}$. At most $6$ values of $m$ have $\|\alpha m\|\lt\frac2q$, and for these we use $\frac X{hq}$. Let $N_j$ be the number with $\frac jq\le\|\alpha m\|\lt\frac{j+1}q$, for $2\le j\le q/2$. Since $\sum_{i\le j}N_i\le2j+4$, partial summation gives
+$$\sum_{j\ge2}N_j\frac qj\le\sum_{j\ge2}(2j+4)\Bigl(\frac qj-\frac q{j+1}\Bigr)+O(q)\ll q\log 2q.$$
+So the block contributes $O\bigl(\frac X{hq}+q\log2q\bigr)$.</p>
+<p><i>Step 3. The first block.</i> For $1\le m\le q/2$, we have $\|\frac{am}q\|\ge\frac1q$ and $|\alpha m-\frac{am}q|\le\frac m{q^2}\le\frac1{2q}$, so $\|\alpha m\|\ge\frac12\|\frac{am}q\|$. The residues $am$ are distinct modulo $q$, so
+$$\sum_{m\le q/2}\frac1{\|\alpha m\|}\le2\sum_{m\le q/2}\frac{1}{\|am/q\|}\le4\sum_{j\le q/2}\frac qj\ll q\log2q.$$
+For $q/2\lt m\le q$ we have $\frac Xm\le\frac{2X}q$, and the argument of Step 2 gives $O(\frac Xq+q\log2q)$.</p>
+<p><i>Step 4. Conclusion.</i> The range $m\le M$ is covered by at most $\frac Mq+1$ blocks. Adding the bounds,
+$$\sum_{m\le M}\min\Bigl(\frac Xm,\frac1{\|\alpha m\|}\Bigr)\ll\frac Xq\Bigl(1+\sum_{1\le h\le M/q}\frac1h\Bigr)+\Bigl(\frac Mq+1\Bigr)q\log2q,$$
+which is at most a constant times $(\frac Xq+M+q)\log(2qM)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>We also use the bound $\bigl|\sum_{m\in I}e(\beta m)\bigr|\le\min\bigl(|I|,\frac1{2\|\beta\|}\bigr)$ for an interval $I$ of integers (<a href="module-10.html#l-geom">Lemma 10.1</a>), and the estimate
+$$\sum_{\ell\le L}d(\ell)^2\le L(1+\log L)^3,\tag{19.3}$$
+which holds because $d(\ell)^2\le d_4(\ell)$, the number of ordered factorisations $\ell=abcd$, as one checks on prime powers, $(k+1)^2\le\binom{k+3}3$, and $\sum_{\ell\le L}d_4(\ell)\le\sum_{a,b,c\le L}\frac L{abc}$.</p>
+
+<div class="box thm" id="t-vino"><div class="bar"><span class="hd"><b>Theorem 19.3</b> (Vinogradov's estimate (1937), in Vaughan's form)</span><span class="src"><a class="cite" href="#b-vin37">[Vin37]</a><a class="cite" href="#b-vau97">[Vau97, Ch. 3]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 25]</a><a class="cite" href="#b-ik04">[IK04, Ch. 13]</a></span></div><div class="bd">
+<p>Let $(a,q)=1$, $q\ge1$, and $|\alpha-\frac aq|\le\frac1{q^2}$. Then for $N\ge2$,
+$$S(\alpha)\ll\Bigl(\frac{N}{\sqrt q}+N^{4/5}+\sqrt{Nq}\Bigr)(\log N)^4.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Decomposition.</i> We may assume $q\le N$, since otherwise $\sqrt{Nq}\ge N$ and the bound is trivial. Let $U=V=N^{2/5}$. Multiplying Vaughan's identity (<a href="module-09.html#t-vaughan">Theorem 9.1</a>) by $e(n\alpha)$ and summing over $n\le N$ gives $S(\alpha)=S_1+S_2-S_3+S_4$, where
+$$S_1=\sum_{n\le U}\Lambda(n)e(n\alpha),\qquad S_2=\sum_{d\le V}\mu(d)\sum_{m\le N/d}(\log m)\,e(dm\alpha),$$
+$$S_3=\sum_{r\le UV}c_r\sum_{m\le N/r}e(rm\alpha),\qquad c_r=\sum_{\substack{dk=r\\d\le V,\ k\le U}}\mu(d)\Lambda(k),$$
+$$S_4=\sum_{U\lt k}\ \sum_{V\lt\ell}\ \sum_{k\ell\le N}\Lambda(k)\,a_\ell\,e(k\ell\alpha),\qquad a_\ell=\sum_{\substack{d\mid\ell\\d\gt V}}\mu(d).$$
+Here $S_4$ comes from writing the convolution $\mu_{\gt V}*\Lambda_{\gt U}*\mathbf 1$ as $\sum_{k\ell=n}\Lambda_{\gt U}(k)a_\ell$, with $\ell=dm$, and $a_\ell=0$ for $\ell\le V$. Note that $|c_r|\le\sum_{k\mid r}\Lambda(k)=\log r$ and $|a_\ell|\le d(\ell)$.</p>
+<p><i>Step 2. The sums $S_1$, $S_2$, $S_3$.</i> Trivially $S_1\ll U$. By partial summation, $\bigl|\sum_{m\le Y}(\log m)e(\beta m)\bigr|\le\log Y\cdot\max_{Y'\le Y}\bigl|\sum_{m\le Y'}e(\beta m)\bigr|$, and by <a href="module-10.html#l-geom">Lemma 10.1</a> and <a href="#l-vinomin">Lemma 19.2</a>,
+$$S_2\ll\log N\sum_{d\le V}\min\Bigl(\frac Nd,\frac1{\|d\alpha\|}\Bigr)\ll\Bigl(\frac Nq+V+q\Bigr)(\log N)^2.$$
+In the same way, using $|c_r|\le\log N$,
+$$S_3\ll\log N\sum_{r\le UV}\min\Bigl(\frac Nr,\frac1{\|r\alpha\|}\Bigr)\ll\Bigl(\frac Nq+UV+q\Bigr)(\log N)^2.$$</p>
+<p><i>Step 3. A dyadic piece of $S_4$.</i> Split the range $U\lt k\le N/V$ into $O(\log N)$ intervals $K\lt k\le2K$, and let $T_K$ be the corresponding part of $S_4$. By the Cauchy–Schwarz inequality,
+$$|T_K|^2\le\sum_{K\lt k\le2K}\Lambda(k)^2\cdot\sum_{K\lt k\le2K}\Bigl|\sum_{V\lt\ell\le N/k}a_\ell\,e(k\ell\alpha)\Bigr|^2.$$
+The first factor is $O(K\log N)$. Expanding the square in the second factor and summing over $k$ first,
+$$\sum_{K\lt k\le2K}\Bigl|\sum_\ell a_\ell e(k\ell\alpha)\Bigr|^2\le\sum_{\ell_1,\ell_2\le N/K}|a_{\ell_1}a_{\ell_2}|\min\Bigl(K,\frac{1}{2\|(\ell_1-\ell_2)\alpha\|}\Bigr),$$
+because for fixed $\ell_1,\ell_2$ the variable $k$ runs over an interval. Using $|a_{\ell_1}a_{\ell_2}|\le\frac12(|a_{\ell_1}|^2+|a_{\ell_2}|^2)$ and symmetry, this is at most
+$$\sum_{\ell_1\le N/K}|a_{\ell_1}|^2\sum_{|h|\le N/K}\min\Bigl(K,\frac1{\|h\alpha\|}\Bigr)\ll\frac NK(\log N)^3\Bigl(K+\sum_{1\le h\le N/K}\min\Bigl(\frac Nh,\frac1{\|h\alpha\|}\Bigr)\Bigr),$$
+by (19.3), since $K\le\frac Nh$ for $h\le\frac NK$. By <a href="#l-vinomin">Lemma 19.2</a> with $M=N/K$ and $X=N$, the last sum is $O((\frac Nq+\frac NK+q)\log N)$. Hence
+$$|T_K|^2\ll N(\log N)^5\Bigl(K+\frac Nq+\frac NK+q\Bigr).$$</p>
+<p><i>Step 4. Conclusion for $S_4$.</i> Since $U\lt K\le N/V$, we have $K\le\frac NV$ and $\frac NK\lt\frac NU$, and so
+$$T_K\ll\Bigl(\frac{N}{\sqrt V}+\frac N{\sqrt q}+\frac{N}{\sqrt U}+\sqrt{Nq}\Bigr)(\log N)^{5/2}.$$
+Summing over the $O(\log N)$ values of $K$, and inserting $U=V=N^{2/5}$, gives $S_4\ll(Nq^{-1/2}+N^{4/5}+\sqrt{Nq})(\log N)^{7/2}$.</p>
+<p><i>Step 5. Conclusion.</i> With $U=V=N^{2/5}$ we have $UV=N^{4/5}$. Moreover $\frac Nq\le\frac N{\sqrt q}$ and $q\le\sqrt{Nq}$, since $q\le N$. Adding the bounds of Steps 2 and 4 gives the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-minor"><div class="bar"><span class="hd"><b>Corollary 19.4</b> (The minor arc contribution)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 3]</a></span></div><div class="bd">
+<p>For every $A\gt0$, if $B\ge2A+10$ in <a href="#d-arcs">Definition 19.1</a>, then
+$$\int_{\mathfrak m}|S(\alpha)|^3\,d\alpha\ll\frac{N^2}{(\log N)^A}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Each $\alpha\in\mathfrak m$ has an approximation $|\alpha-\frac aq|\le\frac1{q^2}$ with $P\lt q\le Q=N/P$, by Section 19.1. <a href="#t-vino">Theorem 19.3</a> gives
+$$\sup_{\alpha\in\mathfrak m}|S(\alpha)|\ll\Bigl(\frac N{\sqrt P}+N^{4/5}+\frac N{\sqrt P}\Bigr)(\log N)^4\ll N(\log N)^{4-B/2}.$$
+Hence, by (19.2),
+$$\int_{\mathfrak m}|S|^3\le\sup_{\mathfrak m}|S|\cdot\int_0^1|S|^2\ll N(\log N)^{4-B/2}\cdot N\log N\le\frac{N^2}{(\log N)^{A}}.$$
+<span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="The exponential sum over primes">
+<canvas id="esCv" height="320" aria-label="The absolute value of the exponential sum over primes on the circle"></canvas>
+<div class="ctl">$N=$ <select id="esN"><option value="1000">1000</option><option value="5000" selected>5000</option><option value="20000">20000</option></select><button class="pri" id="esPlay">Animate</button><span class="out" id="esOut"></span></div>
+<figcaption><b>Figure 1.</b> The normalised modulus $|S(\alpha)|/N$ for $0\le\alpha\le1$. Peaks appear at the rationals $a/q$ with $q$ squarefree, of height close to $\frac{1}{\varphi(q)}$, as the major arc approximation $S(\frac aq+\beta)\approx\frac{\mu(q)}{\varphi(q)}\sum_{n\le N}e(n\beta)$ of Section 19.3 predicts. There are no peaks at $\frac14,\frac34$ or other fractions with non-squarefree denominators, since $\mu(q)=0$. Between the peaks, on the minor arcs, $|S(\alpha)|$ is much smaller than $N$, as <a href="#t-vino">Theorem 19.3</a> asserts. The dots mark the predicted heights $\frac1{\varphi(q)}$ for $q\le7$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-19-2-1"><div class="bar"><span class="hd"><b>Example</b> (An exponential sum over primes at the golden ratio)</span></div><div class="bd"><p>For $\alpha=\frac{\sqrt5-1}2$ and $N=10^6$, a direct computation gives $|\sum_{p\le N}\log p\,e(p\alpha)|\approx2769$, about $0.0028N$. This $\alpha$ has all partial quotients $1$, so it is far from rationals with small denominator, and the sum shows the cancellation that <a href="#t-vino">Theorem 19.3</a> guarantees on minor arcs.</p></div></div>
+<div class="box rem" id="ex-19-2-2"><div class="bar"><span class="hd"><b>Example</b> (The three terms of Vinogradov's bound)</span></div><div class="bd"><p>For $N=10^{30}$ and $q=10^{10}$ the three terms of <a href="#t-vino">Theorem 19.3</a> are $N/\sqrt q=10^{25}$, $N^{4/5}=10^{24}$ and $\sqrt{Nq}=10^{20}$. So the saving over the trivial bound $N$ is a factor $\sqrt q$, as long as $N^{2/5}\le q\le N^{3/5}$ roughly, and on the minor arcs one has $q\gt P$, giving a saving $(\log N)^{B/2-4}$.</p></div></div>
+<div class="box exr" id="sx-19-2-1"><div class="bar"><span class="hd"><b>Exercise 19.2.1</b></span></div><div class="bd"><p>Compute $S(\frac12)$ approximately and explain why $\frac12$ lies on a major arc.</p></div>
+<details><summary>Solution</summary><div><p>For $n\le N$, $e(n/2)=(-1)^n$, so $S(\frac12)=\sum_{n\le N}\Lambda(n)(-1)^n=-\psi(N)+2\sum_{2^k\le N}\log2\approx-N$. <a href="#l-majorapprox">Lemma 19.6</a> with $q=2$, $\beta=0$ gives $\frac{\mu(2)}{\varphi(2)}T(0)=-N$, in agreement. The point $\frac12$ is the centre of $\mathfrak M(2,1)$.</p></div></details></div>
+<div class="box exr" id="sx-19-2-2"><div class="bar"><span class="hd"><b>Exercise 19.2.2</b></span></div><div class="bd"><p>Use Parseval to show $\int_0^1|S(\alpha)|^2d\alpha\sim N\log N$, and deduce $\int_{\mathfrak m}|S|^3\le\sup_{\mathfrak m}|S|\cdot N\log N(1+o(1))$.</p></div>
+<details><summary>Solution</summary><div><p>By orthogonality $\int_0^1|S|^2=\sum_{n\le N}\Lambda(n)^2$, which is $N\log N(1+o(1))$ by partial summation from $\psi(x)\sim x$. Then $\int_{\mathfrak m}|S|^3\le\sup_{\mathfrak m}|S|\int_0^1|S|^2$. This is how <a href="#c-minor">Corollary 19.4</a> follows from <a href="#t-vino">Theorem 19.3</a>.</p></div></details></div>
+<div class="box exr" id="sx-19-2-3"><div class="bar"><span class="hd"><b>Exercise 19.2.3</b></span></div><div class="bd"><p>On the minor arcs, which value of $q$ does Dirichlet's theorem provide, and why does this suffice for <a href="#c-minor">Corollary 19.4</a>?</p></div>
+<details><summary>Solution</summary><div><p>By Dirichlet's theorem with $Q=N/P$, every $\alpha$ has $|\alpha-\frac aq|\le\frac1{qQ}\le\frac1{q^2}$ with $q\le N/P$. If $\alpha\in\mathfrak m$ then $q\gt P$, otherwise $\alpha$ would be in a major arc. <a href="#t-vino">Theorem 19.3</a> gives $S(\alpha)\ll(N/\sqrt P+N^{4/5}+N/\sqrt P)(\log N)^4\ll N(\log N)^{4-B/2}$, and with Exercise 19.2.2 the integral is $\ll N^2(\log N)^{5-B/2}$, which is $\ll N^2(\log N)^{-A}$ for $B\ge2A+10$.</p></div></details></div>
+</section>
+
+<!-- 19.3 -->
+<section class="sec" id="major" data-t="The major arcs and Vinogradov's theorem">
+<h2><span class="num">19.3</span>The major arcs and Vinogradov's theorem</h2>
+
+<div class="box lem" id="l-ramanujan"><div class="bar"><span class="hd"><b>Lemma 19.5</b> (Ramanujan sums)</span><span class="src"><a class="cite" href="#b-hw08">[HW08, Ch. XVI]</a><a class="cite" href="#b-vau97">[Vau97, Ch. 2]</a></span></div><div class="bd">
+<p>For $q\ge1$ and an integer $n$, let $c_q(n)=\sum_{b\bmod q,\ (b,q)=1}e(bn/q)$. Then $c_q(n)$ is a multiplicative function of $q$, $|c_q(n)|\le\varphi(q)$, $c_q(n)=\mu(q)$ when $(n,q)=1$, and for a prime $p$,
+$$c_p(n)=\begin{cases}p-1,&p\mid n,\\-1,&p\nmid n.\end{cases}$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Multiplicativity.</i> Let $(q_1,q_2)=1$. As $b_1$ runs over reduced residues modulo $q_1$ and $b_2$ over reduced residues modulo $q_2$, the number $b=b_1q_2+b_2q_1$ runs over the reduced residues modulo $q_1q_2$, by the Chinese remainder theorem, and $e(bn/q_1q_2)=e(b_1n/q_1)e(b_2n/q_2)$. So $c_{q_1q_2}(n)=c_{q_1}(n)c_{q_2}(n)$.</p>
+<p><i>Prime moduli.</i> If $p\mid n$, every term is $1$. If $p\nmid n$, the sum over all residues $b\bmod p$ of $e(bn/p)$ is $0$, and removing the term $b=0$ leaves $-1$.</p>
+<p><i>The case $(n,q)=1$.</i> If $p^2\mid q$ for some $p$, write $q=p^jq'$ with $j\ge2$ and $p\nmid q'$. Multiplying $b$ by $n$ permutes the reduced residues, so $c_{p^j}(n)=c_{p^j}(1)$, and the reduced residues modulo $p^j$ split into classes $b_0+kp^{j-1}$, $0\le k\lt p$, over which $e(b/p^j)$ sums to $e(b_0/p^j)\sum_ke(k/p)=0$. So $c_q(n)=0=\mu(q)$. If $q$ is squarefree, $c_q(n)=\prod_{p\mid q}(-1)=\mu(q)$ by the previous steps. The bound $|c_q(n)|\le\varphi(q)$ is trivial. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-majorapprox"><div class="bar"><span class="hd"><b>Lemma 19.6</b> (S(α) on a major arc)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 3]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 26]</a></span></div><div class="bd">
+<p>Let $T(\beta)=\sum_{n\le N}e(n\beta)$. There is $c\gt0$, depending only on $B$, such that for $1\le q\le P$, $(a,q)=1$ and $|\beta|\le\frac PN$,
+$$S\Bigl(\frac aq+\beta\Bigr)=\frac{\mu(q)}{\varphi(q)}T(\beta)+O\bigl(Ne^{-c\sqrt{\log N}}\bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Residue classes.</i> Terms with $(n,q)\gt1$ and $\Lambda(n)\ne0$ are powers of primes dividing $q$, and contribute $O(\omega(q)\log N)=O(\log^2N)$. The others are grouped by $b=n\bmod q$, so that
+$$S\Bigl(\frac aq+\beta\Bigr)=\sum_{\substack{b\bmod q\\(b,q)=1}}e\Bigl(\frac{ab}q\Bigr)\sum_{\substack{n\le N\\n\equiv b\ (q)}}\Lambda(n)e(n\beta)+O(\log^2N).$$</p>
+<p><i>Step 2. Partial summation.</i> Put $E(y)=\psi(y;q,b)-\frac y{\varphi(q)}$. For $\sqrt N\lt y\le N$, <a href="module-07.html#t-sw">Theorem 7.10</a>, applied with $A=2B$, gives $E(y)\ll Ne^{-c_0\sqrt{\log N}}$, since $q\le(\log N)^B\le(\log y)^{2B}$, and for $y\le\sqrt N$ trivially $E(y)\ll\sqrt N\log N$. By partial summation,
+$$\sum_{\substack{n\le N\\n\equiv b}}\Lambda(n)e(n\beta)=\frac1{\varphi(q)}\int_1^Ne(y\beta)\,dy+\Bigl[e(y\beta)E(y)\Bigr]_1^N-2\pi i\beta\int_1^NE(y)e(y\beta)\,dy,$$
+and the last two terms are $O\bigl((1+|\beta|N)Ne^{-c_0\sqrt{\log N}}\bigr)=O\bigl(PNe^{-c_0\sqrt{\log N}}\bigr)$. Moreover, $\int_1^Ne(y\beta)dy=T(\beta)+O(1+|\beta|N)$, by comparing each term $e(n\beta)$ with the integral over $[n-1,n]$.</p>
+<p><i>Step 3. Conclusion.</i> Summing over $b$ and using <a href="#l-ramanujan">Lemma 19.5</a>, $\sum_{(b,q)=1}e(ab/q)=c_q(a)=\mu(q)$. The errors add up to $O(\varphi(q)PNe^{-c_0\sqrt{\log N}})=O(P^2Ne^{-c_0\sqrt{\log N}})$, which is $O(Ne^{-c\sqrt{\log N}})$ for any $c\lt c_0$, since $P^2=(\log N)^{2B}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box def" id="d-singser"><div class="bar"><span class="hd"><b>Definition 19.7</b> (The singular series)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 3]</a></span></div><div class="bd">
+<p>For an integer $N$, the <b>singular series</b> for three primes is
+$$\mathfrak S(N)=\sum_{q=1}^\infty\frac{\mu(q)c_q(N)}{\varphi(q)^3}=\prod_{p\mid N}\Bigl(1-\frac1{(p-1)^2}\Bigr)\prod_{p\nmid N}\Bigl(1+\frac1{(p-1)^3}\Bigr).$$</p></div></div>
+
+<p>The series converges absolutely, since $|c_q(N)|\le\varphi(q)$ and $\sum_q\varphi(q)^{-2}\lt\infty$. Its terms are multiplicative in $q$ by <a href="#l-ramanujan">Lemma 19.5</a> and vanish unless $q$ is squarefree, so it equals the product of the factors $1+\frac{\mu(p)c_p(N)}{(p-1)^3}$, which are the factors displayed, by <a href="#l-ramanujan">Lemma 19.5</a>. If $N$ is even, the factor at $p=2$ is $1-1=0$, so $\mathfrak S(N)=0$. If $N$ is odd, the factor at $p=2$ is $2$, and
+$$\mathfrak S(N)\ge2\prod_{p\gt2}\Bigl(1-\frac1{(p-1)^2}\Bigr)=2C_2=1.3203\ldots$$
+The tail satisfies $\sum_{q\gt P}\varphi(q)^{-2}\ll P^{-1/2}$, since $\varphi(q)\gg q^{3/4}$.</p>
+
+<div class="box thm" id="t-ternary"><div class="bar"><span class="hd"><b>Theorem 19.8</b> (Vinogradov's three primes theorem, 1937)</span><span class="src"><a class="cite" href="#b-vin37">[Vin37]</a><a class="cite" href="#b-vau97">[Vau97, Ch. 3]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 26]</a><a class="cite" href="#b-ik04">[IK04, Ch. 19]</a></span></div><div class="bd">
+<p>For every $A\gt0$,
+$$r(N)=\frac12\mathfrak S(N)N^2+O_A\Bigl(\frac{N^2}{(\log N)^A}\Bigr).$$
+Consequently, every sufficiently large odd integer is a sum of three primes, and the number of such representations is asymptotic to $\mathfrak S(N)\frac{N^2}{2(\log N)^3}$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Splitting.</i> Take $B=2A+10$. By (19.1) and <a href="#c-minor">Corollary 19.4</a>, $r(N)=\int_{\mathfrak M}S(\alpha)^3e(-N\alpha)\,d\alpha+O(N^2(\log N)^{-A})$.</p>
+<p><i>Step 2. Replacing $S$ on the major arcs.</i> On $\mathfrak M(q,a)$ write $\alpha=\frac aq+\beta$ and $V(\alpha)=\frac{\mu(q)}{\varphi(q)}T(\beta)$. Since $|S|\le2N$ and $|V|\le N$, <a href="#l-majorapprox">Lemma 19.6</a> gives
+$$|S^3-V^3|\le|S-V|\bigl(|S|^2+|S||V|+|V|^2\bigr)\ll N^3e^{-c\sqrt{\log N}}.$$
+The total measure of $\mathfrak M$ is at most $\frac{2P^3}N$, so replacing $S$ by $V$ changes the integral by $O(P^3N^2e^{-c\sqrt{\log N}})=O(N^2(\log N)^{-A})$.</p>
+<p><i>Step 3. The main term.</i> Since $\mu(q)^3=\mu(q)$, and $\sum_{(a,q)=1}e(-aN/q)=c_q(N)$ because $c_q(-N)=c_q(N)$,
+$$\int_{\mathfrak M}V(\alpha)^3e(-N\alpha)\,d\alpha=\sum_{q\le P}\frac{\mu(q)c_q(N)}{\varphi(q)^3}\int_{-P/N}^{P/N}T(\beta)^3e(-N\beta)\,d\beta.$$</p>
+<p><i>Step 4. The singular integral.</i> Since $|T(\beta)|\le\frac1{2|\beta|}$ for $0\lt|\beta|\le\frac12$, by <a href="module-10.html#l-geom">Lemma 10.1</a>,
+$$\int_{P/N\le|\beta|\le1/2}|T(\beta)|^3d\beta\le2\int_{P/N}^\infty\frac{d\beta}{8\beta^3}=\frac{N^2}{8P^2}.$$
+By orthogonality, $\int_{-1/2}^{1/2}T(\beta)^3e(-N\beta)\,d\beta$ is the number of triples of positive integers with $n_1+n_2+n_3=N$, which is $\binom{N-1}2=\frac{N^2}2+O(N)$. So the integral in Step 3 is $\frac{N^2}2+O(N^2P^{-2})$.</p>
+<p><i>Step 5. The singular series.</i> The sum over $q\le P$ in Step 3 is $\mathfrak S(N)+O(P^{-1/2})$, and $\mathfrak S(N)\ll1$. Combining Steps 1 to 5,
+$$r(N)=\frac12\mathfrak S(N)N^2+O\bigl(N^2P^{-1/2}\bigr)+O\Bigl(\frac{N^2}{(\log N)^A}\Bigr),$$
+and $P^{-1/2}=(\log N)^{-A-5}$.</p>
+<p><i>Step 6. Three primes.</i> Triples in which some $n_i$ is a prime power $p^k$ with $k\ge2$ contribute to $r(N)$ at most
+$$3\sum_{\substack{m\le N\\m=p^k,\ k\ge2}}\Lambda(m)\sum_{n\le N}\Lambda(n)\Lambda(N-m-n)\ll\sqrt N\log N\cdot N\log^2N.$$
+For odd $N$, $\frac12\mathfrak S(N)N^2\ge0.66N^2$, so the triples of primes contribute $r(N)(1+o(1))$, which is positive for large $N$. Each such triple has weight at most $(\log N)^3$, which gives at least $(1+o(1))\mathfrak S(N)\frac{N^2}{2(\log N)^3}$ representations. The matching upper bound, and hence the asymptotic, follows because triples with some $p_i\le N/(\log N)^{4}$ contribute $o(N^2)$ to $r(N)$, and for the others the weight is $(1+o(1))(\log N)^3$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Sums of three primes">
+<canvas id="r3Cv" height="300" aria-label="Ratio of the weighted number of representations as a sum of three primes to the main term"></canvas>
+<div class="ctl">$N$ up to <select id="r3X"><option value="2000">2000</option><option value="6000" selected>6000</option><option value="12000">12000</option></select><button class="pri" id="r3Play">Animate</button><span class="out" id="r3Out"></span></div>
+<figcaption><b>Figure 2.</b> For odd $N$, the ratio $r(N)\big/\bigl(\frac12\mathfrak S(N)N^2\bigr)$ (dots), where $r(N)$ is computed exactly by convolving $\Lambda$ with itself three times, and $\mathfrak S(N)$ from its Euler product. The ratio drifts slowly towards $1$, as <a href="#t-ternary">Theorem 19.8</a> predicts, with fluctuations governed by the arithmetic of $N$ being absorbed into $\mathfrak S(N)$. For comparison, the faint dots show $r(N)\big/\frac{N^2}{2}$ without the singular series, which scatter much more widely, because $\mathfrak S(N)$ depends on the small prime factors of $N$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-19-3-1"><div class="bar"><span class="hd"><b>Example</b> (The asymptotic formula at N equals ten thousand and one)</span></div><div class="bd"><p>For $N=10001=73\cdot137$, the singular series is $\mathfrak S(N)\approx2.30039$, and the main term is $\frac12\mathfrak S(N)N^2\approx1.15042\times10^8$. Computing $r(N)$ exactly by convolution of $\Lambda$ gives $1.14192\times10^8$, a ratio of $0.9926$.</p></div></div>
+<div class="box rem" id="ex-19-3-2"><div class="bar"><span class="hd"><b>Example</b> (Divisibility by three lowers the singular series)</span></div><div class="bd"><p>For $N=101$ (prime) one finds $\mathfrak S(101)\approx2.3007$, while for $N=105=3\cdot5\cdot7$ the factors $1-\frac1{(p-1)^2}$ at $p=3,5,7$ give $\mathfrak S(105)\approx1.3703$. The largest possible value is $2\prod_{p\gt2}(1+\frac1{(p-1)^3})\approx2.3010$, approached by odd $N$ without small prime factors.</p></div></div>
+<div class="box exr" id="sx-19-3-1"><div class="bar"><span class="hd"><b>Exercise 19.3.1</b></span></div><div class="bd"><p>Compute $c_6(4)$ directly and via multiplicativity.</p></div>
+<details><summary>Solution</summary><div><p>The reduced residues modulo $6$ are $1,5$, so $c_6(4)=e(\frac46)+e(\frac{20}6)=2\cos\frac{4\pi}3=-1$. By <a href="#l-ramanujan">Lemma 19.5</a>, $c_6(4)=c_2(4)c_3(4)=(2-1)\cdot(-1)=-1$.</p></div></details></div>
+<div class="box exr" id="sx-19-3-2"><div class="bar"><span class="hd"><b>Exercise 19.3.2</b></span></div><div class="bd"><p>Derive the Euler product in <a href="#d-singser">Definition 19.7</a> from the series.</p></div>
+<details><summary>Solution</summary><div><p>The term $\frac{\mu(q)c_q(N)}{\varphi(q)^3}$ is multiplicative in $q$ and vanishes unless $q$ is squarefree, so the series is $\prod_p\bigl(1-\frac{c_p(N)}{(p-1)^3}\bigr)$. By <a href="#l-ramanujan">Lemma 19.5</a>, $c_p(N)=p-1$ if $p\mid N$, giving $1-\frac1{(p-1)^2}$, and $c_p(N)=-1$ otherwise, giving $1+\frac1{(p-1)^3}$.</p></div></details></div>
+<div class="box exr" id="sx-19-3-3"><div class="bar"><span class="hd"><b>Exercise 19.3.3</b></span></div><div class="bd"><p>Show that $\mathfrak S(N)\ge2C_2\approx1.32$ for every odd $N$, where $C_2$ is the twin prime constant.</p></div>
+<details><summary>Solution</summary><div><p>For odd $N$ the factor at $2$ is $1+1=2$ (since $2\nmid N$), the factors with $p\nmid N$ exceed $1$, and the factors with $p\mid N$, $p\ge3$, are at least $1-\frac1{(p-1)^2}$. So $\mathfrak S(N)\ge2\prod_{p\ge3}(1-\frac1{(p-1)^2})=2C_2\approx1.32$, with $C_2=\prod_{p\ge3}(1-\frac1{(p-1)^2})\approx0.66016$.</p></div></details></div>
+</section>
+
+<!-- 19.4 -->
+<section class="sec" id="waring" data-t="Waring's problem">
+<h2><span class="num">19.4</span>Waring's problem</h2>
+
+<p>Let $k\ge2$, and let $R_{s,k}(N)$ be the number of representations of $N$ as $x_1^k+\cdots+x_s^k$ with positive integers $x_i$. The circle method applies with $f(\alpha)=\sum_{x\le N^{1/k}}e(x^k\alpha)$ in place of $S(\alpha)$. On the major arcs, $f(\frac aq+\beta)$ is approximated by $q^{-1}S(q,a)\int_0^{N^{1/k}}e(\beta t^k)dt$, where $S(q,a)=\sum_{x\bmod q}e(ax^k/q)$ is a complete exponential sum. On the minor arcs, Weyl's inequality, obtained by $k-1$ applications of van der Corput's differencing (<a href="module-10.html#l-vdcineq">Lemma 10.4</a>), gives $f(\alpha)\ll N^{1/k+\varepsilon}(q^{-1}+N^{-1/k}+qN^{-1})^{2^{1-k}}$, generalising <a href="module-10.html#t-weylineq">Theorem 10.7</a>, and Hua's lemma $\int_0^1|f|^{2^k}\ll N^{(2^k-k)/k+\varepsilon}$ controls the mean value.</p>
+
+<p>Throughout the rest of this section, $k\ge2$ is fixed, $K=2^{k-1}$, $P=N^{1/k}$, and
+$$f(\alpha)=\sum_{1\le x\le P}e(\alpha x^k),\qquad S(q,a)=\sum_{x=1}^{q}e\Bigl(\frac{ax^k}q\Bigr),\qquad v(\beta)=\int_0^Pe(\beta\gamma^k)\,d\gamma,$$
+so that $R_{s,k}(N)=\int_0^1f(\alpha)^se(-N\alpha)\,d\alpha$ by orthogonality. Implied constants may depend on $k$, $s$ and $\varepsilon$. We use the divisor bound in the form that an integer $m$ with $1\le|m|\ll P^{k}$ has $\ll P^{\varepsilon}$ ordered factorisations $m=m_1\cdots m_j$ into $j\le k$ integer factors.</p>
+
+<div class="box lem" id="l-weylk"><div class="bar"><span class="hd"><b>Lemma 19.10</b> (Weyl's inequality, 1916)</span><span class="src"><a class="cite" href="#b-wey16">[Wey16]</a><a class="cite" href="#b-vau97">[Vau97, Ch. 2]</a><a class="cite" href="#b-dav05">[Dav05]</a></span></div><div class="bd">
+<p>Let $(a,q)=1$ and $|\alpha-\frac aq|\le q^{-2}$. Then
+$$f(\alpha)\ll P^{1+\varepsilon}\bigl(q^{-1}+P^{-1}+qP^{-k}\bigr)^{1/K}.$$
+Moreover, for $1\le j\le k-1$, with $\Delta_j$ the $j$-fold forward difference $\Delta_1(g;h)=g(x+h)-g(x)$, $\Delta_{j+1}(g;h_1,\dots,h_{j+1})=\Delta_1\bigl(\Delta_j(g;h_1,\dots,h_j);h_{j+1}\bigr)$,
+$$|f(\alpha)|^{2^j}\le(2P)^{2^j-j-1}\sum_{|h_1|\lt P}\cdots\sum_{|h_j|\lt P}\ \sum_{x\in I_j(\mathbf h)}e\bigl(\alpha\Delta_j(x^k;\mathbf h)\bigr),\tag{19.4}$$
+where $I_j(\mathbf h)$ is an interval of integers in $[1,P]$, possibly empty.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Differencing, by induction on $j$.</i> For $j=1$, (19.4) is the identity $|f|^2=\sum_{x,y}e(\alpha(y^k-x^k))$ with $y=x+h_1$. Suppose (19.4) holds for some $j\le k-2$. Its right side is real, since its left side is. Square it and apply the Cauchy–Schwarz inequality over the vectors $\mathbf h$ with $I_j(\mathbf h)$ nonempty, which satisfy $|h_i|\le P-1$ and so number at most $(2P)^j$,
+$$|f|^{2^{j+1}}\le(2P)^{2^{j+1}-2j-2}(2P)^j\sum_{\mathbf h}\Bigl|\sum_{x\in I_j(\mathbf h)}e\bigl(\alpha\Delta_j(x^k;\mathbf h)\bigr)\Bigr|^2.$$
+Opening the square as in the case $j=1$, with the second variable $x+h_{j+1}$, turns the inner square into $\sum_{|h_{j+1}|\lt P}\sum_{x\in I_{j+1}}e(\alpha\Delta_{j+1}(x^k;\mathbf h,h_{j+1}))$. Since $2^{j+1}-2j-2+j=2^{j+1}-(j+1)-1$, this is (19.4) for $j+1$.</p>
+<p><i>Step 2. The last difference is linear.</i> Each difference lowers the degree by one and multiplies the leading coefficient by the step, so $\Delta_{k-1}(x^k;\mathbf h)=k!\,h_1\cdots h_{k-1}\,x+c(\mathbf h)$. By (19.4) with $j=k-1$ and <a href="module-10.html#l-geom">Lemma 10.1</a>,
+$$|f(\alpha)|^K\le(2P)^{K-k}\sum_{\mathbf h}\min\Bigl(P,\frac1{2\|\alpha k!h_1\cdots h_{k-1}\|}\Bigr).$$
+The vectors with some $h_i=0$ number at most $(k-1)(2P)^{k-2}$ and contribute at most $(k-1)(2P)^{k-2}P$. For the others, $m=k!h_1\cdots h_{k-1}$ satisfies $1\le|m|\le k!P^{k-1}$, and each $m$ arises from $\ll P^\varepsilon$ vectors. Hence, by <a href="module-10.html#l-minsum">Lemma 10.6</a> with $H=k!P^{k-1}$ and $X=P$,
+$$|f(\alpha)|^K\ll P^{K-k}\Bigl(P^{k-1}+P^\varepsilon\Bigl(\frac{P^{k-1}}q+1\Bigr)\bigl(P+q\log q\bigr)\Bigr)\ll P^{K+2\varepsilon}\Bigl(\frac1q+\frac1P+\frac q{P^k}\Bigr).$$
+Taking $K$-th roots proves the inequality. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-hua"><div class="bar"><span class="hd"><b>Lemma 19.11</b> (Hua's lemma, 1938)</span><span class="src"><a class="cite" href="#b-hua38">[Hua38]</a><a class="cite" href="#b-vau97">[Vau97, Ch. 2]</a><a class="cite" href="#b-dav05">[Dav05]</a></span></div><div class="bd">
+<p>For $1\le j\le k$,
+$$\int_0^1|f(\alpha)|^{2^j}\,d\alpha\ll P^{2^j-j+\varepsilon}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Induction on $j$. For $j=1$ the integral equals $\lfloor P\rfloor$, by orthogonality. Suppose the bound holds for some $j\le k-1$. Multiply (19.4) by $|f(\alpha)|^{2^j}\ge0$ and integrate over $[0,1]$. Writing $|f|^{2^j}=f^{2^{j-1}}\bar f^{2^{j-1}}$ and using orthogonality, each integral $\int_0^1e(\alpha\Delta_j(x^k;\mathbf h))|f|^{2^j}d\alpha$ is the number of vectors $(\mathbf y,\mathbf z)\in[1,P]^{2^j}$ with
+$$\Delta_j(x^k;\mathbf h)+y_1^k+\cdots+y_{2^{j-1}}^k-z_1^k-\cdots-z_{2^{j-1}}^k=0.$$
+So the sum over $\mathbf h$ and $x$ counts solutions $(\mathbf h,x,\mathbf y,\mathbf z)$ of this equation, and we split them by the value of $\Delta_j$.</p>
+<ul>
+<li><i>Solutions with $\Delta_j(x^k;\mathbf h)=0$.</i> We have $\Delta_j(x^k;\mathbf h)=h_1\cdots h_j\,p_j(x;\mathbf h)$, where $p_j$ is a polynomial in $x$ of degree $k-j\ge1$. So either some $h_i=0$, which allows $\ll P^{j}$ pairs $(\mathbf h,x)$, or $x$ is one of at most $k$ roots of $p_j$, which also allows $\ll P^j$ pairs. For each pair, the number of $(\mathbf y,\mathbf z)$ is $\int_0^1|f|^{2^j}\ll P^{2^j-j+\varepsilon}$. In total $\ll P^{2^j+\varepsilon}$.</li>
+<li><i>Solutions with $\Delta_j(x^k;\mathbf h)=m\ne0$.</i> There are at most $P^{2^j}$ choices of $(\mathbf y,\mathbf z)$, and they fix $m$, with $|m|\ll P^k$. Then $h_1,\dots,h_j$ and $p_j(x;\mathbf h)$ form an ordered factorisation of $m$, with $\ll P^\varepsilon$ choices, and then $x$ is one of at most $k$ roots. In total $\ll P^{2^j+\varepsilon}$.</li>
+</ul>
+<p>Hence $\int_0^1|f|^{2^{j+1}}\ll(2P)^{2^j-j-1}P^{2^j+\varepsilon}\ll P^{2^{j+1}-(j+1)+\varepsilon}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-sqa"><div class="bar"><span class="hd"><b>Lemma 19.12</b> (Complete sums and the major arc approximation)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 2]</a><a class="cite" href="#b-dav05">[Dav05]</a></span></div><div class="bd">
+<p>(a) For $(a,q)=1$, $S(q,a)\ll q^{1-1/K+\varepsilon}$.<br>
+(b) If $(q_1,q_2)=1$ and $a=a_1q_2+a_2q_1$, then $S(q_1q_2,a)=S(q_1,a_1)S(q_2,a_2)$.<br>
+(c) For $(a,q)=1$, $q\le P$ and real $\beta$,
+$$f\Bigl(\frac aq+\beta\Bigr)=\frac{S(q,a)}q\,v(\beta)+O\bigl(q(1+N|\beta|)\bigr).$$
+(d) $|v(\beta)|\le\min\bigl(P,\,2|\beta|^{-1/k}\bigr)$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Part (a).</i> The numbers $1,\dots,q$ form a complete residue system, so $S(q,a)$ is the sum $f(a/q)$ with $q$ in place of $P$. <a href="#l-weylk">Lemma 19.10</a> with $\alpha=\frac aq$ and $P=q$ gives $S(q,a)\ll q^{1+\varepsilon}(q^{-1}+q^{-1}+q^{1-k})^{1/K}\ll q^{1-1/K+\varepsilon}$. (The sharper bound $S(q,a)\ll q^{1-1/k}$ also holds [Vau97, Theorem 4.2], but (a) is all that we need.)</p>
+<p><i>Part (b).</i> As $x_1$ and $x_2$ run over residues modulo $q_1$ and $q_2$, the number $x=x_1q_2+x_2q_1$ runs over the residues modulo $q_1q_2$. Since $\frac a{q_1q_2}=\frac{a_1}{q_1}+\frac{a_2}{q_2}$ and $x^k\equiv(x_1q_2)^k\pmod{q_1}$, $x^k\equiv(x_2q_1)^k\pmod{q_2}$, the sum factors as $\sum_{x_1}e(a_1(x_1q_2)^k/q_1)\sum_{x_2}e(a_2(x_2q_1)^k/q_2)$. As $x_1$ runs modulo $q_1$, so does $x_1q_2$, and the first factor is $S(q_1,a_1)$. The second is $S(q_2,a_2)$.</p>
+<p><i>Part (c).</i> Group $x=qy+r$ by its residue $r\in\{1,\dots,q\}$. Since $e(\frac aq(qy+r)^k)=e(\frac{ar^k}q)$,
+$$f\Bigl(\frac aq+\beta\Bigr)=\sum_{r=1}^qe\Bigl(\frac{ar^k}q\Bigr)\sum_{y}g_r(y),\qquad g_r(y)=e\bigl(\beta(qy+r)^k\bigr),$$
+where $y$ runs over the integers with $0\lt qy+r\le P$. Comparing each $g_r(y)$ with its integral over $[y-1,y]$, the inner sum equals $\int g_r(y)\,dy+O(1+\int|g_r'|)$ over the range $-\frac rq\le y\le\frac{P-r}q$. The substitution $\gamma=qy+r$ gives $\int g_r=\frac1qv(\beta)$ and $\int|g_r'|=\int_0^P2\pi k|\beta|\gamma^{k-1}d\gamma=2\pi|\beta|N$. Summing over $r$ proves (c).</p>
+<p><i>Part (d).</i> The bound $P$ is trivial. With $u=\gamma^k$, $v(\beta)=\frac1k\int_0^Nu^{1/k-1}e(\beta u)\,du$. If $|\beta|\gt1/N$, the part $u\le|\beta|^{-1}$ is at most $\frac1k\cdot k|\beta|^{-1/k}$ in absolute value. On the rest, $u^{1/k-1}$ is decreasing, and the second mean value theorem, applied to the real and imaginary parts, bounds it by $\frac1k|\beta|^{1-1/k}\cdot2\cdot\frac{2}{2\pi|\beta|}\lt|\beta|^{-1/k}$. If $|\beta|\le1/N$, then $P\le|\beta|^{-1/k}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-singwaring"><div class="bar"><span class="hd"><b>Lemma 19.13</b> (The singular integral and the singular series)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 2]</a><a class="cite" href="#b-dav05">[Dav05]</a></span></div><div class="bd">
+<p>Let $s\ge2K+1=2^k+1$ and $A(q)=\sum_{a\bmod q,\,(a,q)=1}\bigl(q^{-1}S(q,a)\bigr)^se(-aN/q)$.<br>
+(a) $J(N)=\int_{-\infty}^\infty v(\beta)^se(-N\beta)\,d\beta$ converges absolutely, $J(N)=\dfrac{\Gamma(1+\frac1k)^s}{\Gamma(\frac sk)}N^{s/k-1}$, and $\int_{|\beta|\gt X}|v(\beta)|^sd\beta\ll X^{1-s/k}$.<br>
+(b) $A(q)$ is multiplicative, $\sum_{q\gt Q}|A(q)|\ll Q^{-1/K+\varepsilon}$, and $\mathfrak S_{s,k}(N)=\sum_qA(q)\ll1$ uniformly in $N$.<br>
+(c) $\mathfrak S_{s,k}(N)=\prod_p\chi_p$, where $\chi_p=\lim_{t\to\infty}p^{t(1-s)}M(p^t)$ and $M(p^t)$ is the number of solutions of $x_1^k+\cdots+x_s^k\equiv N\pmod{p^t}$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Part (a).</i> By <a href="#l-sqa">Lemma 19.12</a>(d), $|v|^s\le2^s|\beta|^{-s/k}$, and $s/k\gt2$, which gives absolute convergence and the tail bound. Let $g(u)=\frac1ku^{1/k-1}$ for $0\lt u\le N$ and $g=0$ otherwise, so that $v(\beta)=\int g(u)e(\beta u)\,du$, and $v^s$ is the Fourier transform of the $s$-fold convolution $g^{*s}$. For $0\lt u\le N$ the cut-off at $N$ plays no role, and induction on $s$ with the Beta integral (<a href="module-02.html#t-beta">Theorem 2.6</a>) gives
+$$g^{*s}(u)=\frac{\Gamma(\frac1k)^s}{k^s\,\Gamma(\frac sk)}\,u^{s/k-1}=\frac{\Gamma(1+\frac1k)^s}{\Gamma(\frac sk)}\,u^{s/k-1}.$$
+The same induction gives $g^{*j}(u)\le Cu^{j/k-1}$ on the support $[0,jN]$ of $g^{*j}$, so $g^{*j}$ is bounded for $j\ge k$. The convolution of the integrable function $g$ with a bounded function is continuous, and $s-1\ge k$, so $g^{*s}$ is continuous. As $v^s$ is integrable, the Fourier inversion formula holds at every point, and at $u=N$ it reads $J(N)=g^{*s}(N)$.</p>
+<p><i>Part (b).</i> By <a href="#l-sqa">Lemma 19.12</a>(a), $|A(q)|\le q\cdot q^{-s/K+s\varepsilon}\le q^{-1-1/K+s\varepsilon}$, since $s\ge2K+1$. Summing over $q\gt Q$ gives the tail bound, and $q=1$ to $\infty$ gives $\mathfrak S\ll1$. For multiplicativity, let $q=q_1q_2$ with $(q_1,q_2)=1$. The reduced residues $a$ modulo $q$ are exactly the numbers $a_1q_2+a_2q_1$ with $a_i$ reduced modulo $q_i$, and $e(-\frac{aN}q)=e(-\frac{a_1N}{q_1})e(-\frac{a_2N}{q_2})$. With <a href="#l-sqa">Lemma 19.12</a>(b), the sum $A(q)$ factors as $A(q_1)A(q_2)$.</p>
+<p><i>Part (c).</i> A multiplicative function with $\sum_q|A(q)|\lt\infty$ has $\sum_qA(q)=\prod_p\sum_{t\ge0}A(p^t)$. By orthogonality,
+$$p^{T}M(p^T)=\sum_{a=1}^{p^T}S(p^T,a)^se\Bigl(-\frac{aN}{p^T}\Bigr).$$
+Group the $a$ according to the reduced fraction $\frac a{p^T}=\frac b{p^t}$, $0\le t\le T$. Then $S(p^T,a)=p^{T-t}S(p^t,b)$, and the right side becomes $p^{Ts}\sum_{t\le T}A(p^t)$. So $\sum_{t\le T}A(p^t)=p^{T(1-s)}M(p^T)$, and letting $T\to\infty$ gives $\chi_p$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-localwaring"><div class="bar"><span class="hd"><b>Lemma 19.14</b> (Local solubility for $s\ge4k$)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 2]</a><a class="cite" href="#b-dav05">[Dav05]</a></span></div><div class="bd">
+<p>Let $p^\tau\Vert k$, and $\gamma=\tau+1$ for odd $p$, $\gamma=\tau+2$ for $p=2$. If $s\ge4k$, then for every $N$ the congruence $x_1^k+\cdots+x_s^k\equiv N\pmod{p^\gamma}$ has a solution with $p\nmid x_1$, and then $M(p^t)\ge p^{(t-\gamma)(s-1)}$ for all $t\ge\gamma$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The group of $k$-th powers.</i> For $m\ge1$ let $G_m$ be the subgroup of $k$-th powers in $(\mathbb Z/p^m)^\times$. Its index is $(k,p^{m-1}(p-1))$ for odd $p$, since that group is cyclic. For $p=2$ the group is $\{\pm1\}\times\langle5\rangle$ with $\langle5\rangle$ of order $2^{m-2}$ (for $m\ge2$), so the index is at most $(k,2)(k,2^{m-2})$. In both cases the index is at most $p^{\min(\tau,m-1)}(k,p-1)$, respectively $2^{\min(\tau,m-2)+1}$, and it is the same for all $m\ge\gamma$.</p>
+<p><i>Step 2. Counting orbits.</i> The group $G=G_\gamma$ acts on $\mathbb Z/p^\gamma$ by multiplication. The orbits are $\{0\}$ and, for each $0\le i\lt\gamma$, the cosets of the image of $G$ in $(\mathbb Z/p^{\gamma-i})^\times$, inside the set $p^i(\mathbb Z/p^\gamma)^\times$. This image is $G_{\gamma-i}$, because reduction maps units onto units. By Step 1, for odd $p$ the number of orbits is at most
+$$1+\sum_{m=1}^{\tau+1}p^{m-1}(k,p-1)\le1+\frac{p^{\tau+1}}{p-1}(k,p-1)\le1+\tfrac32k,$$
+and for $p=2$ it is at most $2+\sum_{m=2}^{\tau+2}2^{m-1}=2^{\tau+2}\le4k$.</p>
+<p><i>Step 3. Growing sumsets.</i> Let $\mathcal A_j$ be the set of residues modulo $p^\gamma$ of the form $x_1^k+\cdots+x_j^k$ with some $x_i$ a unit. Multiplying all $x_i$ by a unit shows that $\mathcal A_j$ is a union of orbits, and $\mathcal A_j\subseteq\mathcal A_{j+1}$, by adding $0^k$. If $\mathcal A_{j+1}=\mathcal A_j$, then $\mathcal A_j+1\subseteq\mathcal A_{j+1}=\mathcal A_j$, since $1=1^k$, so $\mathcal A_j$ is everything. Hence $\mathcal A_j$ contains at least $j$ orbits or is everything, and by Step 2, $\mathcal A_{4k}=\mathbb Z/p^\gamma$. Reordering the variables, a unit can be placed in $x_1$.</p>
+<p><i>Step 4. Lifting.</i> Let $\mathbf y$ be the solution from Step 3 and $t\ge\gamma$. Choose $x_2,\dots,x_s$ modulo $p^t$ with $x_i\equiv y_i\pmod{p^\gamma}$, in $p^{(t-\gamma)(s-1)}$ ways. Then $u=N-x_2^k-\cdots-x_s^k$ is a unit with $u\equiv y_1^k\pmod{p^\gamma}$. By Step 1, $|G_t|=p^{t-\gamma}|G_\gamma|$, which is the size of the preimage of $G_\gamma$ under reduction, and $G_t$ lies in that preimage, so $G_t$ equals it. Hence $u\in G_t$, and some $x_1$ has $x_1^k\equiv u\pmod{p^t}$. This proves $M(p^t)\ge p^{(t-\gamma)(s-1)}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-hl-waring"><div class="bar"><span class="hd"><b>Theorem 19.9</b> (The Hardy–Littlewood asymptotic formula for Waring's problem)</span><span class="src"><a class="cite" href="#b-vau97">[Vau97, Ch. 2 and 4]</a><a class="cite" href="#b-dav05">[Dav05]</a></span></div><div class="bd">
+<p>Let $k\ge2$ and $s\ge2^k+1$. Then
+$$R_{s,k}(N)=\frac{\Gamma(1+\frac1k)^s}{\Gamma(\frac sk)}\,\mathfrak S_{s,k}(N)\,N^{s/k-1}+O\bigl(N^{s/k-1-\delta}\bigr)$$
+for some $\delta=\delta(k,s)\gt0$, where $\mathfrak S_{s,k}(N)=\sum_{q}\sum_{(a,q)=1}\bigl(q^{-1}S(q,a)\bigr)^se(-aN/q)$ satisfies $\mathfrak S_{s,k}(N)\gg1$ for $s\ge4k$ and all $N$.</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Split the circle into arcs near fractions $a/q$ with small $q$ and the rest. On the rest Weyl and Hua make $f^s$ small on average, and near $a/q$ the sum $f$ factors into an arithmetic part $q^{-1}S(q,a)$ and an analytic part $v(\beta)$, which multiply out to $\mathfrak S\cdot J$.</p><div class="flow"><span>$R=\int_0^1f^se(-N\alpha)$</span><span>major arcs $\mathfrak M$</span><span>minor arcs $\mathfrak m$</span><span>$f\approx q^{-1}S(q,a)v(\beta)$</span><span class=goal>$\mathfrak S_{s,k}(N)\,J(N)$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>Major arcs are $|\alpha-\frac aq|\le Q/N$ with $q\le Q=P^{1/10}$, and they are disjoint</td><td><a href="#d-arcs">Definition 19.1</a></td></tr><tr><td>2</td><td>On $\mathfrak m$, $|f|\ll P^{1-1/(10K)+\varepsilon}$</td><td>Dirichlet, <a href="#l-weylk">Lemma 19.10</a></td></tr><tr><td>3</td><td>$\int_{\mathfrak m}|f|^s\le\sup_{\mathfrak m}|f|^{s-2K}\int_0^1|f|^{2K}$ saves a power of $P$</td><td><a href="#l-hua">Lemma 19.11</a></td></tr><tr><td>4</td><td>On $\mathfrak M$, $f^s$ is replaced by $(q^{-1}S(q,a)v(\beta))^s$</td><td><a href="#l-sqa">Lemma 19.12</a>(c)</td></tr><tr><td>5</td><td>Completing the sum over $q$ and the integral over $\beta$ gives $\mathfrak S_{s,k}(N)J(N)$</td><td><a href="#l-singwaring">Lemma 19.13</a></td></tr><tr><td>6</td><td>$\mathfrak S_{s,k}(N)\gg1$ for $s\ge4k$</td><td><a href="#l-localwaring">Lemma 19.14</a></td></tr></table><p class="idea"><b>Full proof.</b> The proof below, which follows [Vau97, Ch. 2].</p></div>
+<p><i>Step 1. Arcs.</i> Let $Q=P^{1/10}$, and for $1\le a\le q\le Q$ with $(a,q)=1$ let $\mathfrak M(q,a)=\{\alpha:|\alpha-\frac aq|\le\frac QN\}$. Two different fractions with denominators at most $Q$ differ by at least $Q^{-2}\gt\frac{2Q}N$, so these arcs are disjoint. Let $\mathfrak M$ be their union, which lies in $\mathcal U=[\frac QN,1+\frac QN]$, and let $\mathfrak m=\mathcal U\setminus\mathfrak M$. By periodicity, $R_{s,k}(N)=\int_{\mathcal U}f^se(-N\alpha)\,d\alpha$. The measure of $\mathfrak M$ is at most $\sum_{q\le Q}q\cdot\frac{2Q}N\le\frac{2Q^3}N$.</p>
+<p><i>Step 2. Minor arcs.</i> Let $\alpha\in\mathfrak m$. By Dirichlet's theorem there are $(a,q)=1$ with $1\le q\le N/Q$ and $|\alpha-\frac aq|\le\frac Q{qN}\le\frac1{q^2}$. If $q\le Q$, then $|\alpha-\frac aq|\le\frac QN$ and $\alpha$ would lie in $\mathfrak M$, because $\alpha\in\mathcal U$ forces $1\le a\le q$, apart from the single point $\alpha=\frac QN$, which does not affect the integral. So $q\gt Q$, and <a href="#l-weylk">Lemma 19.10</a> gives
+$$|f(\alpha)|\ll P^{1+\varepsilon}\Bigl(\frac1Q+\frac1P+\frac{N/Q}{N}\Bigr)^{1/K}\ll P^{1-\frac1{10K}+\varepsilon}.$$
+Since $s-2K\ge1$, <a href="#l-hua">Lemma 19.11</a> with $j=k$ gives
+$$\int_{\mathfrak m}|f|^s\le\sup_{\mathfrak m}|f|^{s-2K}\int_0^1|f|^{2K}\ll P^{(s-2K)(1-\frac1{10K})+2K-k+s\varepsilon}\le P^{s-k-\frac1{10K}+s\varepsilon}.$$</p>
+<p><i>Step 3. Major arcs.</i> On $\mathfrak M(q,a)$ write $\alpha=\frac aq+\beta$ and $V(\alpha)=q^{-1}S(q,a)v(\beta)$. By <a href="#l-sqa">Lemma 19.12</a>(c), $f-V\ll q(1+N|\beta|)\ll Q^2$, and $|f|,|V|\le P$. Hence $|f^s-V^s|\le s|f-V|P^{s-1}\ll Q^2P^{s-1}$, and by Step 1
+$$\int_{\mathfrak M}f^se(-N\alpha)\,d\alpha=\int_{\mathfrak M}V^se(-N\alpha)\,d\alpha+O\Bigl(\frac{Q^5P^{s-1}}N\Bigr).$$
+Here $\frac{Q^5P^{s-1}}{N}=P^{s-k-1/2}$.</p>
+<p><i>Step 4. The main term.</i> By the definition of $A(q)$ in <a href="#l-singwaring">Lemma 19.13</a>,
+$$\int_{\mathfrak M}V^se(-N\alpha)\,d\alpha=\sum_{q\le Q}A(q)\int_{|\beta|\le Q/N}v(\beta)^se(-N\beta)\,d\beta.$$
+By <a href="#l-singwaring">Lemma 19.13</a>(a), the integral is $J(N)+O\bigl((Q/N)^{1-s/k}\bigr)=J(N)+O(N^{s/k-1}Q^{-1})$, since $s/k-1\ge1$. By <a href="#l-singwaring">Lemma 19.13</a>(b), $\sum_{q\le Q}A(q)=\mathfrak S_{s,k}(N)+O(Q^{-1/K+\varepsilon})$ and $\sum_q|A(q)|\ll1$. So the main term is
+$$\mathfrak S_{s,k}(N)J(N)+O\bigl(N^{s/k-1}Q^{-1/K+\varepsilon}\bigr).$$</p>
+<p><i>Step 5. Conclusion.</i> By <a href="#l-singwaring">Lemma 19.13</a>(a), $J(N)=\frac{\Gamma(1+1/k)^s}{\Gamma(s/k)}N^{s/k-1}$. All error terms in Steps 2 to 4 are $O(N^{s/k-1-\delta})$ with, for instance, $\delta=\frac1{20kK}$, once $\varepsilon$ is small enough, since $P^{s-k}=N^{s/k-1}$ and $Q=P^{1/10}$.</p>
+<p><i>Step 6. The lower bound.</i> Let $s\ge4k$. By <a href="#l-singwaring">Lemma 19.13</a>(b), $\sum_{p\gt p_0}|\chi_p-1|\le\sum_{q\gt p_0}|A(q)|\le\frac12$ for some $p_0=p_0(k,s)$, because $\chi_p-1=\sum_{t\ge1}A(p^t)$ and the $p^t$ are distinct integers greater than $p_0$. So $\prod_{p\gt p_0}\chi_p\ge1-\sum_{p\gt p_0}|\chi_p-1|\ge\frac12$. For $p\le p_0$, <a href="#l-localwaring">Lemma 19.14</a> gives $p^{t(1-s)}M(p^t)\ge p^{\gamma(1-s)}$ for all $t\ge\gamma$, hence $\chi_p\ge p^{\gamma(1-s)}$, and $\gamma\le\log_2k+2$. By <a href="#l-singwaring">Lemma 19.13</a>(c),
+$$\mathfrak S_{s,k}(N)\ge\frac12\prod_{p\le p_0}p^{-(s-1)(\log_2k+2)}\gg_{k,s}1.$$<span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="f-waring"><div class="bar"><span class="hd"><b>Open problem</b> (Waring's problem and Vinogradov's mean value theorem)</span><span class="src"><a class="cite" href="#b-bdg16">[BDG16]</a><a class="cite" href="#b-woo19">[Woo19]</a><a class="cite" href="#b-hel13">[Hel13]</a></span></div><div class="bd">
+<p>Let $G(k)$ be the least $s$ such that every sufficiently large integer is a sum of $s$ $k$-th powers. It is known that $G(2)=4$, $G(4)=16$ (Davenport, 1939), and $4\le G(3)\le7$ (Linnik, 1943), and the asymptotic formula of <a href="#t-hl-waring">Theorem 19.9</a> was extended to $s\ge k^2-k+O(\sqrt k)$ after Bourgain, Demeter and Guth (2016) proved the main conjecture in Vinogradov's mean value theorem for all degrees by Fourier decoupling, and Wooley (2016, 2019) proved it by efficient congruencing. For three primes, Helfgott (2013) completed the proof that every odd integer greater than $5$ is a sum of three primes, by an explicit circle method combined with a computer verification for small $N$. The binary Goldbach problem, $2$ primes, is out of reach of the circle method because the minor arc integral of $|S|^2$ is as large as the main term.</p></div></div>
+
+<div class="box hist" id="h-circle"><div class="bar"><span class="hd"><b>Historical note</b> (Hardy, Ramanujan, Littlewood and Vinogradov)</span></div><div class="bd">
+<p>The circle method was born in Hardy and Ramanujan's work on the partition function in 1918 (Chapter 42), where the generating function has singularities at all roots of unity. Hardy and Littlewood developed it in the series of papers “Some problems of Partitio Numerorum” (1920–1928), applying it to Waring's problem and, assuming a form of the generalised Riemann hypothesis, to the ternary Goldbach problem. Vinogradov replaced the generating function on the unit disc by finite exponential sums, which simplified the method greatly, and in 1937 he removed the hypothesis by his estimate for exponential sums over primes. Vaughan's identity of 1977 reduced Vinogradov's intricate argument to the few pages given here.</p></div></div>
+
+<div class="box rem" id="ex-19-4-1"><div class="bar"><span class="hd"><b>Example</b> (The singular integral constant for five squares)</span></div><div class="bd"><p>For $k=2$, $s=5$, <a href="#t-hl-waring">Theorem 19.9</a> has the constant $\frac{\Gamma(3/2)^5}{\Gamma(5/2)}=\frac{(\sqrt\pi/2)^5}{3\sqrt\pi/4}=\frac{\pi^2}{24}\approx0.41123$. At $N=1000$ this gives $0.41123\cdot1000^{3/2}\approx13004$, while the numbers of representations as sums of five positive squares are $R_{5,2}(1000)=10480$ and $R_{5,2}(999)=15180$. The singular series accounts for the arithmetic fluctuation between neighbouring $N$.</p></div></div>
+<div class="box rem" id="ex-19-4-2"><div class="bar"><span class="hd"><b>Example</b> (Four squares are needed)</span></div><div class="bd"><p>The number $7$ is not a sum of three squares, since squares are $0,1,4$ modulo $8$ and no three of them add to $7$ modulo $8$. The same holds for every $N\equiv7\pmod8$, so $G(2)\ge4$, and Lagrange's theorem gives $G(2)=4$.</p></div></div>
+<div class="box exr" id="sx-19-4-1"><div class="bar"><span class="hd"><b>Exercise 19.4.1</b></span></div><div class="bd"><p>Find the constant $\Gamma(1+\frac1k)^s/\Gamma(\frac sk)$ for $k=3$, $s=9$.</p></div>
+<details><summary>Solution</summary><div><p>$\Gamma(\frac43)\approx0.89298$, so $\Gamma(\frac43)^9\approx0.36106$, and $\Gamma(3)=2$. The constant is $\approx0.18053$, so $R_{9,3}(N)\approx0.18053\,\mathfrak S_{9,3}(N)N^2$.</p></div></details></div>
+<div class="box exr" id="sx-19-4-2"><div class="bar"><span class="hd"><b>Exercise 19.4.2</b></span></div><div class="bd"><p>Prove the cases $j=1$ and $j=2$ of Hua's lemma for $k=2$.</p></div>
+<details><summary>Solution</summary><div><p>For $j=1$, $\int_0^1|f|^2=P$ by orthogonality. For $j=2$, $\int_0^1|f|^4$ counts solutions of $x_1^2+x_2^2=x_3^2+x_4^2$ with $x_i\le P$. For each value $m\le2P^2$ the number of representations as a sum of two squares is $\ll m^\varepsilon$, so the count is $\ll P^2\cdot P^\varepsilon$.</p></div></details></div>
+<div class="box exr" id="sx-19-4-3"><div class="bar"><span class="hd"><b>Exercise 19.4.3</b></span></div><div class="bd"><p>What does <a href="#l-weylk">Lemma 19.10</a> give for $k=2$ when $q\asymp P$?</p></div>
+<details><summary>Solution</summary><div><p>For $k=2$, $K=2$, and the bound is $P^{1+\varepsilon}(q^{-1}+P^{-1}+qP^{-2})^{1/2}$. With $q\asymp P$ each term in the bracket is $\asymp P^{-1}$, giving $f(\alpha)\ll P^{1/2+\varepsilon}$, square root cancellation.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $c_q(n)=\sum_{d\mid(q,n)}d\,\mu(q/d)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Detect $(b,q)=1$ by $\sum_{d\mid(b,q)}\mu(d)$. Then $c_q(n)=\sum_{d\mid q}\mu(d)\sum_{b\bmod q,\ d\mid b}e(bn/q)$. Writing $b=dk$ with $k\bmod q/d$, the inner sum is $\sum_{k\bmod q/d}e(kn/(q/d))$, which is $q/d$ if $\frac qd\mid n$ and $0$ otherwise. Substituting $d\to q/d$ gives the formula.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Use the method of <a href="#t-ternary">Theorem 19.8</a> to explain heuristically why the binary problem would give $\sum_{n_1+n_2=N}\Lambda(n_1)\Lambda(n_2)\approx\mathfrak S_2(N)N$, with $\mathfrak S_2(N)=\sum_q\frac{\mu(q)^2c_q(N)}{\varphi(q)^2}$, and why the proof breaks down.</p></div>
+<details><summary>Solution</summary><div>
+<p>The major arcs give $\sum_{q\le P}\frac{\mu(q)^2c_q(N)}{\varphi(q)^2}\int T(\beta)^2e(-N\beta)d\beta\approx\mathfrak S_2(N)N$. On the minor arcs one would need $\int_{\mathfrak m}|S|^2=o(N)$, but by (19.2) the full integral of $|S|^2$ is about $N\log N$, and the major arcs carry only $O(N)$ of it, so the minor arcs carry almost all of it. The pointwise bound of <a href="#t-vino">Theorem 19.3</a> saves only a power of $\log N$ and cannot compensate.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that $1.32\le\mathfrak S(N)\le2.31$ for every odd $N$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The lower bound $\mathfrak S(N)\ge2C_2=1.3203\ldots$ was shown in the text. For the upper bound, each factor with $p\mid N$, $p\gt2$, is less than $1$, and so $\mathfrak S(N)\le2\prod_{p\gt2}\bigl(1+\frac1{(p-1)^3}\bigr)$. The product is $1.125\cdot1.0157\cdot1.0047\cdot1.0010\cdots=1.1504\ldots$, since the tail over $p\ge13$ is at most $\exp(\sum_{n\ge12}n^{-3})\le1.004$. Hence $\mathfrak S(N)\le2.31$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Show from <a href="#d-singser">Definition 19.7</a> that $\mathfrak S(N)=0$ for even $N$, and explain why this is consistent with <a href="#t-ternary">Theorem 19.8</a> even though $N=2+p+q$ is possible.</p></div>
+<details><summary>Solution</summary><div>
+<p>For even $N$ the prime $p=2$ divides $N$, and its factor is $1-\frac1{(2-1)^2}=0$. Hence $\mathfrak S(N)=0$, and <a href="#t-ternary">Theorem 19.8</a> gives $r(N)=O_A(N^2(\log N)^{-A})$. This is consistent, since a sum of three odd primes is odd, so every representation of even $N$ uses the prime $2$, and the weighted count is then $\log2\sum_{n_1+n_2=N-2}\Lambda(n_1)\Lambda(n_2)\ll N\log^2N$, which is indeed $O(N^2(\log N)^{-A})$. The singular series detects this local obstruction modulo $2$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Compute $\mathfrak S(10001)$, noting $10001=73\cdot137$, and compare $\frac12\mathfrak S(N)N^2$ with the weighted count $r(10001)=\sum_{p_1+p_2+p_3=10001}\log p_1\log p_2\log p_3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The factor at $p=2$ is $1+1=2$. At $p=73$ and $p=137$ the factors are $1-\frac1{72^2}$ and $1-\frac1{136^2}$, and every other odd prime contributes $1+\frac1{(p-1)^3}$. Multiplying up to $10^6$ gives $\mathfrak S(10001)\approx2.3004$, close to the upper bound of Exercise 3 because $N$ has no small odd prime factor. Then $\frac12\mathfrak S(N)N^2\approx1.150\cdot10^8$. A direct computation over the $255348$ ordered triples of primes with sum $10001$ gives $r(10001)\approx1.104\cdot10^8$, a ratio of $0.96$. For $N=1001=7\cdot11\cdot13$ the singular series is smaller, $\mathfrak S\approx2.186$, and the ratio is $933720/1095041\approx0.85$, the lower order terms being still significant at this size.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that the singular integral $J(N)$ of <a href="#l-singwaring">Lemma 19.13</a>(a) is the derivative in $N$ of the volume of $\{x\in[0,\infty)^s\colon x_1^k+\cdots+x_s^k\le N\}$, and compute the constant $\frac{\Gamma(3/2)^5}{\Gamma(5/2)}$ for five squares.</p></div>
+<details><summary>Solution</summary><div>
+<p>Substituting $x_i=y_i^{1/k}$, the volume is $V(N)=\int_{y_i\ge0,\,\sum y_i\le N}\prod_i\frac1ky_i^{1/k-1}\,dy$. By the Dirichlet integral this equals
+$$V(N)=\frac{\Gamma(1+\frac1k)^s}{\Gamma(1+\frac sk)}N^{s/k},\qquad V'(N)=\frac{\Gamma(1+\frac1k)^s}{\Gamma(\frac sk)}N^{s/k-1},$$
+using $\Gamma(1+\frac sk)=\frac sk\Gamma(\frac sk)$. So $J(N)$ is the density of real points on the surface $\sum x_i^k=N$, and <a href="#t-hl-waring">Theorem 19.9</a> says that the number of integer points is this density times the product of local densities $\mathfrak S_{s,k}(N)$. For $k=2$, $s=5$, $\Gamma(\frac32)^5=\frac{\pi^{5/2}}{32}$ and $\Gamma(\frac52)=\frac{3\sqrt\pi}4$, so the constant is $\frac{\pi^2}{24}\approx0.411$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Show that $31\cdot16^m$ is not a sum of fewer than $16$ fourth powers, for every $m\ge0$, so $G(4)\ge16$. Relate this to the local factor $\chi_2$ in <a href="#l-singwaring">Lemma 19.13</a>(c).</p></div>
+<details><summary>Solution</summary><div>
+<p>If $x$ is odd then $x^4\equiv1\pmod{16}$, and if $x$ is even then $x^4\equiv0\pmod{16}$. Suppose $31\cdot16^m=\sum_{i\le s}x_i^4$ with $s\le15$. If $m\ge1$, the number of odd $x_i$ is $\equiv0\pmod{16}$, hence $0$, so all $x_i$ are even and dividing by $16$ gives a representation of $31\cdot16^{m-1}$ with the same $s$. Repeating, we reach $31=\sum_{i\le s}x_i^4$. Now $31\equiv15\pmod{16}$ forces exactly $15$ odd terms, each equal to $1$ because $3^4=81\gt31$, contributing $15$, and the remaining $16$ cannot be supplied with no terms left. So at least $16$ terms are needed, and $31=16+15\cdot1$ uses exactly $16$. Since there are infinitely many such numbers, $G(4)\ge16$. In the language of <a href="#l-singwaring">Lemma 19.13</a>(c), for $s\le15$ the congruence $\sum x_i^4\equiv31\cdot16^m\pmod{2^t}$ has too few solutions with some $x_i$ odd, which is why <a href="#l-localwaring">Lemma 19.14</a> needs $s$ large compared with the $2$-adic obstruction.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Deduce <a href="#c-minor">Corollary 19.4</a> from <a href="#t-vino">Theorem 19.3</a> and Parseval's identity, and explain where the condition $B\ge2A+10$ comes from.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $\alpha\in\mathfrak m$. By Dirichlet's theorem there are $q\le N/P$ and $(a,q)=1$ with $|\alpha-\frac aq|\le\frac P{qN}\le\frac1{q^2}$. If $q\le P$, then $|\alpha-\frac aq|\le\frac PN$, so $\alpha$ would lie on a major arc. Hence $P\lt q\le N/P$, and <a href="#t-vino">Theorem 19.3</a> gives
+$$S(\alpha)\ll\Bigl(\frac N{\sqrt P}+N^{4/5}+\frac N{\sqrt P}\Bigr)(\log N)^4\ll N(\log N)^{4-B/2}.$$
+Parseval and the prime number theorem give $\int_0^1|S|^2=\sum_{n\le N}\Lambda(n)^2\ll N\log N$, so
+$$\int_{\mathfrak m}|S|^3\le\sup_{\mathfrak m}|S|\int_0^1|S|^2\ll N^2(\log N)^{5-B/2}.$$
+This is $\ll N^2(\log N)^{-A}$ exactly when $5-\frac B2\le-A$, that is $B\ge2A+10$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Compute the Ramanujan sums $c_6(n)$ for $n=1,\ldots,6$ in two ways, from the definition and from Exercise 1, and check the properties in <a href="#l-ramanujan">Lemma 19.5</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The units modulo $6$ are $1$ and $5$, so $c_6(n)=e(\frac n6)+e(\frac{5n}6)=2\cos\frac{\pi n}3$. This gives
+$$c_6(1),\ldots,c_6(6)=1,\ -1,\ -2,\ -1,\ 1,\ 2.$$
+By Exercise 1, $c_6(n)=\sum_{d\mid(6,n)}d\mu(6/d)$. For $n=2$ this is $\mu(6)+2\mu(3)=1-2=-1$, for $n=3$ it is $\mu(6)+3\mu(2)=-2$, and for $n=6$ it is $1-2-3+6=2$. The values are integers, $|c_6(n)|\le\varphi(6)=2$, and $c_6(n)=\mu(6)=1$ for $n=1,5$. Multiplicativity in $q$ gives $c_6(n)=c_2(n)c_3(n)$, and for $n=3$ this is $(-1)(2)=-2$, using <a href="#l-ramanujan">Lemma 19.5</a> for the primes $2$ and $3$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bdg16">[BDG16] J. Bourgain, C. Demeter, L. Guth, Proof of the main conjecture in Vinogradov's mean value theorem for degrees higher than three, <i>Ann. of Math.</i> (2) 184 (2016), 633–682.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.</li>
+<li id="b-dav05">[Dav05] H. Davenport, <i>Analytic Methods for Diophantine Equations and Diophantine Inequalities</i>, 2nd ed., ed. T. D. Browning, Cambridge University Press, 2005.</li>
+<li id="b-hel13">[Hel13] H. A. Helfgott, The ternary Goldbach conjecture is true, preprint, 2013. <a href="https://arxiv.org/abs/1312.7748">arXiv:1312.7748</a>.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., rev. D. R. Heath-Brown and J. H. Silverman, Oxford University Press, 2008.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-vau97">[Vau97] R. C. Vaughan, <i>The Hardy–Littlewood Method</i>, 2nd ed., Cambridge Tracts in Mathematics 125, Cambridge University Press, 1997.</li>
+<li id="b-vin37">[Vin37] I. M. Vinogradov, Representation of an odd number as a sum of three primes, <i>C. R. (Doklady) Acad. Sci. URSS</i> 15 (1937), 291–294.</li>
+<li id="b-woo19">[Woo19] T. D. Wooley, Nested efficient congruencing and relatives of Vinogradov's mean value theorem, <i>Proc. London Math. Soc.</i> (3) 118 (2019), 942–1016.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const vonM=X=>{const L=new Float64Array(X+1),s=new Uint8Array(X+1);for(let p=2;p<=X;p++)if(!s[p]){for(let j=p*p;j<=X;j+=p)s[j]=1;const l=Math.log(p);for(let q=p;q<=X;q*=p)L[q]=l}return L};
+
+/* ---------- 1. exponential sum over primes ---------- */
+{
+  const get=canvas('esCv');const cache={};const NS=3000;
+  const data=N=>{if(cache[N])return cache[N];const L=vonM(N);const ns=[],ls=[];for(let n=2;n<=N;n++)if(L[n]){ns.push(n);ls.push(L[n])}
+    const v=new Float32Array(NS+1);for(let k=0;k<=NS;k++){const a=2*Math.PI*k/NS;let re=0,im=0;for(let i=0;i<ns.length;i++){re+=ls[i]*Math.cos(a*ns[i]);im+=ls[i]*Math.sin(a*ns[i])}v[k]=Math.hypot(re,im)/N}return cache[N]=v};
+  const mu=q=>{let r=1,n=q;for(let p=2;p*p<=n;p++)if(n%p===0){n/=p;if(n%p===0)return 0;r=-r}return n>1?-r:r},phi=q=>{let r=q,n=q;for(let p=2;p*p<=n;p++)if(n%p===0){while(n%p===0)n/=p;r-=r/p}if(n>1)r-=r/n;return r};
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const w=widget('esCv',t=>{const N=+$('esN').value;const v=data(N);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-26;const PX=xmap(L,R,0,1),PY=xmap(B,Tp,0,1.05);
+    axes(x,L,R,Tp,B,[0,0.25,0.5,0.75,1].map(u=>[PX(u),String(u)]),[0,0.5,1].map(u=>[PY(u),String(u)]));
+    const K=Math.round(t*NS);const pts=[];for(let k=0;k<=K;k++)pts.push([PX(k/NS),PY(Math.min(v[k],1.05))]);line(x,pts,C.def,1.2);
+    let shown=0;for(let q=1;q<=7;q++)for(let a=0;a<=q;a++){if(gcd(a,q)!==1&&!(q===1))continue;if(q===1&&a>1)continue;const u=a/q;if(u>K/NS)continue;const m=mu(q);if(!m)continue;x.fillStyle=C.thm;x.beginPath();x.arc(PX(u),PY(1/phi(q)),4,0,7);x.fill();shown++}
+    let mm=0;for(let k=0;k<=NS;k++){const u=k/NS;let near=false;for(let q=1;q<=20&&!near;q++){const a=Math.round(u*q);if(Math.abs(u-a/q)<4/N)near=true}if(!near)mm=Math.max(mm,v[k])}
+    $('esOut').textContent=`|S(0)|/N = ${v[0].toFixed(3)}, |S(1/2)|/N = ${v[NS/2].toFixed(3)}, |S(1/3)|/N = ${v[NS/3].toFixed(3)}; max away from a/q with q ≤ 20: ${mm.toFixed(3)}`;
+  });
+  const play=()=>anim('es',5000,t=>{w.t=t;w.draw(t)});$('esPlay').onclick=play;$('esN').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. three primes ---------- */
+{
+  const get=canvas('r3Cv');const cache={};
+  const data=X=>{if(cache[X])return cache[X];const L=vonM(X);const idx=[];for(let n=2;n<=X;n++)if(L[n])idx.push(n);
+    const P2=new Float64Array(X+1);for(let i=0;i<idx.length;i++){const a=idx[i],la=L[a];for(let j=0;j<idx.length;j++){const b=idx[j];if(a+b>X)break;P2[a+b]+=la*L[b]}}
+    const ps=[];{const s=new Uint8Array(X+1);for(let p=2;p<=X;p++)if(!s[p]){ps.push(p);for(let j=p*p;j<=X;j+=p)s[j]=1}}
+    let base=1;for(const p of ps)if(p>2)base*=1+1/((p-1)**3);
+    const out=[];for(let N=101;N<=X;N+=2){let r=0;for(const a of idx){if(a>=N)break;r+=L[a]*P2[N-a]}
+      let S=2*base;let n=N;for(const p of ps){if(p*p>n)break;if(n%p===0){if(p>2)S*=(1-1/((p-1)**2))/(1+1/((p-1)**3));while(n%p===0)n/=p}}if(n>2)S*=(1-1/((n-1)**2))/(1+1/((n-1)**3));
+      out.push([N,r/(0.5*S*N*N),r/(0.5*N*N)])}return cache[X]=out};
+  const w=widget('r3Cv',t=>{const X=+$('r3X').value;const D=data(X);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-26;const PX=xmap(L,R,0,X),PY=xmap(B,Tp,0,2.6);
+    axes(x,L,R,Tp,B,[0,X/2,X].map(v=>[PX(v),String(v)]),[0,1,2].map(v=>[PY(v),String(v)]));line(x,[[L,PY(1)],[R,PY(1)]],C.ink,1,[6,5]);
+    const K=Math.round(t*D.length);for(let i=0;i<K;i++){x.fillStyle=alpha(C.mute,0.35);x.fillRect(PX(D[i][0])-1,PY(D[i][2])-1,2,2);x.fillStyle=C.thm;x.fillRect(PX(D[i][0])-1.2,PY(D[i][1])-1.2,2.4,2.4)}
+    const l=D[Math.max(0,K-1)];$('r3Out').textContent=`N = ${l[0]}: r(N)/(½𝔖(N)N²) = ${l[1].toFixed(3)}`;
+  });
+  const play=()=>anim('r3',5000,t=>{w.t=t;w.draw(t)});$('r3Play').onclick=play;$('r3X').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

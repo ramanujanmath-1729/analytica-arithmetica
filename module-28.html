@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 28</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 28: Hecke theory, Hecke operators on Fourier coefficients, the Petersson inner product, eigenforms and the multiplicativity of Ramanujan's tau function, Euler products and Hecke's functional equation, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md on"><a href="module-28.html#start"><b>28</b>Hecke theory</a><ol id="toc"></ol></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 28</p>
+<h1>Hecke Theory</h1>
+
+</div>
+<p class="lede">Ramanujan observed that $\tau(mn)=\tau(m)\tau(n)$ for coprime $m,n$. Hecke explained this in 1937 by a family of commuting linear operators $T_n$ on each space $M_k$. Since $S_{12}$ is one dimensional, $\Delta$ is an eigenvector of every $T_n$, and the eigenvalue of $T_n$ turns out to be $\tau(n)$. The algebra of the operators then forces multiplicativity and the recursion at prime powers, which is exactly the statement that $\sum\tau(n)n^{-s}$ has an Euler product of degree two.</p>
+<p>Hecke also proved that this $L$-function continues to an entire function with a functional equation under $s\mapsto k-s$, from the transformation of $\Delta$ under $z\mapsto-1/z$. Together these make the $L$-function of a cusp form the prototype of an automorphic $L$-function.</p>
+<p><i>Prerequisites.</i> Chapter 27, and the Mellin transform (Chapter 3).</p>
+</section>
+
+<!-- 28.1 -->
+<section class="sec" id="hecke" data-t="Hecke operators">
+<h2><span class="num">28.1</span>Hecke operators</h2>
+
+<div class="box def" id="d-hecke"><div class="bar"><span class="hd"><b>Definition 28.1</b> (Hecke operators)</span><span class="src"><a class="cite" href="#b-ser73">[Ser73, Ch. VII, §5]</a><a class="cite" href="#b-ds05">[DS05, §5.2]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 6]</a></span></div><div class="bd">
+<p>For an integer $n\ge1$ and a function $f$ on $\mathbb H$, define the function $T_nf$ on $\mathbb H$ by
+$$(T_nf)(z)=n^{k-1}\sum_{ad=n}\ \sum_{b=0}^{d-1}d^{-k}f\Bigl(\frac{az+b}d\Bigr).$$</p></div></div>
+
+<p>The matrices $\begin{pmatrix}a&b\\0&d\end{pmatrix}$ with $ad=n$ and $0\le b\lt d$ form a complete set of representatives for the left cosets $\Gamma\backslash\mathcal M_n$, where $\mathcal M_n$ is the set of integer matrices of determinant $n$. Right multiplication by $\gamma\in\Gamma$ permutes these cosets, and this is what makes $T_nf$ satisfy the weight $k$ transformation law when $f$ does [Ser73, Ch. VII, §5]. So $T_n$ maps $M_k$ to $M_k$. Its effect on Fourier coefficients is explicit.</p>
+
+<div class="box thm" id="t-coef"><div class="bar"><span class="hd"><b>Theorem 28.2</b> (Hecke operators on $q$-expansions)</span><span class="src"><a class="cite" href="#b-ser73">[Ser73, Ch. VII, §5]</a><a class="cite" href="#b-ds05">[DS05, §5.3]</a></span></div><div class="bd">
+<p>If $f=\sum_{m\ge0}a(m)q^m\in M_k$, then $T_nf=\sum_{m\ge0}b(m)q^m$ with
+$$b(m)=\sum_{d\mid\gcd(m,n)}d^{k-1}a\Bigl(\frac{mn}{d^2}\Bigr).$$
+In particular $T_n$ maps $S_k$ to $S_k$, and $b(1)=a(n)$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Summing over $b$.</i> For fixed $a,d$ with $ad=n$,
+$$\sum_{b=0}^{d-1}f\Bigl(\frac{az+b}d\Bigr)=\sum_{m\ge0}a(m)e\Bigl(\frac{maz}d\Bigr)\sum_{b=0}^{d-1}e\Bigl(\frac{mb}d\Bigr)=d\sum_{m'\ge0}a(dm')q^{am'},$$
+because the inner sum over $b$ equals $d$ if $d\mid m$ and $0$ otherwise, and we wrote $m=dm'$.</p>
+<p><i>Step 2. Collecting.</i> Hence
+$$(T_nf)(z)=n^{k-1}\sum_{ad=n}d^{1-k}\sum_{m'\ge0}a(dm')q^{am'}=\sum_{ad=n}a^{k-1}\sum_{m'\ge0}a(dm')q^{am'},$$
+since $n/d=a$. The coefficient of $q^m$ collects the pairs with $am'=m$, that is, $a\mid\gcd(m,n)$, $m'=m/a$ and $d=n/a$, giving $\sum_{a\mid(m,n)}a^{k-1}a(mn/a^2)$. Renaming $a$ as $d$ gives the formula. For $m=0$ it gives $b(0)=\sigma_{k-1}(n)a(0)$, which vanishes for cusp forms. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-mult"><div class="bar"><span class="hd"><b>Theorem 28.3</b> (The Hecke algebra)</span><span class="src"><a class="cite" href="#b-ser73">[Ser73, Ch. VII, §5]</a><a class="cite" href="#b-ds05">[DS05, §5.2]</a></span></div><div class="bd">
+<p>The operators $T_n$ on $M_k$ commute, and
+$$T_mT_n=\sum_{d\mid\gcd(m,n)}d^{k-1}T_{mn/d^2}.$$
+In particular $T_mT_n=T_{mn}$ for coprime $m,n$, and $T_pT_{p^r}=T_{p^{r+1}}+p^{k-1}T_{p^{r-1}}$ for primes $p$ and $r\ge1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="#t-coef">Theorem 28.2</a>, both sides act on $q$-expansions by explicit formulas, and since a modular form is determined by its expansion it suffices to compare coefficients. We do this for the two special cases, from which the general identity follows by induction on the number of prime factors.</p>
+<p><i>Coprime case.</i> Let $\gcd(m,n)=1$ and $f=\sum a(j)q^j$. The coefficient of $q^j$ in $T_m(T_nf)$ is $\sum_{e\mid(j,m)}e^{k-1}b(jm/e^2)$, where $b(i)=\sum_{d\mid(i,n)}d^{k-1}a(in/d^2)$. Since $m$ and $n$ are coprime, $d\mid(jm/e^2,n)$ is the same as $d\mid(j,n)$, and the pairs $(d,e)$ correspond bijectively to divisors $de$ of $(j,mn)$. The coefficient is therefore $\sum_{g\mid(j,mn)}g^{k-1}a(jmn/g^2)$, which is that of $T_{mn}f$.</p>
+<p><i>Prime powers.</i> Let $c_r(j)$ denote the coefficient of $q^j$ in $T_{p^r}f$, so $c_r(j)=\sum_{i=0}^{\min(r,v)}p^{i(k-1)}a(jp^{r-2i})$, where $v=v_p(j)$. The coefficient of $q^j$ in $T_p(T_{p^r}f)$ is $c_r(jp)+p^{k-1}c_r(j/p)$, where the second term is present only if $p\mid j$. A direct comparison of the two sums, splitting off the extreme index $i=r+1$ when $v\ge r+1$, shows that this equals $c_{r+1}(j)+p^{k-1}c_{r-1}(j)$. Commutativity follows because the right side of the general identity is symmetric in $m$ and $n$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-28-1-1"><div class="bar"><span class="hd"><b>Example</b> (The Eisenstein series is an eigenform)</span></div><div class="bd"><p>Let $E_4=1+240\sum\sigma_3(m)q^m$. By <a href="#t-coef">Theorem 28.2</a> with $n=2$, $k=4$, the constant term of $T_2E_4$ is $(1+2^3)\cdot1=9$ and the coefficient of $q$ is $a(2)=240\sigma_3(2)=2160=9\cdot240$. Since $M_4$ is one dimensional, $T_2E_4=9E_4=\sigma_3(2)E_4$.</p></div></div>
+<div class="box rem" id="ex-28-1-2"><div class="bar"><span class="hd"><b>Example</b> (Delta under the second Hecke operator)</span></div><div class="bd"><p>For $f=\Delta$, <a href="#t-coef">Theorem 28.2</a> gives $b(1)=\tau(2)=-24$ and $b(2)=\tau(4)+2^{11}\tau(1)=-1472+2048=576=(-24)\cdot(-24)$. As $S_{12}$ is one dimensional, $T_2\Delta=-24\Delta$, and the computation at $m=2$ is a consistency check.</p></div></div>
+<div class="box exr" id="sx-28-1-1"><div class="bar"><span class="hd"><b>Exercise 28.1.1</b></span></div><div class="bd"><p>Check $T_2T_3=T_6$ on $\Delta$ by comparing coefficients of $q$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-coef">Theorem 28.2</a> the coefficient of $q$ in $T_n\Delta$ is $\tau(n)$. Since $T_3\Delta=\tau(3)\Delta$ and $T_2\Delta=\tau(2)\Delta$, the coefficient of $q$ in $T_2T_3\Delta$ is $\tau(2)\tau(3)=-24\cdot252=-6048$, which equals $\tau(6)=-6048$.</p></div></details></div>
+<div class="box exr" id="sx-28-1-2"><div class="bar"><span class="hd"><b>Exercise 28.1.2</b></span></div><div class="bd"><p>Verify $T_2T_4=T_8+2^{11}T_2$ on $\Delta$.</p></div>
+<details><summary>Solution</summary><div><p>Comparing coefficients of $q$ gives $\tau(2)\tau(4)=\tau(8)+2^{11}\tau(2)$. The left side is $(-24)(-1472)=35328$, and the right side is $84480-49152=35328$.</p></div></details></div>
+<div class="box exr" id="sx-28-1-3"><div class="bar"><span class="hd"><b>Exercise 28.1.3</b></span></div><div class="bd"><p>Show that $T_nE_k=\sigma_{k-1}(n)E_k$ for every $n$, where $E_k=1+\cdots$ is the normalized Eisenstein series of weight $k\ge4$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-coef">Theorem 28.2</a> the constant term of $T_nE_k$ is $\sum_{d\mid n}d^{k-1}=\sigma_{k-1}(n)$. Hence $T_nE_k-\sigma_{k-1}(n)E_k$ has constant term $0$ and lies in $S_k$. For $m\ge1$, $b(m)$ is the normalizing constant of $E_k$ times $\sum_{d\mid\gcd(m,n)}d^{k-1}\sigma_{k-1}(mn/d^2)$, which equals $\sigma_{k-1}(m)\sigma_{k-1}(n)$ by the multiplicativity of $\sigma_{k-1}$ and the identity $\sigma_{k-1}(p^a)\sigma_{k-1}(p^b)=\sum_{j\le\min(a,b)}p^{j(k-1)}\sigma_{k-1}(p^{a+b-2j})$. So the difference is $0$.</p></div></details></div>
+</section>
+
+<!-- 28.2 -->
+<section class="sec" id="eigen" data-t="Eigenforms">
+<h2><span class="num">28.2</span>The Petersson inner product and eigenforms</h2>
+
+<p>The measure $d\mu=\frac{dx\,dy}{y^2}$ on $\mathbb H$ is invariant under $\Gamma$, and if $f,g\in M_k$ then $f(z)\overline{g(z)}y^k$ is $\Gamma$-invariant by (27.1). For cusp forms it decays at infinity, so the integral over the fundamental domain converges.</p>
+
+<div class="box def" id="d-pet"><div class="bar"><span class="hd"><b>Definition 28.4</b> (The Petersson inner product)</span><span class="src"><a class="cite" href="#b-ds05">[DS05, §5.4]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 3]</a></span></div><div class="bd">
+<p>For $f,g\in S_k$, the <b>Petersson inner product</b> is the complex number
+$$\langle f,g\rangle=\int_{\mathcal F}f(z)\overline{g(z)}\,y^k\,\frac{dx\,dy}{y^2}.$$
+It is a positive definite Hermitian form on $S_k$.</p></div></div>
+
+<div class="box thm" id="t-adj"><div class="bar"><span class="hd"><b>Theorem 28.5</b> (Hecke operators are self-adjoint)</span><span class="src"><a class="cite" href="#b-ds05">[DS05, §5.5]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 6]</a></span></div><div class="bd">
+<p>For all $n\ge1$ and $f,g\in S_k$, $\langle T_nf,g\rangle=\langle f,T_ng\rangle$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Slash operators and a change of variables.</i> For $\alpha=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with real entries and $D=\det\alpha\gt0$, put $j(\alpha,z)=cz+d$ and $(f[\alpha])(z)=D^{k-1}j(\alpha,z)^{-k}f(\alpha z)$. The cocycle relation $j(\alpha\beta,z)=j(\alpha,\beta z)j(\beta,z)$ shows that $f[\alpha\beta]=(f[\alpha])[\beta]$, and for the matrices $\beta=\begin{pmatrix}a&b\\0&d\end{pmatrix}$ of <a href="#d-hecke">Definition 28.1</a>, $f[\beta]=n^{k-1}d^{-k}f(\frac{az+b}d)$, so that $T_nf=\sum_\beta f[\beta]$. Let $\alpha'=D\alpha^{-1}$ be the adjugate. We claim that, for every $z$ and $w=\alpha z$,
+$$(f[\alpha])(z)\,\overline{g(z)}\,(\operatorname{Im}z)^k=f(w)\,\overline{(g[\alpha'])(w)}\,(\operatorname{Im}w)^k.\tag{28.1}$$
+Indeed $j(\alpha,z)j(\alpha^{-1},w)=1$, $\operatorname{Im}z=D^{-1}\operatorname{Im}w\,|j(\alpha^{-1},w)|^{-2}$, and $(g[\alpha'])(w)=D^{-1}j(\alpha^{-1},w)^{-k}g(\alpha^{-1}w)$, because $j(\alpha',w)=D\,j(\alpha^{-1},w)$ and $\alpha'w=\alpha^{-1}w$. Substituting these into the left side of (28.1) gives the right side.</p>
+<p><i>Step 2. The double coset.</i> By <a href="#t-mult">Theorem 28.3</a> it suffices to treat $T_p$ with $p$ prime. Every integer matrix of determinant $p$ lies in $\Gamma\alpha\Gamma$ with $\alpha=\begin{pmatrix}1&0\\0&p\end{pmatrix}$, by the Smith normal form, so $\mathcal M_p=\Gamma\alpha\Gamma$. Let $\Gamma_1=\Gamma\cap\alpha^{-1}\Gamma\alpha$, a subgroup of finite index. The map $\Gamma_1\gamma\mapsto\Gamma\alpha\gamma$ is a bijection from $\Gamma_1\backslash\Gamma$ onto $\Gamma\backslash\Gamma\alpha\Gamma$, since $\Gamma\alpha\gamma=\Gamma\alpha\gamma'$ exactly when $\gamma'\gamma^{-1}\in\alpha^{-1}\Gamma\alpha$. Since $f[\gamma\beta]=f[\beta]$ for $\gamma\in\Gamma$, the operator $T_p$ does not depend on the choice of coset representatives, and $T_pf=\sum_j(f[\alpha])[\gamma_j]$ for representatives $\gamma_j$ of $\Gamma_1\backslash\Gamma$.</p>
+<p><i>Step 3. Unfolding.</i> The function $F=f[\alpha]\,\bar g\,y^k$ is $\Gamma_1$-invariant, and $(f[\alpha])[\gamma]\,\overline{g[\gamma]}\,y^k=F\circ\gamma$ for $\gamma\in\Gamma$, with $g[\gamma]=g$. The translates $\gamma_j\mathcal F$ tile a fundamental domain for $\Gamma_1$, so
+$$\langle T_pf,g\rangle=\sum_j\int_{\mathcal F}F(\gamma_jz)\,d\mu=\int_{\Gamma_1\backslash\mathbb H}F\,d\mu=\int_{\Gamma_2\backslash\mathbb H}f\,\overline{g[\alpha']}\,y^k\,d\mu,$$
+by (28.1) and the invariance of $d\mu$, where $\Gamma_2=\alpha\Gamma_1\alpha^{-1}=\Gamma\cap\alpha\Gamma\alpha^{-1}$. All integrals converge absolutely, because $f[\alpha]$ and $g[\alpha']$ are cusp forms for subgroups of finite index.</p>
+<p><i>Step 4. Symmetry.</i> Now $\alpha'=\begin{pmatrix}p&0\\0&1\end{pmatrix}=w\alpha w^{-1}$ with $w=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in\Gamma$, so $\Gamma\alpha'\Gamma=\Gamma\alpha\Gamma$, and $\Gamma\cap\alpha'^{-1}\Gamma\alpha'=\Gamma\cap\alpha\Gamma\alpha^{-1}=\Gamma_2$. Applying Step 2 to $\alpha'$ gives $T_pg=\sum_j(g[\alpha'])[\delta_j]$ with $\delta_j$ running over $\Gamma_2\backslash\Gamma$, and unfolding as in Step 3, $\langle f,T_pg\rangle=\int_{\Gamma_2\backslash\mathbb H}f\,\overline{g[\alpha']}\,y^k\,d\mu$. Comparing with Step 3 proves $\langle T_pf,g\rangle=\langle f,T_pg\rangle$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-eigen"><div class="bar"><span class="hd"><b>Corollary 28.6</b> (Hecke eigenforms)</span><span class="src"><a class="cite" href="#b-ser73">[Ser73, Ch. VII, §5]</a><a class="cite" href="#b-ds05">[DS05, §5.8]</a></span></div><div class="bd">
+<p>(a) The space $S_k$ has a basis consisting of simultaneous eigenforms of all $T_n$, orthogonal for the Petersson inner product.</p>
+<p>(b) If $f=\sum a(n)q^n\in S_k$ is a nonzero eigenform, $T_nf=\lambda(n)f$ for all $n$, then $a(1)\ne0$, and after scaling so that $a(1)=1$ we have $a(n)=\lambda(n)$ for all $n$. Consequently
+$$a(mn)=a(m)a(n)\ \ (\gcd(m,n)=1),\qquad a(p^{r+1})=a(p)a(p^r)-p^{k-1}a(p^{r-1}).$$</p>
+<p>(c) In particular $\tau(mn)=\tau(m)\tau(n)$ for coprime $m,n$, and $\tau(p^{r+1})=\tau(p)\tau(p^r)-p^{11}\tau(p^{r-1})$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>(a)</i> The $T_n$ form a commuting family of self-adjoint operators on the finite dimensional inner product space $S_k$, by Theorems 28.3 and 28.5, and such a family is simultaneously diagonalisable in an orthogonal basis by the spectral theorem.</p>
+<p><i>(b)</i> By <a href="#t-coef">Theorem 28.2</a>, the coefficient of $q$ in $T_nf$ is $a(n)$, while that of $\lambda(n)f$ is $\lambda(n)a(1)$. So $a(n)=\lambda(n)a(1)$ for all $n$. If $a(1)=0$ then every $a(n)$ vanishes and $f=0$. With $a(1)=1$ we get $a(n)=\lambda(n)$, and the relations of <a href="#t-mult">Theorem 28.3</a>, applied to $f$, translate into the stated identities for the eigenvalues.</p>
+<p><i>(c)</i> Since $S_{12}=\mathbb C\Delta$ by <a href="module-27.html#c-dim">Corollary 27.5</a>, each $T_n$ maps $\Delta$ to a multiple of itself, so $\Delta$ is an eigenform with $a(1)=\tau(1)=1$, and (b) applies. <span class="qed">∎</span></p></div></details></div>
+
+<p>The Eisenstein series are eigenforms too, with $T_nE_k=\sigma_{k-1}(n)E_k$, which is the multiplicativity of $\sigma_{k-1}$. For $k=24$ the space $S_{24}$ is two dimensional, and the eigenvalues of $T_2$ on it are $540\pm12\sqrt{144169}$, so the coefficients of the two normalised eigenforms lie in the real quadratic field $\mathbb Q(\sqrt{144169})$ and not in $\mathbb Q$.</p>
+
+<div class="box rem" id="ex-28-2-1"><div class="bar"><span class="hd"><b>Example</b> (The norm of Delta)</span></div><div class="bd"><p>Numerically $\langle\Delta,\Delta\rangle\approx1.035362\times10^{-6}$, the value that reappears in the Petersson formula (Chapter 30) and in the Rankin–Selberg constant (Chapter 31). The integrand $|\Delta(z)|^2y^{12}$ is invariant under $\Gamma$ and decays like $y^{12}e^{-4\pi y}$ in the cusp, so the integral over $\mathcal F$ converges rapidly.</p></div></div>
+<div class="box rem" id="ex-28-2-2"><div class="bar"><span class="hd"><b>Example</b> (Two eigenforms of weight twenty-four)</span></div><div class="bd"><p>With $f_1=\Delta E_4^3=q+696q^2+\cdots$ and $f_2=\Delta^2=q^2-48q^3+\cdots$, the eigenforms of <a href="#c-eigen">Corollary 28.6</a> are $f_\pm=f_1+(\lambda_\pm-696)f_2$ with $\lambda_\pm=540\pm12\sqrt{144169}$. Their coefficients of $q^2$ are $\lambda_\pm\approx5096.35$ and $-4016.35$, and by <a href="#t-adj">Theorem 28.5</a> they are orthogonal for the Petersson product.</p></div></div>
+<div class="box exr" id="sx-28-2-1"><div class="bar"><span class="hd"><b>Exercise 28.2.1</b></span></div><div class="bd"><p>Deduce from <a href="#t-adj">Theorem 28.5</a> that every eigenvalue of $T_n$ on $S_k$ is real.</p></div>
+<details><summary>Solution</summary><div><p>If $T_nf=\lambda f$ with $f\ne0$, then $\lambda\langle f,f\rangle=\langle T_nf,f\rangle=\langle f,T_nf\rangle=\bar\lambda\langle f,f\rangle$. Since $\langle f,f\rangle\gt0$, $\lambda=\bar\lambda$.</p></div></details></div>
+<div class="box exr" id="sx-28-2-2"><div class="bar"><span class="hd"><b>Exercise 28.2.2</b></span></div><div class="bd"><p>Show that eigenforms with different eigenvalues for some $T_n$ are orthogonal.</p></div>
+<details><summary>Solution</summary><div><p>If $T_nf=\lambda f$ and $T_ng=\mu g$ with $\lambda\ne\mu$, then $\lambda\langle f,g\rangle=\langle T_nf,g\rangle=\langle f,T_ng\rangle=\bar\mu\langle f,g\rangle=\mu\langle f,g\rangle$, using that $\mu$ is real by Exercise 28.2.1. Hence $(\lambda-\mu)\langle f,g\rangle=0$.</p></div></details></div>
+<div class="box exr" id="sx-28-2-3"><div class="bar"><span class="hd"><b>Exercise 28.2.3</b></span></div><div class="bd"><p>Show that a nonzero eigenform has $a(1)\ne0$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-coef">Theorem 28.2</a> the coefficient of $q$ in $T_nf$ is $a(n)$. If $T_nf=\lambda(n)f$, this is also $\lambda(n)a(1)$. So $a(n)=\lambda(n)a(1)$ for all $n$, and $a(1)=0$ would force $f=0$.</p></div></details></div>
+</section>
+
+<!-- 28.3 -->
+<section class="sec" id="lfun" data-t="L-functions of cusp forms">
+<h2><span class="num">28.3</span>$L$-functions of cusp forms</h2>
+
+<div class="box thm" id="t-euler"><div class="bar"><span class="hd"><b>Theorem 28.7</b> (The Euler product)</span><span class="src"><a class="cite" href="#b-ser73">[Ser73, Ch. VII, §5]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 6]</a></span></div><div class="bd">
+<p>Let $f=\sum a(n)q^n\in S_k$ be a normalised eigenform. Then the series $L(f,s)=\sum_{n\ge1}a(n)n^{-s}$ converges absolutely for $\operatorname{Re}s\gt\frac k2+1$, and there
+$$L(f,s)=\prod_p\bigl(1-a(p)p^{-s}+p^{k-1-2s}\bigr)^{-1}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Absolute convergence follows from Hecke's bound $a(n)\ll n^{k/2}$ (<a href="module-27.html#t-hecke">Theorem 27.7</a>). By multiplicativity (<a href="#c-eigen">Corollary 28.6</a>), $L(f,s)=\prod_p\sum_{r\ge0}a(p^r)p^{-rs}$. Fix $p$, put $X=p^{-s}$ and $F(X)=\sum_ra(p^r)X^r$. The recursion $a(p^{r+1})=a(p)a(p^r)-p^{k-1}a(p^{r-1})$ for $r\ge1$, together with $a(1)=1$, gives
+$$\begin{aligned}(1-a(p)X+p^{k-1}X^2)F(X)&=a(1)+\bigl(a(p)-a(p)a(1)\bigr)X\\&\quad+\sum_{r\ge1}\bigl(a(p^{r+1})-a(p)a(p^r)+p^{k-1}a(p^{r-1})\bigr)X^{r+1}\\&=1.\end{aligned}$$
+So $F(X)=(1-a(p)X+p^{k-1}X^2)^{-1}$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Factoring $1-a(p)X+p^{k-1}X^2=(1-\alpha_pX)(1-\beta_pX)$ with $\alpha_p\beta_p=p^{k-1}$, Deligne's theorem says exactly that $|\alpha_p|=|\beta_p|=p^{(k-1)/2}$. After the shift $s\mapsto s+\frac{k-1}2$, the Euler factors become $(1-\alpha'_pp^{-s})^{-1}(1-\beta'_pp^{-s})^{-1}$ with $|\alpha'_p|=|\beta'_p|=1$, the shape of a degree two $L$-function satisfying the Ramanujan conjecture.</p>
+
+<div class="box thm" id="t-fe"><div class="bar"><span class="hd"><b>Theorem 28.8</b> (Hecke's functional equation, 1936)</span><span class="src"><a class="cite" href="#b-hec36">[Hec36]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 7]</a><a class="cite" href="#b-ik04">[IK04, §14.2]</a></span></div><div class="bd">
+<p>Let $f\in S_k$, and define $\Lambda(f,s)=(2\pi)^{-s}\Gamma(s)L(f,s)$. Then $\Lambda(f,s)$ extends to an entire function, bounded in every vertical strip, and
+$$\Lambda(f,k-s)=(-1)^{k/2}\Lambda(f,s).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Mellin transform.</i> For $\operatorname{Re}s\gt\frac k2+1$, Euler's integral $\int_0^\infty e^{-2\pi ny}y^{s-1}dy=(2\pi n)^{-s}\Gamma(s)$ and absolute convergence give
+$$\Lambda(f,s)=\int_0^\infty f(iy)\,y^{s-1}\,dy.$$</p>
+<p><i>Step 2. The transformation law.</i> Taking $z=iy$ in $f(-1/z)=z^kf(z)$ gives $f(i/y)=(iy)^kf(iy)=i^ky^kf(iy)$.</p>
+<p><i>Step 3. Splitting the integral.</i> In $\int_0^1f(iy)y^{s-1}dy$ substitute $y\mapsto1/y$, and use Step 2,
+$$\int_0^1f(iy)y^{s-1}dy=\int_1^\infty f\Bigl(\frac iy\Bigr)y^{-s-1}dy=i^k\int_1^\infty f(iy)\,y^{k-s-1}dy.$$
+Therefore
+$$\Lambda(f,s)=\int_1^\infty f(iy)\bigl(y^{s-1}+i^ky^{k-s-1}\bigr)dy.$$</p>
+<p><i>Step 4. Continuation and symmetry.</i> Since $|f(iy)|\ll e^{-2\pi y}$ for $y\ge1$, the last integral converges absolutely and uniformly on compact sets for every $s\in\mathbb C$, and so defines an entire function, bounded in vertical strips. Replacing $s$ by $k-s$ exchanges the two terms up to the factor $i^k$, so $\Lambda(f,k-s)=i^k\Lambda(f,s)$, because $i^{2k}=1$ for even $k$. Finally $i^k=(-1)^{k/2}$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Zeros of the L-function of Δ">
+<canvas id="lzCv" height="320" aria-label="The completed L-function of the discriminant on its critical line"></canvas>
+<div class="ctl">$t$ up to <select id="lzT"><option value="16">16</option><option value="24" selected>24</option></select><button class="pri" id="lzPlay">Trace</button><span class="out" id="lzOut"></span></div>
+<figcaption><b>Figure 1.</b> The real function $Z_\Delta(t)=(2\pi)^6\Lambda(\Delta,6+it)/|\Gamma(6+it)|$, computed from the integral of Step 3 in the proof of <a href="#t-fe">Theorem 28.8</a>. The function $\Lambda(\Delta,6+it)$ is real because $(-1)^{k/2}=1$ for $k=12$, and $|Z_\Delta(t)|=|L(\Delta,6+it)|$, using $|\Gamma(6+it)|^2=\frac{\pi t}{\sinh\pi t}\prod_{j=1}^5(j^2+t^2)$. Each sign change is a zero of $L(\Delta,s)$ on the critical line, as the Riemann Hypothesis for $L(\Delta,s)$ predicts for all its nontrivial zeros, and the readout lists those found. Beyond $t\approx24$ the factor $e^{-\pi t/2}$ in $\Lambda$ drops below the precision of double arithmetic, which is why the range stops there.</figcaption>
+</figure>
+
+<div class="box thm" id="r-conv"><div class="bar"><span class="hd"><b>Remark</b> (Converse theorems, levels and modularity)</span><span class="src"><a class="cite" href="#b-iwa97">[Iwa97, Ch. 7]</a><a class="cite" href="#b-ds05">[DS05, Ch. 5, Ch. 8]</a></span></div><div class="bd">
+<p>Hecke proved the converse, that a Dirichlet series with suitable growth whose completed form satisfies the functional equation of <a href="#t-fe">Theorem 28.8</a> comes from a modular form of weight $k$ for $\Gamma$. Weil extended this in 1967 to the congruence subgroups $\Gamma_0(N)=\{\gamma\in\Gamma\colon c\equiv0\pmod N\}$, assuming functional equations for twists by Dirichlet characters. The whole theory of this chapter carries over to $\Gamma_0(N)$, where the Atkin–Lehner theory of newforms singles out a canonical basis of eigenforms. The modularity theorem of Wiles, Taylor–Wiles and Breuil–Conrad–Diamond–Taylor states that for every elliptic curve $E$ over $\mathbb Q$ of conductor $N$ there is a newform $f$ of weight $2$ and level $N$ with $L(E,s)=L(f,s)$, so that $L(E,s)$ inherits the analytic continuation and functional equation proved here (Chapter 37).</p></div></div>
+
+<p>Modular forms of higher level also count representations by quadratic forms. The theta function $\theta(z)=\sum_{n\in\mathbb Z}q^{n^2}$ is a modular form of weight $\frac12$ for $\Gamma_0(4)$, and $\theta^4$ lies in the two dimensional space $M_2(\Gamma_0(4))$, spanned by Eisenstein series. Comparing a few coefficients gives Jacobi's formula $r_4(n)=8\sum_{d\mid n,\,4\nmid d}d$, shown in Figure 2.</p>
+
+<figure class="viz" data-title="Four squares from modular forms">
+<canvas id="r4Cv" height="300" aria-label="The number of representations as four squares compared with Jacobi's formula"></canvas>
+<div class="ctl">$n$ up to <select id="r4N"><option value="60">60</option><option value="150" selected>150</option><option value="400">400</option></select><button class="pri" id="r4Play">Animate</button><span class="out" id="r4Out"></span></div>
+<figcaption><b>Figure 2.</b> The number $r_4(n)$ of representations of $n$ as an ordered sum of four squares of integers, counted directly (bars), and Jacobi's formula $8\sum_{d\mid n,\,4\nmid d}d$ (dots), which follows by writing $\theta^4$ in a basis of Eisenstein series of $M_2(\Gamma_0(4))$. The two agree for every $n$. The drops at odd multiples of high powers of $2$ come from the condition $4\nmid d$.</figcaption>
+</figure>
+
+<div class="box hist" id="h-hecke"><div class="bar"><span class="hd"><b>Historical note</b> (Hecke's 1936–37 papers)</span></div><div class="bd">
+<p>Mordell proved the multiplicativity of $\tau$ in 1917 with operators that are special cases of $T_n$. Hecke's papers of 1936 and 1937 in the Mathematische Annalen developed the general theory, proved the functional equation and the converse theorem, and showed that the eigenforms give Euler products. Petersson introduced his inner product in 1939 and showed that the Hecke operators are normal, which made the theory of eigenforms complete for $\mathrm{SL}_2(\mathbb Z)$. Atkin and Lehner found the theory of newforms in 1970, Weil proved his converse theorem in 1967 and formulated the precise modularity conjecture for elliptic curves, and Langlands placed the whole subject in the representation theory of adelic groups.</p></div></div>
+
+<div class="box rem" id="ex-28-3-1"><div class="bar"><span class="hd"><b>Example</b> (The central value of L of Delta)</span></div><div class="bd"><p>Splitting the Mellin integral at $y=1$ and using <a href="#t-fe">Theorem 28.8</a> with $(-1)^{6}=1$ gives
+$$L(\Delta,6)=\frac{(2\pi)^6}{\Gamma(6)}\cdot2\int_1^\infty\Delta(iy)\,y^5\,dy\approx0.792123,$$
+the integral converging like $e^{-2\pi y}$. This rapidly convergent formula is the prototype of the approximate functional equation of Chapter 31.</p></div></div>
+<div class="box rem" id="ex-28-3-2"><div class="bar"><span class="hd"><b>Example</b> (A forced zero in weight eighteen)</span></div><div class="bd"><p>The space $S_{18}$ is spanned by $f=\Delta E_6$. Here $(-1)^{k/2}=(-1)^9=-1$, so <a href="#t-fe">Theorem 28.8</a> at $s=9$ gives $\Lambda(f,9)=-\Lambda(f,9)$, hence $L(f,9)=0$. The central value vanishes for every cusp form of weight $k\equiv2\pmod4$.</p></div></div>
+<div class="box exr" id="sx-28-3-1"><div class="bar"><span class="hd"><b>Exercise 28.3.1</b></span></div><div class="bd"><p>Check the Euler product of <a href="#t-euler">Theorem 28.7</a> for $\Delta$ at the coefficient of $9^{-s}$.</p></div>
+<details><summary>Solution</summary><div><p>The Euler factor at $3$ is $(1-252X+3^{11}X^2)^{-1}$ with $X=3^{-s}$. Its coefficient of $X^2$ is $252^2-3^{11}=63504-177147=-113643$, which equals $\tau(9)$.</p></div></details></div>
+<div class="box exr" id="sx-28-3-2"><div class="bar"><span class="hd"><b>Exercise 28.3.2</b></span></div><div class="bd"><p>Show that $L(f,s)$ converges absolutely for $\operatorname{Re}s\gt\frac k2+1$ using the Hecke bound, and for $\operatorname{Re}s\gt\frac{k+1}2$ using Deligne's bound.</p></div>
+<details><summary>Solution</summary><div><p>The Hecke bound $a(n)\ll n^{k/2}$ (Exercise 30.7.1) makes the terms $\ll n^{k/2-\sigma}$, summable for $\sigma\gt\frac k2+1$. Deligne's $|a(n)|\le d(n)n^{(k-1)/2}$ makes them $\ll n^{(k-1)/2+\varepsilon-\sigma}$, summable for $\sigma\gt\frac{k+1}2$.</p></div></details></div>
+<div class="box exr" id="sx-28-3-3"><div class="bar"><span class="hd"><b>Exercise 28.3.3</b></span></div><div class="bd"><p>Find the absolute values of the roots of $1-\tau(2)X+2^{11}X^2$.</p></div>
+<details><summary>Solution</summary><div><p>The roots $X_\pm$ satisfy $X_+X_-=2^{-11}$, and the discriminant $24^2-4\cdot2^{11}=576-8192\lt0$, so they are complex conjugates. Hence $|X_\pm|=2^{-11/2}$, equivalent to $|\alpha_2|=|\beta_2|=2^{11/2}$ in the unnormalized form.</p></div></details></div>
+</section>
+
+<!-- 28.4 -->
+<section class="sec" id="integrality" data-t="Integrality of eigenvalues">
+<h2><span class="num">28.4</span>Integrality of Hecke eigenvalues</h2>
+
+<p>The eigenvalues $540\pm12\sqrt{144169}$ of $T_2$ on $S_{24}$ are algebraic integers in a totally real field. This is a general phenomenon, and it comes from the existence of a basis of $S_k$ with integer Fourier coefficients that is preserved by all Hecke operators.</p>
+
+<div class="box lem" id="l-miller"><div class="bar"><span class="hd"><b>Lemma 28.9</b> (An integral basis of $S_k$)</span><span class="src"><a class="cite" href="#b-ds05">[DS05, Ch. 6]</a><a class="cite" href="#b-ser73">[Ser73, Ch. VII, §3]</a></span></div><div class="bd">
+<p>Let $k\ge4$ be even and $d=\dim S_k$. Then $S_k$ has a basis $f_1,\ldots,f_d$ with integer Fourier coefficients and $f_i=q^i+O(q^{d+1})$. Every $f\in S_k$ equals $\sum_{i=1}^da_f(i)f_i$, and in particular $f$ has integer coefficients as soon as $a_f(1),\ldots,a_f(d)$ are integers.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Integral generators.</i> By <a href="module-27.html#t-eis">Theorem 27.3</a>, $E_4=1+240\sum\sigma_3(n)q^n$ and $E_6=1-504\sum\sigma_5(n)q^n$ have integer coefficients. Writing $A=\sum\sigma_3(n)q^n$ and $B=\sum\sigma_5(n)q^n$,
+$$E_4^3-E_6^2=720A+172800A^2+13824000A^3+1008B-254016B^2.$$
+The last four coefficients are divisible by $1728$, and $720\sigma_3(n)+1008\sigma_5(n)=144\bigl(12\sigma_5(n)-5(\sigma_5(n)-\sigma_3(n))\bigr)$ is divisible by $1728=144\cdot12$, because $m^5-m^3=m^3(m-1)(m+1)$ is divisible by $3$ and by $4$ for every integer $m$. Hence $\Delta=(E_4^3-E_6^2)/1728=q+O(q^2)$ has integer coefficients, and it spans $S_{12}$.</p>
+<p><i>Step 2. A triangular basis.</i> By <a href="module-27.html#c-dim">Corollary 27.5</a>(d), $d=\lfloor k/12\rfloor-1$ if $k\equiv2\pmod{12}$ and $d=\lfloor k/12\rfloor$ otherwise. In both cases, for $1\le i\le d$ the weight $k-12i$ is $0$ or an even number at least $4$, so it can be written as $4a+6b$ with integers $a,b\ge0$. Then $g_i=\Delta^iE_4^aE_6^b\in S_k$ has integer coefficients and $g_i=q^i+O(q^{i+1})$. These $d$ forms are linearly independent, having different orders at $\infty$, so they form a basis. Subtracting integer multiples of $g_{i+1},\ldots,g_d$ from $g_i$, from $i=d-1$ downwards, produces forms $f_i=q^i+O(q^{d+1})$ with integer coefficients.</p>
+<p><i>Step 3. Coefficients determine the form.</i> If $h\in S_k$ satisfies $h=O(q^{d+1})$, then $h/\Delta^{d+1}$ is holomorphic on $\mathbb H$ by <a href="module-27.html#c-dim">Corollary 27.5</a>(a) and bounded at $\infty$, so it lies in $M_{k-12(d+1)}$. Since $k-12(d+1)$ is negative, or equal to $2$ when $k\equiv2\pmod{12}$, this space is $0$ by <a href="module-27.html#c-dim">Corollary 27.5</a>(b), and $h=0$. Applying this to $h=f-\sum_ia_f(i)f_i$ proves the last statement. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-integral"><div class="bar"><span class="hd"><b>Theorem 28.10</b> (Hecke eigenvalues are totally real algebraic integers)</span><span class="src"><a class="cite" href="#b-ds05">[DS05, Ch. 6]</a><a class="cite" href="#b-ser73">[Ser73, Ch. VII, §5]</a></span></div><div class="bd">
+<p>Let $k\ge4$ be even. For every $n\ge1$, the characteristic polynomial of $T_n$ on $S_k$ has integer coefficients. Consequently the Fourier coefficients $a(n)$ of every normalised eigenform $f\in S_k$ are totally real algebraic integers, of degree at most $\dim S_k$, and for every field automorphism $\sigma$ of $\mathbb C$ the series $f^\sigma=\sum\sigma(a(n))q^n$ is again a normalised eigenform in $S_k$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $L$ be the set of $f\in S_k$ with integer coefficients. By <a href="#l-miller">Lemma 28.9</a>, $L$ is the free abelian group with basis $f_1,\ldots,f_d$, which is also a basis of $S_k$. By <a href="#t-coef">Theorem 28.2</a>, $T_n$ maps forms with integer coefficients to forms with integer coefficients, so $T_nL\subset L$ and the matrix of $T_n$ in the basis $f_1,\ldots,f_d$ has integer entries. Its characteristic polynomial is therefore a monic polynomial in $\mathbb Z[X]$. For a normalised eigenform, $a(n)$ is the eigenvalue of $T_n$ by <a href="#c-eigen">Corollary 28.6</a>, hence a root of this polynomial, an algebraic integer of degree at most $d$. All roots of the polynomial are eigenvalues of the self-adjoint operator $T_n$ (<a href="#t-adj">Theorem 28.5</a>), hence real, so $a(n)$ is totally real. Finally, by <a href="#l-miller">Lemma 28.9</a>, $f=\sum_ia(i)f_i$, so $f^\sigma=\sum_i\sigma(a(i))f_i\in S_k$. Since the formula of <a href="#t-coef">Theorem 28.2</a> has integer coefficients, $T_n(f^\sigma)=(T_nf)^\sigma=(a(n)f)^\sigma=\sigma(a(n))f^\sigma$, and $f^\sigma$ is a normalised eigenform. <span class="qed">∎</span></p></div></details></div>
+
+<p>Maeda conjectured that for every $k$ the characteristic polynomial of $T_2$ on $S_k$ is irreducible over $\mathbb Q$ with Galois group the full symmetric group $S_d$, so that all the normalised eigenforms of weight $k$ are Galois conjugate. The conjecture has been verified numerically for all $k$ up to several thousand. It would imply, for instance, that no eigenform of level one other than the six with $d=1$, of weights $12,16,18,20,22,26$, has rational coefficients.</p>
+
+<div class="box rem" id="ex-28-4-1"><div class="bar"><span class="hd"><b>Example</b> (An integral basis and its characteristic polynomial)</span></div><div class="bd"><p>For $k=24$, <a href="#l-miller">Lemma 28.9</a> gives $f_1=\Delta E_4^3-696\Delta^2=q+O(q^3)$ and $f_2=\Delta^2=q^2+O(q^3)$. The characteristic polynomial of $T_2$ is
+$$X^2-1080X-20468736,$$
+with integer coefficients as <a href="#t-integral">Theorem 28.10</a> asserts, and roots $540\pm12\sqrt{144169}$.</p></div></div>
+<div class="box rem" id="ex-28-4-2"><div class="bar"><span class="hd"><b>Example</b> (Totally real and conjugate)</span></div><div class="bd"><p>The discriminant of this polynomial is $1080^2+4\cdot20468736=83041344=576\cdot144169$, and $144169$ is prime. So the eigenvalues are real, conjugate over $\mathbb Q(\sqrt{144169})$, and swapping $\sqrt{144169}\mapsto-\sqrt{144169}$ in all coefficients of one eigenform gives the other.</p></div></div>
+<div class="box exr" id="sx-28-4-1"><div class="bar"><span class="hd"><b>Exercise 28.4.1</b></span></div><div class="bd"><p>Show that when $\dim S_k=1$ the normalized eigenform has integer coefficients.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#l-miller">Lemma 28.9</a> with $d=1$, any $f\in S_k$ is $a_f(1)f_1$ with $f_1$ having integer coefficients. The normalized eigenform has $a_f(1)=1$, so it equals $f_1$.</p></div></details></div>
+<div class="box exr" id="sx-28-4-2"><div class="bar"><span class="hd"><b>Exercise 28.4.2</b></span></div><div class="bd"><p>Verify Ramanujan's congruence $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$ for $n=2,3$.</p></div>
+<details><summary>Solution</summary><div><p>For $n=2$, $\sigma_{11}(2)-\tau(2)=2049+24=2073=3\cdot691$. For $n=3$, $\sigma_{11}(3)-\tau(3)=177148-252=176896=256\cdot691$.</p></div></details></div>
+<div class="box exr" id="sx-28-4-3"><div class="bar"><span class="hd"><b>Exercise 28.4.3</b></span></div><div class="bd"><p>Explain why the degree of $a(2)$ for an eigenform of weight $24$ cannot exceed $2$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-integral">Theorem 28.10</a>, $a(2)$ is a root of the characteristic polynomial of $T_2$ on $S_{24}$, which has integer coefficients and degree $\dim S_{24}=2$.</p></div></details></div>
+</section>
+
+<!-- 28.5 -->
+<section class="sec" id="converse" data-t="Hecke's converse theorem">
+<h2><span class="num">28.5</span>Hecke's converse theorem</h2>
+
+<p><a href="#t-fe">Theorem 28.8</a> attaches to each cusp form a Dirichlet series with a functional equation. Hecke discovered that the functional equation characterises such series. We prove the simplest case, for cusp forms of level one, where the group $\Gamma$ is generated by $T\colon z\mapsto z+1$, which is built into the Fourier series, and $S\colon z\mapsto-1/z$, which corresponds to the functional equation.</p>
+
+<div class="box thm" id="t-converse"><div class="bar"><span class="hd"><b>Theorem 28.11</b> (Hecke's converse theorem in level one, 1936)</span><span class="src"><a class="cite" href="#b-hec36">[Hec36]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 7]</a></span></div><div class="bd">
+<p>Let $k$ be an even integer, and let $a(n)$, $n\ge1$, be complex numbers with $a(n)\ll n^c$ for some $c$. Put $L(s)=\sum_{n\ge1}a(n)n^{-s}$ and $\Lambda(s)=(2\pi)^{-s}\Gamma(s)L(s)$ for $\operatorname{Re}s\gt c+1$. Suppose that $\Lambda$ extends to an entire function, bounded in every vertical strip, which satisfies $\Lambda(k-s)=(-1)^{k/2}\Lambda(s)$. Then $f(z)=\sum_{n\ge1}a(n)e(nz)$ belongs to $S_k$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Mellin inversion.</i> The series $f$ converges absolutely and locally uniformly on $\mathbb H$ because $a(n)$ grows polynomially, so $f$ is holomorphic, periodic with period $1$, and $f(z)\to0$ as $\operatorname{Im}z\to\infty$. Fix $\sigma\gt\max(c+1,\frac k2)$. From $e^{-x}=\frac1{2\pi i}\int_{(\sigma)}\Gamma(s)x^{-s}\,ds$ and absolute convergence,
+$$f(iy)=\frac1{2\pi i}\int_{(\sigma)}\Lambda(s)\,y^{-s}\,ds\qquad(y\gt0).$$</p>
+<p><i>Step 2. Decay in the strip.</i> On $\operatorname{Re}s=\sigma$, Stirling's formula gives $|\Lambda(\sigma+it)|\ll(1+|t|)^{\sigma-1/2}e^{-\pi|t|/2}$, and by the functional equation the same bound holds on $\operatorname{Re}s=k-\sigma$. The function $H(s)=\Lambda(s)e^{-i\pi s/2}$ satisfies $|H(s)|=|\Lambda(s)|e^{\pi t/2}$, so it is $O((1+|t|)^{\sigma})$ on both boundary lines for $t\ge0$, and it is $O(e^{\pi|t|/2})$ inside the strip $k-\sigma\le\operatorname{Re}s\le\sigma$ because $\Lambda$ is bounded there. By the Phragmén–Lindelöf principle (<a href="module-02.html#t-pl">Theorem 2.16</a>), applied in the half strip $t\ge0$, $H(s)\ll(1+|t|)^\sigma$ there, that is $\Lambda(s)\ll(1+|t|)^\sigma e^{-\pi t/2}$. The case $t\le0$ is the same with $e^{i\pi s/2}$. So $\Lambda(s)y^{-s}$ decays exponentially as $|t|\to\infty$, uniformly in the strip.</p>
+<p><i>Step 3. Shifting the contour.</i> Since $\Lambda$ is entire, Cauchy's theorem and Step 2 allow us to move the line of integration in Step 1 to $\operatorname{Re}s=k-\sigma$. Using the functional equation and substituting $s=k-w$,
+$$f(iy)=\frac{(-1)^{k/2}}{2\pi i}\int_{(k-\sigma)}\Lambda(k-s)\,y^{-s}\,ds=\frac{(-1)^{k/2}}{2\pi i}\int_{(\sigma)}\Lambda(w)\,y^{w-k}\,dw=(-1)^{k/2}y^{-k}f\Bigl(\frac iy\Bigr).$$
+With $z=iy$ this reads $f(-1/z)=(-1)^{k/2}y^kf(z)=z^kf(z)$, since $z^k=i^ky^k$ and $i^k=(-1)^{k/2}$.</p>
+<p><i>Step 4. Conclusion.</i> Both $f(-1/z)$ and $z^kf(z)$ are holomorphic on $\mathbb H$, and they agree on the imaginary axis, so they agree everywhere by the identity theorem. Thus $f$ is invariant under the weight $k$ action of $S$ and of $T$, hence under the group they generate, which is $\Gamma$ by <a href="module-27.html#t-fd">Theorem 27.1</a>. Since $f$ is holomorphic at $\infty$ with vanishing constant term, $f\in S_k$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The theorem shows, for example, that there is no Dirichlet series with polynomially bounded coefficients satisfying these hypotheses with $k=2$ or $k=10$ other than $0$, because $S_k=0$ for those weights. For higher level, the functional equation of $L(s)$ alone no longer suffices, since $\Gamma_0(N)$ is not generated by $T$ and the Fricke involution. Weil's converse theorem of 1967 repairs this by requiring functional equations for the twists $L(s,f\otimes\chi)$ by enough Dirichlet characters, and its generalisations to $\mathrm{GL}_n$ by Jacquet, Piatetski-Shapiro and Shalika and by Cogdell and Piatetski-Shapiro are the main tools for proving functoriality, as in Kim's construction of the symmetric fourth power lift (Chapter 32).</p>
+
+<div class="box rem" id="ex-28-5-1"><div class="bar"><span class="hd"><b>Example</b> (Eisenstein series and poles)</span></div><div class="bd"><p>The Dirichlet series $\zeta(s)\zeta(s-k+1)=\sum\sigma_{k-1}(n)n^{-s}$ attached to $E_k$ satisfies $\Lambda(k-s)=(-1)^{k/2}\Lambda(s)$ for $\Lambda(s)=(2\pi)^{-s}\Gamma(s)\zeta(s)\zeta(s-k+1)$, but $\Lambda$ has poles at $s=0$ and $s=k$. <a href="#t-converse">Theorem 28.11</a> demands that $\Lambda$ be entire, which is exactly what excludes the constant term and produces a cusp form.</p></div></div>
+<div class="box rem" id="ex-28-5-2"><div class="bar"><span class="hd"><b>Example</b> (Where the sign comes from)</span></div><div class="bd"><p>Putting $z=iy$ in $f(-1/z)=z^kf(z)$ gives $f(i/y)=i^ky^kf(iy)=(-1)^{k/2}y^kf(iy)$. This single identity on the imaginary axis is the content of the functional equation, and the converse theorem shows that it suffices because $\Gamma$ is generated by $z\mapsto z+1$ and $z\mapsto-1/z$.</p></div></div>
+<div class="box exr" id="sx-28-5-1"><div class="bar"><span class="hd"><b>Exercise 28.5.1</b></span></div><div class="bd"><p>Show that $\Lambda(f,s)=\int_0^\infty f(iy)y^{s-1}\,dy$ for $\operatorname{Re}s$ large.</p></div>
+<details><summary>Solution</summary><div><p>For $\sigma$ large the sum and integral may be exchanged, and $\int_0^\infty e^{-2\pi ny}y^{s-1}\,dy=\Gamma(s)(2\pi n)^{-s}$. Summing $a(n)$ times this gives $(2\pi)^{-s}\Gamma(s)L(f,s)$.</p></div></details></div>
+<div class="box exr" id="sx-28-5-2"><div class="bar"><span class="hd"><b>Exercise 28.5.2</b></span></div><div class="bd"><p>Derive $\Lambda(f,k-s)=(-1)^{k/2}\Lambda(f,s)$ from $f(i/y)=(-1)^{k/2}y^kf(iy)$.</p></div>
+<details><summary>Solution</summary><div><p>Substituting $y\mapsto1/y$ in Exercise 28.5.1 gives $\Lambda(f,s)=\int_0^\infty f(i/y)y^{-s-1}\,dy=(-1)^{k/2}\int_0^\infty f(iy)y^{k-s-1}\,dy=(-1)^{k/2}\Lambda(f,k-s)$.</p></div></details></div>
+<div class="box exr" id="sx-28-5-3"><div class="bar"><span class="hd"><b>Exercise 28.5.3</b></span></div><div class="bd"><p>Suppose $a(n)$ satisfies the hypotheses of <a href="#t-converse">Theorem 28.11</a> with $k=12$. Show that $a(n)=a(1)\tau(n)$.</p></div>
+<details><summary>Solution</summary><div><p>By the theorem $\sum a(n)q^n\in S_{12}$, which is spanned by $\Delta$. So $\sum a(n)q^n=c\Delta$, and comparing coefficients of $q$ gives $c=a(1)$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Use <a href="#t-coef">Theorem 28.2</a> to show that $T_nE_k=\sigma_{k-1}(n)E_k$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $E_k=\sum a(m)q^m$ with $a(0)=1$ and $a(m)=c\,\sigma_{k-1}(m)$ for $m\ge1$, where $c=-2k/B_k$. By <a href="#t-coef">Theorem 28.2</a> the constant term of $T_nE_k$ is $\sum_{d\mid n}d^{k-1}a(0)=\sigma_{k-1}(n)$, and for $m\ge1$ its coefficient of $q^m$ is $c\sum_{d\mid(m,n)}d^{k-1}\sigma_{k-1}(mn/d^2)$. The identity $\sum_{d\mid(m,n)}d^{k-1}\sigma_{k-1}(mn/d^2)=\sigma_{k-1}(m)\sigma_{k-1}(n)$ holds because both sides are multiplicative in the pair $(m,n)$, and for $m=p^a$, $n=p^b$ both sides count the same sums of powers $p^{j(k-1)}$, as one checks by expanding. Hence every coefficient of $T_nE_k$ is $\sigma_{k-1}(n)$ times that of $E_k$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Using $\tau(2)=-24$ and $\tau(3)=252$, compute $\tau(4)$, $\tau(6)$ and $\tau(8)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#c-eigen">Corollary 28.6</a>, $\tau(4)=\tau(2)^2-2^{11}=576-2048=-1472$, $\tau(6)=\tau(2)\tau(3)=-6048$, and $\tau(8)=\tau(2)\tau(4)-2^{11}\tau(2)=35328+49152=84480$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that $\Lambda(\Delta,s)$ is real for real $s$ and for $s=6+it$ with real $t$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $\tau(n)$ is real, $\overline{\Lambda(\Delta,s)}=\Lambda(\Delta,\bar s)$. For $s=6+it$ we have $\bar s=6-it=12-s$, so $\overline{\Lambda(\Delta,s)}=\Lambda(\Delta,12-s)=(-1)^6\Lambda(\Delta,s)=\Lambda(\Delta,s)$ by <a href="#t-fe">Theorem 28.8</a>.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Work out <a href="#d-hecke">Definition 28.1</a> for $n=2$ by hand, and recover the formula of <a href="#t-coef">Theorem 28.2</a> in this case.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $n=2$ the pairs $(a,d)$ are $(2,1)$ and $(1,2)$, so
+$$(T_2f)(z)=2^{k-1}f(2z)+2^{k-1}2^{-k}\Bigl(f\bigl(\tfrac z2\bigr)+f\bigl(\tfrac{z+1}2\bigr)\Bigr).$$
+If $f=\sum a(m)q^m$, then $f(\frac z2)+f(\frac{z+1}2)=\sum_ma(m)e^{\pi imz}\bigl(1+(-1)^m\bigr)=2\sum_ma(2m)q^m$, and $f(2z)=\sum_ma(m)q^{2m}$. Hence
+$$T_2f=\sum_m\Bigl(a(2m)+2^{k-1}a\bigl(\tfrac m2\bigr)\Bigr)q^m,$$
+with $a(\frac m2)=0$ for odd $m$. This is <a href="#t-coef">Theorem 28.2</a> for $n=2$, since $\gcd(m,2)$ is $1$ or $2$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Compute $\tau(9)$ and $\tau(12)$ with <a href="#c-eigen">Corollary 28.6</a>, and check the Ramanujan bound $|\tau(p)|\le2p^{11/2}$ for $p\le13$ using $\tau(5)=4830$, $\tau(7)=-16744$, $\tau(11)=534612$, $\tau(13)=-577738$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By the recursion with $r=1$, $\tau(9)=\tau(3)^2-3^{11}=63504-177147=-113643$. By multiplicativity, $\tau(12)=\tau(4)\tau(3)=(-1472)(252)=-370944$, using $\tau(4)=-1472$ from Exercise 2. The ratios $|\tau(p)|/(2p^{11/2})$ are
+$$0.265,\ 0.299,\ 0.346,\ 0.188,\ 0.500,\ 0.216\qquad(p=2,3,5,7,11,13),$$
+all below $1$, as Deligne's theorem guarantees. Equivalently, the polynomial $1-\tau(p)X+p^{11}X^2$ in the Euler product of <a href="#t-euler">Theorem 28.7</a> has complex conjugate roots of absolute value $p^{-11/2}$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>The space $S_{24}$ has dimension $2$. Using the basis $f_1=\Delta E_4^3-696\Delta^2=q+195660q^3+\cdots$, $f_2=\Delta^2=q^2-48q^3+\cdots$ of <a href="#l-miller">Lemma 28.9</a>, compute the matrix of $T_2$ and its characteristic polynomial, and describe the two normalised eigenforms.</p></div>
+<details><summary>Solution</summary><div>
+<p>By Exercise 4, the coefficient of $q^m$ in $T_2f$ is $a(2m)+2^{23}a(\frac m2)$. Computing the $q$-expansions up to $q^4$ gives $f_1=q+0q^2+195660q^3+12080128q^4+\cdots$ and $f_2=q^2-48q^3+1080q^4+\cdots$. Hence
+$$T_2f_1=0\cdot q+20468736\,q^2+\cdots,\qquad T_2f_2=q+1080\,q^2+\cdots,$$
+where $20468736=12080128+2^{23}$ and $1080$ is the coefficient of $q^4$ in $f_2$. In the basis $f_1,f_2$ the matrix is $\begin{pmatrix}0&1\\20468736&1080\end{pmatrix}$, with characteristic polynomial
+$$x^2-1080x-20468736,\qquad x=540\pm12\sqrt{144169}.$$
+These are the values $a(2)\approx5096.35$ and $a(2)\approx-4016.35$ of the two normalised eigenforms. As <a href="#t-integral">Theorem 28.10</a> predicts, they are conjugate totally real algebraic integers in $\mathbb Q(\sqrt{144169})$, and the two eigenforms are exchanged by the automorphism $\sqrt{144169}\mapsto-\sqrt{144169}$. They are real, as <a href="#t-adj">Theorem 28.5</a> requires, and $|a(2)|/2^{23/2}\approx1.76$ and $1.39$ satisfy the Ramanujan bound $2$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Let $f$ be the normalised eigenform spanning $S_{18}$, namely $f=\Delta E_6$. Show that $L(f,9)=0$, and explain why no such vanishing is forced for $\Delta$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $k=18$ we have $(-1)^{k/2}=-1$, so <a href="#t-fe">Theorem 28.8</a> at the centre $s=\frac k2=9$ gives $\Lambda(f,9)=-\Lambda(f,9)$, hence $\Lambda(f,9)=0$. Since $(2\pi)^{-9}\Gamma(9)\ne0$, we get $L(f,9)=0$, the value being defined by analytic continuation since the series only converges for $\operatorname{Re}s\gt10$. The same holds for every $f\in S_k$ with $k\equiv2\pmod4$, for instance $S_{22}$. For $\Delta$, $k=12$ and $(-1)^6=1$, so the functional equation imposes nothing at $s=6$. In fact $L(\Delta,6)\approx0.7921\ne0$, as Exercise 8 shows.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Show that for $f\in S_k$
+$$\Lambda(f,s)=\int_1^\infty f(iy)\bigl(y^s+(-1)^{k/2}y^{k-s}\bigr)\frac{dy}y,$$
+and use it to compute $L(\Delta,6)$ to several digits.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\operatorname{Re}s$ large, $\Lambda(f,s)=\int_0^\infty f(iy)y^s\frac{dy}y$, by integrating $\sum a(n)e^{-2\pi ny}$ termwise. On $(0,1)$ substitute $y\mapsto1/y$ and use $f(i/y)=(iy)^kf(iy)=(-1)^{k/2}y^kf(iy)$, which is modularity under $z\mapsto-1/z$. This turns $\int_0^1$ into $(-1)^{k/2}\int_1^\infty f(iy)y^{k-s}\frac{dy}y$, which gives the formula, valid for all $s$ by continuation.</p><p>For $\Delta$ and $s=6$ both terms equal $y^6$, so
+$$\Lambda(\Delta,6)=2\sum_{n\ge1}\tau(n)\int_1^\infty e^{-2\pi ny}y^5\,dy=2\sum_{n\ge1}\tau(n)\frac{\Gamma(6,2\pi n)}{(2\pi n)^6},$$
+with the incomplete gamma function. The terms decay like $e^{-2\pi n}$, and $40$ terms give $L(\Delta,6)=\frac{(2\pi)^6}{\Gamma(6)}\Lambda(\Delta,6)\approx0.7921228386$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Explain why <a href="#t-converse">Theorem 28.11</a> requires $\Lambda$ to be entire, by examining $E_k=1-\frac{2k}{B_k}\sum_{n\ge1}\sigma_{k-1}(n)q^n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $a(n)=\sigma_{k-1}(n)$, so that $L(s)=\sum\sigma_{k-1}(n)n^{-s}=\zeta(s)\zeta(s-k+1)$. The completed function $\Lambda(s)=(2\pi)^{-s}\Gamma(s)\zeta(s)\zeta(s-k+1)$ satisfies $\Lambda(k-s)=(-1)^{k/2}\Lambda(s)$, which one checks from the functional equation of $\zeta$, but it has simple poles at $s=k$, from $\zeta(s-k+1)$, and at $s=0$, from $\Gamma(s)\zeta(s)$ with $\zeta(0)=-\frac12$. The series $\sum\sigma_{k-1}(n)q^n$ is not a cusp form, nor even a modular form, since a constant term is missing. The poles encode exactly this missing constant term, and the hypothesis that $\Lambda$ is entire is what rules them out. The converse theorem with poles allowed at $0$ and $k$ produces modular forms $a_0+\sum a(n)q^n$ with $a_0$ determined by the residues.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-ds05">[DS05] F. Diamond, J. Shurman, <i>A First Course in Modular Forms</i>, Graduate Texts in Mathematics 228, Springer, 2005.</li>
+<li id="b-hec36">[Hec36] E. Hecke, Über die Bestimmung Dirichletscher Reihen durch ihre Funktionalgleichung, <i>Math. Ann.</i> 112 (1936), 664–699.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-iwa97">[Iwa97] H. Iwaniec, <i>Topics in Classical Automorphic Forms</i>, Graduate Studies in Mathematics 17, American Mathematical Society, 1997.</li>
+<li id="b-ser73">[Ser73] J.-P. Serre, <i>A Course in Arithmetic</i>, Graduate Texts in Mathematics 7, Springer, 1973.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+const TAU=[0,1,-24,252,-1472,4830,-6048,-16744,84480,-113643,-115920,534612,-370944,-577738,401856,1217160,987136,-6905934,2727432,10661420,-7109760];
+/* ---------- 1. zeros of L(Delta,s) ---------- */
+{
+  const get=canvas('lzCv');const cache={};
+  const fy=(()=>{const M=6000,Y1=7;const ys=new Float64Array(M+1),ws=new Float64Array(M+1);for(let i=0;i<=M;i++){const y=1+(Y1-1)*i/M;let f=0;for(let n=1;n<TAU.length;n++)f+=TAU[n]*Math.exp(-2*Math.PI*n*y);ys[i]=y;ws[i]=f*Math.pow(y,5)*((i===0||i===M)?1:(i%2?4:2))*(Y1-1)/M/3}return{ys,ws,M}})();
+  const Lam=t=>{let s=0;for(let i=0;i<=fy.M;i++)s+=fy.ws[i]*Math.cos(t*Math.log(fy.ys[i]));return 2*s};
+  const data=TM=>{if(cache[TM])return cache[TM];const n=Math.round(TM*20);const out=[];for(let i=0;i<=n;i++){const t=TM*i/n;let g2=t>0?Math.PI*t/Math.sinh(Math.PI*t):1;for(let j=1;j<=5;j++)g2*=j*j+t*t;out.push([t,Lam(t)*Math.pow(2*Math.PI,6)/Math.sqrt(g2)])}
+    const z=[];for(let i=1;i<out.length;i++)if(out[i-1][1]*out[i][1]<0){const [a,fa]=out[i-1],[b,fb]=out[i];z.push(a-fa*(b-a)/(fb-fa))}return cache[TM]={out,z}};
+  const w=widget('lzCv',t=>{const TM=+$('lzT').value;const D=data(TM);const [x,W,H]=get();const L=48,R=W-12,Tp=12,B=H-28;let mx=0;for(const p of D.out)mx=Math.max(mx,Math.abs(p[1]));
+    const PX=xmap(L,R,0,TM),PY=xmap(B,Tp,-mx*1.1,mx*1.1);axes(x,L,R,Tp,B,[0,TM/4,TM/2,3*TM/4,TM].map(v=>[PX(v),String(v)]),[[PY(0),'0']]);
+    line(x,[[L,PY(0)],[R,PY(0)]],C.line,1);const K=Math.max(2,Math.round(t*D.out.length));line(x,D.out.slice(0,K).map(p=>[PX(p[0]),PY(p[1])]),C.def,2);
+    const zs=D.z.filter(z=>z<=D.out[K-1][0]);for(const z of zs){x.fillStyle=C.thm;x.beginPath();x.arc(PX(z),PY(0),4.5,0,7);x.fill()}
+    $('lzOut').textContent=`${zs.length} zeros with 0 < t ≤ ${D.out[K-1][0].toFixed(1)}`+(zs.length?`, the first at t = ${zs.slice(0,4).map(z=>z.toFixed(3)).join(', ')}`:'');
+  });
+  const play=()=>anim('lz',5000,t=>{w.t=t;w.draw(t)});$('lzPlay').onclick=play;$('lzT').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. four squares ---------- */
+{
+  const get=canvas('r4Cv');const NM=400;
+  const r4=(()=>{const r1=new Float64Array(NM+1);for(let a=-20;a<=20;a++)if(a*a<=NM)r1[a*a]++;const conv=(A,B)=>{const C2=new Float64Array(NM+1);for(let i=0;i<=NM;i++)if(A[i])for(let j=0;i+j<=NM;j++)C2[i+j]+=A[i]*B[j];return C2};const r2=conv(r1,r1);return conv(r2,r2)})();
+  const jac=n=>{let s=0;for(let d=1;d<=n;d++)if(n%d===0&&d%4)s+=d;return 8*s};
+  const w=widget('r4Cv',t=>{const N=+$('r4N').value;const [x,W,H]=get();const L=48,R=W-12,Tp=12,B=H-28;let mx=0;for(let n=1;n<=N;n++)mx=Math.max(mx,r4[n]);
+    const PX=xmap(L,R,0,N+1),PY=xmap(B,Tp,0,mx*1.05);axes(x,L,R,Tp,B,[0,N/2,N].map(v=>[PX(v),String(v)]),[0,Math.round(mx/2),Math.round(mx)].map(v=>[PY(v),String(v)]));
+    const K=Math.max(1,Math.round(t*N));let ok=0;const bw=Math.max(1,(R-L)/(N+1)*0.7);
+    for(let n=1;n<=K;n++){x.fillStyle=alpha(C.def,0.55);x.fillRect(PX(n)-bw/2,PY(r4[n]),bw,B-PY(r4[n]));const j=jac(n);if(j===r4[n])ok++;x.fillStyle=C.thm;x.beginPath();x.arc(PX(n),PY(j),Math.min(3,bw),0,7);x.fill()}
+    $('r4Out').textContent=`n = ${K}, r₄(n) = ${r4[K]}, Jacobi's formula ${jac(K)}, agreement for ${ok} of ${K} values`;
+  });
+  const play=()=>anim('r4',5000,t=>{w.t=t;w.draw(t)});$('r4Play').onclick=play;$('r4N').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

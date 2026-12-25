@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 18</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 18: average and large gaps between primes, Cramer's model, admissible tuples, the Hardy-Littlewood conjecture, and the Zhang and Maynard-Tao theorems on bounded gaps, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md on"><a href="module-18.html#start"><b>18</b>Gaps between primes</a><ol id="toc"></ol></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 18</p>
+<h1>Gaps Between Primes</h1>
+
+</div>
+<p class="lede">Let $p_n$ denote the $n$-th prime and $g_n=p_{n+1}-p_n$ the gap after it. By the prime number theorem the gaps have average size $\log p_n$. Two questions about their extremes have driven the subject for a century. How large can $g_n$ be, compared with $\log p_n$? And how small can it be infinitely often? The twin prime conjecture asserts that $g_n=2$ infinitely often. In 2013 Zhang proved that $g_n\lt7\cdot10^7$ infinitely often, and later that year Maynard, and independently Tao, found a much simpler multidimensional sieve which gives $g_n\le600$, and more generally bounded gaps between $m$ consecutive primes for every $m$.</p>
+<p><i>Prerequisites.</i> Chapters 1, 9, 16 and 17.</p>
+</section>
+
+<!-- 18.1 -->
+<section class="sec" id="large" data-t="Average and large gaps">
+<h2><span class="num">18.1</span>Average and large gaps</h2>
+
+<div class="box thm" id="p-avg"><div class="bar"><span class="hd"><b>Proposition 18.1</b> (The average gap)</span><span class="src"><a class="cite" href="#b-mv07">[MV07, Ch. 6]</a><a class="cite" href="#b-pin09">[Pin09]</a></span></div><div class="bd">
+<p>We have
+$$\liminf_{n\to\infty}\frac{g_n}{\log p_n}\le1\le\limsup_{n\to\infty}\frac{g_n}{\log p_n}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $x$ be large and let $N=\pi(2x)-\pi(x)$, so that $N\sim\frac{x}{\log x}$ by the prime number theorem (<a href="module-04.html#t-pnt">Theorem 4.3</a>). The $N-1$ gaps between consecutive primes of $(x,2x]$ add up to less than $x$, so the smallest of them is at most $\frac{x}{N-1}=(1+o(1))\log x$, and it follows a prime $p_n\gt x$, for which $\log p_n\ge\log x$. This proves the first inequality. For the second, let $p_a$ be the largest prime $\le x$ and $p_b$ the smallest prime $\gt2x$. The $N+1$ gaps from $p_a$ to $p_b$ cover $[x,2x]$, so the largest is at least $\frac{x}{N+1}=(1+o(1))\log x$, and it follows a prime $p_n\le2x$, for which $\log p_n\le\log x+\log2$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The integers $m!+2,m!+3,\ldots,m!+m$ are all composite, so there are gaps of length at least $m-1$. Since $\log(m!)\sim m\log m$, this only gives gaps of size about $\frac{\log p}{\log\log p}$, smaller than the average. Large gaps require a cleverer use of the Chinese remainder theorem, together with estimates for smooth numbers (Chapter 25).</p>
+
+<div class="box thm" id="t-rankin"><div class="bar"><span class="hd"><b>Theorem 18.2</b> (Large gaps, Westzynthius 1931, Rankin 1938, Ford–Green–Konyagin–Maynard–Tao 2018)</span><span class="src"><a class="cite" href="#b-ran38">[Ran38]</a><a class="cite" href="#b-fgkmt18">[FGKMT18]</a></span></div><div class="bd">
+<p>Let $G(X)=\max_{p_{n+1}\le X}g_n$. Then $\limsup_{n\to\infty}g_n/\log p_n=\infty$, and more precisely, for large $X$,
+$$G(X)\gg\frac{\log X\,\log\log X\,\log\log\log\log X}{(\log\log\log X)^2}.$$
+Moreover, the implied constant may be taken arbitrarily large.</p></div>
+<details><summary>Idea of proof, step by step</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> A gap of length $y$ appears below $\prod_{p\le x}p$ as soon as one residue class $a_p\bmod p$ for each $p\le x$ covers all of $[1,y]$. Rankin covers almost everything with the classes $0\bmod p$ and the survivors one at a time, and Ford, Green, Konyagin, Maynard and Tao cover the surviving primes many at a time, by random classes that each hit many primes.</p><div class="flow"><span>classes $a_p\bmod p$, $p\le x$</span><span>sieve with $a_p=0$</span><span>survivors are mostly primes</span><span>random classes hit many primes (Maynard)</span><span>hypergraph covering</span><span class=goal>gap $\ge y$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>If the classes $a_p$ cover $[1,y]$, the Chinese remainder theorem gives a run of $y$ composites below $e^{(1+o(1))x}$</td><td><a href="#l-cover">Lemma 18.11</a></td></tr><tr><td>2</td><td>Taking $a_p=0$ or $1$ for small and medium $p$ leaves, in $[1,y]$, few smooth numbers and $\ll\frac{y}{\log x}\cdot\frac{\log\log x}{\log\log\log x}$ survivors with a large prime factor, mostly primes</td><td><a href="#t-rankin38">Theorem 18.13</a>, Steps 2–4</td></tr><tr><td>3</td><td>Rankin covers each survivor with its own prime in $(x/2,x]$. This is the whole of <a href="#t-rankin38">Theorem 18.13</a>, with an absolute constant</td><td>Prime Number Theorem</td></tr><tr><td>4</td><td>For $p\in(x/2,x]$ choose $a_p$ at random, with a distribution built from Maynard’s weights, so that $a_p+p\mathbb Z$ contains $\gg\log k$ surviving primes $q$ among $a_p+ph_1,\ldots,a_p+ph_k$</td><td><a href="#p-maynard">Proposition 18.9</a> with primes as moduli</td></tr><tr><td>5</td><td>Each survivor is hit by about the same number of the random classes, and a probabilistic hypergraph covering lemma (in the spirit of the Rödl nibble) chooses the classes so that almost every survivor is covered</td><td>[FGKMT18, §4, Corollary 3]</td></tr><tr><td>6</td><td>The saving factor $\gg\log k$ per class allows $y$ to be multiplied by any fixed constant, which is the last claim of the theorem</td><td>bookkeeping</td></tr></table><p class="idea"><b>Full proof.</b> Rankin’s part is proved in full as <a href="#t-rankin38">Theorem 18.13</a>. The covering argument is [FGKMT18, §§2–7], about forty pages.</p></div></div></details></div>
+
+<p>In the other direction, every sufficiently long interval contains primes. Hoheisel (1930) proved that $g_n\ll p_n^{\theta}$ for some $\theta\lt1$, and the best exponent known, due to Baker, Harman and Pintz (2001), is $\theta=0.525$. On the Riemann hypothesis, von Koch's theorem $\psi(x)=x+O(\sqrt x\log^2x)$, <a href="module-04.html#t-vonkoch">Corollary 4.19</a>, gives the following bound.</p>
+
+<div class="box thm" id="c-cramer"><div class="bar"><span class="hd"><b>Corollary 18.3</b> (Gaps on the Riemann hypothesis, Cramér, 1920)</span><span class="src"><a class="cite" href="#b-cra20">[Cra20]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 18]</a></span></div><div class="bd">
+<p>Assume the Riemann hypothesis. Then $g_n\ll\sqrt{p_n}\,(\log p_n)^2$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By von Koch's theorem there is a constant $C$ with $|\psi(y)-y|\le C\sqrt y\log^2y$ for $y\ge2$. Let $x$ be large and $h=3C\sqrt x\log^2x$, so that $h\le x$. Then
+$$\psi(x+h)-\psi(x)\ge h-C\sqrt{x+h}\log^2(x+h)-C\sqrt x\log^2x\ge h-2.9\,C\sqrt x\log^2x\gt0$$
+for large $x$. The prime powers $p^k$ with $k\ge2$ in $(x,x+h]$ contribute little. For each $k\ge2$, the number of $k$-th powers in $(x,x+h]$ is at most $(x+h)^{1/k}-x^{1/k}+1\le\frac hk\,x^{1/k-1}+1\le h\,x^{-1/2}+1\ll\log^2x$, each contributes at most $\log(2x)$, and only $k\le2\log x$ can occur. So their total contribution is $O(\log^4x)$, which is smaller than $h-2.9C\sqrt x\log^2x=0.1C\sqrt x\log^2x$ for large $x$, so $(x,x+h]$ contains a prime. Applying this with $x=p_n$ gives $g_n\le h\ll\sqrt{p_n}\log^2p_n$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Cramér (1936) modelled the primes as a random set containing each $n$ independently with probability $\frac1{\log n}$. In this model, $\max_{p_n\le x}g_n\sim\log^2x$ almost surely, and Cramér conjectured that $g_n=O(\log^2p_n)$. Granville (1995) observed that the model ignores divisibility by small primes, and that a corrected model suggests $\limsup g_n/\log^2p_n\ge2e^{-\gamma}=1.12\ldots$. The record gaps found by computation, shown in Figure 2, are consistent with both.</p>
+
+<figure class="viz" data-title="The distribution of gaps">
+<canvas id="gdCv" height="300" aria-label="Histogram of normalized prime gaps against the exponential distribution"></canvas>
+<div class="ctl">primes in $[x,x+10^6]$, $x=$ <select id="gdX"><option value="1000000">10^6</option><option value="10000000" selected>10^7</option><option value="100000000">10^8</option></select><button class="pri" id="gdPlay">Animate</button><span class="out" id="gdOut"></span></div>
+<figcaption><b>Figure 1.</b> The histogram of the normalised gaps $g_n/\log p_n$ for the primes in an interval of length $10^6$, computed by a segmented sieve, against the exponential density $e^{-t}$ (solid curve), which is the prediction of Cramér's model and, for gaps of size $\lambda\log p$, a consequence of the Hardy–Littlewood conjecture by a theorem of Gallagher (1976). The histogram is lumpy at small $t$ because gaps are even, and gaps divisible by $6$ are favoured, through the singular series of Section 18.2.</figcaption>
+</figure>
+
+<figure class="viz" data-title="Record gaps">
+<canvas id="rgCv" height="300" aria-label="Maximal prime gaps against the square of the logarithm"></canvas>
+<div class="ctl">$X=$ <select id="rgX"><option value="1000000">10^6</option><option value="10000000" selected>10^7</option><option value="30000000">3·10^7</option></select><button class="pri" id="rgPlay">Animate</button><span class="out" id="rgOut"></span></div>
+<figcaption><b>Figure 2.</b> The record gaps, that is, the gaps $g_n$ larger than all earlier gaps, plotted at $p_n\le X$, against the curve $\log^2p$ of Cramér's conjecture (solid) and the average gap $\log p$ (dashed). Each record is drawn as a dot at height $g_n$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-18-1-1"><div class="bar"><span class="hd"><b>Example</b> (The average gap in numbers)</span></div><div class="bd"><p>Among the $78498$ primes below $10^6$, the average of $g_n/\log p_n$ is $1.0017$, in line with <a href="#p-avg">Proposition 18.1</a>. The largest gap below $10^6$ is $g_n=114$, following $p_n=492113$, where $114/\log p_n\approx8.7$ and $114/\log^2p_n\approx0.66$.</p></div></div>
+<div class="box rem" id="ex-18-1-2"><div class="bar"><span class="hd"><b>Example</b> (Factorial gaps)</span></div><div class="bd"><p>The $n-1$ consecutive integers $n!+2,\dots,n!+n$ are composite, since $k\mid n!+k$ for $2\le k\le n$. This already shows $\limsup g_n=\infty$, but $n!\approx e^{n\log n}$ gives only $G(X)\gg\log X/\log\log X$, weaker than the average gap $\log X$. <a href="#t-rankin">Theorem 18.2</a> improves on the average by a growing factor.</p></div></div>
+<div class="box exr" id="sx-18-1-1"><div class="bar"><span class="hd"><b>Exercise 18.1.1</b></span></div><div class="bd"><p>Deduce $\liminf g_n/\log p_n\le1$ from the prime number theorem.</p></div>
+<details><summary>Solution</summary><div><p>If $g_n\ge(1+\varepsilon)\log p_n$ for all $n\ge n_0$, then summing over $p_n\le x$ gives $x\ge\sum_{n_0\le n\lt\pi(x)}g_n\ge(1+\varepsilon)\sum\log p_n\sim(1+\varepsilon)x$, by $\theta(x)\sim x$. This is a contradiction.</p></div></details></div>
+<div class="box exr" id="sx-18-1-2"><div class="bar"><span class="hd"><b>Exercise 18.1.2</b></span></div><div class="bd"><p>Compare <a href="#c-cramer">Corollary 18.3</a> with the largest gap below $10^6$.</p></div>
+<details><summary>Solution</summary><div><p>At $p\approx10^6$, $\sqrt p\log^2p\approx1000\cdot190.9\approx1.9\times10^5$, while the actual maximal gap is $114$. The Riemann hypothesis bound is far from the truth, and Cramér's model (Section 18.6) predicts $\log^2p\approx191$ as the right order.</p></div></details></div>
+<div class="box exr" id="sx-18-1-3"><div class="bar"><span class="hd"><b>Exercise 18.1.3</b></span></div><div class="bd"><p>Show that there are gaps of length at least $n$ below $(n+1)!+n+2$, and compare with <a href="#l-cover">Lemma 18.11</a>.</p></div>
+<details><summary>Solution</summary><div><p>The numbers $(n+1)!+2,\dots,(n+1)!+(n+1)$ are $n$ consecutive composites. <a href="#l-cover">Lemma 18.11</a> replaces $(n+1)!$ by the primorial $P(x)$, which is $e^{(1+o(1))x}$ rather than $e^{n\log n}$, and covers more than $x$ consecutive integers by clever choice of residue classes.</p></div></details></div>
+</section>
+
+<!-- 18.2 -->
+<section class="sec" id="tuples" data-t="Admissible tuples">
+<h2><span class="num">18.2</span>Admissible tuples</h2>
+
+<div class="box def" id="d-adm"><div class="bar"><span class="hd"><b>Definition 18.4</b> (Admissible tuples)</span><span class="src"><a class="cite" href="#b-may15">[May15]</a><a class="cite" href="#b-pol14">[Pol14]</a></span></div><div class="bd">
+<p>A set $\mathcal H=\{h_1,\ldots,h_k\}$ of distinct integers is <b>admissible</b> if, for every prime $p$, the residues $h_1,\ldots,h_k\bmod p$ do not cover all residue classes modulo $p$. We write $\nu_{\mathcal H}(p)$ for the number of distinct residues of $\mathcal H$ modulo $p$.</p></div></div>
+
+<p>If $\mathcal H$ is not admissible, then for some $p$ every $n$ has some $n+h_i$ divisible by $p$, so at most finitely many $n$ make all $n+h_i$ prime. For example, $\{0,2,4\}$ is not admissible, because of $p=3$. Admissibility only needs to be checked for $p\le k$, since $k$ numbers cannot cover more than $k$ classes.</p>
+
+<div class="box lem" id="l-admex"><div class="bar"><span class="hd"><b>Lemma 18.5</b> (Admissible tuples exist)</span><span class="src"><a class="cite" href="#b-may15">[May15]</a></span></div><div class="bd">
+<p>For every $k\ge1$, the set of the first $k$ primes larger than $k$ is admissible, and its diameter is $(1+o(1))k\log k$ as $k\to\infty$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $p$ be a prime. If $p\le k$, then every element of the set is a prime larger than $k\ge p$, hence not divisible by $p$, so the class $0\bmod p$ is missed. If $p\gt k$, then $k$ elements occupy at most $k\lt p$ classes. The largest element is $p_{\pi(k)+k}$, and by <a href="module-04.html#c-pn">Corollary 4.4</a> it is $(1+o(1))(\pi(k)+k)\log(\pi(k)+k)=(1+o(1))k\log k$, since $\pi(k)=o(k)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box def" id="cj-hl"><div class="bar"><span class="hd"><b>Conjecture 18.6</b> (The Hardy–Littlewood prime tuples conjecture, 1923)</span><span class="src"><a class="cite" href="#b-hl23">[HL23]</a></span></div><div class="bd">
+<p>Let $\mathcal H=\{h_1,\ldots,h_k\}$ be admissible. Then, as $x\to\infty$,
+$$\#\{n\le x\colon n+h_1,\ldots,n+h_k\text{ are all prime}\}\sim\mathfrak S(\mathcal H)\frac{x}{(\log x)^k},$$
+where the <b>singular series</b> is
+$$\mathfrak S(\mathcal H)=\prod_p\Bigl(1-\frac{\nu_{\mathcal H}(p)}p\Bigr)\Bigl(1-\frac1p\Bigr)^{-k}.$$</p></div></div>
+
+<p>The product converges, because $\nu_{\mathcal H}(p)=k$ for all large $p$ and then the factor is $1+O(k^2/p^2)$, and it is positive exactly when $\mathcal H$ is admissible. For $\mathcal H=\{0,2\}$ it gives the twin prime constant, $\mathfrak S=2C_2=2\prod_{p\gt2}\bigl(1-\frac1{(p-1)^2}\bigr)=1.3203\ldots$ The conjecture for $k=1$ is the prime number theorem, and no case with $k\ge2$ is known.</p>
+
+<div class="box rem" id="ex-18-2-1"><div class="bar"><span class="hd"><b>Example</b> (Admissible and inadmissible triples)</span></div><div class="bd"><p>The triple $\{0,2,4\}$ is not admissible, because $0,2,4$ cover all residues modulo $3$, so one of $n,n+2,n+4$ is divisible by $3$ and only $3,5,7$ is a prime triple. The triple $\{0,2,6\}$ is admissible, as modulo $3$ it occupies only $\{0,2\}$, and modulo $p\ge5$ it has $3\lt p$ elements.</p></div></div>
+<div class="box rem" id="ex-18-2-2"><div class="bar"><span class="hd"><b>Example</b> (Counting twin primes)</span></div><div class="bd"><p>For $\mathcal H=\{0,2\}$, $\mathfrak S(\mathcal H)=2\prod_{p\gt2}\frac{p(p-2)}{(p-1)^2}\approx1.32032$. There are $8169$ twin prime pairs with $p+2\le10^6$. Conjecture 18.6 in the form $1.32032\int_2^x\frac{dt}{\log^2t}$ gives $8248$, while the cruder $1.32032\,x/\log^2x$ gives $6917$.</p></div></div>
+<div class="box exr" id="sx-18-2-1"><div class="bar"><span class="hd"><b>Exercise 18.2.1</b></span></div><div class="bd"><p>Show that $\{0,2,6,8,12\}$ is admissible.</p></div>
+<details><summary>Solution</summary><div><p>Modulo $2$ all elements are even, so the class $1$ is missed. Modulo $3$ the residues are $0,2,0,2,0$, missing $1$. Modulo $5$ they are $0,2,1,3,2$, missing $4$. For $p\ge7$, five elements cannot cover $p$ classes.</p></div></details></div>
+<div class="box exr" id="sx-18-2-2"><div class="bar"><span class="hd"><b>Exercise 18.2.2</b></span></div><div class="bd"><p>Show that the product defining $\mathfrak S(\mathcal H)$ converges.</p></div>
+<details><summary>Solution</summary><div><p>For $p$ larger than the diameter of $\mathcal H$, $\nu_{\mathcal H}(p)=k$, and $(1-\frac kp)(1-\frac1p)^{-k}=1-\binom k2\frac1{p^2}+O(\frac1{p^3})$, since the terms of order $\frac1p$ cancel. So the factors are $1+O(p^{-2})$ and the product converges absolutely.</p></div></details></div>
+<div class="box exr" id="sx-18-2-3"><div class="bar"><span class="hd"><b>Exercise 18.2.3</b></span></div><div class="bd"><p>Check <a href="#l-admex">Lemma 18.5</a> for $k=5$.</p></div>
+<details><summary>Solution</summary><div><p>The first five primes larger than $5$ are $7,11,13,17,19$. Modulo $2$ they are all odd, modulo $3$ they give $1,2,1,2,1$, modulo $5$ they give $2,1,3,2,4$, missing $0$. For $p\ge7$, $p$ itself is missed, since no element other than possibly $p$ is divisible by $p$ and any $p\in\mathcal H$ is the only multiple. The diameter is $12$, compared with $k\log k\approx8$.</p></div></details></div>
+</section>
+
+<!-- 18.3 -->
+<section class="sec" id="maynard" data-t="Bounded gaps">
+<h2><span class="num">18.3</span>Bounded gaps</h2>
+
+<p>The approach of Goldston, Pintz and Yıldırım (2005), refined by Maynard and Tao, rests on a simple detection principle.</p>
+
+<div class="box lem" id="l-detect"><div class="bar"><span class="hd"><b>Lemma 18.7</b> (Detecting many primes in a tuple)</span><span class="src"><a class="cite" href="#b-gpy09">[GPY09]</a><a class="cite" href="#b-may15">[May15]</a></span></div><div class="bd">
+<p>Let $\mathcal H=\{h_1,\ldots,h_k\}$, let $m\ge1$ be an integer, and let $w_n\ge0$ be weights. If
+$$\sum_{N\lt n\le2N}w_n\Bigl(\sum_{i=1}^k\mathbf 1_{\mathbb P}(n+h_i)-m\Bigr)\gt0,$$
+where $\mathbf 1_{\mathbb P}$ is the indicator function of the primes, then some $n\in(N,2N]$ has at least $m+1$ primes among $n+h_1,\ldots,n+h_k$.</p></div>
+<details><summary>Proof</summary><div>
+<p>If every $n\in(N,2N]$ had at most $m$ primes among the $n+h_i$, then every bracket would be $\le0$, and, since $w_n\ge0$, so would the sum. <span class="qed">∎</span></p></div></details></div>
+
+<p>The art lies in choosing weights $w_n$ that are large when many $n+h_i$ are prime and whose sums can be evaluated. Goldston, Pintz and Yıldırım used Selberg-type weights $w_n=\bigl(\sum_{d\mid\prod_i(n+h_i)}\lambda_d\bigr)^2$ with $\lambda_d$ a smooth function of $\frac{\log d}{\log R}$. With these weights the method just fails to give $m=1$ unconditionally. Maynard's idea was to let the weights depend on the divisors of each $n+h_i$ separately.</p>
+
+<div class="box def" id="d-maynard"><div class="bar"><span class="hd"><b>Definition 18.8</b> (Maynard's weights)</span><span class="src"><a class="cite" href="#b-may15">[May15]</a></span></div><div class="bd">
+<p>Let $\mathcal H$ be admissible, let $W=\prod_{p\le\log\log\log N}p$, and fix a residue class $v_0\bmod W$ with $(v_0+h_i,W)=1$ for all $i$. Let $R=N^{\theta/2-\delta}$ for a small $\delta\gt0$, and let $F\colon[0,\infty)^k\to\mathbb R$ be a smooth function supported on the simplex $\{t_1+\cdots+t_k\le1\}$. For $n\equiv v_0\pmod W$ put
+$$w_n=\Bigl(\sum_{d_1\mid n+h_1,\ldots,d_k\mid n+h_k}\lambda_{d_1,\ldots,d_k}\Bigr)^2,$$
+where $\lambda_{d_1,\ldots,d_k}$ is supported on squarefree $d=d_1\cdots d_k\lt R$ coprime to $W$, and is given by
+$$\lambda_{d_1,\ldots,d_k}=\Bigl(\prod_i\mu(d_i)d_i\Bigr)\sum_{\substack{r_1,\ldots,r_k\\d_i\mid r_i,\ (r_i,W)=1}}\frac{\mu(r_1\cdots r_k)^2}{\prod_i\varphi(r_i)}\,F\Bigl(\frac{\log r_1}{\log R},\ldots,\frac{\log r_k}{\log R}\Bigr).$$
+Put $w_n=0$ for $n\not\equiv v_0\pmod W$.</p></div></div>
+
+<div class="box lem" id="l-ggpy"><div class="bar"><span class="hd"><b>Lemma 18.17</b> (Sums of multiplicative weights against a smooth function)</span><span class="src"><a class="cite" href="#b-may15">[May15, Lemma 6.1]</a><a class="cite" href="#b-gpy09">[GPY09]</a></span></div><div class="bd">
+<p>Let $\mathcal P$ be a set of primes with $L=1+\sum_{p\in\mathcal P}\frac{\log p}p$ finite. Let $h\ge0$ be a multiplicative function supported on squarefree integers, with $h(p)=0$ for $p\in\mathcal P$ and $|h(p)-\frac1p|\le\frac2{p^2}$ for $p\notin\mathcal P$, and put
+$$\mathfrak S=\prod_p\Bigl(1-\frac1p\Bigr)\bigl(1+h(p)\bigr).$$
+Then, with absolute implied constants,
+$$A(x)=\sum_{d\lt x}h(d)=\mathfrak S\bigl(\log x+O(L)\bigr)\qquad(x\ge1).$$
+Moreover, let $0=a_0\lt a_1\lt\cdots\lt a_m=1$, and let $G\colon[0,1]\to\mathbb R$ be such that $G$ restricted to each $[a_{i-1},a_i)$ extends to a continuously differentiable function on $[a_{i-1},a_i]$. With $G_{\max}=\sup(|G|+|G'|)$, for $z\gt1$,
+$$\sum_{d\lt z}h(d)\,G\Bigl(\frac{\log d}{\log z}\Bigr)=\mathfrak S\log z\int_0^1G(u)\,du+O\bigl(m\,\mathfrak SLG_{\max}\bigr).$$</p></div>
+<details><summary>Proof</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> For squarefree $n$, $\log n=\sum_{p\mid n}\log p$. Summing $h(n)\log n$ in two ways shows that $A(x)$ almost solves $A(x)\log x=2\int_1^xA(t)\,\frac{dt}t$, whose solutions are $c\log x$, and the Dirichlet series of $h$ near $s=0$ shows $c=\mathfrak S$. Partial summation then brings in $G$.</p><div class="flow"><span>$\log n=\sum_{p\mid n}\log p$</span><span>$A\log x=2\int_1^x A\,\frac{dt}t+O(LA)$</span><span>$A=c(\log x+O(L))$</span><span>$c=\mathfrak S$</span><span class=goal>insert $G$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$\sum_{n\lt x}h(n)\log n=I(x)+O\bigl(LA(x)\bigr)$, where $I(x)=\int_1^xA(t)\,\frac{dt}t$</td><td>Mertens' theorem 1.16, $h\ge0$</td></tr><tr><td>2</td><td>$|A(x)\log x-2I(x)|\le CLA(x)$</td><td>$\log x=\log n+\log\frac xn$</td></tr><tr><td>3</td><td>$I/(\log x-CL)^2$ decreases and $I/(\log x+CL)^2$ increases to a common limit $K$, so $A(x)=2K(\log x+O(L))$</td><td>a differential inequality for $\log I$</td></tr><tr><td>4</td><td>$2K=\mathfrak S$</td><td>$s\sum_nh(n)n^{-s}$ as $s\to0^+$, Euler product</td></tr><tr><td>5</td><td>The weighted sum, piece by piece</td><td>partial summation</td></tr></table><p class="idea"><b>Full proof.</b> Given in full below.</p></div><p>The table lists the uses in the proof of <a href="#p-maynard">Proposition 18.9</a>, where $W=\prod_{p\le D_0}p$ and $r_i$ are coprime to $W$.</p><table class="road"><tr><th>where</th><th>$\mathcal P$</th><th>$h(p)$, $p\notin\mathcal P$</th><th>$\mathfrak S$</th><th>$L$</th></tr><tr><td>notation, Step 4</td><td>$p\mid W$</td><td>$\frac1{p-1}$</td><td>$\frac{\varphi(W)}W$</td><td>$\ll\log D_0$</td></tr><tr><td>Step 8, sum over $a_m$</td><td>$p\mid W\prod_{i\ne m}r_i$</td><td>$\frac1{p-1}$</td><td>$\frac{\varphi(W)}W\prod_{i\ne m}\frac{\varphi(r_i)}{r_i}$</td><td>$\ll\log\log R$</td></tr><tr><td>Step 8, sum over $u$</td><td>$p\mid W$</td><td>$\frac{(p-1)^2}{p^2(p-2)}$</td><td>$\frac{\varphi(W)}W\bigl(1+O(D_0^{-1})\bigr)$</td><td>$\ll\log D_0$</td></tr></table><p>The hypothesis $|h(p)-\frac1p|\le\frac2{p^2}$ holds in these cases since $\frac1{p-1}-\frac1p=\frac1{p(p-1)}$ and $\frac{(p-1)^2}{p^2(p-2)}-\frac1p=\frac1{p^2(p-2)}$, and $2\in\mathcal P$ each time. In the second row, each prime $p\gt\log R$ dividing $\prod r_i\lt R^k$ contributes at most $\frac{\log\log R}{\log R}$ to $L$, and there are $O(\log R)$ of them, so $L\ll\log\log R$.</p>
+<p>Throughout, $C$ denotes a suitable absolute constant. Note that $h(p)\le\frac2p$ for all $p$, and $A$ is nondecreasing with $A(x)=1$ for $1\lt x\le2$.</p>
+<p><i>Step 1. The sum weighted by $\log n$.</i> Each $n$ in the support of $h$ is squarefree, so $\log n=\sum_{p\mid n}\log p$, and writing $n=pm$ with $p\nmid m$,
+$$\sum_{n\lt x}h(n)\log n=\sum_ph(p)\log p\,A_p\Bigl(\frac xp\Bigr),\qquad A_p(y)=\sum_{m\lt y,\ p\nmid m}h(m).$$
+The terms of $A(y)$ with $p\mid m$ are $h(p)A_p(y/p)$, so $0\le A(y)-A_p(y)\le h(p)A(y)$. Since $\sum_ph(p)^2\log p\le\sum_p\frac{4\log p}{p^2}\le C$, replacing $A_p$ by $A$ costs at most $CA(x)$. Next, exchanging the order of summation,
+$$\sum_ph(p)\log p\,A\Bigl(\frac xp\Bigr)=\sum_{m\lt x}h(m)\sum_{p\lt x/m}h(p)\log p.$$
+For $y\gt1$, Mertens' theorem 1.16 and $|h(p)-\frac1p|\le\frac2{p^2}$ give
+$$\sum_{p\lt y}h(p)\log p=\sum_{p\lt y}\frac{\log p}p-\sum_{p\in\mathcal P,\,p\lt y}\frac{\log p}p+O(1)=\log y+O(L).$$
+Since $\sum_{m\lt x}h(m)\log\frac xm=\int_1^xA(t)\,\frac{dt}t=I(x)$, we obtain $\sum_{n\lt x}h(n)\log n=I(x)+O\bigl(LA(x)\bigr)$.</p>
+<p><i>Step 2. An integral equation.</i> Writing $\log x=\log n+\log\frac xn$ inside $A(x)\log x=\sum_{n\lt x}h(n)\log x$ and using Step 1,
+$$\bigl|A(x)\log x-2I(x)\bigr|\le CLA(x)\qquad(x\ge1).$$</p>
+<p><i>Step 3. Solving it.</i> Put $u=\log x$ and $u_0=2CL$, and write $I$ and $A$ as functions of $u$, so that $\frac{dI}{du}=A$ except at the points $\log n$. For $u\gt u_0$, Step 2 gives $A(u+CL)\ge2I$ and $A(u-CL)\le2I$, so
+$$\frac2{u+CL}\le\frac{d\log I}{du}\le\frac2{u-CL}.$$
+Hence $J_-(u)=I/(u-CL)^2$ is nonincreasing and $J_+(u)=I/(u+CL)^2$ is nondecreasing on $(u_0,\infty)$. Since $J_+\le J_-$ and $J_-/J_+=\bigl(\frac{u+CL}{u-CL}\bigr)^2\to1$, both tend to a common limit $K$, and $K(u-CL)^2\le I\le K(u+CL)^2$. Inserting this in Step 2, $A=2I/(u+\vartheta CL)$ with $|\vartheta|\le1$, and since $u+\vartheta CL\ge u/2$,
+$$A(x)=2K\bigl(\log x+O(L)\bigr)\qquad(\log x\ge u_0).$$
+For $\log x\lt u_0$, monotonicity gives $0\le A(x)\le A(e^{u_0})=O(KL)$, and $2K\log x=O(KL)$, so the formula holds for all $x\ge1$.</p>
+<p><i>Step 4. The constant.</i> For $s\gt0$ the Dirichlet series of $h$ converges, since $\prod_p(1+2p^{-1-s})\lt\infty$, and by partial summation and Step 3,
+$$s\sum_nh(n)n^{-s}=s^2\int_1^\infty A(t)t^{-1-s}\,dt=2K+O(KLs)\to2K\qquad(s\to0^+).$$
+On the other hand $\sum_nh(n)n^{-s}=\prod_p(1+h(p)p^{-s})=\zeta(1+s)E(s)$ with $E(s)=\prod_p(1+h(p)p^{-s})(1-p^{-1-s})$. For $p\notin\mathcal P$ the factor is $1+O(p^{-2})$ uniformly in $s\ge0$, and for $p\in\mathcal P$ it is $1-p^{-1-s}$, with $\sum_{p\in\mathcal P}p^{-1}\le2L$. So the product converges uniformly on $s\ge0$, and $E(s)\to E(0)=\mathfrak S$. Comparing $\zeta(1+s)$ with $\int_1^\infty t^{-1-s}\,dt$ gives $\frac1s\le\zeta(1+s)\le1+\frac1s$, so $s\zeta(1+s)\to1$. Hence $2K=\mathfrak S$, which proves the first formula.</p>
+<p><i>Step 5. Partial summation.</i> Let $[a,b)=[a_{i-1},a_i)$, let $f(t)=G(\log t/\log z)$, extended continuously differentiably to $[z^a,z^b]$, and put $\alpha=z^a$, $\beta=z^b$. Writing $f(n)=f(\beta)-\int_n^\beta f'(t)\,dt$,
+$$\sum_{\alpha\le n\lt\beta}h(n)f(n)=f(\beta)A(\beta)-f(\alpha)A(\alpha)-\int_\alpha^\beta A(t)f'(t)\,dt.$$
+Insert $A(t)=\mathfrak S\log t+E(t)$ with $|E(t)|\le C\mathfrak SL$. With $t=z^v$, the main terms are
+$$\begin{aligned}\mathfrak S\log z\Bigl(bG(b^-)-aG(a)-\int_a^bvG'(v)\,dv\Bigr)=\mathfrak S\log z\int_a^bG(v)\,dv,\end{aligned}$$
+by integration by parts, and the terms with $E$ are at most $C\mathfrak SL\bigl(2\sup|G|+\int_a^b|G'|\bigr)\le3C\mathfrak SLG_{\max}$. Summing over the $m$ pieces gives the second formula. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="p-maynard"><div class="bar"><span class="hd"><b>Proposition 18.9</b> (Maynard's asymptotic formulas)</span><span class="src"><a class="cite" href="#b-may15">[May15]</a><a class="cite" href="#b-pol14">[Pol14]</a></span></div><div class="bd">
+<p>Assume that the primes have level of distribution $\theta$, in the sense that the Bombieri–Vinogradov estimate of <a href="module-09.html#t-bv">Theorem 9.6</a> holds with $Q=x^{\theta-\varepsilon}$ for every $\varepsilon\gt0$. Then, with the weights of <a href="#d-maynard">Definition 18.8</a>,
+$$S_1=\sum_{N\lt n\le2N}w_n=\bigl(1+o(1)\bigr)\frac{\varphi(W)^kN(\log R)^k}{W^{k+1}}I_k(F),$$
+$$S_2=\sum_{N\lt n\le2N}w_n\sum_{i=1}^k\mathbf 1_{\mathbb P}(n+h_i)=\bigl(1+o(1)\bigr)\frac{\varphi(W)^kN(\log R)^{k+1}}{W^{k+1}\log N}\sum_{m=1}^kJ_k^{(m)}(F),$$
+where
+$$I_k(F)=\int_{[0,1]^k}F(t)^2\,dt,\qquad J_k^{(m)}(F)=\int_{[0,1]^{k-1}}\Bigl(\int_0^1F(t)\,dt_m\Bigr)^2\prod_{i\ne m}dt_i.$$</p></div>
+<details><summary>Proof</summary><div>
+<div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Both sums are quadratic forms in the $\lambda_d$. Counting $n$ in residue classes, or primes in residue classes by the level of distribution, turns each into a diagonal form in the variables $y_r$ of <a href="#l-invert">Lemma 18.14</a>, and the diagonal sums become the integrals $I_k$ and $J_k^{(m)}$ by <a href="#l-ggpy">Lemma 18.17</a>.</p><div class="flow"><span>$\sum w_n$, $\sum w_n\mathbf 1_{\mathbb P}(n+h_m)$</span><span>quadratic forms in $\lambda$</span><span>diagonal forms in $y_r$, $y^{(m)}_r$</span><span><a href="#l-ggpy">Lemma 18.17</a></span><span class=goal>$I_k(F)$, $J_k^{(m)}(F)$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$S_1=\frac NW\sum_u\frac{y_u^2}{\prod\varphi(u_i)}$ up to small errors</td><td>Chinese remainder theorem, <a href="#l-invert">Lemma 18.14</a></td></tr><tr><td>2</td><td>$S_2^{(m)}=\frac{N}{\varphi(W)\log N}\sum_u\frac{(y^{(m)}_u)^2}{\prod g(u_i)}$ up to small errors</td><td>level of distribution $\theta$</td></tr><tr><td>3</td><td>$y^{(m)}_r$ is $y_r$ with the $m$-th variable summed against $1/\varphi$</td><td><a href="#l-invert">Lemma 18.14</a></td></tr><tr><td>4</td><td>The diagonal sums are Riemann sums for $I_k(F)$ and $J_k^{(m)}(F)$</td><td><a href="#l-ggpy">Lemma 18.17</a></td></tr></table><p class="idea"><b>Full proof.</b> The proof below, following [May15, §§5–6].</p></div>
+<p><i>Notation.</i> $D_0=\log\log\log N$, so $W=\prod_{p\le D_0}p\ll(\log\log N)^2$, and every prime dividing some $d$ in the support of $\lambda$ exceeds $D_0$. Put $y_r=F(\frac{\log r_1}{\log R},\ldots,\frac{\log r_k}{\log R})$ for $r=(r_1,\ldots,r_k)$ with $\prod r_i$ squarefree and coprime to $W$, and $y_r=0$ otherwise, so that $\lambda$ and $y$ are related as in <a href="#l-invert">Lemma 18.14</a>. Let $y_{\max}=\sup|F|$. Write $\varphi(r)=\prod\varphi(r_i)$ and similarly for other functions of tuples, and let $g$ be the totally multiplicative function with $g(p)=p-2$. Finally put
+$$B=\frac{\varphi(W)\log R}W.$$
+By <a href="#l-ggpy">Lemma 18.17</a>, $\sum_{u\lt R,(u,W)=1}\mu^2(u)/\varphi(u)\ll B$.</p>
+<p><i>Step 1. Size of $\lambda$.</i> In <a href="#d-maynard">Definition 18.8</a>, write $r_i=d_ia_i$. Then
+$$|\lambda_d|\le y_{\max}\frac{d}{\varphi(d)}\sum_{a_1\cdots a_k\lt R}\frac{\mu^2(a_1\cdots a_k)}{\varphi(a_1\cdots a_k)}\le y_{\max}\frac d{\varphi(d)}\Bigl(\sum_{a\lt R}\frac{\mu^2(a)}{\varphi(a)}\Bigr)^k\ll y_{\max}(\log R)^{k+1}.$$</p>
+<p><i>Step 2. $S_1$ as a quadratic form.</i> Expanding the square,
+$$S_1=\sum_{d,e}\lambda_d\lambda_e\#\bigl\{N\lt n\le2N:\ n\equiv v_0\ (W),\ [d_i,e_i]\mid n+h_i\ \text{for all }i\bigr\}.$$
+If a prime $p$ divides both $[d_i,e_i]$ and $[d_j,e_j]$ with $i\ne j$, then $p\mid h_i-h_j$, impossible since $p\gt D_0\gt|h_i-h_j|$ for large $N$. So the count is $0$ unless $(d_i,e_j)=1$ for all $i\ne j$, and then, by the Chinese remainder theorem (the moduli $W,[d_1,e_1],\ldots$ being coprime), it equals $\frac N{W\prod_i[d_i,e_i]}+O(1)$. The $O(1)$ terms contribute $\ll\lambda_{\max}^2\bigl(\sum_{d\lt R}\tau_k(d)\bigr)^2\ll y_{\max}^2R^2(\log R)^{4k}$, which is $o(NB^k/W)$ because $R^2=N^{\theta-2\delta}$. Hence
+$$S_1=\frac NW\mathop{{\sum}'}_{d,e}\frac{\lambda_d\lambda_e}{\prod_i[d_i,e_i]}+o\Bigl(\frac{NB^k}W\Bigr),$$
+where the dash means $(d_i,e_j)=1$ for $i\ne j$.</p>
+<p><i>Step 3. Diagonalising $S_1$.</i> Insert $\frac1{[d_i,e_i]}=\frac1{d_ie_i}\sum_{u_i\mid d_i,e_i}\varphi(u_i)$, and remove the dash by $\sum_{s_{ij}\mid d_i,e_j}\mu(s_{ij})$ for $i\ne j$. Then the sum over $d$ and $e$ splits into $\sum_{d\colon a\mid d}\frac{\lambda_d}{d_1\cdots d_k}$ times the same sum over $e$, with $a_i=u_i\prod_{j\ne i}s_{ij}$ and $b_j=u_j\prod_{i\ne j}s_{ij}$. By <a href="#l-invert">Lemma 18.14</a> this is $y_a\frac{\mu(a)}{\varphi(a)}$ and $y_b\frac{\mu(b)}{\varphi(b)}$. Only squarefree $a$ and $b$ count, so the $s_{ij}$ are coprime to everything else, and we get
+$$\mathop{{\sum}'}_{d,e}\frac{\lambda_d\lambda_e}{\prod[d_i,e_i]}=\sum_u\frac1{\varphi(u)}\sum_{s}\Bigl(\prod_{i\ne j}\frac{\mu(s_{ij})}{\varphi(s_{ij})^2}\Bigr)y_ay_b.$$
+The terms with all $s_{ij}=1$ give $\sum_uy_u^2/\varphi(u)$. If some $s_{ij}\ne1$, then $s_{ij}\gt D_0$, and since $\sum_{s\gt D_0}\mu^2(s)/\varphi(s)^2\ll D_0^{-1}$, those terms total $\ll y_{\max}^2B^k/D_0$. So
+$$S_1=\frac NW\sum_u\frac{y_u^2}{\varphi(u)}+O\Bigl(\frac{y_{\max}^2NB^k}{WD_0}\Bigr)+o\Bigl(\frac{NB^k}W\Bigr).$$</p>
+<p><i>Step 4. Evaluating $S_1$.</i> Drop the condition that the $u_i$ be pairwise coprime, at a cost $\ll y_{\max}^2B^k/D_0$ as in Step 3. Then apply <a href="#l-ggpy">Lemma 18.17</a> with $\mathcal P=\{p\mid W\}$ and $h(p)=\frac1{p-1}$ to the sum over $u_1$, with $G(t)=F(t,t_2,\ldots,t_k)^2$, then to $u_2$, and so on. Each step contributes a factor $B$ and an integral, with relative error $O(\log D_0/\log R)$. This gives $\sum_uy_u^2/\varphi(u)=B^k\bigl(I_k(F)+o(1)\bigr)$, and since $\frac NWB^k=\frac{\varphi(W)^kN(\log R)^k}{W^{k+1}}$, the formula for $S_1$ follows.</p>
+<p><i>Step 5. $S_2$ as a quadratic form.</i> Fix $m$ and let $S_2^{(m)}=\sum_nw_n\mathbf 1_{\mathbb P}(n+h_m)$. If $n+h_m$ is a prime, it exceeds $N\gt R$, so it is not divisible by $[d_m,e_m]\lt R^2$ unless $d_m=e_m=1$. For the other terms, as in Step 2, the conditions say that $n+h_m$ lies in one reduced residue class modulo $q=W\prod_{i\ne m}[d_i,e_i]\le WR^2\le N^{\theta-\delta}$. Let $X_N$ be the number of primes in $(N+h_m,2N+h_m]$ and $E(N,q)$ the largest deviation of a reduced class from $X_N/\varphi(q)$. Then
+$$S_2^{(m)}=\frac{X_N}{\varphi(W)}\mathop{{\sum}'}_{\substack{d,e\\d_m=e_m=1}}\frac{\lambda_d\lambda_e}{\prod_{i\ne m}\varphi([d_i,e_i])}+O\Bigl(\lambda_{\max}^2\sum_{q\le N^{\theta-\delta}}\mu^2(q)\tau_{3k}(q)E(N,q)\Bigr).$$
+Each $q$ arises from $\le\tau_{3k}(q)$ pairs $(d,e)$. By Cauchy–Schwarz, the trivial bound $E(N,q)\ll N/\varphi(q)$, and the level of distribution $\theta$ (<a href="module-09.html#t-bv">Theorem 9.6</a> for $\theta=\frac12$, transferred from $\psi$ to $\pi$ by partial summation), the error is $\ll y_{\max}^2N(\log N)^{-A}$ for any $A$.</p>
+<p><i>Step 6. Diagonalising $S_2$.</i> Now use $\frac1{\varphi([d,e])}=\frac1{\varphi(d)\varphi(e)}\sum_{u\mid d,e}g(u)$, valid for squarefree $d,e$ because $\varphi((d,e))=\sum_{u\mid(d,e)}g(u)$. Exactly as in Step 3, with
+$$y_r^{(m)}=\mu(r)g(r)\sum_{d\colon r\mid d,\ d_m=1}\frac{\lambda_d}{\varphi(d)}\qquad(r_m=1),$$
+in place of the sums of <a href="#l-invert">Lemma 18.14</a>, we get
+$$S_2^{(m)}=\frac{X_N}{\varphi(W)}\sum_{u\colon u_m=1}\frac{(y_u^{(m)})^2}{g(u)}+O\Bigl(\frac{y_{\max}^2NB^{k+1}}{\varphi(W)\log N\,D_0}\Bigr).$$</p>
+<p><i>Step 7. The new variables.</i> Insert the definition of $\lambda_d$ into $y^{(m)}_r$ and exchange sums. For $i\ne m$ and squarefree $a_i$ with $r_i\mid a_i$,
+$$\sum_{r_i\mid d_i\mid a_i}\frac{\mu(d_i)d_i}{\varphi(d_i)}=\frac{\mu(r_i)r_i}{\varphi(r_i)}\cdot\frac{\mu(a_i/r_i)}{\varphi(a_i/r_i)},$$
+since $1-\frac p{p-1}=-\frac1{p-1}$. Writing $a_i=r_ie_i$, so that $\varphi(a_i)=\varphi(r_i)\varphi(e_i)$, this gives
+$$y^{(m)}_r=\prod_{i\ne m}\frac{g(r_i)r_i}{\varphi(r_i)^2}\sum_{a_m}\sum_{e}\frac{y_{(r_1e_1,\ldots,a_m,\ldots,r_ke_k)}\,\mu(e)}{\varphi(a_m)\varphi(e)^2}.$$
+The terms with some $e_i\ne1$ have $e_i\gt D_0$ and total $\ll y_{\max}B/D_0$. Moreover $\frac{g(p)p}{\varphi(p)^2}=1+O(p^{-2})$, so the first factor is $1+O(D_0^{-1})$. Hence
+$$y^{(m)}_r=\sum_{a_m}\frac{y_{(r_1,\ldots,r_{m-1},a_m,r_{m+1},\ldots,r_k)}}{\varphi(a_m)}+O\Bigl(\frac{y_{\max}B}{D_0}\Bigr).$$</p>
+<p><i>Step 8. Evaluating $S_2$.</i> By <a href="#l-ggpy">Lemma 18.17</a> with $\mathcal P=\{p\mid W\prod_{i\ne m}r_i\}$ and $h(p)=\frac1{p-1}$, for which $L\ll\log\log R$, the sum over $a_m$ equals $B\prod_{i\ne m}\frac{\varphi(r_i)}{r_i}\int_0^1F(\ldots,t_m,\ldots)\,dt_m+O(y_{\max}\frac{\varphi(W)\log\log R}W)$. After squaring, the factor $\prod_{i\ne m}\varphi(u_i)^2/u_i^2$ combines with $1/g(u)$ into a multiplicative weight whose value at $p\nmid W$ is $\frac{(p-1)^2}{p^2(p-2)}=\frac1p\bigl(1+O(p^{-2})\bigr)$. Applying <a href="#l-ggpy">Lemma 18.17</a> $k-1$ times with these weights (the third row of the table in its proof) gives
+$$\sum_{u\colon u_m=1}\frac{(y^{(m)}_u)^2}{g(u)}=B^{k+1}\bigl(J_k^{(m)}(F)+o(1)\bigr).$$
+Finally $X_N=(1+o(1))\frac N{\log N}$, so $S_2^{(m)}=(1+o(1))\frac{\varphi(W)^kN(\log R)^{k+1}}{W^{k+1}\log N}J_k^{(m)}(F)$. Summing over $m$ gives the formula for $S_2$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-maynard"><div class="bar"><span class="hd"><b>Theorem 18.10</b> (The Maynard–Tao theorem, 2013)</span><span class="src"><a class="cite" href="#b-may15">[May15]</a><a class="cite" href="#b-pol14">[Pol14]</a></span></div><div class="bd">
+<p>For every $m\ge1$ there is a constant $C_m$ such that $p_{n+m}-p_n\le C_m$ for infinitely many $n$. One may take $C_m\ll m^3e^{4m}$. Moreover,
+$$\liminf_{n\to\infty}(p_{n+1}-p_n)\le600.$$</p></div>
+<details><summary>Proof, given <a href="#p-maynard">Proposition 18.9</a> and two numerical facts</summary><div>
+<p><i>Step 1. The criterion.</i> Let $M_k=\sup_F\frac{\sum_mJ^{(m)}_k(F)}{I_k(F)}$, the supremum over smooth nonzero $F$ supported on the simplex. By <a href="#p-maynard">Proposition 18.9</a>, for $\rho\gt0$,
+$$S_2-\rho S_1=\frac{\varphi(W)^kN(\log R)^k}{W^{k+1}}\Bigl(\frac{\log R}{\log N}\sum_mJ^{(m)}_k(F)-\rho I_k(F)+o(1)\Bigr),$$
+and $\frac{\log R}{\log N}=\frac\theta2-\delta$. If $M_k\gt\frac{2\rho}\theta$, we can choose $F$ and then $\delta$ so that the bracket is positive for large $N$. Taking $\rho=m$ and $w_n$ as in <a href="#d-maynard">Definition 18.8</a>, <a href="#l-detect">Lemma 18.7</a> shows that some $n$ has at least $m+1$ primes among $n+h_1,\ldots,n+h_k$, and since $N$ can be taken arbitrarily large, there are infinitely many such $n$.</p>
+<p><i>Step 2. The numerical facts.</i> The Bombieri–Vinogradov theorem gives $\theta=\frac12$, so we need $M_k\gt4m$. Maynard proved, by choosing $F(t)=\prod_ig(kt_i)$ for a suitable one-variable function $g$ and using concentration of measure, that $M_k\gt\log k-2\log\log k-2$ for all large $k$, and found, by optimising over symmetric polynomials in $t_1,\ldots,t_k$ numerically, that $M_{105}\gt4$.</p>
+<p><i>Step 3. Conclusion.</i> For a given $m$, choose $k$ with $\log k-2\log\log k-2\gt4m$, which is possible with $k\ll m^2e^{4m}$, and an admissible $\mathcal H$ of size $k$ and diameter $\ll k\log k\ll m^3e^{4m}$, by <a href="#l-admex">Lemma 18.5</a>. By Steps 1 and 2, infinitely many $n$ have $m+1$ primes among $n+h_i$, and then $p_{j+m}-p_j\le h_k-h_1$ for the first of these primes $p_j$. For $m=1$, use $M_{105}\gt4$ and an admissible $105$-tuple of diameter $600$, which exists by a computer search. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="f-gaps"><div class="bar"><span class="hd"><b>Open problem</b> (How small are prime gaps?)</span><span class="src"><a class="cite" href="#b-zha14">[Zha14]</a><a class="cite" href="#b-pol14">[Pol14]</a></span></div><div class="bd">
+<p>Zhang (2013) obtained the first bounded gap, $\liminf g_n\lt7\cdot10^7$, by proving a level of distribution $\theta=\frac12+\frac1{584}$ for smooth moduli, which goes beyond Bombieri–Vinogradov, and combining it with the GPY method. The Polymath project (2014), combining Zhang's ideas with Maynard's sieve, reduced the bound to $\liminf g_n\le246$. Under the Elliott–Halberstam conjecture ($\theta=1$) the method gives $12$, and under a generalised form of it, $6$. Because of the parity problem (Chapter 17), none of these methods can reach $2$, and the twin prime conjecture remains open.</p></div></div>
+
+<div class="box rem" id="ex-18-3-1"><div class="bar"><span class="hd"><b>Example</b> (The number six hundred)</span></div><div class="bd"><p>Maynard showed numerically that $M_{105}\gt4$. With $\theta=\frac12$ from the Bombieri–Vinogradov theorem, <a href="#p-maynard">Proposition 18.9</a> and <a href="#l-detect">Lemma 18.7</a> then give infinitely many $n$ with at least two primes among $n+h_1,\dots,n+h_{105}$, for any admissible $105$-tuple. An admissible $105$-tuple of diameter $600$ exists, which is the source of $\liminf g_n\le600$ in <a href="#t-maynard">Theorem 18.10</a>.</p></div></div>
+<div class="box rem" id="ex-18-3-2"><div class="bar"><span class="hd"><b>Example</b> (A constant test function)</span></div><div class="bd"><p>For $F=1$ on the simplex in $k$ variables, $I_k(F)=\frac1{k!}$ and each $J_k^{(m)}(F)=\frac2{(k+1)!}$, so the ratio is $\frac{2k}{k+1}$. For $k=2$ this is $\frac43$. It never reaches $2$, which shows why a clever choice of $F$ is needed to get $M_k\gt4$.</p></div></div>
+<div class="box exr" id="sx-18-3-1"><div class="bar"><span class="hd"><b>Exercise 18.3.1</b></span></div><div class="bd"><p>Show that the hypothesis of <a href="#l-detect">Lemma 18.7</a> forces some $n$ with at least $m+1$ primes among $n+h_1,\dots,n+h_k$.</p></div>
+<details><summary>Solution</summary><div><p>If every $n$ had at most $m$ primes among the $n+h_i$, then each bracket $\sum_i\mathbf 1_{\mathbb P}(n+h_i)-m$ would be at most $0$, and since $w_n\ge0$ the whole sum would be at most $0$.</p></div></details></div>
+<div class="box exr" id="sx-18-3-2"><div class="bar"><span class="hd"><b>Exercise 18.3.2</b></span></div><div class="bd"><p>Explain why two primes among $n+h_1,\dots,n+h_k$ for infinitely many $n$ gives a gap of size at most $h_k-h_1$ infinitely often.</p></div>
+<details><summary>Solution</summary><div><p>If $n+h_i$ and $n+h_j$ are primes with $i\lt j$, the primes between them are at most $h_j-h_i\le h_k-h_1$ apart, so some consecutive pair of primes has gap at most $h_k-h_1$. Infinitely many such $n$ give infinitely many such pairs.</p></div></details></div>
+<div class="box exr" id="sx-18-3-3"><div class="bar"><span class="hd"><b>Exercise 18.3.3</b></span></div><div class="bd"><p>Compute $I_2(F)$ and $J_2^{(1)}(F)$ for $F=1$ on the triangle $t_1+t_2\le1$.</p></div>
+<details><summary>Solution</summary><div><p>$I_2=\int\int_{t_1+t_2\le1}1=\frac12$. For fixed $t_2$, $\int_0^{1-t_2}1\,dt_1=1-t_2$, so $J_2^{(1)}=\int_0^1(1-t_2)^2dt_2=\frac13$. Together the ratio is $\frac{2/3}{1/2}=\frac43$, as in the second example.</p></div></details></div>
+</section>
+
+<!-- 18.4 -->
+<section class="sec" id="rankinproof" data-t="Rankin's construction">
+<h2><span class="num">18.4</span>Rankin's construction of long gaps</h2>
+
+<p>This section proves the first two assertions of <a href="#t-rankin">Theorem 18.2</a> with some positive constant, following Erdős and Rankin. The idea is to cover an interval $[1,y]$ by one residue class modulo each prime $p\le x$, with $y$ as large as possible. The Chinese remainder theorem then converts the covering into a run of $y$ consecutive composite numbers below $e^{(1+o(1))x}$.</p>
+
+<div class="box lem" id="l-cover"><div class="bar"><span class="hd"><b>Lemma 18.11</b> (Coverings give gaps)</span><span class="src"><a class="cite" href="#b-ran38">[Ran38]</a><a class="cite" href="#b-fgkmt18">[FGKMT18, §1]</a></span></div><div class="bd">
+<p>Let $x\ge2$ and $y\ge1$, and suppose that there are residue classes $a_p\bmod p$, one for each prime $p\le x$, such that every integer $n\in[1,y]$ satisfies $n\equiv a_p\pmod p$ for at least one $p\le x$. Let $P(x)=\prod_{p\le x}p$. Then
+$$G\bigl(2(x+P(x)+y)\bigr)\ge\lfloor y\rfloor+1.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>By the Chinese remainder theorem there is an integer $m$ with $x\lt m\le x+P(x)$ and $m\equiv-a_p\pmod p$ for every $p\le x$. For $1\le n\le y$, choose $p\le x$ with $n\equiv a_p\pmod p$. Then $p\mid m+n$, and $m+n\gt x\ge p$, so $m+n$ is composite. Let $p_k$ be the largest prime not exceeding $m$, which exists since $m\gt2$. Then $p_{k+1}\gt m+\lfloor y\rfloor$, so $g_k\ge\lfloor y\rfloor+1$, and $p_{k+1}\le2(m+\lfloor y\rfloor)$ by Bertrand's postulate. Since $G$ is nondecreasing, the lemma follows. <span class="qed">∎</span></p></div></details></div>
+
+<p>To find good coverings we need two estimates. The first is the bound for smooth numbers of Theorem 25.10. The second is an upper bound sieve of dimension $2$, which we quote in the following form, where $P(z)=\prod_{p\le z}p$ as above.</p>
+
+<div class="box lem" id="l-sieve2"><div class="bar"><span class="hd"><b>Lemma 18.12</b> (A two-dimensional upper bound sieve)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 2]</a></span></div><div class="bd">
+<p>There is an absolute constant $C$ such that for every integer $m\ge1$ and all $2\le z\le Y$,
+$$\#\bigl\{q\le Y\text{ prime}\colon(mq-1,P(z))=1\bigr\}\le C\,\frac m{\varphi(m)}\cdot\frac Y{\log Y\,\log z}.$$</p></div>
+<details><summary>Source of the proof</summary><div>
+<p>This is the Selberg or Brun upper bound sieve applied to the integers $n\le Y$, sifting out, for each prime $p$, the class $n\equiv0$ for $p\le Y^{1/4}$ and the class $mn\equiv1$ for $p\le\min(z,Y^{1/4})$ with $p\nmid m$. The number of excluded classes is at most $2$, the level of distribution is trivial, and the sieve gives the bound $Y\prod_{p\le Y^{1/4}}(1-\frac1p)\prod_{p\le\min(z,Y^{1/4}),\,p\nmid m}(1-\frac1p)$ up to a constant, times $\prod_{p\mid m}(1-\frac1p)^{-1}$ at most, which is the stated bound by Mertens' theorem [HR74, Ch. 2]. The primes $q\le Y^{1/4}$ contribute only $O(Y^{1/4})$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-rankin38"><div class="bar"><span class="hd"><b>Theorem 18.13</b> (Rankin's theorem, 1938)</span><span class="src"><a class="cite" href="#b-ran38">[Ran38]</a><a class="cite" href="#b-fgkmt18">[FGKMT18, §1]</a></span></div><div class="bd">
+<p>There is an absolute constant $c\gt0$ such that for all sufficiently large $X$,
+$$G(X)\ge c\,\frac{\log X\,\log\log X\,\log\log\log\log X}{(\log\log\log X)^2}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Parameters.</i> Let $x$ be large, write $L_2=\log\log x$ and $L_3=\log\log\log x$, and let $C$ be the constant of <a href="#l-sieve2">Lemma 18.12</a>. Put
+$$y=\delta\,\frac{x\log x\,L_3}{L_2^2},\qquad\log z=\frac{L_3}{4L_2}\log y,\qquad u=\frac{\log y}{\log z}=\frac{4L_2}{L_3},$$
+with a small absolute constant $\delta\gt0$ chosen in Step 4. Then $x\le y\le x\log x$ and $z\le y^{o(1)}$.</p>
+<p><i>Step 2. The first two stages.</i> Choose $a_p=1$ for $p\le z$ and $a_p=0$ for $z\lt p\le x/2$. An integer $n\in[1,y]$ that is not covered by these classes satisfies $(n-1,P(z))=1$ and has no prime factor in $(z,x/2]$. Since $y\lt(x/2)^2$, it has at most one prime factor exceeding $x/2$. Either it has none, and then it is $z$-smooth, or $n=mq$ with a prime $q\gt x/2$ and $m\lt2y/x$, and then $(mq-1,P(z))=1$.</p>
+<p><i>Step 3. Smooth survivors.</i> Since $z\ge(\log y)^4$ and $u\ge3$ for large $x$, Theorem 25.10 gives
+$$\Psi(y,z)\le y\log z\cdot\exp\bigl(-u\log u+O(u)\bigr).$$
+Here $u\log u=\frac{4L_2}{L_3}(L_3-\log L_3+\log4)=4L_2-O\bigl(\frac{L_2\log L_3}{L_3}\bigr)$ and $u=o(L_2)$, so the exponential is $(\log x)^{-4+o(1)}$. As $y\log z\le2x\log^2x$, at most $x(\log x)^{-2+o(1)}\le\frac x{8\log x}$ survivors are $z$-smooth.</p>
+<p><i>Step 4. Survivors with a large prime factor.</i> For each $m\lt2y/x$, apply <a href="#l-sieve2">Lemma 18.12</a> with $Y=y/m\ge x/2\ge z$. Using $\log(y/m)\ge\log(x/2)\ge\frac12\log x$ and $\log z\ge\frac{L_3}{4L_2}\log x$, these survivors number at most
+$$\sum_{m\lt2y/x}\frac{Cy}{\varphi(m)\log(y/m)\log z}\le\frac{8CL_2\,y}{L_3\log^2x}\sum_{m\le2y/x}\frac1{\varphi(m)}.$$
+Now $\sum_{m\le M}\frac1{\varphi(m)}=\sum_{d}\frac{\mu^2(d)}{d\varphi(d)}\sum_{m'\le M/d}\frac1{m'}\le c_2\log M$ for $M\ge2$, from the identity $\frac m{\varphi(m)}=\sum_{d\mid m}\frac{\mu^2(d)}{\varphi(d)}$, and $\log(2y/x)\le L_2$. So these survivors number at most $8c_2CL_2^2y/(L_3\log^2x)=8c_2C\delta\,x/\log x$, which is at most $\frac x{8\log x}$ if $\delta=1/(64c_2C)$.</p>
+<p><i>Step 5. The third stage.</i> At most $\frac x{4\log x}$ integers of $[1,y]$ remain uncovered, while the interval $(x/2,x]$ contains $(\frac12+o(1))\frac x{\log x}$ primes by the Prime Number Theorem. Assign to each uncovered $n$ its own prime $p\in(x/2,x]$ and put $a_p\equiv n\pmod p$, and choose $a_p$ arbitrarily for the remaining primes. Now every $n\in[1,y]$ is covered.</p>
+<p><i>Step 6. Conclusion.</i> By <a href="#l-cover">Lemma 18.11</a> and Chebyshev's bound $\log P(x)=\vartheta(x)\le1.4x$, we get $G(X_x)\ge y$ with $X_x=2(x+P(x)+y)\le e^{1.5x}$ for large $x$. Given a large $X$, take $x=\frac23\log X$, so that $X_x\le X$ and $G(X)\ge G(X_x)\ge y$. Since $\log x=\log\log X+O(1)$, the quantities $L_2$ and $L_3$ differ from $\log\log\log X$ and $\log\log\log\log X$ by $o(1)$, and $y\ge c\log X\log\log X\log\log\log\log X/(\log\log\log X)^2$ with $c=\delta/2$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The three stages have distinct roles. The class $a_p=0$ for the medium primes leaves only smooth numbers and numbers with one large prime factor. The class $a_p=1$ for the small primes is Rankin's trick. It does not remove the smooth numbers, which are rare anyway, but it thins out the numbers $mq$ by the factor $\prod_{p\le z}(1-\frac1p)\asymp1/\log z$, as if they were random. The last stage is wasteful, since each large prime removes only one survivor. Ford, Green, Konyagin, Maynard and Tao choose the classes of the large primes randomly and show, using Maynard's weights of Section 18.3 and a hypergraph covering lemma, that each of them can remove many survivors, which gives the improvements quoted in <a href="#t-rankin">Theorem 18.2</a>.</p>
+
+<div class="box rem" id="ex-18-4-1"><div class="bar"><span class="hd"><b>Example</b> (A covering with the primes two three and five)</span></div><div class="bd"><p>Take $a_2=1$, $a_3=2$, $a_5=4$. Then the odd numbers $1,3,5$ are covered by $a_2$, $2$ by $a_3$ and $4$ by $a_5$, so $[1,5]$ is covered, $y=5$. Choosing $m\equiv-a_p\pmod p$, that is $m\equiv1\pmod{30}$, makes $m+1,\dots,m+5$ all composite. With $m=31$ this is $32,33,34,35,36$, and the actual gap is $37-31=6$.</p></div></div>
+<div class="box rem" id="ex-18-4-2"><div class="bar"><span class="hd"><b>Example</b> (How slowly Rankin's function grows)</span></div><div class="bd"><p>At $X=10^{100}$, $\log X\approx230.3$ while $\frac{\log X\log\log X\log\log\log\log X}{(\log\log\log X)^2}\approx230.0$. At $X=10^{1000}$ the two are $2302.6$ and $3048$. The improvement over the average gap is real but very slow, and far from the $\log^2X\approx5.3\times10^6$ suggested by Cramér's model at $10^{1000}$.</p></div></div>
+<div class="box exr" id="sx-18-4-1"><div class="bar"><span class="hd"><b>Exercise 18.4.1</b></span></div><div class="bd"><p>Check <a href="#l-cover">Lemma 18.11</a> on the covering of the first example.</p></div>
+<details><summary>Solution</summary><div><p>Here $x=5$, $P(5)=30$ and $y=5$, so the lemma gives $G(2(5+30+5))=G(80)\ge5$. The largest gap among primes up to $80$ is $6$, for example $23\to29$.</p></div></details></div>
+<div class="box exr" id="sx-18-4-2"><div class="bar"><span class="hd"><b>Exercise 18.4.2</b></span></div><div class="bd"><p>Show that no choice of classes modulo $2,3,5$ covers $[1,6]$.</p></div>
+<details><summary>Solution</summary><div><p>If $a_2=0$, the remaining $1,3,5$ are distinct modulo $3$ and modulo $5$, so the two remaining classes cover at most two of them. If $a_2=1$, the remaining $2,4,6$ are $2,1,0$ modulo $3$ and $2,4,1$ modulo $5$, again distinct, so one stays uncovered.</p></div></details></div>
+<div class="box exr" id="sx-18-4-3"><div class="bar"><span class="hd"><b>Exercise 18.4.3</b></span></div><div class="bd"><p>Suppose the classes $a_p$, $p\le x$, cover $[1,y]$, and $m\equiv-a_p\pmod p$ for all $p\le x$ with $m\gt x$. Show that $m+1,\dots,m+y$ are all composite.</p></div>
+<details><summary>Solution</summary><div><p>Each $n\in[1,y]$ has $n\equiv a_p\pmod p$ for some $p\le x$, and then $m+n\equiv-a_p+a_p=0\pmod p$. Since $m+n\gt x\ge p$, the divisor $p$ is proper, so $m+n$ is composite. The Chinese remainder theorem provides such $m$ in every interval of length $P(x)$.</p></div></details></div>
+</section>
+
+<!-- 18.5 -->
+<section class="sec" id="variational" data-t="Maynard's variational problem">
+<h2><span class="num">18.5</span>Maynard's variational problem</h2>
+
+<p>Two ingredients of the proof of <a href="#t-maynard">Theorem 18.10</a> can be proved in a few lines, the exact inversion of the sieve weights, which underlies the diagonalisation in <a href="#p-maynard">Proposition 18.9</a>, and the lower bound for $M_k$, which is pure analysis. We prove both. Throughout, $r=(r_1,\ldots,r_k)$ and $d=(d_1,\ldots,d_k)$ denote $k$-tuples of positive integers, and $r\mid d$ means $r_i\mid d_i$ for all $i$.</p>
+
+<div class="box lem" id="l-invert"><div class="bar"><span class="hd"><b>Lemma 18.14</b> (Inversion of Maynard's weights)</span><span class="src"><a class="cite" href="#b-may15">[May15, §5]</a></span></div><div class="bd">
+<p>Let $y_r$ be any numbers supported on tuples with $\prod_ir_i$ squarefree, and define
+$$\lambda_d=\Bigl(\prod_i\mu(d_i)d_i\Bigr)\sum_{r\colon d\mid r}\frac{y_r}{\prod_i\varphi(r_i)}.$$
+Then for every $r$ with $\prod_ir_i$ squarefree,
+$$y_r=\Bigl(\prod_i\mu(r_i)\varphi(r_i)\Bigr)\sum_{d\colon r\mid d}\frac{\lambda_d}{\prod_id_i}.$$
+In particular, the weights of <a href="#d-maynard">Definition 18.8</a> are those with $y_r=F\bigl(\frac{\log r_1}{\log R},\ldots,\frac{\log r_k}{\log R}\bigr)$ on squarefree $\prod r_i$ coprime to $W$, and $y_r$ is determined by them.</p></div>
+<details><summary>Proof</summary><div>
+<p>Insert the definition of $\lambda_d$ and exchange the sums, which are finite because $\lambda_d$ and $y_r$ are supported on $d\mid r$ with $\prod r_i$ squarefree in a finite set. This gives
+$$\sum_{d\colon r\mid d}\frac{\lambda_d}{\prod_id_i}=\sum_s\frac{y_s}{\prod_i\varphi(s_i)}\prod_{i=1}^k\Bigl(\sum_{r_i\mid d_i\mid s_i}\mu(d_i)\Bigr).$$
+For squarefree $s_i$ with $r_i\mid s_i$, writing $d_i=r_ie_i$ with $e_i\mid s_i/r_i$ and $(r_i,e_i)=1$, the inner sum is $\mu(r_i)\sum_{e_i\mid s_i/r_i}\mu(e_i)$, which is $\mu(r_i)$ if $s_i=r_i$ and $0$ otherwise. Hence the right side equals $\frac{y_r}{\prod_i\varphi(r_i)}\prod_i\mu(r_i)$, and multiplying by $\prod_i\mu(r_i)\varphi(r_i)$, using $\mu(r_i)^2=1$, gives $y_r$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-mk"><div class="bar"><span class="hd"><b>Theorem 18.15</b> (Maynard's lower bound for $M_k$)</span><span class="src"><a class="cite" href="#b-may15">[May15, §7]</a><a class="cite" href="#b-pol14">[Pol14]</a></span></div><div class="bd">
+<p>For all sufficiently large $k$,
+$$M_k\gt\log k-2\log\log k-2.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Admissible test functions.</i> The functionals $I_k$ and $J_k^{(m)}$ of <a href="#p-maynard">Proposition 18.9</a> make sense for every bounded measurable $F$ supported on the simplex $\mathcal R_k=\{t\in[0,\infty)^k\colon\sum t_i\le1\}$. By the Cauchy–Schwarz inequality on segments of length at most $1$, $J_k^{(m)}(F-G)\le I_k(F-G)$, so both functionals are continuous for the norm of $L^2(\mathcal R_k)$. Since smooth functions supported on $\mathcal R_k$ are dense in $L^2(\mathcal R_k)$, the ratio $\sum_mJ_k^{(m)}(F)/I_k(F)$ for such a bounded $F$ with $I_k(F)\gt0$ is a lower bound for $M_k$.</p>
+<p><i>Step 2. The choice of $F$.</i> Let $A=\log k-2\log\log k$ and $T=(e^A-1)/A$, and let $g(u)=\frac1{1+Au}$ for $0\le u\le T$ and $g(u)=0$ otherwise. Take
+$$F(t_1,\ldots,t_k)=\prod_{i=1}^kg(kt_i)\quad\text{on }\mathcal R_k,$$
+and $F=0$ elsewhere. Put $\beta=\int_0^Tg(u)\,du=\frac{\log(1+AT)}A=1$ and $\gamma=\int_0^Tg(u)^2du=\frac{1-e^{-A}}A$.</p>
+<p><i>Step 3. The two functionals.</i> Extending the integral to $[0,\infty)^k$ and substituting $u_i=kt_i$ gives $I_k(F)\le(\gamma/k)^k$. By symmetry all $J_k^{(m)}$ are equal. In $J_k^{(1)}$, if $t_2+\cdots+t_k\le1-T/k$, then the inner integral $\int_0^{1-t_2-\cdots-t_k}g(kt_1)\,dt_1$ is at least $\int_0^{T/k}g(kt_1)\,dt_1=\beta/k$. Hence
+$$J_k^{(1)}(F)\ge\frac{\beta^2}{k^2}\Bigl(\frac\gamma k\Bigr)^{k-1}\mathbb P\bigl(X_2+\cdots+X_k\le k-T\bigr),$$
+where $X_2,\ldots,X_k$ are independent random variables on $[0,T]$ with density $g(u)^2/\gamma$. Therefore
+$$\frac{\sum_mJ_k^{(m)}(F)}{I_k(F)}\ge\frac{\beta^2}\gamma\,\mathbb P\bigl(X_2+\cdots+X_k\le k-T\bigr)\ge A\,\mathbb P\bigl(X_2+\cdots+X_k\le k-T\bigr).$$</p>
+<p><i>Step 4. Mean and variance.</i> With $v=Au$,
+$$\mathbb EX_i=\frac1\gamma\int_0^T\frac{u\,du}{(1+Au)^2}=\frac1{\gamma A^2}\Bigl[\log(1+v)+\frac1{1+v}\Bigr]_0^{e^A-1}=\frac{A-1+e^{-A}}{A(1-e^{-A})},$$
+which is at most $1-\frac1A+3e^{-A}$ for large $k$. Also $\mathbb EX_i^2\le\frac1\gamma\int_0^T\frac{u^2du}{(Au)^2}=\frac T{\gamma A^2}\le\frac{2T}A$. Since $e^A=k/(\log k)^2$, we have $T\le\frac k{A\log^2k}$ and $3ke^{-A}=3\log^2k$, so
+$$k-T-(k-1)\mathbb EX_i\ge\frac kA-T-3\log^2k\ge\frac k{2A}$$
+for large $k$.</p>
+<p><i>Step 5. Concentration.</i> By Chebyshev's inequality and Step 4,
+$$\mathbb P\bigl(X_2+\cdots+X_k\gt k-T\bigr)\le\frac{(k-1)\,2T/A}{(k/2A)^2}\le\frac{8AT}k\le\frac8{\log^2k}.$$
+Steps 1 and 3 give $M_k\ge A(1-8/\log^2k)\ge\log k-2\log\log k-8/\log k$, which exceeds $\log k-2\log\log k-2$ for large $k$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The proof explains the shape of the bound. A product function $\prod g(kt_i)$ treats the $k$ coordinates as independent, and the constraint $\sum t_i\le1$ is then satisfied with high probability only if each $kt_i$ has mean slightly below $1$. The function $g(u)=1/(1+Au)$ balances the gain $\beta^2/\gamma\approx A$ against this constraint, and $A$ can be as large as about $\log k$ because $g$ has a long tail of length $T\approx e^A/A$. Maynard also showed that $M_k\le\frac k{k-1}\log k$, so $\log k$ is the true order, and that the GPY weights, which correspond to functions of $t_1+\cdots+t_k$ only, give a ratio bounded by $4$, which explains why they just fail.</p>
+
+<div class="box rem" id="ex-18-5-1"><div class="bar"><span class="hd"><b>Example</b> (The lower bound becomes useful only for huge k)</span></div><div class="bd"><p><a href="#t-mk">Theorem 18.15</a> gives $M_k\gt4$ once $\log k-2\log\log k-2\gt4$, which first holds at $k=46620$. At $k=105$ the bound is negative. So the asymptotic theorem proves bounded gaps with an admissible tuple of size about $46620$, while Maynard's numerical optimization at $k=105$ gives the bound $600$.</p></div></div>
+<div class="box rem" id="ex-18-5-2"><div class="bar"><span class="hd"><b>Example</b> (Inversion for a single variable)</span></div><div class="bd"><p>For $k=1$ and $y_r=1$ only at $r=1$, <a href="#l-invert">Lemma 18.14</a> gives $\lambda_d=\mu(d)d\cdot\frac{y_1}{\varphi(1)}\mathbf 1_{d=1}$, so $\lambda_1=1$ and $\lambda_d=0$ otherwise. The inversion formula returns $y_1=\mu(1)\varphi(1)\frac{\lambda_1}1=1$.</p></div></div>
+<div class="box exr" id="sx-18-5-1"><div class="bar"><span class="hd"><b>Exercise 18.5.1</b></span></div><div class="bd"><p>Show that $J_k^{(m)}(F)\le I_k(F)$ for every $F$ supported on the simplex.</p></div>
+<details><summary>Solution</summary><div><p>For fixed $t_i$, $i\ne m$, the $t_m$-segment of the simplex has length at most $1$, so Cauchy–Schwarz gives $(\int F\,dt_m)^2\le\int F^2\,dt_m$. Integrating over the other variables gives the claim. Hence $M_k\le k$.</p></div></details></div>
+<div class="box exr" id="sx-18-5-2"><div class="bar"><span class="hd"><b>Exercise 18.5.2</b></span></div><div class="bd"><p>Compute $\log k-2\log\log k-2$ for $k=10^6$ and $k=10^{10}$.</p></div>
+<details><summary>Solution</summary><div><p>For $k=10^6$, $\log k\approx13.82$ and $\log\log k\approx2.63$, giving $\approx6.57$. For $k=10^{10}$, $23.03-2\cdot3.14-2\approx14.75$. Since $M_k\gt4m$ gives $m+1$ primes, this shows $m+1$ primes in tuples of size $e^{O(m)}$, the source of $C_m\ll m^3e^{4m}$.</p></div></details></div>
+<div class="box exr" id="sx-18-5-3"><div class="bar"><span class="hd"><b>Exercise 18.5.3</b></span></div><div class="bd"><p>Show that $M_1=1$.</p></div>
+<details><summary>Solution</summary><div><p>For $k=1$ the simplex is $[0,1]$ and $J_1^{(1)}(F)=(\int_0^1F)^2\le\int_0^1F^2=I_1(F)$ by Exercise 18.5.1, with equality for $F=1$. So $M_1=1$, and one variable never detects two primes, as expected.</p></div></details></div>
+</section>
+
+<!-- 18.6 -->
+<section class="sec" id="cramer" data-t="Cramér's model">
+<h2><span class="num">18.6</span>Cramér's random model</h2>
+
+<p>Cramér's model replaces the primes by a random set $\mathcal P\subset\{3,4,5,\ldots\}$, in which each $n\ge3$ belongs to $\mathcal P$ independently with probability $\frac1{\log n}$. By the strong law of large numbers, $\#\{n\le x\colon n\in\mathcal P\}\sim\operatorname{li}(x)$ almost surely, so the model reproduces the Prime Number Theorem. Write $\mathcal P=\{P_1\lt P_2\lt\cdots\}$, which is infinite almost surely, and $G_n=P_{n+1}-P_n$.</p>
+
+<div class="box thm" id="t-cramer"><div class="bar"><span class="hd"><b>Theorem 18.16</b> (Cramér, 1936)</span><span class="src"><a class="cite" href="#b-cra36">[Cra36]</a><a class="cite" href="#b-gra95">[Gra95]</a></span></div><div class="bd">
+<p>Almost surely,
+$$\limsup_{n\to\infty}\frac{G_n}{(\log P_n)^2}=1.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix $0\lt\varepsilon\lt\frac12$. We use $\log(1-t)\le-t$, and $\log(1-t)\ge-t-t^2$ for $0\le t\le\frac12$.</p>
+<p><i>Step 1. The upper bound.</i> For $m\ge3$ let $L_m=\lceil(1+\varepsilon)\log^2m\rceil$, and let $E_m$ be the event that none of $m+1,\ldots,m+L_m$ lies in $\mathcal P$. By independence,
+$$\mathbb P(E_m)=\prod_{j=1}^{L_m}\Bigl(1-\frac1{\log(m+j)}\Bigr)\le\exp\Bigl(-\frac{L_m}{\log(m+L_m)}\Bigr)\le\exp\Bigl(-\frac{(1+\varepsilon)\log^2m}{\log m+1}\Bigr),$$
+which is at most $m^{-1-\varepsilon/2}$ for large $m$. The series $\sum_m\mathbb P(E_m)$ converges, so by the Borel–Cantelli lemma only finitely many $E_m$ occur, almost surely. If $G_n\gt L_{P_n}$, then $E_{P_n}$ occurs. Hence $G_n\le(1+\varepsilon)\log^2P_n+1$ for all large $n$, almost surely.</p>
+<p><i>Step 2. Many empty blocks.</i> For $j\ge1$ let $x=2^j$ and $L=\lfloor(1-\varepsilon)\log^2x\rfloor$, and consider the $\lfloor x/L\rfloor$ disjoint blocks $(x+iL,x+(i+1)L]$ in $(x,2x]$. For each block, since every $n$ in it exceeds $x$,
+$$\mathbb P(\text{block}\cap\mathcal P=\emptyset)\ge\Bigl(1-\frac1{\log x}\Bigr)^L\ge\exp\Bigl(-\frac L{\log x}-\frac L{\log^2x}\Bigr)\ge e^{-1}x^{-1+\varepsilon}.$$
+The blocks are independent, so the probability that none of them is empty is at most
+$$\bigl(1-e^{-1}x^{-1+\varepsilon}\bigr)^{\lfloor x/L\rfloor}\le\exp\Bigl(-\frac{x^\varepsilon}{2eL}\Bigr),$$
+which is summable over $j$. Similarly $\mathbb P(\mathcal P\cap(x/2,x]=\emptyset)\le\exp(-x/(2\log x))$ is summable. By the Borel–Cantelli lemma, almost surely, for all large $j$ the interval $(2^j,2^{j+1}]$ contains a block of length $L$ free of $\mathcal P$, and $(2^{j-1},2^j]$ meets $\mathcal P$.</p>
+<p><i>Step 3. The lower bound.</i> For such $j$, let $P_n$ be the largest element of $\mathcal P$ below the empty block. Then $2^{j-1}\lt P_n\le2^{j+1}$ and $G_n\ge L+1\ge(1-\varepsilon)\log^22^j$, so
+$$\frac{G_n}{\log^2P_n}\ge(1-\varepsilon)\Bigl(\frac j{j+1}\Bigr)^2.$$
+By Step 1 each gap is finite, so infinitely many $j$ give infinitely many distinct $n$, and the $\limsup$ is at least $1-\varepsilon$. Combined with Step 1 and letting $\varepsilon\to0$ along a sequence, the theorem follows. <span class="qed">∎</span></p></div></details></div>
+
+<p>The model predicts that the largest gap below $x$ is about $\log^2x$, which is Cramér's conjecture. It is wrong in a precise sense. In the model, the probability that $n$ and $n+1$ both lie in $\mathcal P$ is about $\frac1{\log^2n}$, whereas only one even number is prime. Granville corrected the model by first discarding the multiples of the primes up to a slowly growing bound, and showed that the corrected model, which is consistent with the Hardy–Littlewood conjecture, predicts $\limsup g_n/\log^2p_n\ge2e^{-\gamma}\approx1.12$ [Gra95]. The intervals responsible are exactly those of <a href="#l-cover">Lemma 18.11</a>, starting just after a multiple of a primorial, where the small primes already cover more than their share.</p>
+
+<div class="box hist" id="h-gaps"><div class="bar"><span class="hd"><b>Historical note</b> (From Erdős to Zhang)</span></div><div class="bd">
+<p>Erdős (1940) proved $\liminf g_n/\log p_n\lt1$, using Brun's sieve. Bombieri and Davenport (1966) obtained $\frac12$ with the Bombieri–Vinogradov theorem, and after many improvements, by Huxley and Maier among others, Goldston, Pintz and Yıldırım proved in 2005 that $\liminf g_n/\log p_n=0$, a result announced earlier in 2003 with a flaw that was then repaired. Yitang Zhang, then a lecturer at the University of New Hampshire with few publications, submitted his proof of bounded gaps to the Annals of Mathematics in April 2013, and it was accepted within weeks. James Maynard, then a postdoctoral researcher in Montreal, found his multidimensional sieve in the autumn of 2013, at the same time as Terence Tao, and Maynard received the Fields Medal in 2022, partly for this work.</p></div></div>
+
+<div class="box rem" id="ex-18-6-1"><div class="bar"><span class="hd"><b>Example</b> (Cramér's model against the data)</span></div><div class="bd"><p>In Cramér's model a random integer near $x$ is prime with probability $\frac1{\log x}$, and <a href="#t-cramer">Theorem 18.16</a> predicts maximal gaps about $\log^2P_n$. Below $10^6$ the largest gap $114$ is $0.66\log^2p_n$. Among known maximal gaps the ratio $g_n/\log^2p_n$ stays below about $0.92$, while Granville's refinement of the model suggests a limsup of at least $2e^{-\gamma}\approx1.12$.</p></div></div>
+<div class="box rem" id="ex-18-6-2"><div class="bar"><span class="hd"><b>Example</b> (Twins in the model)</span></div><div class="bd"><p>In Cramér's model $P_n$ and $P_n+2$ are independently prime with probability about $\frac1{\log^2x}$, so the model predicts $x/\log^2x$ twin pairs, missing the singular series $1.32$ of Conjecture 18.6. The model ignores divisibility by small primes, which is why it fails for twins and for the even-ness of gaps.</p></div></div>
+<div class="box exr" id="sx-18-6-1"><div class="bar"><span class="hd"><b>Exercise 18.6.1</b></span></div><div class="bd"><p>In the model, what is the probability that $(x,x+\lambda\log x]$ contains no prime?</p></div>
+<details><summary>Solution</summary><div><p>The probability is $\prod(1-\frac1{\log t})$ over $\lambda\log x$ integers $t\approx x$, which is about $(1-\frac1{\log x})^{\lambda\log x}\to e^{-\lambda}$. So gaps normalized by $\log x$ are exponentially distributed.</p></div></details></div>
+<div class="box exr" id="sx-18-6-2"><div class="bar"><span class="hd"><b>Exercise 18.6.2</b></span></div><div class="bd"><p>Explain heuristically why the model predicts maximal gaps of size $\log^2x$.</p></div>
+<details><summary>Solution</summary><div><p>By Exercise 18.6.1, a gap longer than $\lambda\log x$ starts at a given prime with probability about $e^{-\lambda}$. Among the $x/\log x$ primes up to $x$, one expects such a gap when $e^{-\lambda}x/\log x\approx1$, that is $\lambda\approx\log x$. So the largest gap is about $\log^2x$.</p></div></details></div>
+<div class="box exr" id="sx-18-6-3"><div class="bar"><span class="hd"><b>Exercise 18.6.3</b></span></div><div class="bd"><p>Show that the model predicts odd gaps, and why that is wrong.</p></div>
+<details><summary>Solution</summary><div><p>In the model, $P_n$ and $P_n+1$ are both prime with probability about $\frac1{\log^2x}$, so infinitely many gaps of length $1$ occur almost surely. Among actual primes all gaps except $3-2$ are even. Granville's refinement sieves out small primes before randomizing, fixing this and raising the predicted maximal gap.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Decide which of $\{0,2,6\}$, $\{0,2,4\}$, $\{0,4,6,10,12,16\}$ and $\{0,2,6,8,12\}$ are admissible.</p></div>
+<details><summary>Solution</summary><div>
+<p>Only $p\le k$ need be checked. For $\{0,2,6\}$, modulo $2$ all elements are $0$, and modulo $3$ the residues are $\{0,2\}$, so it is admissible. $\{0,2,4\}$ covers all classes modulo $3$, so it is not. $\{0,4,6,10,12,16\}$ is even, has residues $\{0,1\}$ modulo $3$, and residues $\{0,4,1,0,2,1\}=\{0,1,2,4\}$ modulo $5$, missing $3$, so it is admissible. $\{0,2,6,8,12\}$ has residues $\{0,2\}$ modulo $3$ and $\{0,2,1,3,2\}=\{0,1,2,3\}$ modulo $5$, missing $4$, so it is admissible, and it is the pattern of the prime quintuplets $5,7,11,13,17$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $\mathfrak S(\{0,h\})=0$ for odd $h$, and that for even $h$,
+$$\mathfrak S(\{0,h\})=2C_2\prod_{p\mid h,\ p\gt2}\frac{p-1}{p-2}.$$</p></div>
+<details><summary>Solution</summary><div>
+<p>For odd $h$, the residues of $0,h$ modulo $2$ cover both classes, so $\nu(2)=2$ and the factor at $p=2$ vanishes. For even $h$, the factor at $p=2$ is $(1-\frac12)(1-\frac12)^{-2}=2$. For odd $p\mid h$, $\nu(p)=1$ and the factor is $(1-\frac1p)^{-1}=\frac{p}{p-1}$, while for odd $p\nmid h$ it is $(1-\frac2p)(1-\frac1p)^{-2}=1-\frac{1}{(p-1)^2}$. Writing $\frac p{p-1}=\bigl(1-\frac1{(p-1)^2}\bigr)\frac{p-1}{p-2}$ gives the formula. In particular, gaps divisible by $3$ are favoured by the factor $2$, which explains the peaks at multiples of $6$ in Figure 1.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that <a href="#t-maynard">Theorem 18.10</a> implies that for every $m$ there are infinitely many intervals of bounded length containing $m+1$ primes, and that some even number $h\le600$ is a gap $p_{n+1}-p_n=h$ for infinitely many $n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The first claim is a restatement. For the second, infinitely many $n$ have $p_{n+1}-p_n\le600$, and there are only finitely many possible values, all even since $p_n\gt2$. By the pigeonhole principle one value occurs infinitely often.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Using Exercise 2, compare the number of twin primes $p\le10^7$ (with $p+2$ also prime), which is $58980$, with the prediction of Conjecture 18.6.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\mathcal H=\{0,2\}$, Exercise 2 gives $\mathfrak S=2C_2$ with $C_2=\prod_{p\gt2}\bigl(1-\frac1{(p-1)^2}\bigr)\approx0.660162$, so $2C_2\approx1.320324$. The conjecture in its integral form predicts
+$$2C_2\int_2^{10^7}\frac{dt}{(\log t)^2}\approx58754,$$
+within $0.4\%$ of the true count $58980$. The cruder form $2C_2\,x/(\log x)^2$ gives about $50822$, which shows why the logarithmic integral is preferred in numerical work, although both are asymptotically equal.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>For $\mathcal H=\{0,2,6\}$ compute the singular series of Conjecture 18.6 and compare the prediction with the $8543$ integers $n\le10^7$ for which $n,n+2,n+6$ are all prime.</p></div>
+<details><summary>Solution</summary><div>
+<p>Modulo $2$ the residues are $\{0\}$, so $\nu(2)=1$ and the factor is $\frac12\cdot2^3=4$. Modulo $3$ they are $\{0,2\}$, so $\nu(3)=2$ and the factor is $\frac13\cdot\bigl(\frac32\bigr)^3=\frac98$. For $p\ge5$ the three residues are distinct, and the factor is $(1-\frac3p)(1-\frac1p)^{-3}=1-\frac{3p-1}{(p-1)^3}$. The product converges since the factors are $1+O(p^{-2})$, and numerically $\mathfrak S\approx2.8582$. The prediction is
+$$\mathfrak S\int_2^{10^7}\frac{dt}{(\log t)^3}\approx8591,$$
+within $0.6\%$ of the observed $8543$. By Exercise 1, $\{0,2,6\}$ is admissible, while $\{0,2,4\}$ is not, and indeed $n,n+2,n+4$ are all prime only for $n=3$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that $a_2=1$, $a_3=2$, $a_5=4$, $a_7=6$ cover $[1,9]$ in the sense of <a href="#l-cover">Lemma 18.11</a>, check that no choice of classes modulo $2,3,5,7$ covers $[1,10]$, and state what <a href="#l-cover">Lemma 18.11</a> gives.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $a_p\equiv-1\pmod p$, the integer $n$ is covered when some $p\le7$ divides $n+1$. For $n=1,\ldots,9$ the numbers $n+1=2,\ldots,10$ all have a prime factor at most $7$, so $[1,9]$ is covered. Any choice of classes covering an interval of length $L$ gives, by the Chinese remainder theorem, a run of $L$ consecutive integers $m+1,\ldots,m+L$ each sharing a factor with $210$, and conversely. A computer search over one period of $210$ shows that the longest such run has length $9$, so $[1,10]$ cannot be covered. This is Jacobsthal's function $j(210)=10$. <a href="#l-cover">Lemma 18.11</a> with $x=7$, $P(7)=210$, $y=9$ gives $G(452)\ge10$, while the truth is $G(452)=14$, from the gap between $113$ and $127$. Rankin's method finds much longer coverings by choosing the classes of the large primes cleverly.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Prove that the set of the first $k$ primes larger than $k$ is admissible, as claimed in <a href="#l-admex">Lemma 18.5</a>, and check it for $k=3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $\mathcal H=\{q_1,\ldots,q_k\}$ with primes $q_i\gt k$. For a prime $p\gt k$, the $k$ elements occupy at most $k\lt p$ residue classes, so some class is missed. For a prime $p\le k$, no $q_i$ is divisible by $p$, since $q_i$ is a prime larger than $p$, so the class $0$ is missed. Hence $\mathcal H$ is admissible. For $k=3$ the set is $\{5,7,11\}$, with residues $\{1\}$ modulo $2$ and $\{2,1,2\}$ modulo $3$, so the class $0$ is missed in both cases.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Take $F=1$ on the simplex $t_1+\cdots+t_k\le1$ in <a href="#p-maynard">Proposition 18.9</a>. Show that $\sum_mJ_k^{(m)}/I_k=\frac{2k}{k+1}$, and explain why this choice can never prove bounded gaps.</p></div>
+<details><summary>Solution</summary><div>
+<p>The simplex has volume $I_k=\frac1{k!}$. For fixed $m$, the inner integral is $\int_0^1F\,dt_m=1-s$ with $s=\sum_{i\ne m}t_i$, and $s$ has density $\frac{s^{k-2}}{(k-2)!}$ on the $(k-1)$-dimensional simplex. Hence
+$$J_k^{(m)}=\int_0^1(1-s)^2\frac{s^{k-2}}{(k-2)!}\,ds=\frac{2!\,(k-2)!}{(k+1)!\,(k-2)!}=\frac2{(k+1)!}.$$
+Summing over $m$ gives $\frac{2k}{(k+1)!}$, and dividing by $I_k$ gives $\frac{2k}{k+1}$. By <a href="#p-maynard">Proposition 18.9</a>, $S_2/S_1\sim\frac{\log R}{\log N}\sum_mJ_k^{(m)}/I_k$, and $\frac{\log R}{\log N}\lt\frac\theta2\le\frac12$ for $\theta\le1$. So $S_2/S_1\lt\frac{2k}{k+1}\cdot\frac12\lt1$, and <a href="#l-detect">Lemma 18.7</a> with $m=1$ fails. One needs $F$ with $\sum_mJ_k^{(m)}/I_k$ growing like $\log k$, as in <a href="#t-mk">Theorem 18.15</a>.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>The largest gap between primes below $10^8$ is $220$, following $47326693$, and the average gap below $10^7$ is $15.05$. Compare these with <a href="#p-avg">Proposition 18.1</a>, <a href="#c-cramer">Corollary 18.3</a> and <a href="#t-cramer">Theorem 18.16</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The average gap up to $x$ is $\frac{p_N-2}{N-1}\approx\frac x{\pi(x)}\approx\log x$, and $\log10^7\approx16.1$, consistent with $15.05$ (the average is over all smaller primes, where $\log p$ is smaller). This is the content of <a href="#p-avg">Proposition 18.1</a>. For $X=10^8$, Cramér's model of <a href="#t-cramer">Theorem 18.16</a> suggests maximal gaps near $(\log X)^2\approx339$, and the observed $220$ has ratio $0.65$, in line with the slow growth of the ratio seen in tables. <a href="#c-cramer">Corollary 18.3</a> gives only $\sqrt X(\log X)^2\approx3.4\cdot10^6$, far larger, which shows how weak the conditional bound is compared with the conjectured truth. <a href="#t-rankin">Theorem 18.2</a> is a lower bound, of size roughly $\log X$ times slowly growing factors, consistent with $220\gg\log X\approx18.4$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-cra20">[Cra20] H. Cramér, Some theorems concerning prime numbers, <i>Ark. Mat. Astron. Fys.</i> 15 (1920), no. 5, 1–33.</li>
+<li id="b-cra36">[Cra36] H. Cramér, On the order of magnitude of the difference between consecutive prime numbers, <i>Acta Arith.</i> 2 (1936), 23–46.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.</li>
+<li id="b-fgkmt18">[FGKMT18] K. Ford, B. Green, S. Konyagin, J. Maynard, T. Tao, Long gaps between primes, <i>J. Amer. Math. Soc.</i> 31 (2018), 65–105.</li>
+<li id="b-gpy09">[GPY09] D. A. Goldston, J. Pintz, C. Y. Yıldırım, Primes in tuples I, <i>Ann. of Math.</i> (2) 170 (2009), 819–862.</li>
+<li id="b-gra95">[Gra95] A. Granville, Harald Cramér and the distribution of prime numbers, <i>Scand. Actuar. J.</i> 1995, no. 1, 12–28.</li>
+<li id="b-hl23">[HL23] G. H. Hardy, J. E. Littlewood, Some problems of 'Partitio numerorum' III. On the expression of a number as a sum of primes, <i>Acta Math.</i> 44 (1923), 1–70.</li>
+<li id="b-hr74">[HR74] H. Halberstam, H.-E. Richert, <i>Sieve Methods</i>, Academic Press, London, 1974.</li>
+<li id="b-may15">[May15] J. Maynard, Small gaps between primes, <i>Ann. of Math.</i> (2) 181 (2015), 383–413.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge University Press, 2007.</li>
+<li id="b-pin09">[Pin09] J. Pintz, Landau's problems on primes, <i>J. Théor. Nombres Bordeaux</i> 21 (2009), 357–404.</li>
+<li id="b-pol14">[Pol14] D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals containing many primes, <i>Res. Math. Sci.</i> 1 (2014), Art. 12.</li>
+<li id="b-ran38">[Ran38] R. A. Rankin, The difference between consecutive prime numbers, <i>J. London Math. Soc.</i> 13 (1938), 242–247.</li>
+<li id="b-zha14">[Zha14] Y. Zhang, Bounded gaps between primes, <i>Ann. of Math.</i> (2) 179 (2014), 1121–1174.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const basePrimes=n=>{const s=new Uint8Array(n+1),ps=[];for(let i=2;i<=n;i++){if(!s[i]){ps.push(i);for(let j=i*i;j<=n;j+=i)s[j]=1}}return ps};
+const segPrimes=(a,b)=>{const ps=basePrimes(Math.floor(Math.sqrt(b))+1),L=b-a+1,s=new Uint8Array(L);for(const p of ps){let st=Math.max(p*p,Math.ceil(a/p)*p);for(let j=st;j<=b;j+=p)s[j-a]=1}const out=[];for(let i=0;i<L;i++)if(!s[i]&&a+i>1)out.push(a+i);return out};
+
+/* ---------- 1. distribution of gaps ---------- */
+{
+  const get=canvas('gdCv');const cache={};const BW=0.1,NB=60;
+  const data=X=>{if(cache[X])return cache[X];const ps=segPrimes(X,X+1000000);const h=new Float64Array(NB);let n=0,mx=0;
+    for(let i=0;i+1<ps.length;i++){const t=(ps[i+1]-ps[i])/Math.log(ps[i]);mx=Math.max(mx,ps[i+1]-ps[i]);const b=Math.floor(t/BW);if(b<NB)h[b]++;n++}
+    return cache[X]={h:Array.from(h,v=>v/(n*BW)),n,mx,np:ps.length}};
+  const w=widget('gdCv',t=>{const X=+$('gdX').value;const D=data(X);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-26;const top=1.3;
+    const PX=xmap(L,R,0,NB*BW),PY=xmap(B,Tp,0,top);axes(x,L,R,Tp,B,[0,1,2,3,4,5,6].map(v=>[PX(v),String(v)]),[0,0.5,1].map(v=>[PY(v),String(v)]));
+    const nb=Math.round(t*NB);for(let b=0;b<nb;b++){x.fillStyle=alpha(C.def,0.4);x.fillRect(PX(b*BW)+1,PY(Math.min(D.h[b],top)),PX((b+1)*BW)-PX(b*BW)-2,B-PY(Math.min(D.h[b],top)))}
+    const e=[];for(let u=0;u<=6;u+=0.02)e.push([PX(u),PY(Math.exp(-u))]);line(x,e,C.thm,2.4);
+    $('gdOut').textContent=`${D.np.toLocaleString('en-US')} primes; mean log p ≈ ${Math.log(X).toFixed(2)}; largest gap ${D.mx}`;
+  });
+  const play=()=>anim('gd',4000,t=>{w.t=t;w.draw(t)});$('gdPlay').onclick=play;$('gdX').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. record gaps ---------- */
+{
+  const get=canvas('rgCv');const cache={};
+  const data=X=>{if(cache[X])return cache[X];const s=new Uint8Array(X+1);const r=Math.floor(Math.sqrt(X));for(let i=2;i<=r;i++)if(!s[i])for(let j=i*i;j<=X;j+=i)s[j]=1;
+    const rec=[];let last=2,best=0;for(let n=3;n<=X;n++)if(!s[n]){const g=n-last;if(g>best){best=g;rec.push([last,g])}last=n}return cache[X]=rec};
+  const w=widget('rgCv',t=>{const X=+$('rgX').value;const rec=data(X);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-26;
+    const top=Math.log(X)**2*1.05;const PX=xmap(L,R,0,X),PY=xmap(B,Tp,0,top);
+    axes(x,L,R,Tp,B,[0,X/2,X].map(v=>[PX(v),v.toLocaleString('en-US')]),[0,Math.round(top/2),Math.round(top)].map(v=>[PY(v),String(v)]));
+    const c=[],d=[];for(let k=1;k<=400;k++){const p=X*k/400;c.push([PX(p),PY(Math.log(p)**2)]);d.push([PX(p),PY(Math.log(p))])}line(x,c,C.thm,2);line(x,d,C.ink,1.2,[6,5]);
+    const K=Math.round(t*rec.length);for(let i=0;i<K;i++){x.fillStyle=C.def;x.beginPath();x.arc(PX(rec[i][0]),PY(rec[i][1]),3.5,0,7);x.fill()}
+    const lst=rec[Math.max(0,K-1)];$('rgOut').textContent=`${K} record gaps; latest g = ${lst[1]} after p = ${lst[0].toLocaleString('en-US')}; g/log²p = ${(lst[1]/Math.log(lst[0])**2).toFixed(3)}`;
+  });
+  const play=()=>anim('rg',5000,t=>{w.t=t;w.draw(t)});$('rgPlay').onclick=play;$('rgX').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 31</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 31: Rankin-Selberg theory, the unfolding method, the Ramanujan conjecture on average, analytic conductors and the convexity bound, landmark subconvexity bounds, Duke's theorem on Heegner points and quantum unique ergodicity, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md on"><a href="module-31.html#start"><b>31</b>Rankin–Selberg and subconvexity</a><ol id="toc"></ol></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 31</p>
+<h1>Rankin–Selberg Theory and Subconvexity</h1>
+
+</div>
+<p class="lede">Integrating the product of two cusp forms against an Eisenstein series, and unfolding the integral, produces the Dirichlet series $\sum a_f(n)\overline{a_g(n)}n^{-s}$ together with its analytic continuation and functional equation. This method of Rankin and Selberg, found independently in 1939 and 1940, is the basic source of $L$-functions of higher degree, and it gives the Ramanujan conjecture on average long before Deligne's theorem.</p>
+<p>The second theme is the size of $L$-functions at the centre of the critical strip. The functional equation and the Phragmén–Lindelöf principle give a universal bound, the convexity bound, and the Lindelöf hypothesis predicts a far smaller size. Any improvement of the convexity exponent, a subconvexity bound, has striking arithmetic consequences, such as the equidistribution of Heegner points and of the zeros of modular forms.</p>
+<p><i>Prerequisites.</i> Chapters 2, 28 and 29, in particular the Phragmén–Lindelöf principle (<a href="module-02.html#t-pl">Theorem 2.16</a>) and the Eisenstein series $E(z,s)$ (<a href="module-29.html#t-eis">Theorem 29.3</a>).</p>
+</section>
+
+<!-- 31.1 -->
+<section class="sec" id="rs" data-t="The Rankin–Selberg method">
+<h2><span class="num">31.1</span>The Rankin–Selberg method</h2>
+
+<div class="box thm" id="t-unfold"><div class="bar"><span class="hd"><b>Theorem 31.1</b> (The unfolding identity, Rankin 1939, Selberg 1940)</span><span class="src"><a class="cite" href="#b-ran39">[Ran39]</a><a class="cite" href="#b-sel40">[Sel40]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 13]</a></span></div><div class="bd">
+<p>Let $f=\sum a(n)q^n$ and $g=\sum b(n)q^n$ lie in $S_k$. For $\operatorname{Re}s\gt1$,
+$$\int_{\mathcal F}f(z)\overline{g(z)}\,y^k\,E(z,s)\,d\mu(z)=\frac{\Gamma(s+k-1)}{(4\pi)^{s+k-1}}\sum_{n\ge1}\frac{a(n)\overline{b(n)}}{n^{s+k-1}}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Unfolding.</i> Write $F(z)=f(z)\overline{g(z)}y^k$, which is $\Gamma$-invariant, and $E(z,s)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}\operatorname{Im}(\gamma z)^s$ as in Step 1 of the proof of <a href="module-29.html#t-eis">Theorem 29.3</a>, where we identify $\gamma$ and $-\gamma$. The translates $\gamma\mathcal F$ for $\gamma\in\Gamma_\infty\backslash\Gamma$ tile the strip $\Gamma_\infty\backslash\mathbb H=\{0\le x\le1,\ y\gt0\}$ up to boundaries. Since $F(\gamma z)=F(z)$ and $d\mu$ is invariant,
+$$\int_{\mathcal F}F(z)E(z,s)\,d\mu=\sum_{\gamma}\int_{\mathcal F}F(\gamma z)\operatorname{Im}(\gamma z)^s\,d\mu(z)=\int_0^\infty\!\!\int_0^1F(z)\,y^s\,\frac{dx\,dy}{y^2},$$
+the interchange being justified by absolute convergence, since $F$ decays exponentially at the cusp and $\operatorname{Re}s\gt1$.</p>
+<p><i>Step 2. Parseval in $x$.</i> For fixed $y$, $\int_0^1f(x+iy)\overline{g(x+iy)}\,dx=\sum_{n\ge1}a(n)\overline{b(n)}e^{-4\pi ny}$, by orthogonality of $e(nx)$.</p>
+<p><i>Step 3. Mellin transform.</i> Therefore the integral equals
+$$\sum_{n\ge1}a(n)\overline{b(n)}\int_0^\infty e^{-4\pi ny}y^{s+k-2}\,dy=\sum_{n\ge1}a(n)\overline{b(n)}\frac{\Gamma(s+k-1)}{(4\pi n)^{s+k-1}},$$
+and the interchange of sum and integral is justified by Hecke's bound. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-rs"><div class="bar"><span class="hd"><b>Corollary 31.2</b> (The Rankin–Selberg $L$-function)</span><span class="src"><a class="cite" href="#b-iwa97">[Iwa97, Ch. 13]</a><a class="cite" href="#b-ik04">[IK04, §5.12]</a></span></div><div class="bd">
+<p>Let $f\in S_k$ be a normalised Hecke eigenform and put $\lambda(n)=a(n)n^{-(k-1)/2}$. Then $D(s)=\sum_{n\ge1}|\lambda(n)|^2n^{-s}$ continues meromorphically to $\mathbb C$, with $\xi(2s)\Gamma(s+k-1)(4\pi)^{-s}D(s)$ invariant under $s\mapsto1-s$, and with a simple pole at $s=1$ of residue $\frac{3}{\pi}\cdot\frac{(4\pi)^k}{\Gamma(k)}\langle f,f\rangle$. Consequently
+$$\sum_{n\le x}|\lambda(n)|^2\sim c_fx,\qquad c_f=\frac{3(4\pi)^k}{\pi\,\Gamma(k)}\langle f,f\rangle\gt0.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Apply <a href="#t-unfold">Theorem 31.1</a> with $g=f$. Since $\sum|a(n)|^2n^{-(s+k-1)}=D(s)$, we get $\int_{\mathcal F}|f|^2y^kE(z,s)\,d\mu=\frac{\Gamma(s+k-1)}{(4\pi)^{s+k-1}}D(s)$. Multiplying by $\xi(2s)$ and using <a href="module-29.html#t-eis">Theorem 29.3</a>, the left side is $\int|f|^2y^kE^*(z,s)\,d\mu$, which inherits the meromorphic continuation and the symmetry $s\mapsto1-s$ from $E^*$, the integral converging for all $s$ away from the poles since $|f|^2y^k$ decays rapidly at the cusp while $E^*$ grows at most polynomially. At $s=1$, $E(z,s)$ has residue $\frac3\pi$ (Exercise 3 of Chapter 29), so $D(s)$ has residue $\frac3\pi\langle f,f\rangle\frac{(4\pi)^k}{\Gamma(k)}$. Since $|\lambda(n)|^2\ge0$, the Wiener–Ikehara Tauberian theorem (Chapter 4) gives the asymptotic. <span class="qed">∎</span></p></div></details></div>
+
+<p>Rankin's original application was the bound $\sum_{n\le x}|\lambda(n)|^2=c_fx+O(x^{3/5})$, which implies $\lambda(n)\ll n^{3/10}$ for the individual coefficients, improving Hecke's exponent $\frac12$, and shows that $|\lambda(n)|$ is bounded on average, the Ramanujan conjecture in mean square. Combined with the Euler product, $D(s)=\frac{\zeta(s)}{\zeta(2s)}L(\operatorname{sym}^2f,s)$, where the symmetric square $L$-function has degree three. Shimura proved its analytic continuation in 1975, and Gelbart and Jacquet showed in 1978 that it is the $L$-function of an automorphic form on $\mathrm{GL}_3$.</p>
+
+<div class="box rem" id="ex-31-1-1"><div class="bar"><span class="hd"><b>Example</b> (The Rankin–Selberg constant for Delta)</span></div><div class="bd"><p>For $f=\Delta$, $k=12$, and $\langle\Delta,\Delta\rangle\approx1.035362\times10^{-6}$, <a href="#c-rs">Corollary 31.2</a> gives
+$$c_\Delta=\frac{3(4\pi)^{12}}{\pi\,\Gamma(12)}\langle\Delta,\Delta\rangle\approx0.38408.$$
+From the $q$-expansion, $\frac1x\sum_{n\le x}\tau(n)^2n^{-11}$ equals $0.38080$, $0.38210$, $0.38402$ for $x=100,1000,3000$, approaching $c_\Delta$.</p></div></div>
+<div class="box rem" id="ex-31-1-2"><div class="bar"><span class="hd"><b>Example</b> (Unfolding in one line)</span></div><div class="bd"><p>The proof of <a href="#t-unfold">Theorem 31.1</a> replaces $\int_{\mathcal F}\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}$ by $\int_0^\infty\int_0^1$, the strip being a fundamental domain for $\Gamma_\infty$. The $x$-integral of $f\bar g$ picks out the diagonal $\sum a(n)\overline{b(n)}e^{-4\pi ny}$, and
+$$\int_0^\infty e^{-4\pi ny}y^{s+k-2}\,dy=\frac{\Gamma(s+k-1)}{(4\pi n)^{s+k-1}}$$
+produces the Dirichlet series term by term.</p></div></div>
+<div class="box exr" id="sx-31-1-1"><div class="bar"><span class="hd"><b>Exercise 31.1.1</b></span></div><div class="bd"><p>Deduce from <a href="#c-rs">Corollary 31.2</a> that $\sum_{n\le x}|\lambda(n)|\ll_fx$.</p></div>
+<details><summary>Solution</summary><div><p>By Cauchy–Schwarz, $\sum_{n\le x}|\lambda(n)|\le\bigl(x\sum_{n\le x}|\lambda(n)|^2\bigr)^{1/2}\ll(x\cdot c_fx)^{1/2}\ll x$. So $\lambda(n)$ is bounded on average, which is the input $\sum_{n\le x}|a(n)|\ll x^{1+\varepsilon}$ required by <a href="#t-convex">Theorem 31.3</a>.</p></div></details></div>
+<div class="box exr" id="sx-31-1-2"><div class="bar"><span class="hd"><b>Exercise 31.1.2</b></span></div><div class="bd"><p>Show that <a href="#c-rs">Corollary 31.2</a> alone gives the Hecke bound $\lambda(n)\ll n^{1/2}$.</p></div>
+<details><summary>Solution</summary><div><p>All terms are nonnegative, so $|\lambda(n)|^2\le\sum_{m\le n}|\lambda(m)|^2\ll n$, hence $|\lambda(n)|\ll n^{1/2}$, that is, $a(n)\ll n^{k/2}$.</p></div></details></div>
+<div class="box exr" id="sx-31-1-3"><div class="bar"><span class="hd"><b>Exercise 31.1.3</b></span></div><div class="bd"><p>Show that there is no $\delta\gt0$ with $|\lambda(n)|\le Cn^{-\delta}$ for all $n$.</p></div>
+<details><summary>Solution</summary><div><p>Such a bound would give $\sum_{n\le x}|\lambda(n)|^2\le C^2\sum_{n\le x}n^{-2\delta}\ll x^{1-2\delta}$ for $\delta\lt\frac12$, and $\ll\log x$ otherwise, contradicting $\sum_{n\le x}|\lambda(n)|^2\sim c_fx$ with $c_f\gt0$.</p></div></details></div>
+</section>
+
+<!-- 31.2 -->
+<section class="sec" id="convex" data-t="Convexity">
+<h2><span class="num">31.2</span>Analytic conductors and the convexity bound</h2>
+
+<p>An $L$-function of degree $d$ has a completed form $\Lambda(s)=Q_0^{s/2}\prod_{j=1}^d\Gamma_{\mathbb R}(s+\mu_j)L(s)$, with $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$, satisfying $\Lambda(s)=\varepsilon\overline\Lambda(1-s)$ with $|\varepsilon|=1$. The <b>analytic conductor</b> at height $t$ is the number
+$$\mathfrak q(t)=Q_0\prod_{j=1}^d(3+|t+\mu_j|),$$
+introduced by Iwaniec and Sarnak. For $\zeta$ it is about $|t|$, for a Dirichlet character modulo $q$ about $q(1+|t|)$, and for a holomorphic form of weight $k$ and level $N$ about $Nk^2(1+|t|)^2$.</p>
+
+<div class="box thm" id="t-convex"><div class="bar"><span class="hd"><b>Theorem 31.3</b> (The convexity bound)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, §5.2]</a><a class="cite" href="#b-is00">[IS00]</a></span></div><div class="bd">
+<p>Let $L(s)$ be an $L$-function as above whose Dirichlet coefficients satisfy $\sum_{n\le x}|a(n)|\ll x^{1+\varepsilon}$, and which is entire. Then, for every $\varepsilon\gt0$,
+$$L\bigl(\tfrac12+it\bigr)\ll_\varepsilon\mathfrak q(t)^{1/4+\varepsilon}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The right edge.</i> On the line $\operatorname{Re}s=1+\varepsilon$, the Dirichlet series converges absolutely, and $L(s)\ll_\varepsilon1$.</p>
+<p><i>Step 2. The left edge.</i> On $\operatorname{Re}s=-\varepsilon$, the functional equation gives $|L(s)|=\bigl|\frac{\gamma(1-s)}{\gamma(s)}\bigr||L(1-\bar s)|$, where $\gamma(s)=Q_0^{s/2}\prod\Gamma_{\mathbb R}(s+\mu_j)$. By Stirling's formula (<a href="module-02.html#t-stir">Theorem 2.8</a>), $\bigl|\frac{\Gamma_{\mathbb R}(1-s+\mu)}{\Gamma_{\mathbb R}(s+\mu)}\bigr|\asymp(3+|t+\mu|)^{1/2-\operatorname{Re}s}$, so the ratio is $\asymp\mathfrak q(t)^{1/2+\varepsilon}$, and $L(-\varepsilon+it)\ll\mathfrak q(t)^{1/2+\varepsilon}$.</p>
+<p><i>Step 3. Interpolation.</i> The Phragmén–Lindelöf principle (<a href="module-02.html#t-pl">Theorem 2.16</a>), in its version with polynomial weights $\prod_j(3+|t+\mu_j|)^{\alpha(\sigma)}$ for a linear function $\alpha$ [IK04, §5.2], interpolates the exponents $\frac12$ at $\operatorname{Re}s=-\varepsilon$ and $0$ at $\operatorname{Re}s=1+\varepsilon$ linearly, which gives the exponent $\frac14$ at $\operatorname{Re}s=\frac12$, up to $\varepsilon$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The <b>Lindelöf hypothesis</b> asserts that $L(\frac12+it)\ll\mathfrak q(t)^\varepsilon$, and it follows from the Generalised Riemann Hypothesis. A <b>subconvexity bound</b> is a bound $L(\frac12+it)\ll\mathfrak q^{1/4-\delta}$ with some fixed $\delta\gt0$, in some aspect, that is, as some of the parameters $t$, $q$, $k$, $N$ vary with the others fixed.</p>
+
+<div class="box rem" id="ex-31-2-1"><div class="bar"><span class="hd"><b>Example</b> (The analytic conductor of zeta)</span></div><div class="bd"><p>For $\zeta(s)$ one has $d=1$, $Q_0=1$, $\mu_1=0$, so $\mathfrak q(t)=3+|t|$ and <a href="#t-convex">Theorem 31.3</a>, applied to $(s-1)\zeta(s)$, gives $\zeta(\frac12+it)\ll|t|^{1/4+\varepsilon}$. Numerically $\max|\zeta(\frac12+it)|$ over $t\in[1000,1010]$ is about $9.03$, while $1000^{1/4}\approx5.62$, which shows that the implied constants are not negligible at moderate heights.</p></div></div>
+<div class="box rem" id="ex-31-2-2"><div class="bar"><span class="hd"><b>Example</b> (Degree two)</span></div><div class="bd"><p>For $L(s,\Delta)$ normalized to have centre $\frac12$, the gamma factor is $\Gamma_{\mathbb C}(s+\frac{11}2)$, so $d=2$ with $\mu=\frac{11}2,\frac{13}2$, $Q_0=1$, and $\mathfrak q(t)\asymp(1+|t|)^2$. Since $\sum_{n\le x}|\lambda(n)|\ll x$ by Exercise 31.1.1, <a href="#t-convex">Theorem 31.3</a> gives $L(\frac12+it,\Delta)\ll|t|^{1/2+\varepsilon}$.</p></div></div>
+<div class="box exr" id="sx-31-2-1"><div class="bar"><span class="hd"><b>Exercise 31.2.1</b></span></div><div class="bd"><p>Compute $\mathfrak q(0)$ for an even primitive character modulo $101$, and its convexity bound.</p></div>
+<details><summary>Solution</summary><div><p>Here $d=1$, $Q_0=101$, $\mu_1=0$, so $\mathfrak q(0)=101\cdot3=303$ and <a href="#t-convex">Theorem 31.3</a> gives $L(\frac12,\chi)\ll_\varepsilon303^{1/4+\varepsilon}\approx4.17\cdot303^{\varepsilon}$.</p></div></details></div>
+<div class="box exr" id="sx-31-2-2"><div class="bar"><span class="hd"><b>Exercise 31.2.2</b></span></div><div class="bd"><p>Explain heuristically where the exponent $\frac14$ comes from.</p></div>
+<details><summary>Solution</summary><div><p>On $\operatorname{Re}s=1+\varepsilon$ the Dirichlet series is bounded. By the functional equation and Stirling, on $\operatorname{Re}s=-\varepsilon$ the size is $\mathfrak q(t)^{1/2+\varepsilon}$. The Phragmén–Lindelöf principle interpolates the exponent linearly in $\sigma$, giving $\frac12\cdot\frac12=\frac14$ at the midpoint $\sigma=\frac12$.</p></div></details></div>
+<div class="box exr" id="sx-31-2-3"><div class="bar"><span class="hd"><b>Exercise 31.2.3</b></span></div><div class="bd"><p>Why does <a href="#t-convex">Theorem 31.3</a> require $L$ to be entire, and how does one handle $\zeta$?</p></div>
+<details><summary>Solution</summary><div><p>Phragmén–Lindelöf needs a function holomorphic in the strip, and a pole on the line $\operatorname{Re}s=1$ would also destroy the bound $L(1+\varepsilon+it)\ll1$ near $t=0$. For $\zeta$ one applies the argument to $(s-1)\zeta(s)/(s+1)$, which is entire and has the same size for large $|t|$.</p></div></details></div>
+</section>
+
+<!-- 31.3 -->
+<section class="sec" id="subconvex" data-t="Subconvexity">
+<h2><span class="num">31.3</span>The subconvexity problem</h2>
+
+<p>The first subconvexity bound was the Weyl–Hardy–Littlewood bound $\zeta(\frac12+it)\ll t^{1/6}\log t$ (<a href="module-10.html#t-weylzeta">Theorem 10.8</a>), against the convexity exponent $\frac14$. The table below lists the main landmarks. In each case $\mathfrak q$ is the conductor in the varying aspect, and the exponent is that of $\mathfrak q$.</p>
+
+<div class="box thm" id="t-table"><div class="bar"><span class="hd"><b>Theorem 31.4</b> (Landmark subconvexity bounds)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 8, Ch. 26]</a><a class="cite" href="#b-mic22">[Mic22]</a></span></div><div class="bd">
+<p>(a) $\zeta(\frac12+it)\ll|t|^{\theta+\varepsilon}$ with $\theta=\frac16$ (Weyl, Hardy and Littlewood, 1921), $\theta=\frac{13}{84}\approx0.1548$ (Bourgain, 2017).</p>
+<p>(b) For a primitive character $\chi$ modulo $q$, $L(\frac12,\chi)\ll q^{\theta+\varepsilon}$ with $\theta=\frac3{16}$ (Burgess, 1963), and $\theta=\frac16$ (Conrey and Iwaniec, 2000, for quadratic $\chi$, and Petrow and Young, 2020 and 2023, for all $\chi$).</p>
+<p>(c) For a fixed holomorphic or Maass form $f$ and $\chi$ modulo $q$, $L(\frac12,f\otimes\chi)\ll q^{1/2-\delta}$, with $\delta=\frac1{22}$ (Duke, Friedlander and Iwaniec, 1993), and subconvexity in the level aspect for $L(\frac12,f)$ and for all aspects of $\mathrm{GL}_2$ $L$-functions over number fields (Michel and Venkatesh, 2010).</p>
+<p>(d) Subconvexity for some $\mathrm{GL}_3$ $L$-functions, for instance $L(\frac12+it,\pi)\ll|t|^{3/4-\delta}$ for a fixed self-dual $\pi$ (Li, 2011) and for all fixed $\pi$ on $\mathrm{GL}_3$ (Munshi, 2015, by the delta method).</p></div>
+<details><summary>Idea of proof, step by step, with a table of the bounds</summary><div><p>The table lists the bounds by aspect. In each row $C$ is the parameter that varies, the bound is $C^{\theta+\varepsilon}$, and the convexity bound of <a href="#t-convex">Theorem 31.3</a> is the first entry.</p><table class="road"><tr><th>$L$-function, aspect</th><th>Year</th><th>Authors</th><th>Exponent $\theta$</th><th>Method</th></tr><tr><td>$\zeta(\frac12+it)$, $C=|t|$</td><td></td><td>convexity</td><td>$\frac14$</td><td>Phragmén–Lindelöf, <a href="module-02.html#c-convex">Corollary 2.17</a></td></tr><tr><td></td><td>1921</td><td>Weyl, Hardy, Littlewood [Wey21]</td><td>$\frac16\approx0.1667$</td><td>Weyl differencing, <a href="module-10.html#t-weylzeta">Theorem 10.8</a></td></tr><tr><td></td><td>2005</td><td>Huxley [Hux05]</td><td>$\frac{32}{205}\approx0.1561$</td><td>Bombieri–Iwaniec method</td></tr><tr><td></td><td>2017</td><td>Bourgain [Bou17]</td><td>$\frac{13}{84}\approx0.1548$</td><td>decoupling</td></tr><tr><td>$L(\frac12,\chi)$, $C=q$</td><td></td><td>convexity</td><td>$\frac14$</td><td><a href="#t-convex">Theorem 31.3</a></td></tr><tr><td></td><td>1963</td><td>Burgess [Bur63]</td><td>$\frac3{16}=0.1875$</td><td>amplified short character sums, Weil bound</td></tr><tr><td></td><td>2000</td><td>Conrey, Iwaniec [CI00], $\chi$ quadratic</td><td>$\frac16$</td><td>cubic moment, Kuznetsov formula, Deligne</td></tr><tr><td></td><td>2020, 2023</td><td>Petrow, Young [PY20, PY23], all $\chi$</td><td>$\frac16$</td><td>cubic and fourth moments along cosets</td></tr><tr><td>$L(\frac12,f\otimes\chi)$, $C=q$</td><td></td><td>convexity</td><td>$\frac12$</td><td><a href="#t-convex">Theorem 31.3</a></td></tr><tr><td></td><td>1993</td><td>Duke, Friedlander, Iwaniec [DFI93]</td><td>$\frac12-\frac1{22}$</td><td>amplification, Petersson formula</td></tr><tr><td>$\mathrm{GL}_2$, every aspect</td><td>2010</td><td>Michel, Venkatesh [MV10]</td><td>convexity $-\,\delta$</td><td>periods and equidistribution</td></tr><tr><td>$L(\frac12+it,\pi)$, $\mathrm{GL}_3$, $C=|t|$</td><td></td><td>convexity</td><td>$\frac34$</td><td><a href="#t-convex">Theorem 31.3</a></td></tr><tr><td></td><td>2011</td><td>Li [Li11], $\pi$ self-dual</td><td>$\frac34-\delta$</td><td>first moment over a $\mathrm{GL}_3\times\mathrm{GL}_2$ family</td></tr><tr><td></td><td>2015</td><td>Munshi [Mun15], all $\pi$</td><td>$\frac34-\frac1{16}$</td><td>delta method</td></tr></table><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Almost every subconvexity bound follows one template. Put the $L$-value in a family, weight the family by an amplifier that is large at the chosen member, and compute the weighted moment with a trace formula. The off-diagonal terms are sums of Kloosterman sums or shifted convolution sums, and any power saving there beats convexity.</p><div class="flow"><span>$L(\frac12,\pi)$ as a sum of length $\sqrt C$</span><span>family and amplifier</span><span>trace formula</span><span>diagonal plus off-diagonal</span><span>power saving</span><span class=goal>$C^{1/4-\delta}$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>$L(\frac12,\pi)$ is a smoothed sum of $\lambda_\pi(n)n^{-1/2}$ of length about $\sqrt C$, and bounding it trivially gives convexity</td><td>approximate functional equation, Theorems 31.3 and 31.6</td></tr><tr><td>2</td><td>Choose a family $\mathcal F\ni\pi$ of size $|\mathcal F|$ and an amplifier $A(\pi')=\sum_{\ell\le L}x_\ell\lambda_{\pi'}(\ell)$ with $x_\ell=\overline{\lambda_\pi(\ell)}$ on primes and their squares. Then $|A(\pi)|\gg L^{1-\varepsilon}$</td><td>Hecke relation $\lambda(p)^2-\lambda(p^2)=1$</td></tr><tr><td>3</td><td>Expand $\sum_{\pi'\in\mathcal F}|A(\pi')|^2|L(\frac12,\pi')|^2$ and sum over the family first</td><td>Petersson or Kuznetsov formula, Chapter 30, or orthogonality of characters</td></tr><tr><td>4</td><td>The diagonal gives $|\mathcal F|L^{1+\varepsilon}$ and the off-diagonal is a sum of Kloosterman sums, bounded by $L^aC^{b}$ with an explicit saving</td><td>Weil bound, <a href="module-30.html#c-weilgen">Corollary 30.7</a>, or spectral bounds for sums of Kloosterman sums</td></tr><tr><td>5</td><td>Positivity gives $L^{2-\varepsilon}|L(\frac12,\pi)|^2\ll|\mathcal F|L^{1+\varepsilon}+L^aC^b$, and choosing $L$ as a small power of $C$ beats convexity</td><td>positivity, optimisation in $L$</td></tr><tr><td>6</td><td>Burgess's method replaces the family by multiplicative shifts of a short character sum, and the moment by a complete sum bounded through the Riemann Hypothesis for curves</td><td>proved in <a href="#t-burg">Theorem 31.10</a> and <a href="#c-sub">Corollary 31.11</a>, exponent $\frac15$ for prime $q$</td></tr></table><p class="idea"><b>Full proof.</b> The survey [Mic22] explains the methods of all rows, and [IK04, Ch. 26] proves the bound of [DFI93]. A complete Burgess type argument is given in Section 31.6.</p></div></div></details></div>
+
+<figure class="viz" data-title="The size of ζ on the critical line">
+<canvas id="zgCv" height="300" aria-label="The values of the Riemann zeta function on the critical line compared with power bounds"></canvas>
+<div class="ctl">$t$ up to <select id="zgT"><option value="1000">1000</option><option value="5000" selected>5000</option><option value="20000">20000</option></select><button class="pri" id="zgPlay">Trace</button><span class="out" id="zgOut"></span></div>
+<figcaption><b>Figure 1.</b> The values $|\zeta(\frac12+it)|=|Z(t)|$, computed by the Riemann–Siegel formula, together with the curves $t^{1/4}$ (convexity, dashed), $t^{1/6}$ (Weyl, dotted) and $t^{13/84}$ (Bourgain, solid thin). The bounds hold only up to constants, and at this height the largest peaks still exceed $t^{1/4}$ itself. The exponents describe the growth as $t\to\infty$, and the random model of Chapter 14 predicts that the peaks grow only like $\exp\bigl(c\sqrt{\log t\log\log t}\bigr)$, slower than every power, as the Lindelöf hypothesis asserts.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-31-3-1"><div class="bar"><span class="hd"><b>Example</b> (How much the exponents save)</span></div><div class="bd"><p>At $t=10^{12}$ the convexity bound is $t^{1/4}=1000$, Weyl's exponent gives $t^{1/6}=100$, and Bourgain's gives $t^{13/84}\approx72$. For a character modulo $q=10^6$ the convexity bound is $q^{1/4}\approx31.6$, Burgess gives $q^{3/16}\approx13.3$ and the Weyl-type exponent $\frac16$ gives $10$, all up to $q^\varepsilon$.</p></div></div>
+<div class="box rem" id="ex-31-3-2"><div class="bar"><span class="hd"><b>Example</b> (Lindelöf on average versus pointwise)</span></div><div class="bd"><p>For $p=101$, summing $|L(\frac12,\chi)|^2$ over the $99$ nonprincipal characters gives $\approx235.5$, compared with $p\log p\approx466.1$ in <a href="#t-m2">Theorem 31.7</a>. The average of $|L(\frac12,\chi)|^2$ is about $2.4$, consistent with the Lindelöf hypothesis on average, while individual subconvexity bounds of <a href="#t-table">Theorem 31.4</a> are much harder.</p></div></div>
+<div class="box exr" id="sx-31-3-1"><div class="bar"><span class="hd"><b>Exercise 31.3.1</b></span></div><div class="bd"><p>Use <a href="#t-m2">Theorem 31.7</a> to show that at most $O(p^{1-2\varepsilon}\log p)$ characters modulo $p$ have $|L(\frac12,\chi)|\ge p^\varepsilon$.</p></div>
+<details><summary>Solution</summary><div><p>By Chebyshev's inequality the number of such $\chi$ is at most $p^{-2\varepsilon}\sum_\chi|L(\frac12,\chi)|^2\ll p^{-2\varepsilon}p\log p$. So almost all characters satisfy the Lindelöf bound.</p></div></details></div>
+<div class="box exr" id="sx-31-3-2"><div class="bar"><span class="hd"><b>Exercise 31.3.2</b></span></div><div class="bd"><p>Which of the exponents $\frac3{16}$ and $\frac15$, the latter from <a href="#c-sub">Corollary 31.11</a>, is stronger, and by how much at $q=10^{12}$?</p></div>
+<details><summary>Solution</summary><div><p>Since $\frac3{16}=0.1875\lt0.2$, Burgess is stronger. At $q=10^{12}$, $q^{3/16}\approx177.8$ and $q^{1/5}\approx251.2$, both far below the convexity value $q^{1/4}=1000$.</p></div></details></div>
+<div class="box exr" id="sx-31-3-3"><div class="bar"><span class="hd"><b>Exercise 31.3.3</b></span></div><div class="bd"><p>Show that the Lindelöf hypothesis for $\zeta$ implies $\zeta(\frac12+it)\ll|t|^\theta$ for every $\theta\gt0$, and explain why it is said to follow from the Riemann hypothesis.</p></div>
+<details><summary>Solution</summary><div><p>The Lindelöf hypothesis is by definition $\zeta(\frac12+it)\ll_\varepsilon|t|^\varepsilon$ for every $\varepsilon\gt0$, so take $\varepsilon=\theta$. Under the Riemann hypothesis, $\log|\zeta(\frac12+it)|\ll\frac{\log t}{\log\log t}$, which is $o(\log t)$, so $|\zeta(\frac12+it)|\le t^\theta$ for large $t$.</p></div></details></div>
+</section>
+
+<!-- 31.4 -->
+<section class="sec" id="duke" data-t="Equidistribution of Heegner points">
+<h2><span class="num">31.4</span>An application, equidistribution of Heegner points</h2>
+
+<p>For a negative discriminant $D$, the <b>Heegner points</b> of discriminant $D$ are the points $z_Q=\frac{-b+\sqrt D}{2a}$ of the fundamental domain $\mathcal F$ attached to the reduced positive definite forms $Q=[a,b,c]$ with $b^2-4ac=D$. There are $h(D)$ of them, the class number, which grows like $|D|^{1/2+o(1)}$ by Siegel's theorem.</p>
+
+<div class="box thm" id="t-duke"><div class="bar"><span class="hd"><b>Theorem 31.5</b> (Duke's theorem, 1988)</span><span class="src"><a class="cite" href="#b-duk88">[Duk88]</a><a class="cite" href="#b-ik04">[IK04, §21.5]</a><a class="cite" href="#b-mic22">[Mic22]</a></span></div><div class="bd">
+<p>As $D\to-\infty$ through fundamental discriminants, the Heegner points of discriminant $D$ become equidistributed in $\mathcal F$ with respect to the hyperbolic measure $\frac3\pi\frac{dx\,dy}{y^2}$. That is, for every continuous compactly supported $\phi$ on $\Gamma\backslash\mathbb H$,
+$$\frac1{h(D)}\sum_Q\phi(z_Q)\to\frac3\pi\int_{\mathcal F}\phi\,d\mu.$$</p></div>
+<details><summary>Idea of proof, step by step</summary><div><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> By Weyl's criterion it suffices to show that the sums of a cusp form or of an Eisenstein series over the Heegner points are smaller than the number $h(D)$ of points. Such sums are, up to explicit factors, square roots of central values of $L$-functions of conductor $D^2$, and a subconvexity bound makes them $o(h(D))$.</p><div class="flow"><span>Weyl sums $W_D(\phi)$</span><span>$\phi=E(\cdot,s)$ or $u_j$</span><span>$W_D$ as $L$-values</span><span>subconvexity in $D$</span><span>$W_D=o(h(D))$</span><span class=goal>equidistribution</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>It suffices to prove $W_D(\phi)=\sum_Q\phi(z_Q)=o(h(D))$ for $\phi=u_j$ and to prove the expected asymptotic for incomplete Eisenstein series</td><td>spectral decomposition, Section 29.2, and density of these functions</td></tr><tr><td>2</td><td>$h(D)\gg_\varepsilon|D|^{1/2-\varepsilon}$</td><td>Siegel's theorem, Theorem 34.10</td></tr><tr><td>3</td><td>$\sum_QE(z_Q,s)$ equals $|D|^{s/2}\zeta(s)L(s,\chi_D)/\zeta(2s)$ up to a constant factor. Shifting the Mellin integral of an incomplete Eisenstein series to $\operatorname{Re}s=\frac12$, the pole at $s=1$ gives the main term, proportional to $|D|^{1/2}L(1,\chi_D)$, that is to $h(D)$</td><td>Hecke's formula, class number formula, Theorem 34.8</td></tr><tr><td>4</td><td>On $\operatorname{Re}s=\frac12$ the integrand is $|D|^{1/4}|L(\frac12+it,\chi_D)|$ times a factor independent of $D$, and this is $\ll|D|^{1/4+3/16+\varepsilon}$, which is $o(h(D))$</td><td>Burgess's bound, <a href="#t-table">Theorem 31.4</a>(b)</td></tr><tr><td>5</td><td>For a cusp form, $|W_D(u_j)|^2=c_j|D|^{1/2}L(\frac12,u_j)L(\frac12,u_j\otimes\chi_D)$, where $c_j$ does not depend on $D$</td><td>Waldspurger's formula [Wal81], in the form of Katok and Sarnak [KS93]</td></tr><tr><td>6</td><td>Convexity gives $L(\frac12,u_j\otimes\chi_D)\ll|D|^{1/2+\varepsilon}$ and so $W_D\ll|D|^{1/2+\varepsilon}$, just too weak. The bound $|D|^{1/2-\delta}$ gives $W_D\ll|D|^{1/2-\delta/2+\varepsilon}=o(h(D))$</td><td>Iwaniec's bound [Iwa87], an instance of <a href="#t-table">Theorem 31.4</a>(c)</td></tr></table><p class="idea"><b>Full proof.</b> [Duk88], phrased through Fourier coefficients of half-integral weight forms, and [Mic22] for the formulation with $L$-functions. Because of Step 2 the theorem is ineffective.</p></div></div></details></div>
+
+<figure class="viz" data-title="Heegner points">
+<canvas id="hgCv" height="340" aria-label="Heegner points of growing discriminant in the fundamental domain"></canvas>
+<div class="ctl">$|D|$ up to <select id="hgD"><option value="5000">5000</option><option value="50000" selected>50000</option><option value="300000">300000</option></select><button class="pri" id="hgPlay">Grow |D|</button><span class="out" id="hgOut"></span></div>
+<figcaption><b>Figure 2.</b> The Heegner points $z_Q$ of a single fundamental discriminant $D$, drawn in the fundamental domain $\mathcal F$ (truncated at height $3$), as $|D|$ runs through fundamental discriminants up to the chosen bound. The readout gives $h(D)$ and the proportion of the points lying above height $1$, which by <a href="#t-duke">Theorem 31.5</a> tends to $\frac3\pi\int_{-1/2}^{1/2}\int_1^\infty\frac{dy\,dx}{y^2}=\frac3\pi\approx0.955$.</figcaption>
+</figure>
+
+<div class="box thm" id="r-que"><div class="bar"><span class="hd"><b>Remark</b> (Quantum unique ergodicity)</span><span class="src"><a class="cite" href="#b-lin06">[Lin06]</a><a class="cite" href="#b-hs10">[HS10]</a></span></div><div class="bd">
+<p>Rudnick and Sarnak conjectured in 1994 that the probability measures $|u_j|^2d\mu$ attached to Maass cusp forms with $\lambda_j\to\infty$ converge to the normalised hyperbolic measure, a statement called quantum unique ergodicity. By Watson's formula, the Weyl sums $\int|u_j|^2u\,d\mu$ are given by central values of triple product $L$-functions, so subconvexity for these implies the conjecture with a rate. Lindenstrauss proved the conjecture for Hecke–Maass forms in 2006, up to escape of mass, by ergodic theory, and Soundararajan excluded escape of mass in 2010. Holowinsky and Soundararajan proved the analogue for holomorphic Hecke eigenforms in 2010, combining a sieve method with a weak subconvexity bound, and deduced that the zeros of such forms equidistribute in $\mathcal F$ as the weight grows.</p></div></div>
+
+<div class="box hist" id="h-rs"><div class="bar"><span class="hd"><b>Historical note</b> (Rankin, Selberg and the road to subconvexity)</span></div><div class="bd">
+<p>Rankin and Selberg found the unfolding method independently, Rankin in his Cambridge thesis of 1939 and Selberg in 1940 in occupied Norway, both with the aim of improving Hecke's bound for $\tau(n)$. Weyl's bound for $\zeta$ appeared in 1921 in Hardy and Littlewood's account of his method, and Burgess's bound for character sums in 1962 and 1963. The term subconvexity and the systematic formulation of the problem in terms of the analytic conductor are due to Iwaniec and Sarnak in the late 1990s, and Friedlander's survey and the paper of Duke, Friedlander and Iwaniec of 1993 introduced amplification. The 2010 work of Michel and Venkatesh solved the problem for $\mathrm{GL}_2$ in all aspects, and the $\mathrm{GL}_3$ results of Li and Munshi opened higher rank.</p></div></div>
+
+<div class="box rem" id="ex-31-4-1"><div class="bar"><span class="hd"><b>Example</b> (The three Heegner points of discriminant minus twenty-three)</span></div><div class="bd"><p>The reduced forms of discriminant $-23$ are $(1,1,6)$, $(2,-1,3)$, $(2,1,3)$, with roots
+$$z=\frac{-1+i\sqrt{23}}2,\qquad\frac{1+i\sqrt{23}}4,\qquad\frac{-1+i\sqrt{23}}4,$$
+of heights $\frac{\sqrt{23}}2\approx2.398$ and $\frac{\sqrt{23}}4\approx1.199$ twice. One point sits high in the cusp, two near the bottom of $\mathcal F$.</p></div></div>
+<div class="box rem" id="ex-31-4-2"><div class="bar"><span class="hd"><b>Example</b> (Equidistribution in numbers)</span></div><div class="bd"><p>The region $y\gt2$ of $\mathcal F$ has measure $\frac3\pi\cdot\frac12\approx0.4775$. For the prime discriminants $D=-100003$, $-1000003$, $-10000019$, with $h(D)=39,105,1275$, the proportion of Heegner points with $y\gt2$ is $0.385$, $0.448$, $0.4745$. The convergence predicted by <a href="#t-duke">Theorem 31.5</a> is visible but slow, reflecting the power saving that subconvexity supplies.</p></div></div>
+<div class="box exr" id="sx-31-4-1"><div class="bar"><span class="hd"><b>Exercise 31.4.1</b></span></div><div class="bd"><p>Show that the Heegner point $z_Q=\frac{-b+\sqrt D}{2a}$ of a reduced form satisfies $\operatorname{Im}z_Q\ge\frac{\sqrt3}2$.</p></div>
+<details><summary>Solution</summary><div><p>For a reduced form $|b|\le a\le c$, so $|D|=4ac-b^2\ge4a^2-a^2=3a^2$ and $a\le\sqrt{|D|/3}$. Hence $\operatorname{Im}z_Q=\frac{\sqrt{|D|}}{2a}\ge\frac{\sqrt3}2$, consistent with $z_Q\in\mathcal F$.</p></div></details></div>
+<div class="box exr" id="sx-31-4-2"><div class="bar"><span class="hd"><b>Exercise 31.4.2</b></span></div><div class="bd"><p>Show that the normalized measure of $\{z\in\mathcal F:y\gt Y\}$ is $\frac3{\pi Y}$ for $Y\ge1$.</p></div>
+<details><summary>Solution</summary><div><p>For $Y\ge1$ this region is the full strip $|x|\le\frac12$, $y\gt Y$. Its hyperbolic area is $\int_{-1/2}^{1/2}\int_Y^\infty y^{-2}\,dy\,dx=\frac1Y$, and multiplying by $\frac3\pi$ gives $\frac3{\pi Y}$.</p></div></details></div>
+<div class="box exr" id="sx-31-4-3"><div class="bar"><span class="hd"><b>Exercise 31.4.3</b></span></div><div class="bd"><p>Show that <a href="#t-duke">Theorem 31.5</a> implies that the proportion of reduced forms $(a,b,c)$ of discriminant $D$ with $a\lt\sqrt{|D|}/4$ tends to $\frac3{2\pi}$.</p></div>
+<details><summary>Solution</summary><div><p>By Exercise 31.4.1, $\operatorname{Im}z_Q=\frac{\sqrt{|D|}}{2a}$, so $a\lt\sqrt{|D|}/4$ is exactly $\operatorname{Im}z_Q\gt2$. <a href="#t-duke">Theorem 31.5</a> with $\phi$ approximating the indicator of $y\gt2$, together with Exercise 31.4.2, gives the limit $\frac3{2\pi}\approx0.4775$.</p></div></details></div>
+</section>
+
+<!-- 31.5 -->
+<section class="sec" id="afe" data-t="The approximate functional equation">
+<h2><span class="num">31.5</span>The approximate functional equation</h2>
+
+<p>To go beyond convexity one needs a way to write a central value as a finite sum. The approximate functional equation does this, with two sums of length about the square root of the conductor, one for $L$ and one for its dual. We prove it for Dirichlet $L$-functions, where all ingredients are available from Chapter 6, and use it to show that the Lindelöf hypothesis holds on average over characters.</p>
+
+<p>Throughout, $\chi$ is a primitive character modulo $q\gt1$ with parity $\mathfrak a\in\{0,1\}$, $\chi(-1)=(-1)^{\mathfrak a}$, and $\Lambda(s,\chi)=(q/\pi)^{(s+\mathfrak a)/2}\Gamma(\frac{s+\mathfrak a}2)L(s,\chi)=\varepsilon(\chi)\Lambda(1-s,\bar\chi)$ as in <a href="module-06.html#t-fechi">Theorem 6.11</a>. Put
+$$V_{\mathfrak a}(y)=\frac1{2\pi i}\int_{(2)}\frac{\Gamma\bigl(\frac{1/2+\mathfrak a+u}2\bigr)}{\Gamma\bigl(\frac{1/2+\mathfrak a}2\bigr)}\,\pi^{-u/2}\,y^{-u}\,e^{u^2}\,\frac{du}u\qquad(y\gt0).$$</p>
+
+<div class="box thm" id="t-afe"><div class="bar"><span class="hd"><b>Theorem 31.6</b> (Approximate functional equation for $L(\frac12,\chi)$)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, §5.2]</a></span></div><div class="bd">
+<p>(a) For every primitive $\chi$ modulo $q\gt1$,
+$$L\bigl(\tfrac12,\chi\bigr)=\sum_{n\ge1}\frac{\chi(n)}{\sqrt n}V_{\mathfrak a}\Bigl(\frac n{\sqrt q}\Bigr)+\varepsilon(\chi)\sum_{n\ge1}\frac{\bar\chi(n)}{\sqrt n}V_{\mathfrak a}\Bigl(\frac n{\sqrt q}\Bigr).$$
+(b) The function $V_{\mathfrak a}$ is smooth on $(0,\infty)$, and for every $K\ge0$,
+$$V_{\mathfrak a}(y)+|yV_{\mathfrak a}'(y)|\ll_K(1+y)^{-K},\qquad V_{\mathfrak a}(y)=1+O(y^{1/4})\ \ (0\lt y\le1).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>(a)</i> Let $I(\chi)=\frac1{2\pi i}\int_{(2)}\Lambda(\frac12+u,\chi)e^{u^2}\frac{du}u$. The function $\Lambda(s,\chi)$ is entire and bounded in vertical strips, as its theta integral representation in the proof of <a href="module-06.html#t-fechi">Theorem 6.11</a> shows, while $|e^{u^2}|=e^{\sigma^2-t^2}$ for $u=\sigma+it$. So we may move the contour to $\operatorname{Re}u=-2$, crossing only the simple pole at $u=0$, with residue $\Lambda(\frac12,\chi)$. On the new line, substitute $u\mapsto-u$ and use $\Lambda(\frac12-u,\chi)=\varepsilon(\chi)\Lambda(\frac12+u,\bar\chi)$ and the evenness of $e^{u^2}$. The measure $\frac{du}u$ is invariant and the orientation reverses, so the integral over $\operatorname{Re}u=-2$ equals $-\varepsilon(\chi)I(\bar\chi)$. Hence $\Lambda(\frac12,\chi)=I(\chi)+\varepsilon(\chi)I(\bar\chi)$. On $\operatorname{Re}u=2$ the Dirichlet series converges absolutely, and expanding it termwise,
+$$I(\chi)=\Bigl(\frac q\pi\Bigr)^{\frac{1/2+\mathfrak a}2}\Gamma\Bigl(\frac{1/2+\mathfrak a}2\Bigr)\sum_n\frac{\chi(n)}{\sqrt n}V_{\mathfrak a}\Bigl(\frac n{\sqrt q}\Bigr),$$
+because $(q/\pi)^{u/2}n^{-u}=\pi^{-u/2}(n/\sqrt q)^{-u}$. Since $\bar\chi$ has the same parity, the same holds for $I(\bar\chi)$, and dividing by the common gamma factor gives (a).</p>
+<p><i>(b)</i> Smoothness and the bound for $y\ge1$ follow by moving the line of integration to $\operatorname{Re}u=K$, since Stirling's formula shows that the gamma quotient grows at most polynomially in $|\operatorname{Im}u|$ on vertical lines, while $e^{u^2}$ decays like $e^{-t^2}$. For $0\lt y\le1$ move the line to $\operatorname{Re}u=-\frac14$, which stays to the right of the poles of $\Gamma(\frac{1/2+\mathfrak a+u}2)$ at $u=-\frac12-\mathfrak a-2j$, and pick up the residue $1$ at $u=0$. Finally $yV_{\mathfrak a}'(y)$ is given by the same integral with $\frac{du}u$ replaced by $-du$, which has no pole at $0$, so the same contour shifts show that it is $O(y^{1/4})$ for $y\le1$ and $O(y^{-K})$ for $y\ge1$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Since $V_{\mathfrak a}(y)$ is essentially $1$ for $y\le q^{-\varepsilon}$ and negligible for $y\ge q^\varepsilon$, the theorem expresses $L(\frac12,\chi)$ through two sums of length about $\sqrt q$. Bounding them trivially gives $L(\frac12,\chi)\ll q^{1/4}$, the convexity bound once more, so any cancellation in $\sum_{n\le\sqrt q}\chi(n)n^{-1/2}$ beyond the trivial bound is a subconvexity bound. On average over $\chi$, there is square root cancellation.</p>
+
+<div class="box thm" id="t-m2"><div class="bar"><span class="hd"><b>Theorem 31.7</b> (The Lindelöf hypothesis on average)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a></span></div><div class="bd">
+<p>For every prime $p$,
+$$\sum_{\substack{\chi\bmod p\\\chi\ne\chi_0}}\bigl|L\bigl(\tfrac12,\chi\bigr)\bigr|^2\ll p\log p.$$
+Consequently, for every $A\gt0$, the number of $\chi$ modulo $p$ with $|L(\frac12,\chi)|\ge A$ is $O(p\log p/A^2)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Every nonprincipal $\chi$ modulo a prime is primitive. Write $D_{\mathfrak a}(\chi)=\sum_n\chi(n)n^{-1/2}V_{\mathfrak a}(n/\sqrt p)$. By <a href="#t-afe">Theorem 31.6</a> and $|\varepsilon(\chi)|=1$, $|L(\frac12,\chi)|^2\le2|D_{\mathfrak a}(\chi)|^2+2|D_{\mathfrak a}(\bar\chi)|^2$, and $\chi\mapsto\bar\chi$ permutes the characters of each parity. Adding the nonnegative terms with $\chi=\chi_0$ and summing over both values of $\mathfrak a$, it suffices to bound $\sum_{\chi\bmod p}|D_{\mathfrak a}(\chi)|^2$. By orthogonality of characters, for coefficients $c_n$ with $\sum|c_n|\lt\infty$,
+$$\sum_{\chi\bmod p}\Bigl|\sum_nc_n\chi(n)\Bigr|^2=(p-1)\sum_{b=1}^{p-1}\Bigl|\sum_{n\equiv b\ (p)}c_n\Bigr|^2.$$
+Take $c_n=n^{-1/2}V_{\mathfrak a}(n/\sqrt p)$. For $1\le b\le p-1$, the term $n=b$ contributes $b^{-1/2}V_{\mathfrak a}(b/\sqrt p)=O(b^{-1/2})$, and the terms $n=b+jp$ with $j\ge1$ contribute $O\bigl(\sum_j(jp)^{-1/2}(j\sqrt p)^{-2}\bigr)=O(p^{-3/2})$ by <a href="#t-afe">Theorem 31.6</a>(b). Hence the right side is $\ll p\sum_{b\lt p}b^{-1}\ll p\log p$. The second statement follows by counting, as in Exercise 1. <span class="qed">∎</span></p></div></details></div>
+
+<p>The bound of <a href="#t-m2">Theorem 31.7</a> is sharp, since the mean value of $|L(\frac12,\chi)|^2$ over the characters modulo $p$ is in fact of exact order $\log p$. It implies that $L(\frac12,\chi)\ll p^\varepsilon$ for all but $O(p^{1-\varepsilon})$ characters, but it says nothing about an individual character, since a single value could be as large as $(p\log p)^{1/2}$ without contradicting it.</p>
+
+<div class="box rem" id="ex-31-5-1"><div class="bar"><span class="hd"><b>Example</b> (A central value modulo five)</span></div><div class="bd"><p>For the quadratic character $\chi=(\frac\cdot5)$, the Hurwitz formula $L(\frac12,\chi)=5^{-1/2}\sum_{a=1}^4\chi(a)\zeta(\frac12,\frac a5)$ gives $L(\frac12,\chi)\approx0.231751$. Since $\sqrt5\approx2.24$, the sums in <a href="#t-afe">Theorem 31.6</a> are effectively of length a few terms, the smooth weight $V_{\mathfrak a}$ cutting off beyond $n\approx\sqrt q$.</p></div></div>
+<div class="box rem" id="ex-31-5-2"><div class="bar"><span class="hd"><b>Example</b> (The second moment numerically)</span></div><div class="bd"><p>For $p=101$ the left side of <a href="#t-m2">Theorem 31.7</a> is $\approx235.5$, while $p\log p\approx466.1$. Each $|L(\frac12,\chi)|^2$ is, by <a href="#t-afe">Theorem 31.6</a>, a square of two sums of length about $\sqrt p\approx10$, and orthogonality of characters makes the cross terms cancel on average.</p></div></div>
+<div class="box exr" id="sx-31-5-1"><div class="bar"><span class="hd"><b>Exercise 31.5.1</b></span></div><div class="bd"><p>Deduce the convexity bound $L(\frac12,\chi)\ll q^{1/4+\varepsilon}$ from <a href="#t-afe">Theorem 31.6</a>.</p></div>
+<details><summary>Solution</summary><div><p>By (b), $V_{\mathfrak a}(n/\sqrt q)\ll_K(n/\sqrt q)^{-K}$ for $n\ge\sqrt q$, so the terms with $n\gt q^{1/2+\varepsilon}$ contribute $O(q^{-10})$. The rest is at most $2\sum_{n\le q^{1/2+\varepsilon}}n^{-1/2}\ll q^{1/4+\varepsilon/2}$, using $|\varepsilon(\chi)|=1$ and $V_{\mathfrak a}$ bounded.</p></div></details></div>
+<div class="box exr" id="sx-31-5-2"><div class="bar"><span class="hd"><b>Exercise 31.5.2</b></span></div><div class="bd"><p>Show that for a real even primitive character the formula of <a href="#t-afe">Theorem 31.6</a> becomes $L(\frac12,\chi)=2\sum_n\chi(n)n^{-1/2}V_{\mathfrak a}(n/\sqrt q)$.</p></div>
+<details><summary>Solution</summary><div><p>For real primitive $\chi$, $\bar\chi=\chi$, and the root number of a real even primitive character is $\varepsilon(\chi)=\tau(\chi)/\sqrt q=1$ by Gauss's evaluation. So the two sums coincide. For $\chi=(\frac\cdot5)$ this expresses $0.231751$ as twice a smoothed sum.</p></div></details></div>
+<div class="box exr" id="sx-31-5-3"><div class="bar"><span class="hd"><b>Exercise 31.5.3</b></span></div><div class="bd"><p>Use <a href="#t-m2">Theorem 31.7</a> to show that for every prime $p$ some nonprincipal $\chi$ modulo $p$ has $|L(\frac12,\chi)|\ll\sqrt{\log p}$.</p></div>
+<details><summary>Solution</summary><div><p>The average of $|L(\frac12,\chi)|^2$ over the $p-2$ nonprincipal characters is $\ll\frac{p\log p}{p-2}\ll\log p$, and the minimum is at most the average.</p></div></details></div>
+</section>
+
+<!-- 31.6 -->
+<section class="sec" id="burgess" data-t="A subconvexity bound">
+<h2><span class="num">31.6</span>A subconvexity bound for Dirichlet $L$-functions</h2>
+
+<p>We now prove completely a subconvexity bound in the conductor aspect for $L(\frac12,\chi)$, $\chi$ modulo a prime $p$, with exponent $\frac15$ in place of the convexity exponent $\frac14$. The argument is a simplified form of Burgess's method. A short character sum is shifted by products $ab$, the shifts are grouped so that the inner sums run over short intervals in all positions modulo $p$, and the resulting complete fourth moment is controlled by Weil's Riemann Hypothesis for curves. Burgess's own refinement, which handles the shifts by induction instead of trivially and uses higher moments, gives $\frac3{16}$.</p>
+
+<div class="box lem" id="l-latt"><div class="bar"><span class="hd"><b>Lemma 31.8</b> (A lattice point count)</span><span class="src"><a class="cite" href="#b-bur63">[Bur63]</a><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a></span></div><div class="bd">
+<p>Let $p$ be prime, $I$ an interval of $N$ consecutive integers, and $1\le B\le N$ with $NB\le p$. For $x\in\mathbb F_p$ let $\nu(x)$ be the number of pairs $(n,b)$ with $n\in I$, $1\le b\le B$ and $n\equiv bx\pmod p$. Then $\sum_x\nu(x)=NB$ and
+$$\sum_{x\bmod p}\nu(x)^2\ll NB\log p.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>The first identity holds because each pair $(n,b)$ determines $x=\bar bn$. The second sum counts the quadruples $(n_1,n_2,b_1,b_2)$ with $n_1b_2\equiv n_2b_1\pmod p$. Fix $b_1,b_2$, let $g=\gcd(b_1,b_2)$ and $v=(b_1,b_2)/g$, a primitive vector of length $|v|\le\sqrt2B/g$. The solutions $(n_1,n_2)\in\mathbb Z^2$ form a lattice $L$ of index $p$, hence of covolume $p$, and $v\in L$. Since $v$ is primitive in $\mathbb Z^2$, the points of $L$ lie on parallel lines in the direction $v$, at mutual distance $p/|v|$, and on each line they are spaced $|v|$ apart. The square $I\times I$ has diameter $\sqrt2N$, so it meets at most $\sqrt2N|v|/p+1$ of the lines, in at most $\sqrt2N/|v|+1$ points each. So the number of solutions is at most
+$$2\frac{N^2}p+\frac{\sqrt2N|v|}p+\frac{\sqrt2N}{|v|}+1\le\frac{2N^2}p+\frac{2NB}p+\frac{\sqrt2\,gN}{\sqrt{b_1^2+b_2^2}}+1.$$
+Summing over $b_1,b_2\le B$, the first, second and fourth terms give $O(N^2B^2/p+NB^3/p+B^2)=O(NB)$, using $NB\le p$ and $B\le N$. Writing $b_i=gc_i$, the third gives $\sqrt2N\sum_{g\le B}\sum_{c_1,c_2\le B/g}|c|^{-1}\ll N\sum_{g\le B}\frac Bg\ll NB\log p$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-4th"><div class="bar"><span class="hd"><b>Lemma 31.9</b> (The complete fourth moment)</span><span class="src"><a class="cite" href="#b-bur63">[Bur63]</a><a class="cite" href="#b-ik04">[IK04, Ch. 11, Ch. 12]</a></span></div><div class="bd">
+<p>Let $\chi$ be a nonprincipal character modulo a prime $p$ and $1\le A\lt p$. Then
+$$\sum_{x\bmod p}\Bigl|\sum_{1\le a\le A}\chi(x+a)\Bigr|^4\le3A^2p+3A^4\sqrt p.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $d\ge2$ be the order of $\chi$. Expanding, the left side is $\sum_{a_1,\ldots,a_4\le A}\sum_x\chi\bigl((x+a_1)(x+a_2)\bigr)\bar\chi\bigl((x+a_3)(x+a_4)\bigr)$, and since $\bar\chi=\chi^{d-1}$ the inner sum is $\sum_x\chi(f(x))$ with $f(X)=(X+a_1)(X+a_2)(X+a_3)^{d-1}(X+a_4)^{d-1}$, both expressions vanishing when $x\equiv-a_3$ or $-a_4$. Weil's bound for multiplicative character sums [IK04, Ch. 11] states that if $f$ is not a constant times a $d$-th power in $\overline{\mathbb F}_p[X]$, then $|\sum_x\chi(f(x))|\le(m-1)\sqrt p$, where $m\le4$ is the number of distinct roots. The $a_i$ are distinct modulo $p$ when distinct as integers, because $A\lt p$. If some value occurs exactly once among $a_1,\ldots,a_4$, its root has multiplicity $1$ or $d-1$ in $f$, which is not divisible by $d$, so $f$ is not a $d$-th power and the inner sum is at most $3\sqrt p$. Otherwise every value occurs at least twice, so the quadruple takes at most two values, each twice, and there are at most $3A^2$ such quadruples, each contributing at most $p$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-burg"><div class="bar"><span class="hd"><b>Theorem 31.10</b> (A Burgess-type bound for short character sums)</span><span class="src"><a class="cite" href="#b-bur63">[Bur63]</a><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a></span></div><div class="bd">
+<p>Let $\chi$ be a nonprincipal character modulo a large prime $p$, $M\ge0$, and $p^{1/4}\le N\le p^{5/8}$. Then
+$$\Bigl|\sum_{M\lt n\le M+N}\chi(n)\Bigr|\ll N^{3/5}p^{3/20}(\log p)^{1/5}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Shifting.</i> Let $S=\sum_{n\in I}\chi(n)$ with $I=(M,M+N]$, and let $A,B\ge1$ be integers, to be chosen. For $1\le a\le A$ and $1\le b\le B$, the interval $I+ab$ differs from $I$ in at most $2ab\le2AB$ integers, so
+$$S=\frac1{AB}\sum_{a\le A}\sum_{b\le B}\sum_{n\in I}\chi(n+ab)+\theta\cdot2AB,\qquad|\theta|\le1.$$
+Since $b\lt p$, $\chi(n+ab)=\chi(b)\chi(\bar bn+a)$. Grouping the pairs $(n,b)$ by $x=\bar bn\bmod p$, with the function $\nu$ of <a href="#l-latt">Lemma 31.8</a>,
+$$|S|\le\frac1{AB}\sum_{x\bmod p}\nu(x)\,|T(x)|+2AB,\qquad T(x)=\sum_{a\le A}\chi(x+a).$$</p>
+<p><i>Step 2. Hölder's inequality.</i> Writing $\nu|T|=\nu^{1/2}\cdot\nu^{1/2}|T|$ and applying the Cauchy–Schwarz inequality twice,
+$$\sum_x\nu(x)|T(x)|\le\Bigl(\sum_x\nu\Bigr)^{1/2}\Bigl(\sum_x\nu^2\Bigr)^{1/4}\Bigl(\sum_x|T|^4\Bigr)^{1/4}.$$
+Take $A=\lfloor p^{1/4}\rfloor$, so that <a href="#l-4th">Lemma 31.9</a> gives $\sum_x|T|^4\ll p^{3/2}$, and take $B=\lfloor N^{3/5}p^{-1/10}(\log p)^{1/5}\rfloor$. Since $N\ge p^{1/4}$, $B\ge1$, and since $N\le p^{5/8}$, $B\le N$ and $NB\le p^{9/10}(\log p)^{1/5}\le p$ for large $p$. So <a href="#l-latt">Lemma 31.8</a> applies, and
+$$|S|\ll\frac{(NB)^{3/4}(\log p)^{1/4}p^{3/8}}{p^{1/4}B}+p^{1/4}B=N^{3/4}B^{-1/4}p^{1/8}(\log p)^{1/4}+p^{1/4}B.$$
+With the chosen $B$, both terms are $\asymp N^{3/5}p^{3/20}(\log p)^{1/5}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box cor" id="c-sub"><div class="bar"><span class="hd"><b>Corollary 31.11</b> (Subconvexity for $L(\frac12,\chi)$)</span><span class="src"><a class="cite" href="#b-bur63">[Bur63]</a><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a></span></div><div class="bd">
+<p>For a nonprincipal character $\chi$ modulo a prime $p$ and every $\varepsilon\gt0$,
+$$L\bigl(\tfrac12,\chi\bigr)\ll_\varepsilon p^{1/5+\varepsilon}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="#t-afe">Theorem 31.6</a> it suffices to bound $D=\sum_n\chi(n)n^{-1/2}W(n)$ with $W(t)=V_{\mathfrak a}(t/\sqrt p)$, and the same for $\bar\chi$. Let $S(t)=\sum_{n\le t}\chi(n)$. By partial summation, $D=-\int_1^\infty S(t)\,\frac d{dt}\bigl(t^{-1/2}W(t)\bigr)\,dt$, and by <a href="#t-afe">Theorem 31.6</a>(b)
+$$\Bigl|\frac d{dt}\bigl(t^{-1/2}W(t)\bigr)\Bigr|=t^{-3/2}\Bigl|\tfrac12W(t)-yV_{\mathfrak a}'(y)\Bigr|_{y=t/\sqrt p}\ll_Kt^{-3/2}\Bigl(1+\frac t{\sqrt p}\Bigr)^{-K}.$$
+We bound $|S(t)|\le t\le t^{3/5}p^{1/10}$ for $t\lt p^{1/4}$, $|S(t)|\ll t^{3/5}p^{3/20}(\log p)^{1/5}$ for $p^{1/4}\le t\le p^{5/8}$ by <a href="#t-burg">Theorem 31.10</a> with $M=0$, and $|S(t)|\le p$ for all $t$, since the sum of $\chi$ over a full period vanishes. The first two ranges contribute
+$$\ll p^{3/20}(\log p)^{1/5}\int_1^\infty t^{-9/10}\Bigl(1+\frac t{\sqrt p}\Bigr)^{-2}dt\ll p^{3/20}(\log p)^{1/5}\,p^{1/20}=p^{1/5}(\log p)^{1/5},$$
+and the range $t\gt p^{5/8}$, where $t/\sqrt p\ge p^{1/8}$, contributes $\ll p\cdot p^{-K/8}\le1$ for $K=8$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The same method, with the $2r$-th moment in <a href="#l-4th">Lemma 31.9</a> and an inductive treatment of the shifts, gives Burgess's bounds $\sum_{M\lt n\le M+N}\chi(n)\ll N^{1-1/r}p^{(r+1)/4r^2+\varepsilon}$ for every $r\ge2$, which are nontrivial as soon as $N\gt p^{1/4+\varepsilon}$, and the exponent $\frac3{16}$ for $L(\frac12,\chi)$. No improvement of $\frac14$ in the range of nontrivial bounds for short character sums is known, and such an improvement would have strong consequences for the least quadratic nonresidue.</p>
+
+<div class="box rem" id="ex-31-6-1"><div class="bar"><span class="hd"><b>Example</b> (When the bound is nontrivial)</span></div><div class="bd"><p><a href="#t-burg">Theorem 31.10</a> beats the trivial bound $N$ exactly when $N^{2/5}\gt p^{3/20}(\log p)^{1/5}$, that is, $N\gt p^{3/8}(\log p)^{1/2}$. For $p\approx10^{16}$ this is $N\gtrsim10^6\cdot6.1$, whereas the Pólya–Vinogradov bound $\sqrt p\log p$ is nontrivial only for $N\gtrsim3.7\times10^9$.</p></div></div>
+<div class="box rem" id="ex-31-6-2"><div class="bar"><span class="hd"><b>Example</b> (Testing the fourth moment lemma)</span></div><div class="bd"><p>Take $p=101$, $\chi=(\frac\cdot{101})$ and $A=5$. A direct computation gives
+$$\sum_{x\bmod101}\Bigl|\sum_{a=1}^5\chi(x+a)\Bigr|^4=7008,$$
+well within the bound $3A^2p+3A^4\sqrt p\approx26418.5$ of <a href="#l-4th">Lemma 31.9</a>. The diagonal term $3A^2p=7575$ already has the right size.</p></div></div>
+<div class="box exr" id="sx-31-6-1"><div class="bar"><span class="hd"><b>Exercise 31.6.1</b></span></div><div class="bd"><p>Prove the identity $\sum_x\nu(x)=NB$ in <a href="#l-latt">Lemma 31.8</a>.</p></div>
+<details><summary>Solution</summary><div><p>Since $1\le b\le B\le N\le p$ and $NB\le p$ force $b\lt p$, each $b$ is invertible modulo $p$. So each pair $(n,b)$ satisfies $n\equiv bx$ for exactly one $x$, namely $x\equiv n\bar b$. Summing over $x$ counts every pair once.</p></div></details></div>
+<div class="box exr" id="sx-31-6-2"><div class="bar"><span class="hd"><b>Exercise 31.6.2</b></span></div><div class="bd"><p>For which $N$ does <a href="#t-burg">Theorem 31.10</a> improve on the Pólya–Vinogradov bound $\sqrt p\log p$?</p></div>
+<details><summary>Solution</summary><div><p>Ignoring logarithms, $N^{3/5}p^{3/20}\lt p^{1/2}$ if and only if $N^{3/5}\lt p^{7/20}$, that is, $N\lt p^{7/12}$. So the Burgess-type bound is better in the range $p^{3/8}\lt N\lt p^{7/12}$, roughly.</p></div></details></div>
+<div class="box exr" id="sx-31-6-3"><div class="bar"><span class="hd"><b>Exercise 31.6.3</b></span></div><div class="bd"><p>Deduce from <a href="#t-burg">Theorem 31.10</a> that the least quadratic nonresidue $n_p$ modulo $p$ satisfies $n_p\ll p^{3/8}(\log p)^{1/2}$.</p></div>
+<details><summary>Solution</summary><div><p>Let $\chi$ be the Legendre symbol. If $\chi(n)=1$ for all $n\le N$, then with $M=0$ the sum equals $N$, so <a href="#t-burg">Theorem 31.10</a> gives $N\le CN^{3/5}p^{3/20}(\log p)^{1/5}$, that is, $N\le C^{5/2}p^{3/8}(\log p)^{1/2}$, provided $p^{1/4}\le N\le p^{5/8}$. Taking $N=n_p-1$, either $n_p\le p^{1/4}+1$ or the inequality holds. Burgess refined this to $n_p\ll p^{1/(4\sqrt e)+\varepsilon}$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Deduce from <a href="#c-rs">Corollary 31.2</a> that $\#\{n\le x\colon|\lambda(n)|\ge A\}\le(c_f+o(1))\,x/A^2$ for every $A\gt0$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Each $n$ with $|\lambda(n)|\ge A$ contributes at least $A^2$ to $\sum_{n\le x}|\lambda(n)|^2$, which is $(c_f+o(1))x$. This is Chebyshev's inequality, and it shows that the coefficients are bounded on average, the first consequence of <a href="#c-rs">Corollary 31.2</a>.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Compute the analytic conductor of $L(s,\chi)$ for a primitive even character modulo $q$, and check that <a href="#t-convex">Theorem 31.3</a> gives $L(\frac12,\chi)\ll q^{1/4+\varepsilon}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $d=1$, $Q_0=q$ and $\mu_1=0$, since $\Lambda(s,\chi)=q^{s/2}\Gamma_{\mathbb R}(s)L(s,\chi)$ for even $\chi$. So $\mathfrak q(0)=3q$, and <a href="#t-convex">Theorem 31.3</a> gives $L(\frac12,\chi)\ll(3q)^{1/4+\varepsilon}$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>List the Heegner points of discriminant $D=-23$ and check that $h(-23)=3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>A reduced form $[a,b,c]$ has $|b|\le a\le c$, with $b\ge0$ if $|b|=a$ or $a=c$. With $b^2-4ac=-23$, $b$ is odd and $a\le\sqrt{23/3}\lt3$. For $a=1$, $b=1$ and $c=6$. For $a=2$, $b=\pm1$ and $c=3$. So the reduced forms are $[1,1,6]$, $[2,1,3]$ and $[2,-1,3]$, with Heegner points $\frac{-1+\sqrt{-23}}2$ and $\frac{\mp1+\sqrt{-23}}4$, and $h(-23)=3$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Take $f=\Delta$ in <a href="#c-rs">Corollary 31.2</a>, so $\lambda(n)=\tau(n)n^{-11/2}$, and use the known value $\langle\Delta,\Delta\rangle\approx1.035362\cdot10^{-6}$. Compute $c_\Delta$ and compare it with $\frac1x\sum_{n\le x}\lambda(n)^2$ for a few values of $x$.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $k=12$ and $\Gamma(12)=11!=39916800$,
+$$c_\Delta=\frac{3(4\pi)^{12}}{\pi\cdot11!}\langle\Delta,\Delta\rangle\approx0.384084.$$
+Computing $\tau(n)$ from $q\prod(1-q^n)^{24}$, the averages $\frac1x\sum_{n\le x}\tau(n)^2n^{-11}$ are
+$$0.38080\ (x=10^2),\quad0.38210\ (x=10^3),\quad0.38395\ (x=10^4),\quad0.38401\ (x=2\cdot10^4).$$
+They approach $c_\Delta$, as <a href="#c-rs">Corollary 31.2</a> predicts, with a relative error of a few parts in $10^4$ at $x=2\cdot10^4$. Conversely, this gives a practical way to compute the Petersson norm from the coefficients.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Explain how to apply <a href="#t-convex">Theorem 31.3</a> to $\zeta(s)$, which is not entire, and state the resulting bound for $\zeta(\frac12+it)$. Compare it with <a href="#t-table">Theorem 31.4</a>(a).</p></div>
+<details><summary>Solution</summary><div>
+<p>The hypothesis that $L$ is entire is used in the Phragmén–Lindelöf argument, which needs a holomorphic function of finite order in the strip $-\varepsilon\le\sigma\le1+\varepsilon$. For $\zeta$ apply the argument to $(s-1)\zeta(s)$, which is entire. On $\sigma=1+\varepsilon$ it is $\ll|t|$, and on $\sigma=-\varepsilon$ the functional equation gives $\ll|t|^{1+1/2+\varepsilon}$. Convexity gives $|t|^{1+1/4+\varepsilon}$ on $\sigma=\frac12$, and dividing by $|s-1|\asymp|t|$ yields
+$$\zeta\bigl(\tfrac12+it\bigr)\ll_\varepsilon|t|^{1/4+\varepsilon}\qquad(|t|\ge1),$$
+which matches $\mathfrak q(t)^{1/4+\varepsilon}$ with $\mathfrak q(t)\asymp|t|$. Weyl's exponent $\frac16\approx0.1667$ and Bourgain's $\frac{13}{84}\approx0.1548$ in <a href="#t-table">Theorem 31.4</a>(a) both lie below $\frac14$, so they are subconvex. Without some modification, the pole at $s=1$ would make the maximum principle inapplicable.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Deduce the convexity bound $L(\frac12,\chi)\ll_\varepsilon q^{1/4+\varepsilon}$ from the approximate functional equation, <a href="#t-afe">Theorem 31.6</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Both sums in <a href="#t-afe">Theorem 31.6</a>(a) have the same shape, and $|\varepsilon(\chi)|=1$. Using $|V_{\mathfrak a}(y)|\ll1$ for $y\le q^\varepsilon$ and $|V_{\mathfrak a}(y)|\ll_Ky^{-K}$ for $y\ge q^\varepsilon$, from <a href="#t-afe">Theorem 31.6</a>(b),
+$$\begin{aligned}\Bigl|\sum_{n\ge1}\frac{\chi(n)}{\sqrt n}V_{\mathfrak a}\Bigl(\frac n{\sqrt q}\Bigr)\Bigr|&\ll\sum_{n\le q^{1/2+\varepsilon}}\frac1{\sqrt n}+\sum_{n\gt q^{1/2+\varepsilon}}\frac1{\sqrt n}\Bigl(\frac{\sqrt q}n\Bigr)^{K}\\&\ll q^{1/4+\varepsilon/2}+q^{1/4+\varepsilon/2-K\varepsilon}\ll q^{1/4+\varepsilon}.\end{aligned}$$
+So the approximate functional equation recovers exactly the convexity bound when all terms are estimated trivially. Any subconvex bound requires cancellation in $\sum_{n\le\sqrt q}\chi(n)n^{-1/2}$, and that is where <a href="#t-burg">Theorem 31.10</a> enters.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>For which $N$ is <a href="#t-burg">Theorem 31.10</a> better than the trivial bound $N$, and for which $N$ is it better than the Pólya–Vinogradov bound $\sqrt p\log p$?</p></div>
+<details><summary>Solution</summary><div>
+<p>Ignoring logarithms, $N^{3/5}p^{3/20}\le N$ holds exactly when $N^{2/5}\ge p^{3/20}$, that is $N\ge p^{3/8}$. And $N^{3/5}p^{3/20}\le p^{1/2}$ holds exactly when $N^{3/5}\le p^{7/20}$, that is $N\le p^{7/12}$. So in the range $p^{3/8+\varepsilon}\le N\le p^{7/12}$ the theorem beats both, and for $N$ near $p^{1/2}$ it saves a power of $p$ over Pólya–Vinogradov, namely
+$$N=p^{1/2}\ \Longrightarrow\ N^{3/5}p^{3/20}=p^{3/10+3/20}=p^{9/20}.$$
+Sums of length about $\sqrt p$ are exactly those in the approximate functional equation (Exercise 6), which is how <a href="#c-sub">Corollary 31.11</a> follows.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Check <a href="#l-4th">Lemma 31.9</a> for the Legendre symbol modulo $p=13$ with $A=2,3,4$ by direct computation.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $\chi(x)=\bigl(\frac x{13}\bigr)$ and $M_A=\sum_{x\bmod13}\bigl|\sum_{a=1}^A\chi(x+a)\bigr|^4$. A direct computation over the $13$ residues gives
+$$M_2=82,\qquad M_3=186,\qquad M_4=324,$$
+while the bounds $3A^2p+3A^4\sqrt p$ are approximately $329.1$, $1227.1$ and $3393.1$. For $A=2$ one can see the value by hand. Each inner sum is $\chi(x+1)+\chi(x+2)$, which is $\pm2$ when $x+1,x+2$ are both squares or both nonsquares, $0$ when they differ, and $\pm1$ for the two $x$ where one of them is $0$. So $M_2=16\cdot\#\{\text{equal pairs}\}+2$, and the count of consecutive equal pairs of nonzero residues is $5$, giving $82$. The main term $3A^2p$ reflects the diagonal $x$, and the term $A^4\sqrt p$ comes from the Weil bound for the off diagonal complete sums.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p><a href="#t-m2">Theorem 31.7</a> asserts $\sum_{\chi\ne\chi_0}|L(\frac12,\chi)|^2\ll p\log p$. Compute the sum for $p=11$, $13$, $101$ using $L(s,\chi)=p^{-s}\sum_{a=1}^{p-1}\chi(a)\zeta(s,\frac ap)$, and deduce how many characters modulo $101$ can have $|L(\frac12,\chi)|\ge3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Running over the nonprincipal characters, written as $\chi(g^k)=e^{2\pi ijk/(p-1)}$ for a primitive root $g$, the Hurwitz zeta formula gives
+$$\sum_{\chi\ne\chi_0}\bigl|L\bigl(\tfrac12,\chi\bigr)\bigr|^2\approx7.539,\ 10.268,\ 235.47\qquad(p=11,13,101),$$
+against $p\log p\approx26.38,\,33.34,\,466.13$. The ratio grows slowly, consistent with the known asymptotic $\frac{p-1}p\,p\log p$ for large $p$. For $p=101$, the number of $\chi$ with $|L(\frac12,\chi)|\ge3$ is at most $235.47/9\lt27$, so at most $26$ of the $99$ characters. On average $|L(\frac12,\chi)|^2\approx2.38$, which is far below the convexity bound $q^{1/2}\approx10$.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Show that $\frac3\pi\frac{dx\,dy}{y^2}$ is a probability measure on the fundamental domain $\mathcal F$, as needed in <a href="#t-duke">Theorem 31.5</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The domain is $|x|\le\frac12$, $x^2+y^2\ge1$. Integrating over $y\ge\sqrt{1-x^2}$ first,
+$$\int_{\mathcal F}\frac{dx\,dy}{y^2}=\int_{-1/2}^{1/2}\frac{dx}{\sqrt{1-x^2}}=2\arcsin\tfrac12=\frac\pi3.$$
+Hence $\frac3\pi\,d\mu$ has total mass $1$, which is the normalisation in Duke's theorem and also the constant $\frac3\pi$ of Exercise 3 in Chapter 29 and of <a href="#c-rs">Corollary 31.2</a>.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bou17">[Bou17] J. Bourgain, Decoupling, exponential sums and the Riemann zeta function, <i>J. Amer. Math. Soc.</i> 30 (2017), 205–224.</li>
+<li id="b-bur63">[Bur63] D. A. Burgess, On character sums and $L$-series. II, <i>Proc. London Math. Soc.</i> (3) 13 (1963), 524–536.</li>
+<li id="b-ci00">[CI00] J. B. Conrey, H. Iwaniec, The cubic moment of central values of automorphic $L$-functions, <i>Ann. of Math.</i> (2) 151 (2000), 1175–1216.</li>
+<li id="b-dfi93">[DFI93] W. Duke, J. Friedlander, H. Iwaniec, Bounds for automorphic $L$-functions, <i>Invent. Math.</i> 112 (1993), 1–8.</li>
+<li id="b-duk88">[Duk88] W. Duke, Hyperbolic distribution problems and half-integral weight Maass forms, <i>Invent. Math.</i> 92 (1988), 73–90.</li>
+<li id="b-hs10">[HS10] R. Holowinsky, K. Soundararajan, Mass equidistribution for Hecke eigenforms, <i>Ann. of Math.</i> 172 (2010), 1517–1528.</li>
+<li id="b-hux05">[Hux05] M. N. Huxley, Exponential sums and the Riemann zeta function V, <i>Proc. London Math. Soc.</i> (3) 90 (2005), 1–41.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-is00">[IS00] H. Iwaniec, P. Sarnak, Perspectives on the analytic theory of L-functions, <i>Geom. Funct. Anal.</i> Special Volume (2000), 705–741.</li>
+<li id="b-iwa87">[Iwa87] H. Iwaniec, Fourier coefficients of modular forms of half-integral weight, <i>Invent. Math.</i> 87 (1987), 385–401.</li>
+<li id="b-iwa97">[Iwa97] H. Iwaniec, <i>Topics in Classical Automorphic Forms</i>, Graduate Studies in Mathematics 17, American Mathematical Society, 1997.</li>
+<li id="b-ks93">[KS93] S. Katok, P. Sarnak, Heegner points, cycles and Maass forms, <i>Israel J. Math.</i> 84 (1993), 193–227.</li>
+<li id="b-li11">[Li11] X. Li, Bounds for $\mathrm{GL}(3)\times\mathrm{GL}(2)$ $L$-functions and $\mathrm{GL}(3)$ $L$-functions, <i>Ann. of Math.</i> (2) 173 (2011), 301–336.</li>
+<li id="b-lin06">[Lin06] E. Lindenstrauss, Invariant measures and arithmetic quantum unique ergodicity, <i>Ann. of Math.</i> 163 (2006), 165–219.</li>
+<li id="b-mic22">[Mic22] P. Michel, Recent progress on the subconvexity problem, <i>Astérisque</i> 438 (2022), Séminaire Bourbaki, exposé 1190.</li>
+<li id="b-mun15">[Mun15] R. Munshi, The circle method and bounds for $L$-functions III. $t$-aspect subconvexity for $\mathrm{GL}(3)$ $L$-functions, <i>J. Amer. Math. Soc.</i> 28 (2015), 913–938.</li>
+<li id="b-mv10">[MV10] P. Michel, A. Venkatesh, The subconvexity problem for $\mathrm{GL}_2$, <i>Publ. Math. IHÉS</i> 111 (2010), 171–271.</li>
+<li id="b-py20">[PY20] I. Petrow, M. P. Young, The Weyl bound for Dirichlet $L$-functions of cube-free conductor, <i>Ann. of Math.</i> (2) 192 (2020), 437–486.</li>
+<li id="b-py23">[PY23] I. Petrow, M. P. Young, The fourth moment of Dirichlet $L$-functions along a coset and the Weyl bound, <i>Duke Math. J.</i> 172 (2023), no. 10, <a href="https://doi.org/10.1215/00127094-2022-0069">doi:10.1215/00127094-2022-0069</a>.</li>
+<li id="b-ran39">[Ran39] R. A. Rankin, Contributions to the theory of Ramanujan's function τ(n) and similar arithmetical functions, <i>Proc. Cambridge Philos. Soc.</i> 35 (1939), 351–372.</li>
+<li id="b-sel40">[Sel40] A. Selberg, Bemerkungen über eine Dirichletsche Reihe, die mit der Theorie der Modulformen nahe verbunden ist, <i>Arch. Math. Naturvid.</i> 43 (1940), 47–50.</li>
+<li id="b-wal81">[Wal81] J.-L. Waldspurger, Sur les coefficients de Fourier des formes modulaires de poids demi-entier, <i>J. Math. Pures Appl.</i> (9) 60 (1981), 375–484.</li>
+<li id="b-wey21">[Wey21] H. Weyl, Zur Abschätzung von $\zeta(1+ti)$, <i>Math. Z.</i> 10 (1921), 88–101.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const TH=t=>t/2*Math.log(t/(2*Math.PI))-t/2-Math.PI/8+1/(48*t)+7/(5760*t*t*t);
+const ZRS=t=>{const r=Math.sqrt(t/(2*Math.PI)),m=Math.floor(r),p=r-m,T=TH(t);let s=0;for(let n=1;n<=m;n++)s+=Math.cos(T-t*Math.log(n))/Math.sqrt(n);
+  let c=Math.cos(2*Math.PI*p);if(Math.abs(c)<1e-6)c=1e-6;const C0=Math.cos(2*Math.PI*(p*p-p-1/16))/c;return 2*s+((m-1)%2?-1:1)*Math.pow(t/(2*Math.PI),-0.25)*C0};
+
+
+/* ---------- 1. growth of zeta ---------- */
+{
+  const get=canvas('zgCv');const cache={};
+  const data=T=>{if(cache[T])return cache[T];const NB=700;const mx=new Float64Array(NB);let best=0,bt=0;let t=10;while(t<T){const z=Math.abs(ZRS(t));const b=Math.min(NB-1,Math.floor(t/T*NB));if(z>mx[b])mx[b]=z;if(z>best){best=z;bt=t}t+=0.12/Math.log(t)}return cache[T]={mx,best,bt,NB}};
+  const w=widget('zgCv',t=>{const T=+$('zgT').value;const D=data(T);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const ym=Math.max(D.best,Math.pow(T,0.25))*1.1;
+    const PX=xmap(L,R,0,T),PY=xmap(B,Tp,0,ym);axes(x,L,R,Tp,B,[0,T/2,T].map(v=>[PX(v),String(v)]),[0,Math.round(ym/2),Math.round(ym)].map(v=>[PY(v),String(v)]));
+    const K=Math.max(1,Math.round(t*D.NB));for(let i=0;i<K;i++){x.fillStyle=alpha(C.def,0.75);const X=L+(R-L)*i/D.NB;x.fillRect(X,PY(D.mx[i]),Math.max(1,(R-L)/D.NB),B-PY(D.mx[i]))}
+    const cv=e=>{const p=[];for(let i=1;i<=200;i++){const u=T*i/200;p.push([PX(u),PY(Math.pow(u,e))])}return p};line(x,cv(0.25),C.ink,1.2,[6,5]);line(x,cv(1/6),C.thm,1.4,[2,4]);line(x,cv(13/84),C.lem,1);
+    $('zgOut').textContent=`largest |ζ(½+it)| found for t ≤ ${T} is ${D.best.toFixed(2)} at t = ${D.bt.toFixed(2)}, against t^{1/4} = ${Math.pow(D.bt,0.25).toFixed(2)}`;
+  });
+  const play=()=>anim('zg',5000,t=>{w.t=t;w.draw(t)});$('zgPlay').onclick=play;$('zgT').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. Heegner points ---------- */
+{
+  const get=canvas('hgCv');
+  const sqf=n=>{for(let p=2;p*p<=n;p++)if(n%(p*p)===0)return false;return true};
+  const fund=d=>{if(d%4===3)return sqf(d);if(d%4===0){const m=d/4;return (m%4===1||m%4===2)&&sqf(m)}return false};/* d=|D|, D=-d: D≡1 mod 4 iff d≡3 mod 4 */
+  const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return Math.abs(a)};
+  const forms=d=>{const out=[];const A=Math.floor(Math.sqrt(d/3));for(let a=1;a<=A;a++)for(let b=-a+1;b<=a;b++){if(((b%2)+2)%2!==d%2)continue;const num=b*b+d;if(num%(4*a))continue;const c=num/(4*a);if(c<a)continue;if(a===c&&b<0)continue;if(gcd(gcd(a,b),c)!==1)continue;out.push([-b/(2*a),Math.sqrt(d)/(2*a)])}return out};
+  const cache={};
+  const seq=DM=>{if(cache[DM])return cache[DM];const out=[];for(let i=0;i<40;i++){let d=Math.floor(20*Math.pow(DM/20,i/39));while(!fund(d))d++;out.push([d,forms(d)])}return cache[DM]=out};
+  const w=widget('hgCv',t=>{const DM=+$('hgD').value;const S=seq(DM);const [x,W,H]=get();const Ytop=3;const sc=Math.min((W-20)/1.2,(H-20)/(Ytop-0.75));const cx=W/2,by=H-10;const PX=u=>cx+u*sc,PY=v=>by-(v-0.8)*sc;
+    x.strokeStyle=C.ink;x.lineWidth=1.2;x.beginPath();x.moveTo(PX(-0.5),PY(Ytop));x.lineTo(PX(-0.5),PY(Math.sqrt(3)/2));for(let i=0;i<=60;i++){const a=2*Math.PI/3-(Math.PI/3)*i/60;x.lineTo(PX(Math.cos(a)),PY(Math.sin(a)))}x.lineTo(PX(0.5),PY(Ytop));x.stroke();
+    line(x,[[PX(-0.5),PY(1)],[PX(0.5),PY(1)]],C.line,1,[4,4]);
+    const k=Math.min(S.length-1,Math.floor(t*S.length));const [d,P]=S[k];let up=0;for(const [u,v] of P){if(v>=1)up++;if(v>Ytop)continue;x.fillStyle=C.thm;x.beginPath();x.arc(PX(u),PY(v),P.length>400?1.6:2.6,0,7);x.fill()}
+    $('hgOut').textContent=`D = −${d}, h(D) = ${P.length}, proportion above height 1 is ${(up/P.length).toFixed(3)} (limit 3/π = 0.955)`;
+  });
+  const play=()=>anim('hg',7000,t=>{w.t=t;w.draw(t)});$('hgPlay').onclick=play;$('hgD').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

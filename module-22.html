@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 22</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 22: pretentious number theory, the distance between multiplicative functions, Wintner's mean value theorem, the repulsion of n^{it}, Halász's theorem and the Prime Number Theorem without zeros, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md on"><a href="module-22.html#start"><b>22</b>Pretentious number theory</a><ol id="toc"></ol></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 22</p>
+<h1>Pretentious Number Theory</h1>
+
+</div>
+<p class="lede">The mean value of a multiplicative function $f$ with $|f|\le1$ is small unless $f$ looks like $n^{it}$ for some real $t$, in the sense that $f(p)$ is close to $p^{it}$ for most primes $p$, weighted by $1/p$. Granville and Soundararajan called such a function pretentious, and built on this idea, which goes back to Halász, a treatment of much of multiplicative number theory that avoids the zeros of $L$-functions.</p>
+<p>This chapter sets up the distance that measures pretentiousness, proves its triangle inequality and the mean value theorem of Wintner for functions close to $1$, computes how far $1$ is from $n^{it}$, and states Halász's theorem, from which the Prime Number Theorem follows in a few lines. We then prove Halász's theorem in a slightly weaker form by the method of Montgomery and Tenenbaum, and prove Delange's theorem on functions pretending to be $1$.</p>
+<p><i>Prerequisites.</i> Chapter 1 for Dirichlet convolution and Mertens' theorems, and the Prime Number Theorem with error term (<a href="module-04.html#t-pnterr">Theorem 4.17</a>).</p>
+</section>
+
+<!-- 22.1 -->
+<section class="sec" id="distance" data-t="The pretentious distance">
+<h2><span class="num">22.1</span>The pretentious distance</h2>
+
+<p>Throughout, $\mathbb U=\{z\in\mathbb C\colon|z|\le1\}$ denotes the closed unit disc, and $f,g,h$ denote multiplicative functions with values in $\mathbb U$.</p>
+
+<div class="box def" id="d-dist"><div class="bar"><span class="hd"><b>Definition 22.1</b> (The pretentious distance)</span><span class="src"><a class="cite" href="#b-gs">[GS, Ch. 4]</a><a class="cite" href="#b-gs07">[GS07]</a></span></div><div class="bd">
+<p>For $x\ge2$, the <b>distance</b> between $f$ and $g$ up to $x$ is the nonnegative number $\mathbb D(f,g;x)$ defined by
+$$\mathbb D(f,g;x)^2=\sum_{p\le x}\frac{1-\operatorname{Re}\bigl(f(p)\overline{g(p)}\bigr)}p.$$
+We say that $f$ is <b>$g$-pretentious</b> if $\mathbb D(f,g;x)$ stays bounded as $x\to\infty$.</p></div></div>
+
+<p>Each term is nonnegative, because $|f(p)\overline{g(p)}|\le1$. The distance from $f$ to itself is zero only if $|f(p)|=1$ for all $p\le x$. Two quick examples show the scale. Since $\sum_{p\le x}1/p=\log\log x+O(1)$ by Mertens' theorem (<a href="module-01.html#t-mertens">Theorem 1.16</a>),
+$$\mathbb D(\mu,1;x)^2=2\log\log x+O(1),\qquad\mathbb D(\chi,1;x)^2=\log\log x+O_q(1),$$
+the second for a nonprincipal character $\chi$ modulo $q$, because $\sum_{p\le x}\chi(p)/p$ converges (Exercise 2). The first shows that $\mu$ is far from $1$, which is the heart of the Prime Number Theorem.</p>
+
+<div class="box lem" id="l-tri"><div class="bar"><span class="hd"><b>Lemma 22.2</b> (The triangle inequality)</span><span class="src"><a class="cite" href="#b-gs07">[GS07, Lemma 3.1]</a><a class="cite" href="#b-gs">[GS, Ch. 4]</a></span></div><div class="bd">
+<p>If $f,g,h$ take values on the unit circle at every prime, then
+$$\mathbb D(f,h;x)\le\mathbb D(f,g;x)+\mathbb D(g,h;x).$$
+More generally, if $f_1,f_2,g_1,g_2$ take unimodular values at primes, then
+$$\mathbb D(f_1f_2,g_1g_2;x)\le\mathbb D(f_1,g_1;x)+\mathbb D(f_2,g_2;x).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A Euclidean formula.</i> For $|z|=|w|=1$ we have $|z-w|^2=2-2\operatorname{Re}(z\bar w)$. Hence
+$$\mathbb D(f,g;x)^2=\frac12\sum_{p\le x}\frac{|f(p)-g(p)|^2}p,$$
+which is $\frac12\|F-G\|^2$, where $F=(f(p)/\sqrt p)_{p\le x}$ and $G=(g(p)/\sqrt p)_{p\le x}$ are vectors in $\mathbb C^{\pi(x)}$ with the Euclidean norm.</p>
+<p><i>Step 2. The first inequality.</i> The triangle inequality $\|F-H\|\le\|F-G\|+\|G-H\|$ for the Euclidean norm, divided by $\sqrt2$, is the first claim.</p>
+<p><i>Step 3. Products.</i> For unimodular numbers,
+$$|f_1f_2-g_1g_2|=|f_1(f_2-g_2)+g_2(f_1-g_1)|\le|f_2-g_2|+|f_1-g_1|,$$
+since $|f_1|=|g_2|=1$. Applying this at each prime and then the triangle inequality for the weighted Euclidean norm gives the second claim, exactly as in Step 2. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="r-disc"><div class="bar"><span class="hd"><b>Remark</b> (Values in the disc)</span><span class="src"><a class="cite" href="#b-gs07">[GS07, Lemma 3.1]</a></span></div><div class="bd">
+<p>The triangle inequality remains true when $f,g,h$ take values in the whole disc $\mathbb U$. The proof reduces to the elementary inequality $\sqrt{1-\operatorname{Re}(a\bar c)}\le\sqrt{1-\operatorname{Re}(a\bar b)}+\sqrt{1-\operatorname{Re}(b\bar c)}$ for $a,b,c\in\mathbb U$, which Granville and Soundararajan verify by first moving $b$ to the boundary of the disc. For the functions in this chapter, $\mu$, $\lambda$, characters on primes not dividing the modulus, and $n^{it}$, the unimodular case suffices.</p></div></div>
+
+<div class="box rem" id="ex-22-1-1"><div class="bar"><span class="hd"><b>Example</b> (The Möbius function is far from one)</span></div><div class="bd"><p>Since $\mu(p)=-1$, <a href="#d-dist">Definition 22.1</a> gives $\mathbb D(\mu,1;x)^2=\sum_{p\le x}\frac2p$. At $x=10^6$ this is $\approx5.775$, compared with $2\log\log x\approx5.252$, the difference being twice the Mertens constant $0.2615$. So $\mu$ is not $1$-pretentious, and its distance grows like $\sqrt{2\log\log x}$.</p></div></div>
+<div class="box rem" id="ex-22-1-2"><div class="bar"><span class="hd"><b>Example</b> (A character at distance from one)</span></div><div class="bd"><p>For the character $\chi_{-4}$, $1-\chi_{-4}(p)$ is $2$ for $p\equiv3\pmod4$, $0$ for $p\equiv1\pmod4$ and $1$ for $p=2$. At $x=10^6$, $\mathbb D(\chi_{-4},1;x)^2\approx3.222$, roughly half of the value for $\mu$, since only half of the primes contribute $2$.</p></div></div>
+<div class="box exr" id="sx-22-1-1"><div class="bar"><span class="hd"><b>Exercise 22.1.1</b></span></div><div class="bd"><p>Show that $\mathbb D(\mu,\lambda;x)=0$, where $\lambda$ is Liouville's function.</p></div>
+<details><summary>Solution</summary><div><p>Both take the value $-1$ at every prime, so $1-\operatorname{Re}(\mu(p)\overline{\lambda(p)})=0$ for all $p$. The distance only sees primes, so it cannot tell $\mu$ from $\lambda$.</p></div></details></div>
+<div class="box exr" id="sx-22-1-2"><div class="bar"><span class="hd"><b>Exercise 22.1.2</b></span></div><div class="bd"><p>Show that $\mathbb D(f,g;x)^2\le2\sum_{p\le x}\frac1p$ for $f,g$ with values in $\mathbb U$, with equality when $g=-f$ and $|f(p)|=1$.</p></div>
+<details><summary>Solution</summary><div><p>Since $|f(p)\overline{g(p)}|\le1$, $1-\operatorname{Re}(f(p)\overline{g(p)})\le2$. If $g=-f$ with $|f(p)|=1$, then $f(p)\overline{g(p)}=-1$ and each term is exactly $\frac2p$.</p></div></details></div>
+<div class="box exr" id="sx-22-1-3"><div class="bar"><span class="hd"><b>Exercise 22.1.3</b></span></div><div class="bd"><p>Use <a href="#l-tri">Lemma 22.2</a> to show that if $f$ is $\chi$-pretentious and $g$ is $\psi$-pretentious, then $fg$ is $\chi\psi$-pretentious.</p></div>
+<details><summary>Solution</summary><div><p>The second inequality of <a href="#l-tri">Lemma 22.2</a> gives $\mathbb D(fg,\chi\psi;x)\le\mathbb D(f,\chi;x)+\mathbb D(g,\psi;x)$, and both terms on the right are bounded.</p></div></details></div>
+</section>
+
+<!-- 22.2 -->
+<section class="sec" id="wintner" data-t="Functions close to 1">
+<h2><span class="num">22.2</span>Functions close to one</h2>
+
+<p>The simplest mean value theorem concerns functions that are close to $1$ in a strong sense. The <b>mean value</b> of $f$ is the limit of $\frac1x\sum_{n\le x}f(n)$ as $x\to\infty$, when it exists.</p>
+
+<div class="box thm" id="t-wintner"><div class="bar"><span class="hd"><b>Theorem 22.3</b> (Wintner's mean value theorem, 1944)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a><a class="cite" href="#b-gs">[GS, Ch. 2]</a></span></div><div class="bd">
+<p>Let $f$ be a multiplicative function, not necessarily bounded, with
+$$\sum_p\sum_{k\ge1}\frac{|f(p^k)-f(p^{k-1})|}{p^k}\lt\infty.$$
+Then the mean value of $f$ exists and equals the convergent product
+$$\prod_p\Bigl(1-\frac1p\Bigr)\Bigl(1+\frac{f(p)}p+\frac{f(p^2)}{p^2}+\cdots\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The convolution factor.</i> Let $g=f*\mu$, so that $f=g*1$ by Möbius inversion (<a href="module-01.html#t-inv">Theorem 1.7</a>). Then $g$ is multiplicative, with $g(p^k)=f(p^k)-f(p^{k-1})$ for $k\ge1$. Hence
+$$\sum_{n\ge1}\frac{|g(n)|}n=\prod_p\Bigl(1+\sum_{k\ge1}\frac{|g(p^k)|}{p^k}\Bigr)\le\exp\Bigl(\sum_p\sum_{k\ge1}\frac{|g(p^k)|}{p^k}\Bigr)\lt\infty,$$
+where the product formula holds because the series of nonnegative terms converges absolutely.</p>
+<p><i>Step 2. Counting.</i> For $x\ge1$,
+$$\frac1x\sum_{n\le x}f(n)=\frac1x\sum_{d\le x}g(d)\Bigl\lfloor\frac xd\Bigr\rfloor=\sum_{d\le x}\frac{g(d)}d-\frac1x\sum_{d\le x}g(d)\Bigl\{\frac xd\Bigr\}.$$
+The first sum tends to $\sum_d g(d)/d$ by Step 1.</p>
+<p><i>Step 3. The error.</i> The second term is at most
+$$\frac1x\sum_{d\le x}|g(d)|=\sum_{d\le x}\frac{|g(d)|}d\cdot\frac dx.$$
+For each fixed $d$ the summand tends to $0$ as $x\to\infty$, and it is dominated by $|g(d)|/d$, which is summable, so the sum tends to $0$ by dominated convergence.</p>
+<p><i>Step 4. The product.</i> Finally $\sum_dg(d)/d=\prod_p\sum_{k\ge0}g(p^k)p^{-k}$, and since $\sum_kg(p^k)p^{-k}=(1-p^{-1})\sum_kf(p^k)p^{-k}$ by telescoping, this is the stated product. <span class="qed">∎</span></p></div></details></div>
+
+<p>For example, $f(n)=\varphi(n)/n$ has $f(p^k)-f(p^{k-1})=-1/p$ when $k=1$ and $0$ for $k\ge2$, so its mean value is $\prod_p(1-p^{-2})=6/\pi^2$, as found in <a href="module-01.html#t-phi">Theorem 1.13</a>. <a href="#t-wintner">Theorem 22.3</a> does not apply to $\mu$, whose mean value is $0$ for a much deeper reason.</p>
+
+<div class="box rem" id="ex-22-2-1"><div class="bar"><span class="hd"><b>Example</b> (The density of squarefree integers)</span></div><div class="bd"><p>Take $f=\mu^2$, with $f(p)=1$ and $f(p^k)=0$ for $k\ge2$. The series in <a href="#t-wintner">Theorem 22.3</a> is $\sum_p\frac1{p^2}\lt\infty$, and the mean value is $\prod_p(1-\frac1p)(1+\frac1p)=\prod_p(1-p^{-2})=\frac6{\pi^2}\approx0.607927$. Up to $10^6$ there are $607926$ squarefree integers.</p></div></div>
+<div class="box rem" id="ex-22-2-2"><div class="bar"><span class="hd"><b>Example</b> (The mean of n over phi of n)</span></div><div class="bd"><p>For $f(n)=n/\varphi(n)$, $f(p^k)=\frac p{p-1}$ for $k\ge1$, and the series in <a href="#t-wintner">Theorem 22.3</a> is $\sum_p\frac1{p(p-1)}\lt\infty$. The Euler factor is $(1-\frac1p)(1+\frac p{p-1}\cdot\frac1{p-1})=1+\frac1{p(p-1)}$, so the mean value is
+$$\prod_p\Bigl(1+\frac1{p(p-1)}\Bigr)=\frac{\zeta(2)\zeta(3)}{\zeta(6)}\approx1.943596.$$
+The average of $n/\varphi(n)$ over $n\le10^6$ is $1.943589$.</p></div></div>
+<div class="box exr" id="sx-22-2-1"><div class="bar"><span class="hd"><b>Exercise 22.2.1</b></span></div><div class="bd"><p>Use <a href="#t-wintner">Theorem 22.3</a> to show that $\varphi(n)/n$ has mean value $6/\pi^2$.</p></div>
+<details><summary>Solution</summary><div><p>Here $f(p^k)=1-\frac1p$ for $k\ge1$, so the series is $\sum_p\frac1{p^2}\lt\infty$. Since $\sum_{k\ge1}p^{-k}=\frac1{p-1}$, the Euler factor is $(1-\frac1p)(1+\frac1p)=1-\frac1{p^2}$, and the product is $1/\zeta(2)$.</p></div></details></div>
+<div class="box exr" id="sx-22-2-2"><div class="bar"><span class="hd"><b>Exercise 22.2.2</b></span></div><div class="bd"><p>Show that $\sigma(n)/n$ has mean value $\zeta(2)$.</p></div>
+<details><summary>Solution</summary><div><p>Here $f(p^k)=\sum_{j\le k}p^{-j}$, so $|f(p^k)-f(p^{k-1})|=p^{-k}$ and the series converges. Exchanging sums, $\sum_kf(p^k)p^{-k}=\sum_jp^{-2j}\sum_{i\ge0}p^{-i}=\frac1{(1-p^{-2})(1-p^{-1})}$, so the Euler factor is $(1-p^{-2})^{-1}$ and the product is $\zeta(2)$.</p></div></details></div>
+<div class="box exr" id="sx-22-2-3"><div class="bar"><span class="hd"><b>Exercise 22.2.3</b></span></div><div class="bd"><p>Why does <a href="#t-wintner">Theorem 22.3</a> not apply to $\mu$, and what does it fail to see?</p></div>
+<details><summary>Solution</summary><div><p>For $f=\mu$ the $k=1$ term is $\frac{|-1-1|}p=\frac2p$, whose sum diverges. The mean value of $\mu$ is $0$, but proving this is equivalent to the prime number theorem and needs Halász's theorem (<a href="#c-pnt">Corollary 22.6</a>) or complex analysis.</p></div></details></div>
+</section>
+
+<!-- 22.3 -->
+<section class="sec" id="repulsion" data-t="The distance to n^{it}">
+<h2><span class="num">22.3</span>How far $1$ is from $n^{it}$</h2>
+
+<p>The function $n^{it}$ has mean value $\frac1x\sum_{n\le x}n^{it}=\frac{x^{it}}{1+it}+O\bigl(\frac{1+|t|\log x}x\bigr)$, which has absolute value about $1/|1+it|$ but rotates and does not converge. So functions pretending to be $n^{it}$ have large partial sums without having a mean value, and Halász's theorem must allow for them. The following computation, which uses the Prime Number Theorem, measures how different $n^{it}$ is from $1$.</p>
+
+<div class="box lem" id="l-cos"><div class="bar"><span class="hd"><b>Lemma 22.4</b> (Primes twisted by $p^{it}$)</span><span class="src"><a class="cite" href="#b-gs">[GS, Ch. 4]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a></span></div><div class="bd">
+<p>For $x\ge3$ and $0\lt|t|\le1$,
+$$\sum_{p\le x}\frac{\cos(t\log p)}p=\log\min\Bigl(\log x,\frac1{|t|}\Bigr)+O(1),$$
+with an absolute implied constant. Consequently, for $\frac1{\log x}\le|t|\le1$,
+$$\mathbb D(1,n^{it};x)^2=\log(|t|\log x)+O(1).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Partial summation.</i> Let $\theta(y)=\sum_{p\le y}\log p$, and write $\theta(y)=y+R(y)$, where $R(y)\ll y/(\log y)^3$ by <a href="module-04.html#t-pnterr">Theorem 4.17</a>. With $\phi(y)=\cos(t\log y)/(y\log y)$, partial summation gives
+$$\sum_{p\le x}\frac{\cos(t\log p)}p=\int_{2^-}^x\phi(y)\,d\theta(y)=\int_2^x\frac{\cos(t\log y)}{y\log y}\,dy+E,$$
+where $E=\phi(x)R(x)-\int_2^xR(y)\phi'(y)\,dy+O(1)$.</p>
+<p><i>Step 2. The error.</i> We have $|\phi'(y)|\le\frac{|t|+2}{y^2\log y}$ for $y\ge2$, since $\log y\ge\log2\gt\frac12$. Therefore
+$$|E|\ll1+\int_2^\infty\frac y{(\log y)^3}\cdot\frac{3}{y^2\log y}\,dy\ll1,$$
+because $\int_2^\infty\frac{dy}{y(\log y)^4}$ converges.</p>
+<p><i>Step 3. The main integral.</i> Substituting $u=\log y$ gives $\int_{\log2}^{\log x}\frac{\cos(tu)}u\,du$. Suppose first that $|t|\log x\le1$. Then $|1-\cos(tu)|\le\frac12t^2u^2$, and
+$$\int_{\log2}^{\log x}\frac{\cos(tu)}u\,du=\log\log x+O\Bigl(1+t^2\int_0^{\log x}u\,du\Bigr)=\log\log x+O(1).$$
+Suppose next that $|t|\log x\gt1$, and put $u_0=1/|t|\ge1$. On $[\log2,u_0]$ the same estimate gives $\log u_0+O(1)$. On $[u_0,\log x]$, integration by parts gives
+$$\int_{u_0}^{\log x}\frac{\cos(tu)}u\,du=\Bigl[\frac{\sin(tu)}{tu}\Bigr]_{u_0}^{\log x}+\int_{u_0}^{\log x}\frac{\sin(tu)}{tu^2}\,du=O(1),$$
+since $|tu|\ge1$ throughout and $\int_{u_0}^\infty\frac{du}{|t|u^2}=1$. In both cases the integral is $\log\min(\log x,1/|t|)+O(1)$.</p>
+<p><i>Step 4. The distance.</i> By Mertens' theorem, $\mathbb D(1,n^{it};x)^2=\log\log x-\sum_{p\le x}\frac{\cos(t\log p)}p+O(1)$, which equals $\log\log x-\log(1/|t|)+O(1)$ when $|t|\log x\ge1$. <span class="qed">∎</span></p></div></details></div>
+
+<p>So $1$ and $n^{it}$ are close only when $|t|\ll1/\log x$, which is natural, because then $p^{it}$ is nearly $1$ for every $p\le x$. For larger $|t|$ one uses the zero-free region instead. The bounds $|\zeta(1+\delta+it)|\ll\log|t|$ and $1/|\zeta(1+\delta+it)|\ll\log|t|$ for $|t|\ge2$ and $\delta\ge0$, which follow from <a href="module-04.html#t-zfr">Theorem 4.15</a> and <a href="module-04.html#l-zfrbound">Lemma 4.16</a>, give $\sum_{p\le x}\frac{\cos(t\log p)}p\le\log\log(|t|+3)+O(1)$, and hence $\mathbb D(1,n^{it};x)^2\ge\log\log x-\log\log\log x-O(1)$ for $1\le|t|\le\log x$. We call this the extension of <a href="#l-cos">Lemma 22.4</a>.</p>
+
+<figure class="viz" data-title="Distances to the archimedean characters">
+<canvas id="dtCv" height="320" aria-label="The squared distance from a multiplicative function to n to the it as a function of t"></canvas>
+<div class="ctl">$f=$ <select id="dtF"><option value="mu" selected>μ(n)</option><option value="one">1</option><option value="pi">p^i on primes</option><option value="chi">χ₄(n)</option></select><button class="pri" id="dtPlay">Grow x</button><span class="out" id="dtOut"></span></div>
+<figcaption><b>Figure 1.</b> The squared distance $\mathbb D(f,n^{it};x)^2$ for $-3\le t\le3$, as $x$ grows from $10$ to $10^6$ (darker curves are later). For $f=1$ the curve has a sharp well at $t=0$ whose depth relative to the plateau grows like $\log\log x$, as <a href="#l-cos">Lemma 22.4</a> predicts. For $f(p)=p^{i}$ the well moves to $t=1$. For $\mu$ and for the character $\chi_4$ no well forms, and the whole curve rises with $x$, which by Halász's theorem means that the partial sums of these functions are $o(x)$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-22-3-1"><div class="bar"><span class="hd"><b>Example</b> (A small twist)</span></div><div class="bd"><p>For $t=0.01$ and $x=10^7$, $\sum_{p\le x}\frac{\cos(t\log p)}p\approx3.035$, while $\log\min(\log x,1/t)=\log16.12\approx2.780$. The difference $0.255$ is the $O(1)$ of <a href="#l-cos">Lemma 22.4</a>, close to the Mertens constant, since for $|t|\log x\approx0.16$ the twist barely matters.</p></div></div>
+<div class="box rem" id="ex-22-3-2"><div class="bar"><span class="hd"><b>Example</b> (The distance from one to n to the i)</span></div><div class="bd"><p>For $t=1$ and $x=10^6$, a direct sum gives $\mathbb D(1,n^{i};x)^2=\sum_{p\le x}\frac{1-\cos\log p}p\approx2.647$, while <a href="#l-cos">Lemma 22.4</a> predicts $\log(|t|\log x)+O(1)=\log13.82+O(1)\approx2.626+O(1)$.</p></div></div>
+<div class="box exr" id="sx-22-3-1"><div class="bar"><span class="hd"><b>Exercise 22.3.1</b></span></div><div class="bd"><p>Show that $\mathbb D(n^{it},n^{iu};x)=\mathbb D(1,n^{i(u-t)};x)$.</p></div>
+<details><summary>Solution</summary><div><p>At each prime $p^{it}\overline{p^{iu}}=p^{-i(u-t)}$, and $\operatorname{Re}p^{-i(u-t)}=\cos((u-t)\log p)=\operatorname{Re}\bigl(1\cdot\overline{p^{i(u-t)}}\bigr)$.</p></div></details></div>
+<div class="box exr" id="sx-22-3-2"><div class="bar"><span class="hd"><b>Exercise 22.3.2</b></span></div><div class="bd"><p>Show that $n^{it}$ is not $1$-pretentious for any real $t\ne0$.</p></div>
+<details><summary>Solution</summary><div><p>For $|t|\le1$, <a href="#l-cos">Lemma 22.4</a> gives $\mathbb D(1,n^{it};x)^2=\log(|t|\log x)+O(1)\to\infty$ once $\log x\ge1/|t|$. For $|t|\gt1$ the same conclusion follows from the prime number theorem in the form $\sum_{p\le x}\frac{p^{-it}}p=O_t(1)$, so the distance is $\log\log x+O_t(1)$.</p></div></details></div>
+<div class="box exr" id="sx-22-3-3"><div class="bar"><span class="hd"><b>Exercise 22.3.3</b></span></div><div class="bd"><p>Show that $\mathbb D(1,n^{it};x)=O(1)$ when $|t|\le1/\log x$.</p></div>
+<details><summary>Solution</summary><div><p>For $p\le x$, $|t\log p|\le1$, so $1-\cos(t\log p)\le\frac12t^2\log^2p$. Then $\sum_{p\le x}\frac{t^2\log^2p}{2p}\ll t^2\log^2x\le1$ by Mertens' estimate $\sum_{p\le x}\frac{\log^2p}p\ll\log^2x$.</p></div></details></div>
+</section>
+
+<!-- 22.4 -->
+<section class="sec" id="halasz" data-t="Halász's theorem">
+<h2><span class="num">22.4</span>Halász's theorem</h2>
+
+<p>Halász proved in 1968 that pretending to be some $n^{it}$ is the only way for a bounded multiplicative function to have large partial sums. The quantitative form below is due to Montgomery and Tenenbaum, and the version with a single minimum over $t$ to Granville and Soundararajan.</p>
+
+<div class="box thm" id="t-halasz"><div class="bar"><span class="hd"><b>Theorem 22.5</b> (Halász's theorem)</span><span class="src"><a class="cite" href="#b-hal68">[Hal68]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a><a class="cite" href="#b-gs">[GS, Ch. 2]</a></span></div><div class="bd">
+<p>Let $f$ be multiplicative with values in $\mathbb U$, and let $x\ge3$ and $1\le T\le\log x$. Define $M\ge0$ by
+$$e^{-M}=\max_{|t|\le T}\ \exp\bigl(-\mathbb D(f,n^{it};x)^2\bigr),$$
+so that $M=\min_{|t|\le T}\mathbb D(f,n^{it};x)^2$. Then
+$$\frac1x\Bigl|\sum_{n\le x}f(n)\Bigr|\ll(1+M)e^{-M}+\frac1T.$$</p></div>
+<details><summary>Proof of a weaker form, and references</summary><div>
+<p>Section 22.5 gives a complete proof of the bound
+$$\frac1x\Bigl|\sum_{n\le x}f(n)\Bigr|\ll e^{-M/2}+\frac1T+\frac{\log\log x}{\log x}$$
+under the hypotheses of the theorem (<a href="#c-halaszweak">Corollary 22.9</a>). Its main steps are the passage from $\sum f(n)$ to $\sum f(n)\log n=\sum\Lambda_f*f$, Plancherel's identity for the Dirichlet series $F'=F\cdot(F'/F)$, which turns a mean square into $\max_{|t|\le T}|F(1+\sigma+it)|$ times $O(1/\sigma)$, an integration over $\sigma$, and the Euler product, which turns $|F(1+\sigma+it)|$ into $e^{-\mathbb D(f,n^{it};x)^2}\log x$. The weaker bound suffices for <a href="#c-pnt">Corollary 22.6</a> and for all applications in this book. The sharper factor $(1+M)e^{-M}$ requires a finer evaluation of the integral over $\sigma$, for which we refer to [Ten15, Ch. III.4], [GS, Ch. 2] and [GHS19]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-pnt"><div class="bar"><span class="hd"><b>Corollary 22.6</b> (The Prime Number Theorem from Halász)</span><span class="src"><a class="cite" href="#b-gs">[GS, Ch. 4]</a></span></div><div class="bd">
+<p>One has $\sum_{n\le x}\mu(n)=o(x)$, and hence $\psi(x)\sim x$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $L=\log\log x$. We bound $\mathbb D(\mu,n^{it};x)$ from below for $|t|\le1$, and we use the extension of <a href="#l-cos">Lemma 22.4</a> mentioned after it for $1\le|t|\le T=\log x$, where it gives $\mathbb D(1,n^{2it};x)^2\ge L-O(\log L)$.</p>
+<p><i>Step 1. Small $t$.</i> By <a href="#l-tri">Lemma 22.2</a>, $\mathbb D(\mu,n^{it};x)\ge\mathbb D(\mu,1;x)-\mathbb D(1,n^{it};x)$. By the remark after <a href="#d-dist">Definition 22.1</a>, $\mathbb D(\mu,1;x)=\sqrt{2L+O(1)}$.</p>
+<p><i>Step 2. Using that $\mu$ is real.</i> Since $\mu(p)$ is real, $\mathbb D(\mu,n^{it};x)=\mathbb D(\mu,n^{-it};x)$. By the product form of <a href="#l-tri">Lemma 22.2</a> with $f_1=f_2=\mu$, $g_1=n^{it}$ and $g_2=n^{it}$, and since $\mu(p)^2=1$,
+$$\mathbb D(1,n^{2it};x)=\mathbb D(\mu\cdot\mu,n^{it}n^{it};x)\le2\,\mathbb D(\mu,n^{it};x).$$</p>
+<p><i>Step 3. Combining.</i> If $\mathbb D(1,n^{it};x)^2\le\frac L2$, Step 1 gives $\mathbb D(\mu,n^{it};x)\ge\sqrt{2L}-\sqrt{L/2}-O(1)=\sqrt{L/2}-O(1)$. Otherwise $|t|\ge1/\log x$ for large $x$, and $\log(|t|\log x)\ge\frac L2-O(1)$ by <a href="#l-cos">Lemma 22.4</a>, so $\mathbb D(1,n^{2it};x)^2\ge\frac L2-O(\log L)$ by <a href="#l-cos">Lemma 22.4</a> and its extension, applied at $2t$, and Step 2 gives $\mathbb D(\mu,n^{it};x)^2\ge\frac L8-O(\log L)$. For $1\le|t|\le\log x$ the extended <a href="#l-cos">Lemma 22.4</a> and Step 2 give the same. Hence $M\ge\frac L8-O(\log L)$, and <a href="#c-halaszweak">Corollary 22.9</a>, the proved form of <a href="#t-halasz">Theorem 22.5</a>, gives
+$$\frac1x\Bigl|\sum_{n\le x}\mu(n)\Bigr|\ll\frac{(\log\log x)^{O(1)}}{(\log x)^{1/16}}+\frac{\log\log x}{\log x}\to0.$$
+The deduction of $\psi(x)\sim x$ from $\sum_{n\le x}\mu(n)=o(x)$ is elementary, as in [Ten15, Ch. I.3]. <span class="qed">∎</span></p></div></details></div>
+
+<p>The same argument with $\mu\chi$ in place of $\mu$ gives the Prime Number Theorem in arithmetic progressions, and the method never mentions a zero of an $L$-function, although the extension of <a href="#l-cos">Lemma 22.4</a> to large $|t|$ is equivalent to the absence of zeros of $\zeta$ on the line $\operatorname{Re}s=1$.</p>
+
+<figure class="viz" data-title="Mean values in the complex plane">
+<canvas id="mvCv" height="340" aria-label="The mean value of f up to x traced in the complex plane as x grows"></canvas>
+<div class="ctl">$f$ completely multiplicative with $f(p)=$ <select id="mvF"><option value="i" selected>p^i</option><option value="w">e^{2πi/3}</option><option value="m">−1 (Liouville λ)</option><option value="h">p^{i}·(−1)</option></select><button class="pri" id="mvPlay">Animate</button><span class="out" id="mvOut"></span></div>
+<figcaption><b>Figure 2.</b> The average $\frac1x\sum_{n\le x}f(n)$ in the complex plane, for $x$ from $10$ to $10^6$ on a logarithmic scale. For $f(n)=n^{i}$ the average runs around the circle of radius $1/|1+i|=0.707$ and never settles, the archetype of a function with large partial sums and no mean value. For $f(p)=e^{2\pi i/3}$ the distance $\mathbb D(f,1;x)^2$ grows like $\frac32\log\log x$, and the average spirals slowly into $0$ at about the rate $(\log x)^{-3/2}$ that Halász's theorem allows. For the Liouville function the average tends to $0$ by <a href="#c-pnt">Corollary 22.6</a>.</figcaption>
+</figure>
+
+<div class="box thm" id="r-frontier"><div class="bar"><span class="hd"><b>Open problem</b> (Correlations and the Erdős discrepancy problem)</span><span class="src"><a class="cite" href="#b-tao16">[Tao16]</a><a class="cite" href="#b-mr16">[MR16]</a></span></div><div class="bd">
+<p>Pretentious methods have been decisive in recent progress on correlations of multiplicative functions. Matomäki and Radziwiłł proved in 2016 that a real multiplicative function with $|f|\le1$ has nearly the same averages over almost all intervals $(x,x+h]$ with $h\to\infty$ as over $[1,X]$ (Chapter 23). Building on this, Tao proved in 2016 the logarithmically averaged two-point Chowla conjecture, $\sum_{n\le x}\frac{\lambda(n)\lambda(n+1)}n=o(\log x)$, and used a version of it for general bounded multiplicative functions, together with a pretentious analysis of the remaining case, to solve the Erdős discrepancy problem, showing that for every sequence $\epsilon_n\in\{\pm1\}$ the sums $\sum_{j\le n}\epsilon_{jd}$ are unbounded in $n$ and $d$.</p></div></div>
+
+<div class="box rem" id="ex-22-4-1"><div class="bar"><span class="hd"><b>Example</b> (The Möbius function in numbers)</span></div><div class="bd"><p>At $x=10^6$ one has $\sum_{n\le x}\mu(n)=212$, so the mean is $2.1\times10^{-4}$. Halász's theorem explains why it is small. For $|t|\le T$, $\mu$ is far from every $n^{it}$, as $\mathbb D(\mu,n^{it};x)^2=\log\log x+\sum_{p\le x}\frac{\cos(t\log p)}p+O(1)$ is at least $\log\log x+O(1)$ uniformly for $|t|\le T$, so $M\to\infty$ and <a href="#c-pnt">Corollary 22.6</a> follows.</p></div></div>
+<div class="box rem" id="ex-22-4-2"><div class="bar"><span class="hd"><b>Example</b> (Why the twist is necessary)</span></div><div class="bd"><p>The function $f(n)=n^{i}$ has $\mathbb D(f,1;x)^2\approx2.65$ at $x=10^6$, growing, so it is not $1$-pretentious. Yet its mean does not tend to $0$, since $\sum_{n\le x}n^i=\frac{x^{1+i}}{1+i}+O(1)$, and indeed $\frac1x|\sum_{n\le10^6}n^i|\approx0.70711=\frac1{\sqrt2}$. In <a href="#t-halasz">Theorem 22.5</a>, $t=1$ gives $\mathbb D(f,n^{it};x)=0$, so $M=0$ and the bound is trivial, as it must be.</p></div></div>
+<div class="box exr" id="sx-22-4-1"><div class="bar"><span class="hd"><b>Exercise 22.4.1</b></span></div><div class="bd"><p>Show that $\sum_{n\le x}\lambda(n)=o(x)$ by the argument of <a href="#c-pnt">Corollary 22.6</a>.</p></div>
+<details><summary>Solution</summary><div><p>Since $\lambda(p)=\mu(p)$, $\mathbb D(\lambda,n^{it};x)=\mathbb D(\mu,n^{it};x)$ for all $t$. Hence the quantity $M$ in <a href="#t-halasz">Theorem 22.5</a> is the same for $\lambda$ and $\mu$, and the proof for $\mu$ applies verbatim.</p></div></details></div>
+<div class="box exr" id="sx-22-4-2"><div class="bar"><span class="hd"><b>Exercise 22.4.2</b></span></div><div class="bd"><p>Suppose $\mathbb D(f,n^{it};x)^2\ge\delta\log\log x$ for all $|t|\le\log x$. What does <a href="#t-halasz">Theorem 22.5</a> give?</p></div>
+<details><summary>Solution</summary><div><p>Take $T=\log x$. Then $M\ge\delta\log\log x$, and since $(1+M)e^{-M}$ decreases for $M\ge0$, the mean is $\ll(1+\delta\log\log x)(\log x)^{-\delta}+\frac1{\log x}\ll_\delta(\log x)^{-\delta}\log\log x$.</p></div></details></div>
+<div class="box exr" id="sx-22-4-3"><div class="bar"><span class="hd"><b>Exercise 22.4.3</b></span></div><div class="bd"><p>For a nonprincipal character $\chi$ modulo $q$, compare the Halász bound with the truth.</p></div>
+<details><summary>Solution</summary><div><p>The truth is $|\sum_{n\le x}\chi(n)|\le q$, so the mean is $O(q/x)$. Halász gives only a bound of the shape $(\log x)^{-c}$, because the distance $\mathbb D(\chi,n^{it};x)^2$ grows like $\log\log x$, not faster. Halász's theorem is sharp only for the class of all multiplicative functions, not for particular ones.</p></div></details></div>
+</section>
+
+<!-- 22.5 -->
+<section class="sec" id="halaszproof" data-t="A proof of Halász's theorem">
+<h2><span class="num">22.5</span>A proof of Halász's theorem</h2>
+
+<p>This section proves Halász's theorem in a form that is slightly weaker than <a href="#t-halasz">Theorem 22.5</a>, with $e^{-M/2}$ in place of $(1+M)e^{-M}$, and that suffices for <a href="#c-pnt">Corollary 22.6</a> and for every other application in this book. The argument is that of Montgomery and Tenenbaum, and it shows where each ingredient enters. Throughout, $f$ is multiplicative with values in $\mathbb U$, $F(s)=\sum_nf(n)n^{-s}$ for $\operatorname{Re}s\gt1$,
+$$S(y)=\sum_{n\le y}f(n),\qquad S_1(y)=\sum_{n\le y}f(n)\log n,$$
+and, for a fixed $T\ge1$, $G(\sigma)=\max_{|t|\le T}|F(1+\sigma+it)|$. We first assume that $f$ is <b>completely multiplicative</b>. Then $F(s)=\prod_p(1-f(p)p^{-s})^{-1}$ has no zeros, and its logarithmic derivative is $-F'(s)/F(s)=\sum_nf(n)\Lambda(n)n^{-s}$.</p>
+
+<div class="box lem" id="l-euler"><div class="bar"><span class="hd"><b>Lemma 22.7</b> (The Euler product on vertical lines)</span><span class="src"><a class="cite" href="#b-gs">[GS, Ch. 2]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a></span></div><div class="bd">
+<p>Let $f$ be completely multiplicative with values in $\mathbb U$, and let $t$ be real.</p>
+<p>(a) For $0\lt\sigma\le\sigma'\le2$,
+$$\bigl|\log|F(1+\sigma+it)|-\log|F(1+\sigma'+it)|\bigr|\le\log\frac{\sigma'}\sigma+5.$$</p>
+<p>(b) For $x\ge3$, uniformly in $t$,
+$$\log\Bigl|F\Bigl(1+\frac1{\log x}+it\Bigr)\Bigr|=\log\log x-\mathbb D(f,n^{it};x)^2+O(1).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Logarithms.</i> Taking logarithms in the Euler product, for $\operatorname{Re}s=1+\sigma$,
+$$\log|F(s)|=\operatorname{Re}\sum_p\frac{f(p)}{p^s}+E,\qquad|E|\le\sum_p\sum_{k\ge2}\frac1{kp^k}\le\sum_p\frac1{p(p-1)}\le1.$$
+The same expansion with $f=1$ gives $\bigl|\sum_pp^{-1-\sigma}-\log\zeta(1+\sigma)\bigr|\le1$, and we recall that $\frac1\sigma\le\zeta(1+\sigma)\le\frac1\sigma+1$.</p>
+<p><i>Step 2. Part (a).</i> Since $|f(p)p^{-it}|\le1$ and $p^{-1-\sigma}\ge p^{-1-\sigma'}$, Step 1 gives
+$$\begin{aligned}\bigl|\log|F(1+\sigma+it)|-\log|F(1+\sigma'+it)|\bigr|&\le\sum_p\bigl(p^{-1-\sigma}-p^{-1-\sigma'}\bigr)+2\\&\le\log\frac{\zeta(1+\sigma)}{\zeta(1+\sigma')}+4\le\log\frac{(1+\sigma)\sigma'}\sigma+4,\end{aligned}$$
+and $\log(1+\sigma)\le\log3\lt1$.</p>
+<p><i>Step 3. Part (b).</i> Let $\alpha=1/\log x$. We compare $\sum_p\operatorname{Re}(f(p)p^{-it})p^{-1-\alpha}$ with $\sum_{p\le x}\operatorname{Re}(f(p)p^{-it})p^{-1}$. For $p\le x$ we have $0\le\frac1p-p^{-1-\alpha}\le\alpha\frac{\log p}p$, and $\alpha\sum_{p\le x}\frac{\log p}p\le\alpha(\log x+2)\le3$ by Mertens' theorem. For $p\gt x$ we group the primes into the ranges $x^{2^k}\lt p\le x^{2^{k+1}}$, on which $p^{-\alpha}\le e^{-2^k}$ and $\sum\frac1p\le1$ by Mertens' theorem, so $\sum_{p\gt x}p^{-1-\alpha}\le\sum_{k\ge0}e^{-2^k}\le1$. Hence, by Step 1,
+$$\log|F(1+\alpha+it)|=\sum_{p\le x}\frac{\operatorname{Re}(f(p)p^{-it})}p+O(1)=\sum_{p\le x}\frac1p-\mathbb D(f,n^{it};x)^2+O(1),$$
+and Mertens' theorem finishes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<p>By part (b), $G(1/\log x)\asymp e^{-M}\log x$, where $M=\min_{|t|\le T}\mathbb D(f,n^{it};x)^2$ as in <a href="#t-halasz">Theorem 22.5</a>. By part (a), the values $G(\sigma)$ and $G(\sigma')$ differ by at most the factor $2e^5$ when $\frac12\le\sigma/\sigma'\le2$. The second tool is Plancherel's theorem for Mellin transforms. Since $\int_n^\infty y^{-s-1}dy=n^{-s}/s$, we have for $\operatorname{Re}s\gt1$
+$$\int_1^\infty S(y)y^{-s-1}dy=\frac{F(s)}s,\qquad\int_1^\infty S_1(y)y^{-s-1}dy=-\frac{F'(s)}s,$$
+and, with $P(y)=\sum_{n\le y}f(n)\Lambda(n)$, also $\int_1^\infty P(y)y^{-s-1}dy=-F'(s)/(sF(s))$. Substituting $y=e^v$ and applying Plancherel's theorem on the line $s=1+\sigma+it$ gives, for every $\sigma\gt0$,
+$$\int_1^\infty\frac{|S_1(y)|^2}{y^{3+2\sigma}}dy=\frac1{2\pi}\int_{\mathbb R}\frac{|F'(1+\sigma+it)|^2}{|1+\sigma+it|^2}dt,\tag{22.1}$$
+and the same identity with $S_1$ and $F'$ replaced by $P$ and $F'/F$.</p>
+
+<div class="box prop" id="p-mt"><div class="bar"><span class="hd"><b>Proposition 22.8</b> (The Montgomery–Tenenbaum inequality)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a><a class="cite" href="#b-ghs19">[GHS19]</a></span></div><div class="bd">
+<p>Let $f$ be completely multiplicative with values in $\mathbb U$, let $x\ge16$, and let $1\le T\le\log x$. Then
+$$\frac1x\Bigl|\sum_{n\le x}f(n)\Bigr|\ll\frac1{\log x}\int_{1/\log x}^1G(\sigma)\frac{d\sigma}\sigma+\frac1T+\frac{\log\log x}{\log x},$$
+with an absolute implied constant.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $\alpha=1/\log x$ and $\mathcal G=\int_\alpha^1G(\sigma)\frac{d\sigma}\sigma$. Besides the lemmas above, we use Chebyshev's bound $\psi(y)\le2y$, the Brun–Titchmarsh inequality $\pi(X+Y)-\pi(X)\le2Y/\log Y$ for $X\ge1$ and $Y\gt1$ [MV07, Ch. 3], and the mean value theorem of Montgomery and Vaughan in the form $\int_U^{2U}|\sum_na_nn^{-it}|^2dt\ll\sum_n|a_n|^2(U+n)$ whenever $\sum n|a_n|^2\lt\infty$ [MV74].</p>
+<p><i>Step 1. From $S$ to an average of $S$.</i> Since $\sum_{n\le x}\log\frac xn\le\int_0^x\log\frac xu\,du=x$, we have $|S(x)|\log x\le|S_1(x)|+x$. As $f$ is completely multiplicative, $f(n)\log n=\sum_{p^kq=n}f(p^k)\log p\cdot f(q)$, so
+$$|S_1(x)|\le\sum_{p^k\le x}\log p\,\Bigl|S\Bigl(\frac x{p^k}\Bigr)\Bigr|.$$
+The terms with $k\ge2$ contribute at most $x\sum_p\frac{\log p}{p(p-1)}\le x$, and the primes $p\le u_0=\log^2x$ contribute at most $x\sum_{p\le u_0}\frac{\log p}p\le x(2\log\log x+2)$. For the primes $p\gt u_0$, let $\eta=\alpha$, cover $(u_0,x]$ by the intervals $I_j=(u_j,u_{j+1}]$ with $u_{j+1}=(1+\eta)u_j$, of which there are at most $2\log^2x$, and put $J_j=[x/u_{j+1},x/u_j]$. Since $|S(z)-S(z')|\le|z-z'|+1$, for $p\in I_j$ the value $|S(x/p)|$ is at most the average of $|S|$ over $J_j$ plus $\eta x/u_{j+1}+1$. Since $\eta u_j\ge\sqrt{u_j}$, Brun–Titchmarsh gives $\sum_{p\in I_j}\log p\le8\eta u_j$, and since $u_ju_{j+1}/x\le(1+\eta)x/z^2$ for $z\in J_j$,
+$$\sum_{p\in I_j}\log p\,\Bigl|S\Bigl(\frac xp\Bigr)\Bigr|\le16x\int_{J_j}\frac{|S(z)|}{z^2}dz+8\eta^2x+8(u_{j+1}-u_j).$$
+Summing over $j$, and writing $I=\int_1^x|S(z)|z^{-2}dz$, we conclude that
+$$\frac{|S(x)|}x\le\frac{16I+2\log\log x+36}{\log x}.$$</p>
+<p><i>Step 2. Splitting $S$.</i> For $z\ge2$ we have $S(z)\log z=S_1(z)+\Sigma(z)$, where $\Sigma(z)=\sum_{n\le z}f(n)\log\frac zn$. Hence
+$$I\le1+\int_2^x\frac{|S_1(z)|}{z^2\log z}dz+\int_2^x\frac{|\Sigma(z)|}{z^2\log z}dz.$$</p>
+<p><i>Step 3. The smoothed sum.</i> Since $\frac1{2\pi i}\int_{(c)}\frac{y^s}{s^2}ds$ equals $\log y$ for $y\ge1$ and $0$ for $0\lt y\lt1$, and the integral converges absolutely, we have $\Sigma(z)=\frac1{2\pi i}\int_{(1+\kappa)}F(s)\frac{z^s}{s^2}ds$ with $\kappa=1/\log z$. Bounding $|F|$ by $G(\kappa)$ for $|t|\le T$ and by $\zeta(1+\kappa)\le1+\log z$ beyond,
+$$|\Sigma(z)|\le\frac e2z\,G\Bigl(\frac1{\log z}\Bigr)+\frac e\pi\cdot\frac{z(1+\log z)}T.$$
+Substituting $\sigma=1/\log z$, for which $\frac{dz}{z\log z}=-\frac{d\sigma}\sigma$, and using $G(\sigma)\le\zeta(1+\sigma)\le2$ for $\sigma\ge1$, the last integral of Step 2 is at most $\frac e2\mathcal G+2+\frac{2\log x}T$.</p>
+<p><i>Step 4. The weighted sum.</i> Since $\frac1{\log z}=\int_0^\infty z^{-\sigma}d\sigma$, and writing $K(\sigma)=\int_1^\infty|S_1(z)|z^{-2-\sigma}dz$,
+$$\int_2^x\frac{|S_1(z)|}{z^2\log z}dz\le e\alpha K(\alpha)+\int_\alpha^1K(\sigma)\,d\sigma+\int_1^\infty\frac{d\sigma}{\sigma^2}.$$
+Here we used $z^{-\sigma}\le e\,z^{-\alpha}$ for $\sigma\le\alpha$ and $z\le x$, and $K(\sigma)\le\int_1^\infty z^{-1-\sigma}\log z\,dz=\sigma^{-2}$. By the Cauchy–Schwarz inequality,
+$$K(\sigma)\le\Bigl(\int_1^\infty\frac{|S_1(z)|^2}{z^{3+\sigma}}dz\Bigr)^{1/2}\Bigl(\int_1^\infty\frac{dz}{z^{1+\sigma}}\Bigr)^{1/2}=\Bigl(\frac{J(\sigma/2)}\sigma\Bigr)^{1/2},$$
+where $J(\sigma)$ denotes the left side of (22.1).</p>
+<p><i>Step 5. The mean square.</i> We split the integral in (22.1). For $|t|\le T$ we write $|F'|=|F|\cdot|F'/F|\le G(\sigma)|F'/F|$, and (22.1) for $P$, with $|P(y)|\le\psi(y)\le2y$, gives
+$$\frac1{2\pi}\int_{|t|\le T}\frac{|F'(1+\sigma+it)|^2}{|1+\sigma+it|^2}dt\le G(\sigma)^2\int_1^\infty\frac{4y^2}{y^{3+2\sigma}}dy=\frac{2G(\sigma)^2}\sigma.$$
+For $|t|\gt T$ we use the mean value theorem with $a_n=f(n)\log n\cdot n^{-1-\sigma}$, for which $\sum|a_n|^2\ll1$ and $\sum n|a_n|^2\le\sum_n\frac{\log^2n}{n^{1+2\sigma}}\ll\sigma^{-3}$ for $0\lt\sigma\le1$. Over the ranges $2^jT\le|t|\le2^{j+1}T$,
+$$\int_{|t|\gt T}\frac{|F'(1+\sigma+it)|^2}{t^2}dt\ll\sum_{j\ge0}\frac{2^jT+\sigma^{-3}}{(2^jT)^2}\ll\frac1T+\frac1{\sigma^3T^2}.$$
+So $J(\sigma)\ll G(\sigma)^2/\sigma+1/T+1/(\sigma^3T^2)$, and Step 4 gives
+$$K(\sigma)\ll\frac{G(\sigma/2)}\sigma+\frac1{\sqrt{\sigma T}}+\frac1{\sigma^2T}.$$</p>
+<p><i>Step 6. Assembling.</i> Integrating over $\alpha\le\sigma\le1$ and substituting $\sigma\to2\sigma$,
+$$\int_\alpha^1K(\sigma)\,d\sigma\ll\int_{\alpha/2}^{1/2}G(\sigma)\frac{d\sigma}\sigma+\frac1{\sqrt T}+\frac{\log x}T,$$
+and $\alpha K(\alpha)\ll G(\alpha/2)+1+\frac{\log x}T$. By <a href="#l-euler">Lemma 22.7</a>(a), $G(\sigma)\le2e^5G(\alpha)$ for $\frac\alpha2\le\sigma\le\alpha$, and $G(\alpha)\le2e^5G(\sigma)$ for $\alpha\le\sigma\le2\alpha$, so both $G(\alpha/2)$ and $\int_{\alpha/2}^\alpha G(\sigma)\frac{d\sigma}\sigma$ are $O(\int_\alpha^{2\alpha}G(\sigma)\frac{d\sigma}\sigma)=O(\mathcal G)$. Collecting Steps 2 to 6 gives $I\ll\mathcal G+1+\frac{\log x}T$, and Step 1 gives the proposition. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box cor" id="c-halaszweak"><div class="bar"><span class="hd"><b>Corollary 22.9</b> (Halász's theorem with exponent $M/2$)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a><a class="cite" href="#b-gs">[GS, Ch. 2]</a></span></div><div class="bd">
+<p>Let $f$ be multiplicative with values in $\mathbb U$, let $x\ge3$ and $1\le T\le\log x$, and let $M=\min_{|t|\le T}\mathbb D(f,n^{it};x)^2$. Then
+$$\frac1x\Bigl|\sum_{n\le x}f(n)\Bigr|\ll e^{-M/2}+\frac1T+\frac{\log\log x}{\log x},$$
+with an absolute implied constant.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Completely multiplicative $f$.</i> We may assume $x\ge16$. Let $\alpha=1/\log x$. By <a href="#l-euler">Lemma 22.7</a>(b), $G(\alpha)\le Ce^{-M}\log x$, and by <a href="#l-euler">Lemma 22.7</a>(a), $G(\sigma)\le e^5\frac\sigma\alpha G(\alpha)\le A\sigma$ for $\alpha\le\sigma\le1$, where $A=Ce^5e^{-M}\log^2x$. Also $G(\sigma)\le\zeta(1+\sigma)\le2/\sigma$. Hence
+$$\int_\alpha^1G(\sigma)\frac{d\sigma}\sigma\le\int_0^\infty\min\Bigl(A,\frac2{\sigma^2}\Bigr)d\sigma=2\sqrt{2A}\ll e^{-M/2}\log x,$$
+and <a href="#p-mt">Proposition 22.8</a> gives the claim.</p>
+<p><i>Step 2. General $f$.</i> Let $g$ be the completely multiplicative function with $g(p)=f(p)$, and let $h=f*g^{-1}$, where $g^{-1}=\mu g$ is the Dirichlet inverse of $g$. Then $h$ is multiplicative, $h(p)=0$, and $h(p^k)=f(p^k)-f(p)f(p^{k-1})$, so $|h(p^k)|\le2$. Hence
+$$\sum_m\frac{|h(m)|}{m^{3/4}}\le\prod_p\Bigl(1+2\sum_{k\ge2}p^{-3k/4}\Bigr)=c_h\lt\infty,$$
+an absolute constant. Since $f=g*h$, we have $\sum_{n\le x}f(n)=\sum_{m\le x}h(m)\sum_{q\le x/m}g(q)$. For $m\gt\sqrt x$ we bound the inner sum trivially, and these $m$ contribute at most $x\sum_{m\gt\sqrt x}|h(m)|/m\le c_hx^{7/8}$. For $m\le\sqrt x$, put $y=x/m\ge\sqrt x$ and apply Step 1 to $g$ at $y$, with $\max(1,T/2)\le\log y$ in place of $T$. The distance only sees primes, so $\mathbb D(g,n^{it};y)^2\ge\mathbb D(f,n^{it};x)^2-2\sum_{\sqrt x\lt p\le x}\frac1p\ge\mathbb D(f,n^{it};x)^2-2$ for large $x$, and the minimum over $|t|\le T/2$ is at least $M-2$. Also $\frac{\log\log y}{\log y}\le\frac{2\log\log x}{\log x}$. So the inner sum is $\ll y\bigl(e^{-M/2}+\frac1T+\frac{\log\log x}{\log x}\bigr)$, and summing $|h(m)|/m$ over $m\le\sqrt x$ costs at most the factor $c_h$. Since $x^{-1/8}\le\frac{\log\log x}{\log x}$ for large $x$, the corollary follows. <span class="qed">∎</span></p></div></details></div>
+
+<p>The loss of the factor $e^{M/2}$ comes from Step 1 of this proof, where <a href="#l-euler">Lemma 22.7</a>(a) is applied in the worst case for every $\sigma$ separately. Montgomery and Tenenbaum refine the treatment of the integral in <a href="#p-mt">Proposition 22.8</a> and obtain the full bound $(1+M)e^{-M}$ of <a href="#t-halasz">Theorem 22.5</a> [Ten15, Ch. III.4], and Granville, Harper and Soundararajan found in 2019 a different short proof of the full theorem, which also improves the dependence on $T$ [GHS19].</p>
+
+<div class="box rem" id="ex-22-5-1"><div class="bar"><span class="hd"><b>Example</b> (The lemma for the constant function)</span></div><div class="bd"><p>For $f=1$, $F=\zeta$ and $\mathbb D(1,1;x)=0$. At $x=10^6$, $\log|\zeta(1+1/\log x)|=\log14.398\approx2.667$, while $\log\log x\approx2.626$. The difference is the $O(1)$ of <a href="#l-euler">Lemma 22.7</a>(b), here about $0.04$ since $\zeta(1+\sigma)=\frac1\sigma+\gamma+O(\sigma)$.</p></div></div>
+<div class="box rem" id="ex-22-5-2"><div class="bar"><span class="hd"><b>Example</b> (The Liouville function)</span></div><div class="bd"><p>For $f=\lambda$, completely multiplicative, $F(s)=\zeta(2s)/\zeta(s)$, and $|F(1+\frac1{\log x})|\approx\zeta(2)/\log x$. <a href="#l-euler">Lemma 22.7</a>(b) predicts $\log\log x-\mathbb D(\lambda,1;x)^2+O(1)$. Since $\mathbb D(\lambda,1;x)^2=2\log\log x+O(1)$, this is $-\log\log x+O(1)$, consistent.</p></div></div>
+<div class="box exr" id="sx-22-5-1"><div class="bar"><span class="hd"><b>Exercise 22.5.1</b></span></div><div class="bd"><p>Prove that $\sum_n\lambda(n)n^{-s}=\zeta(2s)/\zeta(s)$ for $\operatorname{Re}s\gt1$.</p></div>
+<details><summary>Solution</summary><div><p>The Euler factor at $p$ is $\sum_k(-1)^kp^{-ks}=(1+p^{-s})^{-1}=\frac{1-p^{-s}}{1-p^{-2s}}$, which is the Euler factor of $\zeta(2s)/\zeta(s)$.</p></div></details></div>
+<div class="box exr" id="sx-22-5-2"><div class="bar"><span class="hd"><b>Exercise 22.5.2</b></span></div><div class="bd"><p>Compare the bounds $e^{-M/2}$ of <a href="#c-halaszweak">Corollary 22.9</a> and $(1+M)e^{-M}$ of <a href="#t-halasz">Theorem 22.5</a> for $M=2$ and $M=10$.</p></div>
+<details><summary>Solution</summary><div><p>For $M=2$, $e^{-1}\approx0.368$ and $3e^{-2}\approx0.406$, so the corollary is even slightly better. For $M=10$, $e^{-5}\approx6.7\times10^{-3}$ against $11e^{-10}\approx5.0\times10^{-4}$, and the full exponent of <a href="#t-halasz">Theorem 22.5</a> wins by a factor $13$.</p></div></details></div>
+<div class="box exr" id="sx-22-5-3"><div class="bar"><span class="hd"><b>Exercise 22.5.3</b></span></div><div class="bd"><p>Explain why the restriction to completely multiplicative $f$ in <a href="#l-euler">Lemma 22.7</a> costs nothing for mean values.</p></div>
+<details><summary>Solution</summary><div><p>Let $g$ be completely multiplicative with $g(p)=f(p)$, and $h=f*(\mu g)$. Then $h(p)=0$ and $|h(p^k)|=|f(p^k)-g(p)f(p^{k-1})|\le2$, so $\sum_n|h(n)|/n\le\prod_p(1+2\sum_{k\ge2}p^{-k})\lt\infty$. Since $f=g*h$, $\sum_{n\le x}f(n)=\sum_mh(m)\sum_{n\le x/m}g(n)$, and a bound $o(x)$ for $g$ transfers to $f$ by dominated convergence.</p></div></details></div>
+</section>
+
+<!-- 22.6 -->
+<section class="sec" id="delange" data-t="Delange's theorem">
+<h2><span class="num">22.6</span>Delange's theorem</h2>
+
+<p>Wintner's theorem (<a href="#t-wintner">Theorem 22.3</a>) needs $\sum_p|f(p)-1|/p\lt\infty$. Delange showed in 1961 that for functions bounded by $1$ the much weaker condition that $\sum_p(1-f(p))/p$ converges suffices. In the language of this chapter, if $\mathbb D(f,1;x)$ stays bounded and the imaginary parts of $f(p)$ do not drift, then $f$ has the mean value predicted by its Euler product. The proof uses the Turán–Kubilius inequality (Theorem 24.2), which is proved in Chapter 24 by elementary means and does not depend on this chapter.</p>
+
+<div class="box thm" id="t-delange"><div class="bar"><span class="hd"><b>Theorem 22.10</b> (Delange's theorem, 1961)</span><span class="src"><a class="cite" href="#b-del61">[Del61]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a></span></div><div class="bd">
+<p>Let $f$ be multiplicative with values in $\mathbb U$, and suppose that the series $\sum_p\frac{1-f(p)}p$ converges. Then the mean value of $f$ exists and equals the convergent product
+$$P_f=\prod_p\Bigl(1-\frac1p\Bigr)\Bigl(1+\frac{f(p)}p+\frac{f(p^2)}{p^2}+\cdots\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Consequences of the hypothesis.</i> Write $\varepsilon_p=1-f(p)$. Since $|f(p)|\le1$, $\operatorname{Re}\varepsilon_p\ge0$ and $|\varepsilon_p|^2=1-2\operatorname{Re}f(p)+|f(p)|^2\le2\operatorname{Re}\varepsilon_p$. The series $\sum_p\operatorname{Re}\varepsilon_p/p$ converges, so $\sum_p|\varepsilon_p|^2/p$ converges too. Define, for $y\ge2$, the tails
+$$\eta_1(y)=\sum_{p\gt y}\frac{|\varepsilon_p|^2}p,\qquad\eta_2(y)=\sup_{z\gt y}\Bigl|\sum_{y\lt p\le z}\frac{\varepsilon_p}p\Bigr|,$$
+which tend to $0$ as $y\to\infty$.</p>
+<p><i>Step 2. The product converges.</i> The Euler factor is $E_p=(1-\frac1p)\bigl(1+\frac{f(p)}p+R_p\bigr)$ with $|R_p|\le\sum_{k\ge2}p^{-k}=\frac1{p(p-1)}$, so $E_p=1+a_p$ with $a_p=-\frac{\varepsilon_p}p+O(p^{-2})$. Thus $\sum_pa_p$ converges, $\sum_p|a_p|^2$ converges, and $|a_p|\le\frac12$ for $p\ge5$. For such $p$, $\log(1+a_p)=a_p+O(|a_p|^2)$, so $\sum_{p\ge5}\log(1+a_p)$ converges and the product converges.</p>
+<p><i>Step 3. Truncation.</i> For $y\ge2$ write $f=f_yf^y$, where $f_y$ and $f^y$ are the multiplicative functions that agree with $f$ on the powers of primes $p\le y$, respectively $p\gt y$, and equal $1$ on the other prime powers. The function $f_y$ satisfies the hypothesis of <a href="#t-wintner">Theorem 22.3</a>, since only the finitely many primes $p\le y$ contribute, each at most $\sum_k2p^{-k}$, so its mean value exists and equals $\prod_{p\le y}E_p$.</p>
+<p><i>Step 4. The large primes.</i> Fix $0\lt\delta\le\frac1{10}$, and consider $n\le x$. At most $x/y$ of them are divisible by $p^2$ for some $p\gt y$, and at most $4x\eta_1(y)$ are divisible by some $p\gt y$ with $|\varepsilon_p|\gt\frac12$. For the remaining $n$, $f^y(n)=\prod_{p\mid n,\,p\gt y}(1-\varepsilon_p)$ with all $|\varepsilon_p|\le\frac12$. Since $|\log(1-w)+w|\le|w|^2$ for $|w|\le\frac12$,
+$$f^y(n)=\exp\bigl(-g(n)+r(n)\bigr),\qquad|r(n)|\le H(n)=\sum_{p\mid n,\,p\gt y}|\varepsilon_p|^2,$$
+where $g$ is the strongly additive function with $g(p)=\varepsilon_p$ if $y\lt p\le x$ and $|\varepsilon_p|\le\frac12$, and $g(p)=0$ otherwise. The average of $H(n)$ over $n\le x$ is at most $\eta_1(y)$, so $H(n)\gt\delta$ for at most $x\eta_1(y)/\delta$ integers. For $g$, we have $|A_g(x)|\le\eta_2(y)+2\sum_{p\gt y,\,|\varepsilon_p|\gt1/2}\frac1p\le\eta_2(y)+8\eta_1(y)$ and $B_g(x)^2\le\eta_1(y)$. Choose $y$ so large that $\eta_2(y)+8\eta_1(y)\le\delta$. Then Theorem 24.2 shows that $|g(n)|\gt2\delta$ for at most $Cx\eta_1(y)/\delta^2$ integers $n\le x$. For all other $n$ we have $|{-g(n)}+r(n)|\le3\delta$, so $|f^y(n)-1|\le3\delta e^{3\delta}\le5\delta$.</p>
+<p><i>Step 5. Conclusion.</i> Since $|f_y|\le1$ and $|f^y-1|\le2$ everywhere,
+$$\begin{aligned}\Bigl|\frac1x\sum_{n\le x}f(n)-\frac1x\sum_{n\le x}f_y(n)\Bigr|\le{}&5\delta\\&+2\Bigl(\frac1y+4\eta_1(y)+\frac{\eta_1(y)}\delta+\frac{C\eta_1(y)}{\delta^2}\Bigr).\end{aligned}$$
+Letting $x\to\infty$, the $\limsup$ and $\liminf$ of $\frac1x\sum_{n\le x}f(n)$ lie within this distance of $\prod_{p\le y}E_p$. Letting $y\to\infty$, they lie within $5\delta$ of $P_f$, and since $\delta$ is arbitrary, the mean value is $P_f$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box cor" id="c-delange0"><div class="bar"><span class="hd"><b>Corollary 22.11</b> (When the mean value vanishes)</span><span class="src"><a class="cite" href="#b-del61">[Del61]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a></span></div><div class="bd">
+<p>Under the hypotheses of <a href="#t-delange">Theorem 22.10</a>, the mean value of $f$ is $0$ if and only if $\sum_{k\ge1}f(2^k)2^{-k}=-1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>For $p\ge3$, $\bigl|\sum_{k\ge1}f(p^k)p^{-k}\bigr|\le\frac1{p-1}\le\frac12$, so $E_p\ne0$. By Step 2 of the proof of <a href="#t-delange">Theorem 22.10</a>, the product over $p\ge5$ equals the exponential of a convergent series and is not $0$. Hence $P_f=0$ exactly when $E_2=\frac12\bigl(1+\sum_{k\ge1}f(2^k)2^{-k}\bigr)=0$. <span class="qed">∎</span></p></div></details></div>
+
+<p>For example, $f(n)=(-1)^{n+1}$ is multiplicative, with $f(2^k)=-1$ and $f(p^k)=1$ for odd $p$. It satisfies Delange's hypothesis trivially, and $\sum_{k\ge1}f(2^k)2^{-k}=-1$, so its mean value is $0$, as it obviously must be. By contrast, for $f(n)=n^{i}$ the series $\sum_p(1-p^{i})/p$ diverges by <a href="#l-cos">Lemma 22.4</a>, and indeed the mean value does not exist. For real $f$ with values in $[-1,1]$, Wirsing's theorem supplies the complementary case. If $\sum_p(1-f(p))/p$ diverges, then the mean value of $f$ is $0$, which follows from Halász's theorem and the argument of <a href="#c-pnt">Corollary 22.6</a>, since a real function cannot pretend to be $n^{it}$ for $t$ away from $0$ [Ten15, Ch. III.4].</p>
+
+<div class="box hist" id="h-pret"><div class="bar"><span class="hd"><b>Historical note</b> (From Wirsing to pretension)</span></div><div class="bd">
+<p>Wintner's theorem of 1944 was preceded by work of Delange and Erdős on functions close to $1$. Erdős conjectured that every multiplicative $f$ with values $\pm1$ has a mean value, which Wirsing proved in 1967 for real $f$, and which Halász extended in 1968 to complex $f$ by finding that the only obstruction is pretending to be $n^{it}$. Montgomery in 1978 and Tenenbaum gave the quantitative form. In a series of papers from 2007 onward Granville and Soundararajan introduced the language of distances and pretension, applied it to the Pólya–Vinogradov inequality and to the least quadratic nonresidue, and began a book that develops multiplicative number theory from this point of view.</p></div></div>
+
+<div class="box rem" id="ex-22-6-1"><div class="bar"><span class="hd"><b>Example</b> (Alternating signs)</span></div><div class="bd"><p>The function $f(n)=(-1)^{n+1}$ is multiplicative, with $f(2^k)=-1$ for $k\ge1$ and $f(p^k)=1$ for odd $p$. The series $\sum_p\frac{1-f(p)}p=\frac22=1$ converges, and <a href="#c-delange0">Corollary 22.11</a> applies with $\sum_kf(2^k)2^{-k}=-1$. So the mean value is $0$, as it obviously is.</p></div></div>
+<div class="box rem" id="ex-22-6-2"><div class="bar"><span class="hd"><b>Example</b> (The indicator of odd numbers)</span></div><div class="bd"><p>For $f(n)=1$ for odd $n$ and $0$ for even $n$, $\sum_p\frac{1-f(p)}p=\frac12$, and <a href="#t-delange">Theorem 22.10</a> gives the mean $(1-\frac12)(1+0)\prod_{p\gt2}(1-\frac1p)(1-\frac1p)^{-1}=\frac12$. Here $\sum_kf(2^k)2^{-k}=0\ne-1$, consistent with <a href="#c-delange0">Corollary 22.11</a>.</p></div></div>
+<div class="box exr" id="sx-22-6-1"><div class="bar"><span class="hd"><b>Exercise 22.6.1</b></span></div><div class="bd"><p>Show that Delange's theorem does not apply to $n^{it}$ with $t\ne0$, and that $n^{it}$ has no mean value.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#l-cos">Lemma 22.4</a>, $\operatorname{Re}\sum_{p\le x}\frac{1-p^{it}}p=\mathbb D(1,n^{-it};x)^2\to\infty$, so the hypothesis fails. And $\frac1x\sum_{n\le x}n^{it}=\frac{x^{it}}{1+it}+o(1)$ rotates on a circle of radius $|1+it|^{-1}$ without converging.</p></div></details></div>
+<div class="box exr" id="sx-22-6-2"><div class="bar"><span class="hd"><b>Exercise 22.6.2</b></span></div><div class="bd"><p>Derive <a href="#c-delange0">Corollary 22.11</a> from <a href="#t-delange">Theorem 22.10</a>.</p></div>
+<details><summary>Solution</summary><div><p>The product $P_f$ converges, and its factors for odd $p$ are nonzero for all but finitely many $p$, since $1+\frac{f(p)}p+\cdots=1+O(\frac1p)$ with $\sum\frac{1-f(p)}p$ convergent. In fact a factor with $p\ge3$ has absolute value at least $1-\sum_{k\ge1}p^{-k}=1-\frac1{p-1}\gt0$. Only the factor at $2$ can vanish, since $1-\sum_k2^{-k}=0$, and it vanishes exactly when $\sum_kf(2^k)2^{-k}=-1$.</p></div></details></div>
+<div class="box exr" id="sx-22-6-3"><div class="bar"><span class="hd"><b>Exercise 22.6.3</b></span></div><div class="bd"><p>Show that $f(n)=2^{-\omega(n)}$ does not satisfy the hypothesis of <a href="#t-delange">Theorem 22.10</a>, and explain what its mean value is.</p></div>
+<details><summary>Solution</summary><div><p>Here $1-f(p)=\frac12$ and $\sum_p\frac1{2p}$ diverges. Since $\mathbb D(f,1;x)^2=\frac12\log\log x+O(1)\to\infty$ and $f\ge0$ is far from every $n^{it}$ with $t\ne0$ as well, Halász's theorem gives mean value $0$. In fact $\sum_{n\le x}2^{-\omega(n)}\asymp x(\log x)^{-1/2}$.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\mathbb D(\mu,1;x)^2=2\log\log x+O(1)$ and that $\mathbb D(\mu,\lambda;x)=0$, and explain why this is consistent with $\mu$ and $\lambda$ having very different values at $n=4$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $\mu(p)=-1$, each term is $2/p$, and Mertens' theorem gives the first claim. Since $\mu(p)=\lambda(p)=-1$, every term of $\mathbb D(\mu,\lambda;x)^2$ vanishes. The distance only sees the values at primes, and two multiplicative functions that agree at primes can differ at prime powers, as $\mu(4)=0$ and $\lambda(4)=1$ do.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Let $\chi$ be a nonprincipal character modulo $q$. Using $\sum_{p\le x}\chi(p)\log p=O_q(x/\log x)$, which follows from the Prime Number Theorem in arithmetic progressions, show that $\sum_{p\le x}\chi(p)/p$ converges, and deduce that $\mathbb D(\chi,1;x)^2=\log\log x+O_q(1)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $S(y)=\sum_{p\le y}\chi(p)\log p$. By partial summation, $\sum_{p\le x}\frac{\chi(p)}p=\frac{S(x)}{x\log x}+\int_2^xS(y)\frac{1+\log y}{y^2(\log y)^2}\,dy$, and since $S(y)\ll y/\log y$ the integral converges absolutely as $x\to\infty$, because $\int_2^\infty\frac{dy}{y(\log y)^2}\lt\infty$. Then $\mathbb D(\chi,1;x)^2=\sum_{p\le x}\frac1p-\sum_{p\mid q,\,p\le x}\frac1p-\operatorname{Re}\sum_{p\le x}\frac{\chi(p)}p$, and Mertens' theorem gives the claim.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that $\frac1x\sum_{n\le x}n^{it}=\frac{x^{it}}{1+it}+O\bigl(\frac{1+|t|\log x}x\bigr)$ for $x\ge2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For a continuously differentiable $g$ on $[1,x]$ one has $\sum_{n\le x}g(n)=\int_1^xg(u)\,du+O\bigl(|g(1)|+|g(x)|+\int_1^x|g'(u)|\,du\bigr)$, by comparing each $g(n)$ with the integral of $g$ over $[n,n+1]$. For $g(u)=u^{it}$ we have $|g|=1$ and $|g'(u)|=|t|/u$, so the error is $O(1+|t|\log x)$. The integral is $\frac{x^{1+it}-1}{1+it}$, and dividing by $x$ gives the claim.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Let $f$ be the completely multiplicative function with $f(p)=1$ for $p\le y$ and $f(p)=0$ for $p\gt y$, so that $\sum_{n\le x}f(n)=\Psi(x,y)$ counts $y$-smooth integers. Show that $\mathbb D(f,1;x)^2=\log u+O(1)$ with $u=\log x/\log y$, and deduce from <a href="#c-halaszweak">Corollary 22.9</a> that $\Psi(x,y)\ll x\bigl(u^{-1/2}+\frac{\log\log x}{\log x}\bigr)$ for $2\le y\le x$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Each prime $y\lt p\le x$ contributes $\frac1p$ to $\mathbb D(f,1;x)^2$ and the others contribute $0$, so Mertens' theorem gives $\log\frac{\log x}{\log y}+O(1)$. For $t\ne0$ the distance $\mathbb D(f,n^{it};x)^2=\sum_{p\le y}\frac{1-\cos(t\log p)}p+\sum_{y\lt p\le x}\frac1p$ is at least $\sum_{y\lt p\le x}\frac1p$, so $M\ge\log u-O(1)$ for every $T$. <a href="#c-halaszweak">Corollary 22.9</a> with $T=\log x$ gives the bound. Chapter 25 shows that the truth is $x\rho(u)$, which is far smaller, so Halász's theorem is weak for functions that vanish on many primes.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Use <a href="#t-wintner">Theorem 22.3</a> to show that $\varphi(n)/n$ has mean value $\frac6{\pi^2}$, and compare with $\frac1x\sum_{n\le x}\varphi(n)/n$ at $x=10^6$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Put $f(n)=\varphi(n)/n$, so $f(p^k)=1-\frac1p$ for all $k\ge1$. Then $|f(p)-f(1)|=\frac1p$ and $f(p^k)-f(p^{k-1})=0$ for $k\ge2$, so the series in <a href="#t-wintner">Theorem 22.3</a> is $\sum_pp^{-2}\lt\infty$. The Euler factor is
+$$\Bigl(1-\frac1p\Bigr)\Bigl(1+\Bigl(1-\frac1p\Bigr)\sum_{k\ge1}p^{-k}\Bigr)=\Bigl(1-\frac1p\Bigr)\Bigl(1+\frac1p\Bigr)=1-\frac1{p^2},$$
+since $(1-\frac1p)\sum_{k\ge1}p^{-k}=\frac1p$. The product is $\zeta(2)^{-1}=\frac6{\pi^2}\approx0.6079271$, and at $x=10^6$ the average is $0.6079271$ to seven digits.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Use <a href="#t-wintner">Theorem 22.3</a> to show that $\sigma(n)/n$ has mean value $\zeta(2)=\frac{\pi^2}6$. Why does Wintner's theorem apply even though $\sigma(n)/n$ is unbounded?</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $f(p^k)=1+p^{-1}+\cdots+p^{-k}$, so $f(p^k)-f(p^{k-1})=p^{-k}$ and the series in <a href="#t-wintner">Theorem 22.3</a> is $\sum_p\sum_kp^{-2k}\lt\infty$. Wintner's theorem only asks for this summability, not for boundedness, which matters since $\sigma(n)/n\ge\prod_{p\mid n}(1+\frac1p)$ is unbounded along the primorials $n=2\cdot3\cdot5\cdots p$. The Euler factor is
+$$\begin{aligned}\Bigl(1-\frac1p\Bigr)\sum_{k\ge0}\frac{f(p^k)}{p^k}&=\Bigl(1-\frac1p\Bigr)\sum_{k\ge0}\sum_{j=0}^k\frac1{p^{j+k}}=\Bigl(1-\frac1p\Bigr)\sum_{j\ge0}\frac{p^{-2j}}{1-p^{-1}}=\frac1{1-p^{-2}}.\end{aligned}$$
+The product is $\zeta(2)\approx1.644934$, and $\frac1x\sum_{n\le x}\sigma(n)/n\approx1.644928$ at $x=10^6$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Let $f(n)=(-1)^{v_3(n)}$, where $v_3(n)$ is the exponent of $3$ in $n$. Check the hypothesis of <a href="#t-delange">Theorem 22.10</a>, compute the mean value, and confirm it by an elementary count.</p></div>
+<details><summary>Solution</summary><div>
+<p>The function is completely multiplicative with $f(3)=-1$ and $f(p)=1$ for $p\ne3$, so $\sum_p\frac{1-f(p)}p=\frac23$ converges. Only the factor at $3$ differs from $1$, and
+$$P_f=\Bigl(1-\frac13\Bigr)\Bigl(1-\frac13+\frac19-\cdots\Bigr)=\frac23\cdot\frac1{1+\frac13}=\frac12.$$
+Directly, the integers with $v_3(n)=k$ have density $\frac23\cdot3^{-k}$, so the mean value is $\sum_k(-1)^k\frac23\cdot3^{-k}=\frac12$. Numerically $\frac1x\sum_{n\le x}f(n)=0.499998$ at $x=10^6$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Apply <a href="#c-delange0">Corollary 22.11</a> to $f(n)=(-1)^{n+1}$, and contrast it with the function $g$ that is multiplicative with $g(2)=-1$, $g(2^k)=0$ for $k\ge2$, and $g(p^k)=1$ for odd $p$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The function $f$ is multiplicative, with $f(2^k)=-1$ for $k\ge1$ and $f(m)=1$ for odd $m$. Here $\sum_p\frac{1-f(p)}p=1$ converges, and $\sum_{k\ge1}f(2^k)2^{-k}=-\sum_k2^{-k}=-1$, so the mean value is $0$, as is obvious since the terms alternate. For $g$, $\sum_kg(2^k)2^{-k}=-\frac12\ne-1$, so the mean value is $P_g=\frac12(1-\frac12)=\frac14$. Directly, $g(n)=1$ for odd $n$ (density $\frac12$), $g(n)=-1$ for $n\equiv2\pmod4$ (density $\frac14$), and $g(n)=0$ otherwise, giving $\frac12-\frac14=\frac14$. Only the prime $2$ can make the mean vanish, because only for $p=2$ can the local factor $1+\sum_kf(p^k)p^{-k}$ be $0$ with $|f|\le1$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Let $f(n)=n^i$. Show that $\mathbb D(f,1;x)\to\infty$, while $\frac1x|\sum_{n\le x}f(n)|\to\frac1{\sqrt2}$. Explain why this does not contradict <a href="#t-halasz">Theorem 22.5</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#d-dist">Definition 22.1</a>, $\mathbb D(f,1;x)^2=\sum_{p\le x}\frac{1-\cos(\log p)}p=\log\log x-\sum_{p\le x}\frac{\cos(\log p)}p+O(1)$. <a href="#l-cos">Lemma 22.4</a> with $t=1$ gives $\sum_{p\le x}\frac{\cos\log p}p=\log\min(\log x,1)+O(1)=O(1)$, so $\mathbb D(f,1;x)^2=\log\log x+O(1)\to\infty$. On the other hand, Exercise 3 gives $\frac1x\sum_{n\le x}n^i=\frac{x^i}{1+i}+o(1)$, of absolute value tending to $\frac1{|1+i|}=\frac1{\sqrt2}$.</p><p>There is no contradiction because Halász's theorem measures the distance to every $n^{it}$ with $|t|\le T$, not only to $1$. Here $\mathbb D(f,n^{i};x)=0$, so $M=0$ as soon as $T\ge1$, and the bound is trivial. Large distance from $1$ alone does not force a small mean value.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Show that for $\frac1{2\log x}\le|t|\le\frac12$,
+$$\mathbb D(\mu,n^{it};x)^2\ge\frac14\log(|t|\log x)+O(1),$$
+which is the key input in <a href="#c-pnt">Corollary 22.6</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>At primes $\mu(p)^2=1$, so by the second form of <a href="#l-tri">Lemma 22.2</a>, with $f_1=f_2=\mu$ and $g_1=g_2=n^{it}$,
+$$\mathbb D(1,n^{2it};x)=\mathbb D(\mu\cdot\mu,n^{it}n^{it};x)\le2\,\mathbb D(\mu,n^{it};x).$$
+<a href="#l-cos">Lemma 22.4</a> with $2t$ in place of $t$, valid since $\frac1{\log x}\le|2t|\le1$, gives $\mathbb D(1,n^{2it};x)^2=\log(2|t|\log x)+O(1)$. Squaring and dividing by $4$ gives the claim. For $|t|\le\frac1{2\log x}$ one instead compares with $\mathbb D(\mu,1;x)^2=2\log\log x+O(1)$ from Exercise 1, as $n^{it}$ is then close to $1$ for $n\le x$. So $M\to\infty$ in <a href="#t-halasz">Theorem 22.5</a> for $\mu$ once $T$ is fixed, except for the range $|t|\ge\frac12$, which is handled by the nonvanishing of $\zeta$ on the line $\operatorname{Re}s=1$.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>Compute $S(t)=\sum_{p\le10^7}\frac{\cos(t\log p)}p$ for $t=0.05,\,0.1,\,0.5,\,1$ and compare with <a href="#l-cos">Lemma 22.4</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>Summing over the primes up to $10^7$, where $\log x\approx16.12$, gives
+$$S(0.05)\approx2.887,\quad S(0.1)\approx2.471,\quad S(0.5)\approx0.720,\quad S(1)\approx0.153.$$
+<a href="#l-cos">Lemma 22.4</a> predicts $\log\min(\log x,1/|t|)+O(1)$, here $\log16.12\approx2.780$ for $t=0.05$ (since $1/t=20\gt\log x$), and $\log\frac1t\approx2.303,\,0.693,\,0$ for the other three. The differences are $0.107,\,0.168,\,0.027,\,0.153$, which are indeed bounded. For comparison, $\sum_{p\le10^7}\frac1p\approx3.041=\log\log10^7+0.261$, where $0.261$ is the Mertens constant. So twisting by $p^{it}$ cuts off the sum at $p\approx e^{1/|t|}$, after which the terms cancel.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-del61">[Del61] H. Delange, Sur les fonctions arithmétiques multiplicatives, <i>Ann. Sci. École Norm. Sup.</i> (3) 78 (1961), 273–304.</li>
+<li id="b-ghs19">[GHS19] A. Granville, A. J. Harper, K. Soundararajan, A new proof of Halász's theorem, and its consequences, <i>Compos. Math.</i> 155 (2019), 126–163.</li>
+<li id="b-gs">[GS] A. Granville, K. Soundararajan, <i>Multiplicative Number Theory. The Pretentious Approach</i>, book manuscript, version circulated 2019.</li>
+<li id="b-gs07">[GS07] A. Granville, K. Soundararajan, Large character sums. Pretentious characters and the Pólya–Vinogradov theorem, <i>J. Amer. Math. Soc.</i> 20 (2007), 357–384.</li>
+<li id="b-hal68">[Hal68] G. Halász, Über die Mittelwerte multiplikativer zahlentheoretischer Funktionen, <i>Acta Math. Acad. Sci. Hungar.</i> 19 (1968), 365–403.</li>
+<li id="b-mr16">[MR16] K. Matomäki, M. Radziwiłł, Multiplicative functions in short intervals, <i>Ann. of Math.</i> 183 (2016), 1015–1056.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge University Press, 2007.</li>
+<li id="b-mv74">[MV74] H. L. Montgomery, R. C. Vaughan, Hilbert's inequality, <i>J. London Math. Soc.</i> 8 (1974), 73–82.</li>
+<li id="b-tao16">[Tao16] T. Tao, The Erdős discrepancy problem, <i>Discrete Anal.</i> 2016, Paper No. 1.</li>
+<li id="b-ten15">[Ten15] G. Tenenbaum, <i>Introduction to Analytic and Probabilistic Number Theory</i>, 3rd ed., Graduate Studies in Mathematics 163, American Mathematical Society, 2015.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+const sieve22=(()=>{let c=null;return X=>{if(c&&c.X>=X)return c;const spf=new Int32Array(X+1),ps=[];for(let i=2;i<=X;i++){if(!spf[i]){spf[i]=i;ps.push(i)}for(const p of ps){if(p>spf[i]||i*p>X)break;spf[i*p]=p}}return c={X,spf,ps}}})();
+
+/* ---------- 1. distance landscape ---------- */
+{
+  const get=canvas('dtCv');const cache={};const NT=241,TS=Array.from({length:NT},(_,i)=>-3+6*i/(NT-1));
+  const XS=[10,100,1e3,1e4,1e5,1e6];
+  const data=F=>{if(cache[F])return cache[F];const {ps}=sieve22(1e6);const acc=new Float64Array(NT);const out=[];let k=0;
+    for(const p of ps){while(k<XS.length&&p>XS[k]){out.push(Float64Array.from(acc));k++}const lp=Math.log(p);
+      for(let i=0;i<NT;i++){const t=TS[i];let re;if(F==='mu')re=-Math.cos(t*lp);else if(F==='one')re=Math.cos(t*lp);else if(F==='pi')re=Math.cos((1-t)*lp);else re=(p===2?0:(p%4===1?1:-1))*Math.cos(t*lp);acc[i]+=(1-re)/p}}
+    while(k<XS.length){out.push(Float64Array.from(acc));k++}return cache[F]=out};
+  const w=widget('dtCv',t=>{const F=$('dtF').value;const D=data(F);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;let mx=0;for(const a of D)for(const v of a)mx=Math.max(mx,v);
+    const PX=xmap(L,R,-3,3),PY=xmap(B,Tp,0,mx*1.05);
+    axes(x,L,R,Tp,B,[-3,-2,-1,0,1,2,3].map(v=>[PX(v),String(v)]),[0,Math.round(mx/2*10)/10,Math.round(mx*10)/10].map(v=>[PY(v),String(v)]));
+    const K=Math.max(1,Math.ceil(t*D.length));for(let k=0;k<K;k++){const a=D[k];line(x,TS.map((tt,i)=>[PX(tt),PY(a[i])]),alpha(C.def,0.25+0.75*(k+1)/D.length),k===K-1?2.2:1.2)}
+    const a=D[K-1];let mi=0;for(let i=1;i<NT;i++)if(a[i]<a[mi])mi=i;
+    $('dtOut').textContent=`x = 10^${K}, least distance squared ${a[mi].toFixed(2)} at t = ${TS[mi].toFixed(2)}`;
+  });
+  const play=()=>anim('dt',4000,t=>{w.t=t;w.draw(t)});$('dtPlay').onclick=play;$('dtF').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. mean values in the complex plane ---------- */
+{
+  const get=canvas('mvCv');const cache={};const X=1e6,NS=500;
+  const data=F=>{if(cache[F])return cache[F];const {spf}=sieve22(X);const re=new Float64Array(X+1),im=new Float64Array(X+1);re[1]=1;
+    const fp=p=>{if(F==='i')return[Math.cos(Math.log(p)),Math.sin(Math.log(p))];if(F==='w')return[-0.5,Math.sqrt(3)/2];if(F==='m')return[-1,0];return[-Math.cos(Math.log(p)),-Math.sin(Math.log(p))]};
+    const out=[];let sr=0,si=0,j=0;const xs=Array.from({length:NS},(_,i)=>Math.floor(10*Math.pow(X/10,i/(NS-1))));
+    for(let n=1;n<=X;n++){if(n>1){const p=spf[n],m=n/p,[a,b]=fp(p);re[n]=a*re[m]-b*im[m];im[n]=a*im[m]+b*re[m]}sr+=re[n];si+=im[n];while(j<NS&&xs[j]===n){out.push([n,sr/n,si/n]);j++}}
+    return cache[F]=out};
+  const w=widget('mvCv',t=>{const F=$('mvF').value;const D=data(F);const [x,W,H]=get();const S=Math.min(W,H)/2-16,cx=W/2,cy=H/2;
+    x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(cx-S,cy);x.lineTo(cx+S,cy);x.moveTo(cx,cy-S);x.lineTo(cx,cy+S);x.stroke();
+    for(const r of[0.5,1]){x.beginPath();x.arc(cx,cy,r*S,0,7);x.stroke()}
+    x.fillStyle=C.mute;x.font='11px sans-serif';x.fillText('1',cx+S-8,cy+14);x.fillText('½',cx+S/2-4,cy+14);
+    const K=Math.max(1,Math.round(t*D.length));line(x,D.slice(0,K).map(d=>[cx+S*d[1],cy-S*d[2]]),C.thm,1.6);
+    const l=D[K-1];x.fillStyle=C.thm;x.beginPath();x.arc(cx+S*l[1],cy-S*l[2],4.5,0,7);x.fill();
+    $('mvOut').textContent=`x = ${l[0]}, average ${l[1].toFixed(3)} ${l[2]<0?'−':'+'} ${Math.abs(l[2]).toFixed(3)}i, modulus ${Math.hypot(l[1],l[2]).toFixed(3)}`;
+  });
+  const play=()=>anim('mv',6000,t=>{w.t=t;w.draw(t)});$('mvPlay').onclick=play;$('mvF').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

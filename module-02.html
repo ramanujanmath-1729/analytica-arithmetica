@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 2</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 2: the analyst's toolkit. Euler–Maclaurin summation, the Gamma function and Stirling's formula, Poisson summation and theta functions, Mellin inversion and Perron's integral, Phragmén–Lindelöf convexity and Tauberian theorems, with full proofs, live animated figures and textbook citations. Readers scroll one page with a series sidebar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md on"><a href="module-02.html#start"><b>2</b>The analyst&#x27;s toolkit</a><ol id="toc"></ol></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 2</p>
+<h1>The Analyst's Toolkit</h1>
+
+</div>
+<p class="lede">Chapter 1 turned sums into integrals with one integration by parts. Analytic number theory needs that idea sharpened in six directions, and this chapter builds each one with a complete proof. Every later chapter draws on these tools; nothing here is specific to primes.</p>
+<p>The six tools answer six questions. How accurately can a sum be replaced by an integral (Euler–Maclaurin)? How do the archimedean factors of $L$-functions behave (the Gamma function)? How do a function's values at integers relate to its Fourier transform (Poisson)? How can a Dirichlet series recover the sum of its coefficients (Mellin and Perron)? How large can an analytic function be inside a strip, given its size on the edges (Phragmén–Lindelöf)? And when does the behaviour of a generating function force the behaviour of its coefficients (Tauberian theorems)?</p>
+<p><i>Prerequisites.</i> <a href="module-01.html">Chapter 1</a>, and Cauchy's theorem and residues from complex analysis (the Appendix states and proves exactly what is used).</p>
+</section>
+
+<!-- 2.1 EULER–MACLAURIN -->
+<section class="sec" id="em" data-t="Euler–Maclaurin summation">
+<h2><span class="num">2.1</span>Euler–Maclaurin summation</h2>
+<p>Abel summation (Theorem 1.9) compares $\sum f(n)$ with $\int f$ with an error involving $f'$. Repeating the integration by parts gives an expansion in which each new term involves a higher derivative of $f$ at the end points only. The coefficients are Bernoulli numbers.</p>
+<div class="box def" id="d-bern"><div class="bar"><span class="hd"><b>Definition 2.1</b> (Bernoulli numbers and polynomials)</span><span class="src"><a class="cite" href="#b-mv07">[MV07, App. B]</a></span></div><div class="bd">
+<p>The Bernoulli polynomials $B_k(x)$ are defined by the generating function
+$$\frac{t\,e^{xt}}{e^t-1}=\sum_{k\ge0}B_k(x)\frac{t^k}{k!}\qquad(|t|\lt2\pi),$$
+and $B_k=B_k(0)$. Thus $B_1(x)=x-\tfrac12$, $B_2(x)=x^2-x+\tfrac16$, $B_0=1$, $B_1=-\tfrac12$, $B_2=\tfrac16$, $B_4=-\tfrac1{30}$, and $B_k=0$ for odd $k\ge3$. The <b>periodic Bernoulli functions</b> are $\psi_k(x)=B_k(\{x\})$.</p></div>
+<details><summary>Proof of the basic properties</summary><div>
+<p>Write $G(x,t)=\dfrac{t\,e^{xt}}{e^t-1}=\displaystyle\sum_{k\ge0}B_k(x)\frac{t^k}{k!}$.</p>
+<p><i>Derivatives.</i> Differentiating in $x$, we get $\partial_xG(x,t)=t\,G(x,t)$. Comparing coefficients of $t^k/k!$ on both sides gives
+$$B_k'(x)=k\,B_{k-1}(x)\qquad(k\ge1).$$</p>
+<p><i>Differences.</i> Replacing $x$ by $x+1$ multiplies $G$ by $e^t$. Hence
+$$G(x+1,t)-G(x,t)=t\,e^{xt}=\sum_{k\ge1}k\,x^{k-1}\frac{t^k}{k!},$$
+and comparing coefficients gives $B_k(x+1)-B_k(x)=k\,x^{k-1}$. At $x=0$ this yields $B_k(1)=B_k(0)$ for $k\ge2$. Therefore the left and right limits of $\psi_k$ at each integer agree, and $\psi_k$ is continuous for $k\ge2$.</p>
+<p><i>Mean value zero.</i> For $k\ge1$, by the two facts above,
+$$\int_0^1B_k(x)\,dx=\frac{B_{k+1}(1)-B_{k+1}(0)}{k+1}=0.$$</p>
+<p><i>Odd Bernoulli numbers.</i> We have
+$$\frac{t}{e^t-1}+\frac t2=\frac t2\cdot\frac{e^t+1}{e^t-1}=\frac t2\coth\frac t2,$$
+which is an even function of $t$. Hence the coefficients of odd powers $t^k$ with $k\ge3$ in $\sum_kB_kt^k/k!$ vanish, that is, $B_k=0$ for odd $k\ge3$, and $B_1=-\frac12$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box thm" id="t-em"><div class="bar"><span class="hd"><b>Theorem 2.2</b> (Euler–Maclaurin summation)</span><span class="src"><a class="cite" href="#b-mv07">[MV07, App. B]</a><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a></span></div><div class="bd">
+<p>Let $a\lt b$ be integers, $K\ge1$, and $f\in C^K[a,b]$. Then
+$$\sum_{a\lt n\le b}f(n)=\int_a^bf(t)\,dt+\sum_{k=1}^{K}\frac{(-1)^kB_k}{k!}\Bigl(f^{(k-1)}(b)-f^{(k-1)}(a)\Bigr)-\frac{(-1)^K}{K!}\int_a^b\psi_K(t)f^{(K)}(t)\,dt.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>We argue by induction on $K$.</p>
+<p><i>The case $K=1$.</i> On $[n,n+1)$ we have $\psi_1(t)=t-n-\frac12$. Integrating by parts,
+$$\int_n^{n+1}\psi_1(t)f'(t)\,dt=\Bigl[\bigl(t-n-\tfrac12\bigr)f(t)\Bigr]_n^{n+1}-\int_n^{n+1}f(t)\,dt=\frac{f(n)+f(n+1)}2-\int_n^{n+1}f(t)\,dt.$$
+Summing over $a\le n<b$, we obtain
+$$\int_a^b\psi_1(t)f'(t)\,dt=\sum_{a<n\le b}f(n)-\frac{f(b)-f(a)}2-\int_a^bf(t)\,dt.$$
+Since $(-1)^1B_1=\frac12$, this is the formula with $K=1$.</p>
+<p><i>From $K$ to $K+1$.</i> Suppose the formula holds for $K$, and let $f\in C^{K+1}[a,b]$. The function $\psi_{K+1}$ is continuous, because $K+1\ge2$; it is piecewise smooth with $\psi_{K+1}'=(K+1)\psi_K$ away from the integers; and $\psi_{K+1}(a)=\psi_{K+1}(b)=B_{K+1}$, because $a$ and $b$ are integers. Integrating by parts, we therefore get
+$$\frac1{K!}\int_a^b\psi_K(t)f^{(K)}(t)\,dt=\frac{B_{K+1}}{(K+1)!}\Bigl(f^{(K)}(b)-f^{(K)}(a)\Bigr)-\frac1{(K+1)!}\int_a^b\psi_{K+1}(t)f^{(K+1)}(t)\,dt.$$
+Multiplying by $-(-1)^K=(-1)^{K+1}$, the remainder term of the formula for $K$ becomes
+$$\frac{(-1)^{K+1}B_{K+1}}{(K+1)!}\Bigl(f^{(K)}(b)-f^{(K)}(a)\Bigr)-\frac{(-1)^{K+1}}{(K+1)!}\int_a^b\psi_{K+1}(t)f^{(K+1)}(t)\,dt.$$
+The first term is the $(K+1)$-st boundary term, and the second is the remainder for $K+1$. This completes the induction. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="viz" data-title="Periodic Bernoulli functions">
+<canvas id="bernCv" height="300" aria-label="Periodic Bernoulli functions psi_1 to psi_4"></canvas>
+<div class="ctl"><button class="pri" id="bernPlay">Animate</button><span class="out" id="bernOut"></span></div>
+<figcaption><b>Figure 1.</b> The periodic Bernoulli functions $\psi_k(x)/k!$ for $k=1,2,3,4$. Each is the integral of the one before, so each is smoother and smaller. Here $\psi_1$ jumps, $\psi_2$ has corners, $\psi_3$ and $\psi_4$ are smooth. This is why each extra Euler–Maclaurin term improves the error. The readout shows the error in $\sum_{n\le10}1/n$ when $K$ terms are used.</figcaption>
+</figure>
+<div class="box thm" id="c-harm"><div class="bar"><span class="hd"><b>Corollary 2.3</b> (The harmonic sum to any order)</span><span class="src"><a class="cite" href="#b-mv07">[MV07, App. B]</a></span></div><div class="bd">
+<p>For integers $N\ge1$ and $K\ge1$,
+$$\begin{aligned}\sum_{n\le N}\frac1n&=\log N+\gamma+\frac1{2N}-\sum_{k=1}^{K}\frac{B_{2k}}{2k\,N^{2k}}+O_K\!\left(\frac1{N^{2K+2}}\right)\\&=\log N+\gamma+\frac1{2N}-\frac1{12N^2}+\frac1{120N^4}-\cdots.\end{aligned}$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Euler–Maclaurin.</i> Let $L=2K+2$, and apply <a href="#t-em">Theorem 2.2</a> to $f(t)=1/t$ on $[1,N]$ with $L$ in place of $K$. The derivatives are $f^{(j)}(t)=(-1)^jj!\,t^{-j-1}$. So the $k$-th boundary term is
+$$\frac{(-1)^kB_k}{k!}\cdot(-1)^{k-1}(k-1)!\,\bigl(N^{-k}-1\bigr)=-\frac{B_k}{k}\bigl(N^{-k}-1\bigr),$$
+and the remainder is $-\int_1^N\psi_L(t)\,t^{-L-1}\,dt$. Adding $f(1)=1$ for the term $n=1$, and recalling $B_1=-\frac12$, we obtain
+$$\sum_{n\le N}\frac1n=\log N+\frac1{2N}-\sum_{k=2}^{L}\frac{B_k}{k\,N^k}+C_L+\int_N^\infty\frac{\psi_L(t)}{t^{L+1}}\,dt,$$
+where $C_L$ collects the terms not depending on $N$, namely
+$$C_L=\frac12+\sum_{k=2}^{L}\frac{B_k}{k}-\int_1^\infty\frac{\psi_L(t)}{t^{L+1}}\,dt.$$</p>
+<p><i>Step 2. The error.</i> Since $\psi_L$ is bounded, the tail integral is $O_K(N^{-L})=O_K(N^{-2K-2})$. Since $B_k=0$ for odd $k\ge3$, the sum over $k$ contains only even $k=2j$, and the term with $2j=2K+2$ is also $O_K(N^{-2K-2})$.</p>
+<p><i>Step 3. The constant.</i> Letting $N\to\infty$ and comparing with <a href="module-01.html#t-harm">Theorem 1.10</a>, we find $C_L=\gamma$. This gives the claimed expansion. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Euler, Maclaurin and Bernoulli)</span></div><div class="bd"><p>Jakob Bernoulli introduced his numbers in the <i>Ars Conjectandi</i> (1713) to sum powers of integers. Euler found the summation formula around 1732–1735 and used it to compute $\zeta(2)$ numerically; Maclaurin published it independently in his <i>Treatise of Fluxions</i> (1742).</p></div></div>
+
+<div class="box rem" id="ex-2-1-1"><div class="bar"><span class="hd"><b>Example</b> (The harmonic sum to seven digits)</span></div><div class="bd"><p>Corollary 2.3 with $K=1$ at $N=10$ gives
+$$\log10+\gamma+\frac1{20}-\frac1{1200}\approx2.92896742,$$
+while $\sum_{n\le10}\frac1n=2.92896825$. The error $8.3\times10^{-7}$ equals the next term $\frac1{120N^4}=8.3\times10^{-7}$. Euler–Maclaurin turns a crude estimate into a computational tool.</p></div></div>
+<div class="box rem" id="ex-2-1-2"><div class="bar"><span class="hd"><b>Example</b> (Sums of squares exactly)</span></div><div class="bd"><p>For $f(t)=t^2$ on $[0,N]$, the derivatives of order $3$ and higher vanish, so Theorem 2.2 with $K=3$ has no remainder. With $B_1=-\frac12$, $B_2=\frac16$, $B_3=0$ it gives
+$$\sum_{n\le N}n^2=\frac{N^3}3+\frac{N^2}2+\frac{N}6=\frac{N(N+1)(2N+1)}6.$$</p></div></div>
+<div class="box exr" id="sx-2-1-1"><div class="bar"><span class="hd"><b>Exercise 2.1.1</b></span></div><div class="bd"><p>Compute $B_2(x)$ and $B_4$ from Definition 2.1.</p></div>
+<details><summary>Solution</summary><div><p>Expanding $\frac t{e^t-1}=1-\frac t2+\frac{t^2}{12}-\frac{t^4}{720}+\cdots$ gives $B_0=1$, $B_1=-\frac12$, $B_2=\frac16$, $B_4=-\frac{24}{720}=-\frac1{30}$. Multiplying by $e^{xt}$ and collecting $\frac{t^2}{2!}$ gives $B_2(x)=x^2-x+\frac16$.</p></div></details></div>
+<div class="box exr" id="sx-2-1-2"><div class="bar"><span class="hd"><b>Exercise 2.1.2</b></span></div><div class="bd"><p>Use Theorem 2.2 to show $\sum_{n\le N}n^3=\frac{N^2(N+1)^2}4$.</p></div>
+<details><summary>Solution</summary><div><p>With $f(t)=t^3$, $K=4$, the terms are $\frac{N^4}4$, $-B_1N^3=\frac{N^3}2$, $\frac{B_2}2\cdot3N^2=\frac{N^2}4$, and $B_3=0$, $f'''$ constant so the $B_4$ term vanishes. The sum $\frac{N^4}4+\frac{N^3}2+\frac{N^2}4=\frac{N^2(N+1)^2}4$.</p></div></details></div>
+<div class="box exr" id="sx-2-1-3"><div class="bar"><span class="hd"><b>Exercise 2.1.3</b></span></div><div class="bd"><p>Use Euler–Maclaurin on $\log t$ to approximate $\log10!$.</p></div>
+<details><summary>Solution</summary><div><p>The result is Stirling's series $\log N!=N\log N-N+\frac12\log(2\pi N)+\frac1{12N}-\cdots$, where the constant $\frac12\log2\pi$ is not given by Euler–Maclaurin and comes from Wallis's product. At $N=10$ this gives $15.1044153$ against the true $15.1044126$.</p></div></details></div>
+</section>
+
+<!-- 2.2 GAMMA -->
+<section class="sec" id="gamma" data-t="The Gamma function">
+<h2><span class="num">2.2</span>The Gamma function</h2>
+<p>Every $L$-function's functional equation carries a factor built from $\Gamma(s)$, and Stirling's formula decides how fast those factors grow on vertical lines. That growth sets the “convexity” bounds of Section 2.5 and the length of every approximate functional equation later on.</p>
+<div class="box def" id="d-gamma"><div class="bar"><span class="hd"><b>Definition 2.4</b> (Euler's Gamma function)</span><span class="src"><a class="cite" href="#b-ww">[WW, Ch. 12]</a></span></div><div class="bd">
+<p>For $\operatorname{Re}s\gt0$, $\displaystyle\Gamma(s)=\int_0^\infty e^{-t}t^{s-1}\,dt$. The integral converges absolutely and defines a holomorphic function there.</p></div></div>
+<div class="box thm" id="t-gamma"><div class="bar"><span class="hd"><b>Theorem 2.5</b> (Functional equation and continuation)</span><span class="src"><a class="cite" href="#b-ww">[WW, Ch. 12]</a><a class="cite" href="#b-mv07">[MV07, App. C]</a></span></div><div class="bd">
+<p>(a) $\Gamma(s+1)=s\Gamma(s)$, so $\Gamma(n+1)=n!$.<br>(b) $\Gamma$ extends to a meromorphic function on $\mathbb C$ whose only poles are simple poles at $s=0,-1,-2,\dots$, with $\operatorname{Res}_{s=-k}\Gamma=(-1)^k/k!$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Proof of (a).</i> Let $\operatorname{Re}s>0$. Integrating by parts,
+$$\Gamma(s+1)=\int_0^\infty e^{-t}t^{s}\,dt=\Bigl[-e^{-t}t^{s}\Bigr]_0^\infty+s\int_0^\infty e^{-t}t^{s-1}\,dt=s\,\Gamma(s).$$
+The bracket vanishes at $\infty$ because of $e^{-t}$, and at $0$ because $\operatorname{Re}s>0$. Since $\Gamma(1)=\int_0^\infty e^{-t}\,dt=1$, induction gives $\Gamma(n+1)=n!$.</p>
+<p><i>Proof of (b).</i> For $\operatorname{Re}s>0$, split the integral at $t=1$, obtaining
+$$\Gamma(s)=\int_1^\infty e^{-t}t^{s-1}\,dt+\int_0^1e^{-t}t^{s-1}\,dt.$$
+In the second integral, expand $e^{-t}=\sum_k(-t)^k/k!$. The interchange of sum and integral is justified, since $\sum_k\int_0^1\frac{t^k}{k!}\,t^{\sigma-1}\,dt=\int_0^1e^{t}t^{\sigma-1}\,dt<\infty$. Therefore
+$$\Gamma(s)=\int_1^\infty e^{-t}t^{s-1}\,dt+\sum_{k\ge0}\frac{(-1)^k}{k!\,(s+k)}.$$
+We now examine the two terms on the right.</p>
+<ul>
+<li>The integral converges for every $s\in\mathbb C$, uniformly on compact sets, so it is an entire function of $s$.</li>
+<li>On the disc $|s|\le R$, the terms with $k>2R$ satisfy $|s+k|\ge k/2$, so they are bounded by $\frac{2}{k\cdot k!}$. By the Weierstrass $M$-test, the series converges uniformly on compact sets that avoid $0,-1,-2,\dots$. Hence it defines a meromorphic function on $\mathbb C$, whose only poles are simple poles at $s=-k$, with residue $(-1)^k/k!$.</li>
+</ul>
+<p>The right-hand side therefore defines a meromorphic function on $\mathbb C$ that agrees with $\Gamma$ on $\operatorname{Re}s>0$. By the identity theorem, this continuation is unique. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box thm" id="t-beta"><div class="bar"><span class="hd"><b>Theorem 2.6</b> (Euler's Beta integral)</span><span class="src"><a class="cite" href="#b-ww">[WW, Ch. 12]</a></span></div><div class="bd">
+<p>For $\operatorname{Re}x,\operatorname{Re}y\gt0$,
+$$B(x,y):=\int_0^1t^{x-1}(1-t)^{y-1}\,dt=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $\operatorname{Re}x,\operatorname{Re}y>0$. All the integrals below converge absolutely, so Fubini's theorem applies, and
+$$\Gamma(x)\,\Gamma(y)=\int_0^\infty\!\!\int_0^\infty e^{-u-v}\,u^{x-1}v^{y-1}\,du\,dv.$$
+Substitute $u=rt$ and $v=r(1-t)$, with $r>0$ and $0<t<1$. This map is a bijection onto the open quadrant, and its Jacobian is
+$$\Bigl|\det\begin{pmatrix}t&r\\1-t&-r\end{pmatrix}\Bigr|=r.$$
+Moreover, $e^{-u-v}=e^{-r}$ and $u^{x-1}v^{y-1}=r^{x+y-2}\,t^{x-1}(1-t)^{y-1}$. Hence
+$$\Gamma(x)\,\Gamma(y)=\int_0^\infty e^{-r}r^{x+y-1}\,dr\int_0^1t^{x-1}(1-t)^{y-1}\,dt=\Gamma(x+y)\,B(x,y). \qquad\text{∎}$$</p>
+</div></details></div>
+<div class="box thm" id="t-refl"><div class="bar"><span class="hd"><b>Theorem 2.7</b> (Reflection and duplication)</span><span class="src"><a class="cite" href="#b-ww">[WW, Ch. 12]</a><a class="cite" href="#b-ssc">[SS03b, Ch. 6]</a></span></div><div class="bd">
+<p>As meromorphic functions on $\mathbb C$,
+$$\Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin\pi s},\qquad \Gamma(s)\Gamma\bigl(s+\tfrac12\bigr)=2^{1-2s}\sqrt\pi\,\Gamma(2s).$$
+In particular $\Gamma(\tfrac12)=\sqrt\pi$, and $\Gamma$ has no zeros, so $1/\Gamma$ is entire.</p></div>
+<details><summary>Proof of reflection</summary><div>
+<p><i>Step 1. An integral.</i> Let $0<s<1$. By <a href="#t-beta">Theorem 2.6</a>, with $x=s$, $y=1-s$ and $\Gamma(1)=1$, we get $\Gamma(s)\Gamma(1-s)=B(s,1-s)$. Substituting $t=u/(1+u)$, so that $1-t=1/(1+u)$ and $dt=du/(1+u)^2$, we obtain
+$$\Gamma(s)\,\Gamma(1-s)=\int_0^1t^{s-1}(1-t)^{-s}\,dt=\int_0^\infty\frac{u^{s-1}}{1+u}\,du.$$</p>
+<p><i>Step 2. A series.</i> Split the last integral at $u=1$, and substitute $u\mapsto1/u$ in the piece over $[1,\infty)$. This gives
+$$\int_0^\infty\frac{u^{s-1}}{1+u}\,du=\int_0^1\frac{u^{s-1}}{1+u}\,du+\int_0^1\frac{u^{-s}}{1+u}\,du.$$
+For $\alpha>0$, we expand $1/(1+u)$ as a finite geometric sum with remainder,
+$$\frac1{1+u}=\sum_{k=0}^{n-1}(-u)^k+\frac{(-u)^n}{1+u}.$$
+The remainder contributes at most $\int_0^1u^{n+\alpha-1}\,du=\frac1{n+\alpha}\to0$. Hence
+$$\int_0^1\frac{u^{\alpha-1}}{1+u}\,du=\sum_{k\ge0}\frac{(-1)^k}{k+\alpha}.$$
+Applying this with $\alpha=s$ and $\alpha=1-s$, and writing $k=-n-1$ in the second series, we obtain
+$$\Gamma(s)\,\Gamma(1-s)=\sum_{k\ge0}\frac{(-1)^k}{k+s}+\sum_{k\ge0}\frac{(-1)^k}{k+1-s}=\sum_{n\in\mathbb Z}\frac{(-1)^n}{s+n},$$
+where the last sum is taken with symmetric partial sums.</p>
+<p><i>Step 3. Conclusion.</i> The last series is the partial-fraction expansion of $\pi/\sin\pi s$, proved by residues in Appendix A. So the reflection formula holds on $(0,1)$. Both sides are meromorphic on $\mathbb C$, so by the identity theorem they agree everywhere.</p>
+<p><i>Consequences.</i> If $\Gamma(s_0)=0$, then $\Gamma(1-s_0)$ would have to have a pole, so $s_0$ would be a positive integer. But $\Gamma(s_0)=(s_0-1)!\neq0$ there. Hence $\Gamma$ has no zeros, and $1/\Gamma$ is entire. Finally, at $s=\frac12$ we get $\Gamma(\frac12)^2=\pi$, and $\Gamma(\frac12)>0$, so $\Gamma(\frac12)=\sqrt\pi$. <span class="qed">∎</span></p>
+</div></details>
+<details><summary>Proof of duplication</summary><div>
+<p><i>Step 1. A Beta integral.</i> Let $s>0$. Substitute $t=\frac{1+x}2$ in
+$$B(s,s)=\int_0^1\bigl(t(1-t)\bigr)^{s-1}\,dt.$$
+Then $dt=\frac{dx}2$ and $t(1-t)=\frac{1-x^2}4$, so
+$$B(s,s)=2^{1-2s}\int_{-1}^1(1-x^2)^{s-1}\,dx=2^{2-2s}\int_0^1(1-x^2)^{s-1}\,dx,$$
+since the integrand is even. Now put $x=\sqrt u$, so that $dx=\frac{du}{2\sqrt u}$. We obtain
+$$B(s,s)=2^{1-2s}\int_0^1u^{-1/2}(1-u)^{s-1}\,du=2^{1-2s}\,B\bigl(\tfrac12,s\bigr).$$</p>
+<p><i>Step 2. Conclusion.</i> By <a href="#t-beta">Theorem 2.6</a>, the last identity reads
+$$\frac{\Gamma(s)^2}{\Gamma(2s)}=2^{1-2s}\,\frac{\Gamma(\frac12)\,\Gamma(s)}{\Gamma(s+\frac12)}.$$
+Since $\Gamma(\frac12)=\sqrt\pi$ by the reflection formula, rearranging gives
+$$\Gamma(s)\,\Gamma\bigl(s+\tfrac12\bigr)=2^{1-2s}\sqrt\pi\;\Gamma(2s)$$
+for $s>0$. Both sides are meromorphic on $\mathbb C$, so the identity holds everywhere. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="viz" data-title="The Gamma function on the real line">
+<canvas id="gamCv" height="320" aria-label="Graph of the Gamma function on the real line with its poles"></canvas>
+<div class="ctl">$x=$ <input type="range" id="gamX" min="-380" max="480" value="150"><span class="out" id="gamOut"></span></div>
+<figcaption><b>Figure 2.</b> $\Gamma(x)$ for real $x$. The functional equation $\Gamma(x+1)=x\Gamma(x)$ (orange arrow) carries values one step to the right; read leftwards it continues $\Gamma$ past each pole at $0,-1,-2,\dots$, where the sign flips. Move the slider to follow a point and its image.</figcaption>
+</figure>
+<div class="box thm" id="t-stir"><div class="bar"><span class="hd"><b>Theorem 2.8</b> (Stirling's formula)</span><span class="src"><a class="cite" href="#b-mv07">[MV07, App. C]</a><a class="cite" href="#b-ww">[WW, Ch. 12]</a></span></div><div class="bd">
+<p>Fix $\delta\gt0$. Uniformly for $|\arg s|\le\pi-\delta$, $|s|\ge1$,
+$$\log\Gamma(s)=\Bigl(s-\frac12\Bigr)\log s-s+\frac12\log2\pi+O_\delta\Bigl(\frac1{|s|}\Bigr).$$
+Consequently, for $\sigma$ in a fixed bounded interval and $|t|\ge1$,
+$$|\Gamma(\sigma+it)|=\sqrt{2\pi}\,|t|^{\sigma-\frac12}e^{-\frac\pi2|t|}\Bigl(1+O\Bigl(\frac1{|t|}\Bigr)\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Gauss's product.</i> Let $\operatorname{Re}s>0$. By <a href="#t-beta">Theorem 2.6</a> and the substitution $t=Nu$,
+$$\int_0^N\Bigl(1-\frac tN\Bigr)^Nt^{s-1}\,dt=N^s\,B(s,N+1)=\frac{N^s\,N!}{s(s+1)\cdots(s+N)}.$$
+As $N\to\infty$, the integrand increases to $e^{-t}t^{s-1}$ for real $s$, and is dominated by $e^{-t}t^{\sigma-1}$ in general. By dominated convergence,
+$$\Gamma(s)=\lim_{N\to\infty}\frac{N^s\,N!}{s(s+1)\cdots(s+N)}.$$</p>
+<p><i>Step 2. The constant $\rho$.</i> <a href="#t-em">Theorem 2.2</a> with $K=1$, applied to $\log$ on $[1,N]$, gives
+$$\log N!=\Bigl(N+\frac12\Bigr)\log N-N+1+\int_1^N\frac{\psi_1(t)}{t}\,dt.$$
+By Step 4 below, the last integral converges as $N\to\infty$. Hence $\log N!=(N+\frac12)\log N-N+\rho+o(1)$, with $\rho=1+\int_1^\infty\psi_1(t)\,t^{-1}\,dt$.</p>
+<p><i>Step 3. The logarithm of the product.</i> Let $s>0$. <a href="#t-em">Theorem 2.2</a> with $K=1$, applied to $g(t)=\log(s+t)$ on $[0,N]$, together with the term $n=0$, gives
+$$\begin{aligned}
+\sum_{n=0}^N\log(s+n)&=\int_0^N\log(s+t)\,dt+\frac{\log s+\log(s+N)}2+\int_0^N\frac{\psi_1(t)}{s+t}\,dt\\
+&=\Bigl(s+N+\frac12\Bigr)\log(s+N)-N-\Bigl(s-\frac12\Bigr)\log s+\int_0^N\frac{\psi_1(t)}{s+t}\,dt.
+\end{aligned}$$
+Moreover,
+$$\Bigl(s+N+\frac12\Bigr)\log(s+N)=\Bigl(s+N+\frac12\Bigr)\log N+s+o(1).$$
+Take the logarithm of the expression in Step 1, and insert these two formulas and Step 2. All terms involving $N$ cancel, and we obtain
+$$\log\Gamma(s)=\Bigl(s-\frac12\Bigr)\log s-s+\rho-\int_0^\infty\frac{\psi_1(t)}{s+t}\,dt.$$
+By Step 4, the right-hand side is holomorphic on $\mathbb C\setminus(-\infty,0]$. The left-hand side is too, because $\Gamma$ has no zeros. So the identity holds on that whole region.</p>
+<p><i>Step 4. The remainder.</i> Let $\Psi(t)=\int_0^t\psi_1(u)\,du=\frac12\bigl(\{t\}^2-\{t\}\bigr)$. It is periodic and $|\Psi|\le\frac18$, because $\psi_1$ has mean zero. Integrating by parts, and using $\Psi(0)=0$,
+$$\int_0^\infty\frac{\psi_1(t)}{s+t}\,dt=\int_0^\infty\frac{\Psi(t)}{(s+t)^2}\,dt.$$
+If $|\arg s|\le\pi-\delta$ and $t\ge0$, then $|s+t|\ge c_\delta(|s|+t)$ for some $c_\delta>0$, because the angle between $s$ and $t$ is at most $\pi-\delta$. Hence
+$$\Bigl|\int_0^\infty\frac{\Psi(t)}{(s+t)^2}\,dt\Bigr|\le\frac{1}{8c_\delta^2}\int_0^\infty\frac{dt}{(|s|+t)^2}=\frac{1}{8c_\delta^2\,|s|}.$$</p>
+<p><i>Step 5. The value of $\rho$.</i> Take logarithms in the duplication formula (<a href="#t-refl">Theorem 2.7</a>) for real $s>0$. This gives
+$$\log\Gamma(s)+\log\Gamma\bigl(s+\tfrac12\bigr)=(1-2s)\log2+\tfrac12\log\pi+\log\Gamma(2s).$$
+Using Step 3 and $s\log(s+\frac12)=s\log s+\frac12+o(1)$, the left-hand side is
+$$\Bigl(2s-\frac12\Bigr)\log s-2s+2\rho+o(1).$$
+The right-hand side is
+$$\Bigl(2s-\frac12\Bigr)\log s-2s+\frac12\log2+\frac12\log\pi+\rho+o(1).$$
+Letting $s\to\infty$ and comparing, we obtain $\rho=\frac12\log2\pi$.</p>
+<p><i>Step 6. Vertical lines.</i> Let $s=\sigma+it$ with $t\to+\infty$. Then
+$$\log|s|=\log t+O(t^{-2}),\qquad \arg s=\frac\pi2-\frac{\sigma}{t}+O(t^{-3}).$$
+Taking real parts in the main formula, we get
+$$\begin{aligned}
+\log|\Gamma(s)|&=\Bigl(\sigma-\frac12\Bigr)\log|s|-t\arg s-\sigma+\frac12\log2\pi+O\Bigl(\frac1t\Bigr)\\
+&=\Bigl(\sigma-\frac12\Bigr)\log t-\frac\pi2\,t+\frac12\log2\pi+O\Bigl(\frac1t\Bigr).
+\end{aligned}$$
+Exponentiating gives the second formula. The case $t\to-\infty$ follows from $\Gamma(\bar s)=\overline{\Gamma(s)}$. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="viz" data-title="Stirling's approximation">
+<canvas id="stirCv" height="280" aria-label="Ratio of Gamma to Stirling's approximation tending to one"></canvas>
+<div class="ctl"><button class="pri" id="stirPlay">Animate</button><span class="out" id="stirOut"></span></div>
+<figcaption><b>Figure 3.</b> The ratio $\Gamma(x)\big/\bigl(\sqrt{2\pi}\,x^{x-1/2}e^{-x}\bigr)$ (pink) falls to $1$ like $1+\frac1{12x}$ (dashed teal), the first correction term in Stirling's series. Already at $x=10$ the ratio is $1.0084$.</figcaption>
+</figure>
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Interpolating the factorial)</span></div><div class="bd"><p>Euler found an integral formula for $n!$ in letters to Goldbach in 1729–1730. The notation $\Gamma$ is Legendre's (1809), Gauss gave the product formula in 1812, and Weierstrass the product over the poles in 1856. Stirling and de Moivre found the asymptotic formula for $n!$ in 1730, Stirling identifying the constant $\sqrt{2\pi}$. Bohr and Mollerup showed in 1922 that $\Gamma$ is the only log-convex interpolation of the factorial.</p></div></div>
+
+<div class="box rem" id="ex-2-2-1"><div class="bar"><span class="hd"><b>Example</b> (Half-integer values)</span></div><div class="bd"><p>From $\Gamma(\frac12)=\sqrt\pi$ and Theorem 2.5(a), $\Gamma(\frac32)=\frac{\sqrt\pi}2$ and $\Gamma(\frac52)=\frac32\cdot\frac{\sqrt\pi}2=\frac{3\sqrt\pi}4\approx1.32934$. These are the values that appear in volumes of balls and in the gamma factors of $L$-functions.</p></div></div>
+<div class="box rem" id="ex-2-2-2"><div class="bar"><span class="hd"><b>Example</b> (Stirling at ten)</span></div><div class="bd"><p>$\log\Gamma(10)=\log362880\approx12.80183$, while $(10-\frac12)\log10-10+\frac12\log2\pi\approx12.79350$. The difference $0.00833$ is $\frac1{12\cdot10}$, the first correction, and much smaller than the $O(1/|s|)$ allowed by Theorem 2.8.</p></div></div>
+<div class="box exr" id="sx-2-2-1"><div class="bar"><span class="hd"><b>Exercise 2.2.1</b></span></div><div class="bd"><p>Evaluate $\int_0^1t^2(1-t)^3\,dt$ by Theorem 2.6.</p></div>
+<details><summary>Solution</summary><div><p>$B(3,4)=\frac{\Gamma(3)\Gamma(4)}{\Gamma(7)}=\frac{2\cdot6}{720}=\frac1{60}$.</p></div></details></div>
+<div class="box exr" id="sx-2-2-2"><div class="bar"><span class="hd"><b>Exercise 2.2.2</b></span></div><div class="bd"><p>Show that $|\Gamma(\frac12+it)|^2=\frac\pi{\cosh\pi t}$, and check at $t=1$.</p></div>
+<details><summary>Solution</summary><div><p>By $\Gamma(\bar s)=\overline{\Gamma(s)}$, $|\Gamma(\frac12+it)|^2=\Gamma(\frac12+it)\Gamma(\frac12-it)$, and the reflection formula with $s=\frac12+it$ gives $\frac\pi{\sin(\pi/2+\pi it)}=\frac\pi{\cosh\pi t}$. At $t=1$ both sides are $0.2710150$.</p></div></details></div>
+<div class="box exr" id="sx-2-2-3"><div class="bar"><span class="hd"><b>Exercise 2.2.3</b></span></div><div class="bd"><p>Show that $|\Gamma(\frac12+it)|\sim\sqrt{2\pi}e^{-\pi|t|/2}$ and compare at $t=10$.</p></div>
+<details><summary>Solution</summary><div><p>From Exercise 2.2.2, $|\Gamma(\frac12+it)|^2=\frac{2\pi}{e^{\pi|t|}+e^{-\pi|t|}}\sim2\pi e^{-\pi|t|}$. At $t=10$ both $|\Gamma(\frac12+10i)|$ and $\sqrt{2\pi}e^{-5\pi}$ equal $3.77753\times10^{-7}$ to six digits. This exponential decay is what makes the gamma factor dominate in vertical strips.</p></div></details></div>
+</section>
+
+<!-- 2.3 POISSON -->
+<section class="sec" id="poisson" data-t="Poisson summation and theta">
+<h2><span class="num">2.3</span>Poisson summation and the theta function</h2>
+<p>Summing a function over the integers and summing its Fourier transform over the integers give the same answer. This single identity yields the functional equation of $\zeta(s)$ (Chapter 3), Voronoi summation, and the circle method's major arcs.</p>
+<div class="box def" id="d-fourier"><div class="bar"><span class="hd"><b>Definition 2.9</b> (Fourier transform)</span><span class="src"><a class="cite" href="#b-ssf">[SS03a, Ch. 5]</a></span></div><div class="bd">
+<p>For $f\in L^1(\mathbb R)$, $\hat f(\xi)=\int_{\mathbb R}f(x)e^{-2\pi ix\xi}\,dx$. The <b>Schwartz class</b> $\mathcal S$ consists of smooth $f$ with $x^jf^{(k)}(x)$ bounded for all $j,k\ge0$; the transform maps $\mathcal S$ to itself and $\hat{\hat f}(x)=f(-x)$.</p></div></div>
+<div class="box thm" id="t-poisson"><div class="bar"><span class="hd"><b>Theorem 2.10</b> (Poisson summation)</span><span class="src"><a class="cite" href="#b-ssf">[SS03a, Ch. 5]</a><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a></span></div><div class="bd">
+<p>Let $f$ be continuous with $f(x),\hat f(x)\ll(1+|x|)^{-1-\eta}$ for some $\eta\gt0$ (for example $f\in\mathcal S$). Then for every $x\in\mathbb R$
+$$\sum_{n\in\mathbb Z}f(x+n)=\sum_{k\in\mathbb Z}\hat f(k)\,e^{2\pi ikx},\qquad\text{in particular}\qquad\sum_{n\in\mathbb Z}f(n)=\sum_{k\in\mathbb Z}\hat f(k).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Periodisation.</i> Since $f(x)\ll(1+|x|)^{-1-\eta}$, the series
+$$F(x)=\sum_{n\in\mathbb Z}f(x+n)$$
+converges absolutely and uniformly on compact sets. Hence $F$ is continuous, and it is clearly $1$-periodic.</p>
+<p><i>Step 2. Fourier coefficients.</i> By uniform convergence, we may integrate term by term. The translates of $[0,1]$ by the integers tile the line, so
+$$\int_0^1F(x)e^{-2\pi ikx}\,dx=\sum_{n\in\mathbb Z}\int_n^{n+1}f(y)\,e^{-2\pi iky}\,dy=\int_{\mathbb R}f(y)\,e^{-2\pi iky}\,dy=\hat f(k).$$</p>
+<p><i>Step 3. The dual series.</i> Since $\hat f(k)\ll(1+|k|)^{-1-\eta}$, the series
+$$G(x)=\sum_{k\in\mathbb Z}\hat f(k)\,e^{2\pi ikx}$$
+converges absolutely and uniformly. So $G$ is continuous and periodic, and its $k$-th Fourier coefficient is $\hat f(k)$.</p>
+<p><i>Step 4. Conclusion.</i> The functions $F$ and $G$ are continuous, periodic, and have the same Fourier coefficients. By Fejér's theorem (Appendix A), they are equal. At $x=0$, this gives $\sum_nf(n)=\sum_k\hat f(k)$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box lem" id="l-gauss"><div class="bar"><span class="hd"><b>Lemma 2.11</b> (The Gaussian is its own transform)</span><span class="src"><a class="cite" href="#b-ssf">[SS03a, Ch. 5]</a></span></div><div class="bd">
+<p>If $f(x)=e^{-\pi x^2}$ then $\hat f=f$. More generally, for $t\gt0$ the transform of $e^{-\pi tx^2}$ is $t^{-1/2}e^{-\pi\xi^2/t}$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A differential equation.</i> Let $f(x)=e^{-\pi x^2}$. Since $x\,e^{-\pi x^2}$ is integrable, we may differentiate under the integral sign, and we get
+$$\hat f'(\xi)=\int_{\mathbb R}(-2\pi ix)\,e^{-\pi x^2}e^{-2\pi ix\xi}\,dx=i\int_{\mathbb R}\bigl(e^{-\pi x^2}\bigr)'e^{-2\pi ix\xi}\,dx.$$
+Integrating by parts, with vanishing boundary terms, we obtain
+$$\hat f'(\xi)=-i\int_{\mathbb R}e^{-\pi x^2}\,(-2\pi i\xi)\,e^{-2\pi ix\xi}\,dx=-2\pi\xi\,\hat f(\xi).$$</p>
+<p><i>Step 2. Solving it.</i> The last equation says that $\bigl(e^{\pi\xi^2}\hat f(\xi)\bigr)'=0$. Hence $\hat f(\xi)=\hat f(0)\,e^{-\pi\xi^2}$.</p>
+<p><i>Step 3. The value at $0$.</i> In polar coordinates,
+$$\hat f(0)^2=\int_{\mathbb R^2}e^{-\pi(x^2+y^2)}\,dx\,dy=\int_0^{2\pi}\!\!\int_0^\infty e^{-\pi r^2}\,r\,dr\,d\phi=2\pi\cdot\frac1{2\pi}=1.$$
+Since $\hat f(0)>0$, we conclude that $\hat f(0)=1$ and $\hat f=f$.</p>
+<p><i>Step 4. Scaling.</i> For $t>0$, the substitution $x=u/\sqrt t$ gives
+$$\int_{\mathbb R}e^{-\pi tx^2}e^{-2\pi ix\xi}\,dx=\frac1{\sqrt t}\int_{\mathbb R}e^{-\pi u^2}e^{-2\pi iu\,\xi/\sqrt t}\,du=\frac1{\sqrt t}\,e^{-\pi\xi^2/t}. \qquad\text{∎}$$</p>
+</div></details></div>
+<div class="box thm" id="t-theta"><div class="bar"><span class="hd"><b>Theorem 2.12</b> (Jacobi's theta transformation)</span><span class="src"><a class="cite" href="#b-ssf">[SS03a, Ch. 5]</a><a class="cite" href="#b-tit86">[Tit86, Ch. 2]</a></span></div><div class="bd">
+<p>Let $\theta(t)=\sum_{n\in\mathbb Z}e^{-\pi n^2t}$ for $t\gt0$. Then
+$$\theta\!\left(\frac1t\right)=\sqrt t\,\theta(t).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix $t>0$, and let $f(x)=e^{-\pi tx^2}$. By <a href="#l-gauss">Lemma 2.11</a>,
+$$\hat f(\xi)=t^{-1/2}\,e^{-\pi\xi^2/t}.$$
+Both $f$ and $\hat f$ decay faster than any power of $|x|$, so <a href="#t-poisson">Theorem 2.10</a> applies. At $x=0$ it gives
+$$\sum_{n\in\mathbb Z}e^{-\pi n^2t}=\frac{1}{\sqrt t}\sum_{k\in\mathbb Z}e^{-\pi k^2/t},$$
+that is, $\theta(t)=t^{-1/2}\,\theta(1/t)$. Multiplying by $\sqrt t$ gives the claim. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="viz" data-title="Poisson summation in action">
+<canvas id="poisCv" height="320" aria-label="Periodised Gaussian built from copies and from Fourier modes"></canvas>
+<div class="ctl">$t=$ <input type="range" id="poisT" min="15" max="300" value="200"><button class="pri" id="poisPlay">Animate</button><span class="out" id="poisOut"></span></div>
+<figcaption><b>Figure 4.</b> Two ways to build the same periodic function. Pink adds shifted copies $e^{-\pi t(x+n)^2}$, $|n|\le m$; blue adds Fourier modes $t^{-1/2}e^{-\pi k^2/t}\cos2\pi kx$, $|k|\le m$. Both converge to one curve, which is Poisson summation. For small $t$ the copies overlap and need many terms while the modes converge fast, and for large $t$ it is the reverse. That trade-off is the whole power of the theta transformation.</figcaption>
+</figure>
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Poisson and Jacobi)</span></div><div class="bd"><p>Poisson stated his summation formula in work on heat conduction in the 1820s. Jacobi developed theta functions in the <i>Fundamenta Nova</i> (1829), and Riemann used the transformation $\theta(1/t)=\sqrt t\,\theta(t)$ for his second proof of the functional equation of $\zeta(s)$ in 1859.</p></div></div>
+
+<div class="box rem" id="ex-2-3-1"><div class="bar"><span class="hd"><b>Example</b> (The theta transformation numerically)</span></div><div class="bd"><p>$\theta(1)=\sum_ne^{-\pi n^2}\approx1.0864348$. For $t=2$, $\theta(\frac12)\approx1.4194955$ and $\sqrt2\,\theta(2)\approx1.4194955$, as Theorem 2.12 asserts. For small $t$ the transformation gives $\theta(t)\approx t^{-1/2}$, and indeed $\theta(0.01)=10.0000000$ to $15$ digits.</p></div></div>
+<div class="box rem" id="ex-2-3-2"><div class="bar"><span class="hd"><b>Example</b> (A rational function summed by Poisson)</span></div><div class="bd"><p>For $f(x)=\frac1{x^2+a^2}$, $\hat f(\xi)=\frac\pi ae^{-2\pi a|\xi|}$. Theorem 2.10 at $x=0$ gives
+$$\sum_{n\in\mathbb Z}\frac1{n^2+a^2}=\frac\pi a\sum_ke^{-2\pi a|k|}=\frac\pi a\coth(\pi a).$$
+For $a=1$ both sides equal $3.1533481$.</p></div></div>
+<div class="box exr" id="sx-2-3-1"><div class="bar"><span class="hd"><b>Exercise 2.3.1</b></span></div><div class="bd"><p>Deduce $\zeta(2)=\frac{\pi^2}6$ from the second example.</p></div>
+<details><summary>Solution</summary><div><p>Subtract the term $n=0$ and use $\coth u=\frac1u+\frac u3+O(u^3)$. Then $2\sum_{n\ge1}\frac1{n^2+a^2}=\frac\pi a\coth\pi a-\frac1{a^2}=\frac{\pi^2}3+O(a^2)$. Letting $a\to0$ gives $\sum_{n\ge1}n^{-2}=\frac{\pi^2}6$.</p></div></details></div>
+<div class="box exr" id="sx-2-3-2"><div class="bar"><span class="hd"><b>Exercise 2.3.2</b></span></div><div class="bd"><p>Derive the general case of Lemma 2.11 from the case $t=1$.</p></div>
+<details><summary>Solution</summary><div><p>With $g(x)=e^{-\pi tx^2}=f(\sqrt tx)$, substituting $y=\sqrt tx$ gives $\hat g(\xi)=t^{-1/2}\hat f(\xi/\sqrt t)=t^{-1/2}e^{-\pi\xi^2/t}$.</p></div></details></div>
+<div class="box exr" id="sx-2-3-3"><div class="bar"><span class="hd"><b>Exercise 2.3.3</b></span></div><div class="bd"><p>Show that $\theta(t)=t^{-1/2}+O(t^{-1/2}e^{-\pi/t})$ as $t\to0^+$.</p></div>
+<details><summary>Solution</summary><div><p>By Theorem 2.12, $\theta(t)=t^{-1/2}\theta(1/t)=t^{-1/2}(1+2\sum_{n\ge1}e^{-\pi n^2/t})$, and the sum is $O(e^{-\pi/t})$.</p></div></details></div>
+</section>
+
+<!-- 2.4 MELLIN -->
+<section class="sec" id="mellin" data-t="Mellin inversion and Perron">
+<h2><span class="num">2.4</span>Mellin inversion and Perron's integral</h2>
+<p>The Mellin transform is the Fourier transform written multiplicatively. It turns a Dirichlet series into a statement about sums of its coefficients, because $n^{-s}$ is the Mellin transform's natural kernel.</p>
+<div class="box def" id="d-mellin"><div class="bar"><span class="hd"><b>Definition 2.13</b> (Mellin transform)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a></span></div><div class="bd">
+<p>$\displaystyle\tilde f(s)=\int_0^\infty f(x)\,x^{s-1}\,dx$ wherever the integral converges absolutely. For instance $e^{-x}$ has transform $\Gamma(s)$ for $\operatorname{Re}s\gt0$.</p></div></div>
+<div class="box thm" id="t-mellin"><div class="bar"><span class="hd"><b>Theorem 2.14</b> (Mellin inversion)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 4]</a><a class="cite" href="#b-mv07">[MV07, Ch. 5]</a></span></div><div class="bd">
+<p>Let $f$ be continuous on $(0,\infty)$ and $c\in\mathbb R$ with $\int_0^\infty|f(x)|x^{c-1}dx\lt\infty$ and $\int_{\mathbb R}|\tilde f(c+it)|\,dt\lt\infty$. Then for every $x\gt0$
+$$f(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\tilde f(s)\,x^{-s}\,ds.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Change of variables.</i> Put $x=e^u$, and let $g(u)=f(e^u)\,e^{cu}$. Then
+$$\int_{\mathbb R}|g(u)|\,du=\int_0^\infty|f(x)|\,x^{c-1}\,dx<\infty,$$
+so $g\in L^1(\mathbb R)$, and $g$ is continuous.</p>
+<p><i>Step 2. Mellin and Fourier transforms.</i> For real $\xi$,
+$$\tilde f(c+2\pi i\xi)=\int_0^\infty f(x)\,x^{c+2\pi i\xi-1}\,dx=\int_{\mathbb R}g(u)\,e^{2\pi iu\xi}\,du=\hat g(-\xi).$$
+By hypothesis, $\int|\tilde f(c+it)|\,dt<\infty$, so $\hat g\in L^1(\mathbb R)$.</p>
+<p><i>Step 3. Fourier inversion.</i> Since $g$ is continuous, and $g$ and $\hat g$ are integrable, the Fourier inversion theorem (Appendix A) gives, for every $u$,
+$$g(u)=\int_{\mathbb R}\hat g(\xi)\,e^{2\pi iu\xi}\,d\xi=\int_{\mathbb R}\tilde f(c-2\pi i\xi)\,e^{2\pi iu\xi}\,d\xi.$$</p>
+<p><i>Step 4. Back to the line $\operatorname{Re}s=c$.</i> Substitute $s=c-2\pi i\xi$. Then $e^{2\pi iu\xi}=e^{(c-s)u}=x^{c}x^{-s}$, and, accounting for orientation, $d\xi$ becomes $\frac{ds}{2\pi i}$ on the upward line. So
+$$f(x)\,x^{c}=g(u)=x^{c}\cdot\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\tilde f(s)\,x^{-s}\,ds.$$
+Dividing by $x^c$ gives the claim. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box lem" id="l-perron"><div class="bar"><span class="hd"><b>Lemma 2.15</b> (Perron's truncated integral)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 17]</a><a class="cite" href="#b-mv07">[MV07, Ch. 5]</a></span></div><div class="bd">
+<p>Let $c,y,T\gt0$ and $I(y,T)=\frac1{2\pi i}\int_{c-iT}^{c+iT}y^s\frac{ds}s$. Write $\delta(y)=1,\frac12,0$ for $y\gt1$, $y=1$, $y\lt1$. Then
+$$|I(y,T)-\delta(y)|\lt y^c\min\Bigl(1,\frac1{T|\log y|}\Bigr)\ \ (y\ne1),\qquad |I(1,T)-\tfrac12|\le\frac{c}{T}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Case $y>1$, the first bound.</i> Let $U>0$, and consider the rectangle with vertices $c-iT$, $c+iT$, $-U+iT$, $-U-iT$. Inside it, $y^s/s$ has exactly one pole, at $s=0$, with residue $1$. By the residue theorem, $I(y,T)-1$ equals minus the integral over the other three sides, divided by $2\pi i$.</p>
+<ul>
+<li>On each horizontal side $s=\sigma\pm iT$, $-U\le\sigma\le c$, we have $|y^s/s|\le y^\sigma/T$. So each contributes at most
+$$\frac1{2\pi}\int_{-\infty}^{c}\frac{y^\sigma}{T}\,d\sigma=\frac{y^c}{2\pi T\log y}.$$</li>
+<li>On the left side, $|y^s/s|\le y^{-U}/U$, and the side has length $2T$. So its contribution tends to $0$ as $U\to\infty$.</li>
+</ul>
+<p>Letting $U\to\infty$, we obtain $|I(y,T)-1|\le\dfrac{y^c}{\pi T\log y}<\dfrac{y^c}{T\log y}$.</p>
+<p><i>Case $y>1$, the second bound.</i> Let $R=|c+iT|$. Instead of the rectangle, close the segment with the arc of the circle $|s|=R$ lying to the left of it. This closed contour also encloses $s=0$. On the arc, $\operatorname{Re}s\le c$, so $|y^s|\le y^c$, and $|1/s|=1/R$. The arc has length less than $2\pi R$. Hence
+$$|I(y,T)-1|<\frac{1}{2\pi}\cdot2\pi R\cdot\frac{y^c}{R}=y^c.$$</p>
+<p><i>Case $0<y<1$.</i> Now $|y^s|$ decreases as $\operatorname{Re}s$ increases, so we close the contour to the right, by a rectangle reaching to $\operatorname{Re}s=U$ or by the arc of $|s|=R$ to the right of the segment. Neither encloses the pole at $s=0$, so $\delta(y)=0$ is the main term. The same estimates as above, with $|\log y|$ in place of $\log y$, give both bounds.</p>
+<p><i>Case $y=1$.</i> Parametrise $s=c+it$, so $ds=i\,dt$. The imaginary part of $1/(c+it)$ is odd in $t$, so it integrates to zero. Hence
+$$I(1,T)=\frac1{2\pi}\int_{-T}^{T}\frac{c\,dt}{c^2+t^2}=\frac1\pi\arctan\frac Tc=\frac12-\frac1\pi\arctan\frac cT.$$
+Since $0\le\arctan u\le u$ for $u\ge0$, we get $|I(1,T)-\frac12|\le\dfrac{c}{\pi T}\le\dfrac cT$. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="viz" data-title="Perron's integral converging to a step">
+<canvas id="perCv" height="300" aria-label="Truncated Perron integral as a function of y"></canvas>
+<div class="ctl">$T=$ <input type="range" id="perT" min="1" max="120" value="30"><button class="pri" id="perPlay">Animate</button><span class="out" id="perOut"></span></div>
+<figcaption><b>Figure 5.</b> The truncated Perron integral $I(y,T)$ with $c=0.5$ (pink) for $\frac14\le y\le4$, on a logarithmic $y$-axis. As $T$ grows it approaches the step $\delta(y)$ (dashed), taking the value $\frac12$ exactly at the jump, with ripples near $y=1$ of width about $1/T$, as Lemma 2.15 predicts. Summed over $y=x/n$, this is how $\sum_{n\le x}a_n$ is recovered from $\sum a_nn^{-s}$ in Chapter 3.</figcaption>
+</figure>
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Riemann, Mellin, Perron)</span></div><div class="bd"><p>Riemann used Mellin-type integrals in 1859 without naming them. Hjalmar Mellin developed the transform systematically in the 1890s, and Oskar Perron proved his formula for Dirichlet series in 1908.</p></div></div>
+
+<div class="box rem" id="ex-2-4-1"><div class="bar"><span class="hd"><b>Example</b> (A Mellin pair from the Beta integral)</span></div><div class="bd"><p>For $f(x)=\frac1{1+x}$ and $0\lt\sigma\lt1$, substituting $x=\frac t{1-t}$ gives $\tilde f(s)=B(s,1-s)=\Gamma(s)\Gamma(1-s)=\frac\pi{\sin\pi s}$ by Theorems 2.6 and 2.7. Mellin inversion then expresses $\frac1{1+x}$ as a vertical integral of $\frac\pi{\sin\pi s}x^{-s}$.</p></div></div>
+<div class="box rem" id="ex-2-4-2"><div class="bar"><span class="hd"><b>Example</b> (Perron's integral numerically)</span></div><div class="bd"><p>For $y=2$, $c=1$, $T=10$, numerical integration gives $\frac1{2\pi i}\int_{1-10i}^{1+10i}2^s\frac{ds}s\approx0.92611$. Lemma 2.15 bounds the error $|I-1|=0.0739$ by $2\cdot\min(1,\frac1{10\log2})=0.2885$.</p></div></div>
+<div class="box exr" id="sx-2-4-1"><div class="bar"><span class="hd"><b>Exercise 2.4.1</b></span></div><div class="bd"><p>Recover $e^{-x}=\sum_k\frac{(-x)^k}{k!}$ from Mellin inversion of $\Gamma(s)$.</p></div>
+<details><summary>Solution</summary><div><p>By Theorem 2.14, $e^{-x}=\frac1{2\pi i}\int_{(c)}\Gamma(s)x^{-s}ds$ with $c\gt0$. Shifting the contour to the left past the poles at $s=-k$, with residues $\frac{(-1)^k}{k!}x^k$ by Theorem 2.5(b), and using the decay of $\Gamma$ from Theorem 2.8, gives the power series.</p></div></details></div>
+<div class="box exr" id="sx-2-4-2"><div class="bar"><span class="hd"><b>Exercise 2.4.2</b></span></div><div class="bd"><p>Show that the Mellin transform of $x^af(x)$ is $\tilde f(s+a)$.</p></div>
+<details><summary>Solution</summary><div><p>$\int_0^\infty x^af(x)x^{s-1}dx=\int_0^\infty f(x)x^{(s+a)-1}dx=\tilde f(s+a)$, in the shifted strip of convergence.</p></div></details></div>
+<div class="box exr" id="sx-2-4-3"><div class="bar"><span class="hd"><b>Exercise 2.4.3</b></span></div><div class="bd"><p>Show that $I(1,T)\to\frac12$ as $T\to\infty$.</p></div>
+<details><summary>Solution</summary><div><p>With $y=1$ and $s=c+it$, $I(1,T)=\frac1{2\pi}\int_{-T}^T\frac{dt}{c+it}=\frac1{2\pi}\int_{-T}^T\frac{c\,dt}{c^2+t^2}=\frac1\pi\arctan\frac Tc\to\frac12$.</p></div></details></div>
+</section>
+
+<!-- 2.5 PHRAGMEN–LINDELOF -->
+<section class="sec" id="pl" data-t="Phragmén–Lindelöf convexity">
+<h2><span class="num">2.5</span>The Phragmén–Lindelöf principle</h2>
+<p>An $L$-function is easy to bound to the right of its critical strip (by its Dirichlet series) and to the left (by its functional equation and Stirling). Phragmén–Lindelöf interpolates between the two edges. The result, the <i>convexity bound</i>, is the benchmark that every subconvexity theorem must beat.</p>
+<div class="box thm" id="t-pl"><div class="bar"><span class="hd"><b>Theorem 2.16</b> (Phragmén–Lindelöf for a strip)</span><span class="src"><a class="cite" href="#b-tit39">[Tit39, Ch. 5]</a><a class="cite" href="#b-ik04">[IK04, Ch. 5]</a></span></div><div class="bd">
+<p>Let $a\lt b$ and let $f$ be holomorphic on a neighbourhood of the strip $a\le\sigma\le b$ with $|f(s)|\le\exp(C|t|^A)$ there, for some $C$ and some $A\lt2$. Suppose that for $|t|\ge1$
+$$|f(a+it)|\le M_a|t|^{\alpha},\qquad|f(b+it)|\le M_b|t|^{\beta}.$$
+Then, uniformly for $a\le\sigma\le b$ and $|t|\ge1$, with $\ell(\sigma)=\frac{b-\sigma}{b-a}$,
+$$f(\sigma+it)\ll|t|^{\alpha\ell(\sigma)+\beta(1-\ell(\sigma))}.$$
+In other words, the exponent $\mu(\sigma)$ in $f(\sigma+it)\ll|t|^{\mu(\sigma)}$ can be taken convex in $\sigma$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A maximum principle for the half-strip.</i> Let $H=\{s=\sigma+it:\ a\le\sigma\le b,\ t\ge1\}$. Let $g$ be holomorphic on a neighbourhood of $H$, with $|g(s)|\le\exp(Ct^A)$ on $H$ for some $A<2$, and $|g|\le K$ on the boundary of $H$. We claim that $|g|\le K$ on all of $H$.</p>
+<p>For $\varepsilon>0$, put $g_\varepsilon(s)=g(s)\,e^{\varepsilon s^2}$. Since
+$$\bigl|e^{\varepsilon s^2}\bigr|=e^{\varepsilon(\sigma^2-t^2)}\le e^{\varepsilon m}e^{-\varepsilon t^2},\qquad m=\max(a^2,b^2),$$
+we have $|g_\varepsilon|\le Ke^{\varepsilon m}$ on $\partial H$, and $|g_\varepsilon(s)|\le\exp(Ct^A+\varepsilon m-\varepsilon t^2)\to0$ as $t\to\infty$, because $A<2$. Choose $T$ so large that $|g_\varepsilon|\le K$ on the segment $t=T$. The maximum principle on the rectangle $H\cap\{t\le T\}$ gives $|g_\varepsilon|\le Ke^{\varepsilon m}$ there. Since $T$ can be taken arbitrarily large, this holds on all of $H$. Letting $\varepsilon\to0$ proves the claim.</p>
+<p><i>Step 2. The comparison function.</i> Let
+$$\lambda(s)=\alpha\,\frac{b-s}{b-a}+\beta\,\frac{s-a}{b-a}.$$
+This is linear in $s$, with
+$$\operatorname{Re}\lambda(\sigma+it)=\alpha\,\ell(\sigma)+\beta\bigl(1-\ell(\sigma)\bigr),\qquad\operatorname{Im}\lambda(\sigma+it)=\frac{(\beta-\alpha)\,t}{b-a}.$$
+Let $d=a-1$, and let $L(s)=\log\bigl(-i(s-d)\bigr)$ with the principal branch. This is holomorphic on $H$, because $-i(s-d)=t-i(\sigma-d)$ has positive real part there. Moreover,
+$$\operatorname{Re}L(s)=\log|s-d|,\qquad|\operatorname{Im}L(s)|=\arctan\frac{\sigma-d}{t}\le\frac{\sigma-d}{t}.$$
+Hence
+$$\bigl|e^{-\lambda(s)L(s)}\bigr|=|s-d|^{-\operatorname{Re}\lambda(s)}\,e^{\operatorname{Im}\lambda(s)\,\operatorname{Im}L(s)}\asymp|s-d|^{-\operatorname{Re}\lambda(s)},$$
+because $|\operatorname{Im}\lambda\cdot\operatorname{Im}L|\le|\beta-\alpha|\,\frac{b-d}{b-a}$ is bounded on $H$.</p>
+<p><i>Step 3. Conclusion.</i> Apply Step 1 to $g=f\,e^{-\lambda L}$. We check the hypotheses.</p>
+<ul>
+<li>On $\sigma=a$, we have $|g|\ll M_at^{\alpha}|s-d|^{-\alpha}\ll1$, since $t\le|s-d|\ll t$ for $t\ge1$.</li>
+<li>On $\sigma=b$, similarly, $|g|\ll M_bt^{\beta}|s-d|^{-\beta}\ll1$.</li>
+<li>On the segment $t=1$, $g$ is bounded, by continuity.</li>
+<li>Inside $H$, $e^{-\lambda L}$ grows at most polynomially, so $g$ still satisfies $|g|\le\exp(C't^{A'})$ for some $A'<2$.</li>
+</ul>
+<p>By Step 1, $g$ is bounded on $H$. That is,
+$$|f(s)|\ll|s-d|^{\operatorname{Re}\lambda(s)}\asymp t^{\alpha\ell(\sigma)+\beta(1-\ell(\sigma))}\qquad(s\in H).$$
+For $t\le-1$, apply the same argument to the function $\overline{f(\bar s)}$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box thm" id="c-convex"><div class="bar"><span class="hd"><b>Corollary 2.17</b> (The convexity bound for ζ)</span><span class="src"><a class="cite" href="#b-tit86">[Tit86, Ch. 5]</a></span></div><div class="bd">
+<p>Assuming the functional equation $\zeta(s)=\chi(s)\zeta(1-s)$ with $|\chi(\sigma+it)|\asymp|t|^{\frac12-\sigma}$ (proved in Chapter 3 using Theorem 2.8), for every $\varepsilon\gt0$
+$$\zeta\bigl(\tfrac12+it\bigr)\ll_\varepsilon|t|^{\frac14+\varepsilon}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix $0<\varepsilon<\frac12$, and let $f(s)=(s-1)\,\zeta(s)$. By Chapter 3, $f$ is entire, and $f(s)\ll|t|^{O(1)}$ in every vertical strip, so the growth hypothesis of <a href="#t-pl">Theorem 2.16</a> holds. We bound $f$ on two vertical lines, for $|t|\ge1$.</p>
+<ul>
+<li>On the line $\sigma=1+\varepsilon$, we have $|\zeta(s)|\le\sum_nn^{-1-\varepsilon}=\zeta(1+\varepsilon)\ll_\varepsilon1$, so $|f(s)|\ll_\varepsilon|t|$.</li>
+<li>On the line $\sigma=-\varepsilon$, by the functional equation, $|\zeta(s)|=|\chi(s)|\,|\zeta(1+\varepsilon-it)|\ll_\varepsilon|t|^{\frac12+\varepsilon}$, so $|f(s)|\ll_\varepsilon|t|^{\frac32+\varepsilon}$.</li>
+</ul>
+<p>Apply <a href="#t-pl">Theorem 2.16</a> with $a=-\varepsilon$, $b=1+\varepsilon$, $\alpha=\frac32+\varepsilon$ and $\beta=1$. At $\sigma=\frac12$ we have $\ell(\frac12)=\frac12$, so
+$$f\bigl(\tfrac12+it\bigr)\ll|t|^{\frac12(\frac32+\varepsilon)+\frac12}=|t|^{\frac54+\frac\varepsilon2}.$$
+Dividing by $|s-1|\asymp|t|$, we obtain
+$$\zeta\bigl(\tfrac12+it\bigr)\ll_\varepsilon|t|^{\frac14+\frac\varepsilon2}\le|t|^{\frac14+\varepsilon}. \qquad\text{∎}$$</p>
+</div></details></div>
+<figure class="viz" data-title="ζ on the critical line against the convexity bound">
+<canvas id="zetaCv" height="320" aria-label="Absolute value of zeta on a vertical line with growth curves"></canvas>
+<div class="ctl">$\sigma=$ <input type="range" id="zetaS" min="0" max="100" value="50"><button class="pri" id="zetaPlay">Animate</button><span class="out" id="zetaOut"></span></div>
+<figcaption><b>Figure 6.</b> $|\zeta(\sigma+it)|$ for $0\le t\le100$, computed by Euler–Maclaurin (Theorem 2.2). On $\sigma=\frac12$ the zeros show as dips to $0$; the first is at $t=14.1347\ldots$. Dashed curves are $t^{1/4}$ (convexity) and $t^{13/84}$ (Bourgain's bound); the truth is conjectured to be $t^{\varepsilon}$ (Lindelöf). Move $\sigma$ towards $1$ and the function settles down.</figcaption>
+</figure>
+<div class="box fr" id="fr-lind"><div class="bar"><span class="hd"><b>Open problem</b> (The Lindelöf hypothesis)</span><span class="tag2">Open problem</span></div><div class="bd">
+<p>Write $\zeta(\frac12+it)\ll|t|^{\theta+\varepsilon}$. Convexity gives $\theta=\frac14$; the Lindelöf hypothesis, implied by RH, is $\theta=0$. Each improvement below comes from a new method for exponential sums (Chapter 10).</p>
+<div class="rows grow" id="lindRows"></div>
+<p class="cap">Bar length is proportional to $\theta$. Sources are <a class="cite" href="#b-tit86">[Tit86, Ch. 5]</a>, <a class="cite" href="#b-bou17">[Bou17]</a>, <a class="cite" href="#b-exp">[ExpDB]</a>.</p></div></div>
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Phragmén, Lindelöf, 1908)</span></div><div class="bd"><p>Edvard Phragmén and Ernst Lindelöf published their extension of the maximum principle to unbounded regions in <i>Acta Mathematica</i> in 1908. In the same year Lindelöf conjectured that $\zeta(\frac12+it)\ll|t|^\varepsilon$, the Lindelöf hypothesis. Weyl and Hardy–Littlewood obtained the exponent $\frac16$ around 1921.</p></div></div>
+
+<div class="box rem" id="ex-2-5-1"><div class="bar"><span class="hd"><b>Example</b> (Why a growth condition is needed)</span></div><div class="bd"><p>On the strip $|\sigma|\le\frac\pi2$ let $g(s)=\exp(e^{-is})$. For $s=\pm\frac\pi2+it$, $e^{-is}=e^te^{\mp i\pi/2}=\mp ie^t$ is purely imaginary, so $|g|=1$ on both edges. But $g(it)=\exp(e^t)$ is unbounded. The function grows like $\exp(e^{|t|})$, violating $|f|\le\exp(C|t|^A)$ with $A\lt2$, and Theorem 2.16 fails without that hypothesis.</p></div></div>
+<div class="box rem" id="ex-2-5-2"><div class="bar"><span class="hd"><b>Example</b> (The convexity exponent of zeta)</span></div><div class="bd"><p>On $\sigma=1+\varepsilon$, $|\zeta|\le\zeta(1+\varepsilon)$, so $\alpha=0$. On $\sigma=-\varepsilon$, the functional equation gives $|\zeta(-\varepsilon+it)|\asymp|t|^{1/2+\varepsilon}|\zeta(1+\varepsilon-it)|$. Interpolating linearly at $\sigma=\frac12$ gives the exponent $\frac12(\frac12+\varepsilon)+O(\varepsilon)$, which is Corollary 2.17.</p></div></div>
+<div class="box exr" id="sx-2-5-1"><div class="bar"><span class="hd"><b>Exercise 2.5.1</b></span></div><div class="bd"><p>Find the convexity bound $\mu(\sigma)$ for $\zeta(\sigma+it)$ for all $\sigma$.</p></div>
+<details><summary>Solution</summary><div><p>Let $\zeta(\sigma+it)\ll|t|^{\mu(\sigma)+\varepsilon}$. Then $\mu(\sigma)=0$ for $\sigma\ge1$, $\mu(\sigma)=\frac12-\sigma$ for $\sigma\le0$ by the functional equation, and Theorem 2.16 gives $\mu(\sigma)\le\frac{1-\sigma}2$ for $0\le\sigma\le1$.</p></div></details></div>
+<div class="box exr" id="sx-2-5-2"><div class="bar"><span class="hd"><b>Exercise 2.5.2</b></span></div><div class="bd"><p>Apply Theorem 2.16 with $\alpha=\beta=0$ and interpret.</p></div>
+<details><summary>Solution</summary><div><p>If $f$ is bounded by $M_a$ and $M_b$ on the two edges, and of order less than $2$ in the strip, then $|f(\sigma+it)|\le M_a^{(b-\sigma)/(b-a)}M_b^{(\sigma-a)/(b-a)}$. It is a maximum principle for unbounded strips, valid once the growth is controlled.</p></div></details></div>
+<div class="box exr" id="sx-2-5-3"><div class="bar"><span class="hd"><b>Exercise 2.5.3</b></span></div><div class="bd"><p>Use Stirling to show $|\chi(\sigma+it)|\asymp|t|^{1/2-\sigma}$, where $\zeta(s)=\chi(s)\zeta(1-s)$.</p></div>
+<details><summary>Solution</summary><div><p>With $\chi(s)=\pi^{s-1/2}\Gamma(\frac{1-s}2)/\Gamma(\frac s2)$, Theorem 2.8 gives $|\Gamma(x+iy)|\asymp|y|^{x-1/2}e^{-\pi|y|/2}$. The exponentials cancel in the ratio and the powers give $|t/2|^{(1-\sigma)/2-1/2-(\sigma/2-1/2)}=|t/2|^{1/2-\sigma}$.</p></div></details></div>
+</section>
+
+<!-- 2.6 TAUBERIAN -->
+<section class="sec" id="taub" data-t="Tauberian theorems">
+<h2><span class="num">2.6</span>Tauberian theorems</h2>
+<p>An <i>Abelian</i> theorem says that regular behaviour of coefficients passes to their generating function. For example, if $\sum_{n\le N}a_n\sim N$ then $\sum a_ne^{-nx}\sim1/x$ (Exercise 6). The converse is false in general. A <i>Tauberian</i> theorem restores it under an extra condition, such as $a_n\ge0$. The Prime Number Theorem is, at heart, a Tauberian statement about $-\zeta'/\zeta$.</p>
+<div class="box thm" id="t-hlk"><div class="bar"><span class="hd"><b>Theorem 2.18</b> (Hardy–Littlewood–Karamata)</span><span class="src"><a class="cite" href="#b-kor04">[Kor04, Ch. I]</a><a class="cite" href="#b-ten15">[Ten15, Part II]</a></span></div><div class="bd">
+<p>Let $A:[0,\infty)\to\mathbb R$ be non-decreasing with $A(0)=0$, and let $\rho\gt0$, $C\ge0$. If
+$$\int_0^\infty e^{-xt}\,dA(t)\sim\frac{C}{x^\rho}\qquad(x\to0^+),\qquad\text{then}\qquad A(t)\sim\frac{C\,t^\rho}{\Gamma(\rho+1)}\qquad(t\to\infty).$$
+For a series, $A(t)=\sum_{n\le t}a_n$ with $a_n\ge0$, the hypothesis reads $\sum a_ne^{-nx}\sim Cx^{-\rho}$.</p></div>
+<details><summary>Proof (Karamata's method)</summary><div>
+<p><i>Step 1. Monomials.</i> For a function $h$ on $[0,1]$, put
+$$\Phi_x(h)=x^\rho\int_0^\infty h\bigl(e^{-xt}\bigr)\,e^{-xt}\,dA(t),\qquad \Phi(h)=\frac{C}{\Gamma(\rho)}\int_0^\infty h\bigl(e^{-u}\bigr)\,e^{-u}u^{\rho-1}\,du.$$
+For $h(y)=y^k$, the hypothesis applied at $(k+1)x$ gives
+$$\Phi_x(h)=x^\rho\int_0^\infty e^{-(k+1)xt}\,dA(t)\longrightarrow\frac{C}{(k+1)^\rho}\qquad(x\to0^+).$$
+On the other hand, by <a href="#d-gamma">Definition 2.4</a>,
+$$\Phi(h)=\frac{C}{\Gamma(\rho)}\int_0^\infty e^{-(k+1)u}u^{\rho-1}\,du=\frac{C}{(k+1)^\rho}.$$
+By linearity, $\Phi_x(P)\to\Phi(P)$ for every polynomial $P$.</p>
+<p><i>Step 2. The step function.</i> Let $g(y)=1/y$ for $e^{-1}\le y\le1$, and $g(y)=0$ for $0\le y<e^{-1}$. Then $g(e^{-xt})\,e^{-xt}=\mathbf 1_{[0,1/x]}(t)$. Hence
+$$\Phi_x(g)=x^\rho A(1/x),\qquad\Phi(g)=\frac{C}{\Gamma(\rho)}\int_0^1u^{\rho-1}\,du=\frac{C}{\Gamma(\rho+1)}.$$
+So the theorem is equivalent to $\Phi_x(g)\to\Phi(g)$ as $x\to0^+$.</p>
+<p><i>Step 3. Approximation from both sides.</i> In the variable $y=e^{-u}$,
+$$\Phi(h)=\frac{C}{\Gamma(\rho)}\int_0^1h(y)\,w(y)\,dy,\qquad w(y)=\Bigl(\log\frac1y\Bigr)^{\rho-1},$$
+and $w$ is integrable on $[0,1]$. Let $\varepsilon>0$. The function $g$ has a single jump, at $e^{-1}$. By rounding off the jump over a short interval, we find continuous functions $\ell\le g\le r$ with $\int_0^1(r-\ell)\,w<\varepsilon$. By the Weierstrass approximation theorem, there are polynomials $P_1,P_2$ with $|P_1-\ell|\le\eta$ and $|P_2-r|\le\eta$ on $[0,1]$, where $\eta=\varepsilon/\int_0^1w$. Put $p=P_1-\eta$ and $q=P_2+\eta$. Then
+$$p\le\ell\le g\le r\le q,\qquad\int_0^1(q-p)\,w<5\varepsilon.$$</p>
+<p><i>Step 4. Conclusion.</i> Since $dA\ge0$, the functional $\Phi_x$ is monotone. Hence $\Phi_x(p)\le\Phi_x(g)\le\Phi_x(q)$. Letting $x\to0^+$ and using Step 1, we get
+$$\Phi(p)\le\liminf_{x\to0^+}\Phi_x(g)\le\limsup_{x\to0^+}\Phi_x(g)\le\Phi(q).$$
+Both $\Phi(p)$ and $\Phi(q)$ lie within $\frac{5C\varepsilon}{\Gamma(\rho)}$ of $\Phi(g)$. Since $\varepsilon$ is arbitrary, $\Phi_x(g)\to\Phi(g)$. Putting $t=1/x$, this is $A(t)\sim Ct^\rho/\Gamma(\rho+1)$. <span class="qed">∎</span></p>
+</div></details></div>
+<div class="box thm" id="t-newman"><div class="bar"><span class="hd"><b>Theorem 2.19</b> (Newman's analytic theorem)</span><span class="src"><a class="cite" href="#b-new80">[New80]</a><a class="cite" href="#b-zag97">[Zag97]</a><a class="cite" href="#b-kor04">[Kor04, Ch. III]</a></span></div><div class="bd">
+<p>Let $f:[0,\infty)\to\mathbb C$ be bounded and locally integrable, and suppose $g(z)=\int_0^\infty f(t)e^{-zt}dt$ (defined for $\operatorname{Re}z\gt0$) extends holomorphically to a neighbourhood of $\operatorname{Re}z\ge0$. Then $\int_0^\infty f(t)\,dt$ converges and equals $g(0)$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Setting up.</i> Let $|f|\le B$. For $T>0$, let
+$$g_T(z)=\int_0^Tf(t)\,e^{-zt}\,dt,$$
+which is an entire function. We must show that $g_T(0)\to g(0)$ as $T\to\infty$.</p>
+<p>Fix $R>0$. Choose $\delta=\delta(R)>0$ such that $g$ is holomorphic on a neighbourhood of the region
+$$D=\{z:\ |z|\le R,\ \operatorname{Re}z\ge-\delta\}.$$
+Let $\mathcal C$ be the boundary of $D$, let $\mathcal C_+$ be the part of $\mathcal C$ in $\operatorname{Re}z>0$, and let $\mathcal C_-$ be the rest. By Cauchy's integral formula,
+$$g(0)-g_T(0)=\frac1{2\pi i}\oint_{\mathcal C}\bigl(g(z)-g_T(z)\bigr)\,e^{zT}\Bigl(1+\frac{z^2}{R^2}\Bigr)\frac{dz}{z}.$$</p>
+<p><i>The key factor.</i> On the circle $|z|=R$, write $z=x+iy$. Then $1+z^2/R^2=(z\bar z+z^2)/R^2=2xz/R^2$, so
+$$\Bigl|e^{zT}\Bigl(1+\frac{z^2}{R^2}\Bigr)\frac1z\Bigr|=e^{xT}\,\frac{2|x|}{R^2}.$$</p>
+<p><i>The integral over $\mathcal C_+$.</i> For $x=\operatorname{Re}z>0$,
+$$|g(z)-g_T(z)|=\Bigl|\int_T^\infty f(t)\,e^{-zt}\,dt\Bigr|\le B\int_T^\infty e^{-xt}\,dt=\frac{Be^{-xT}}{x}.$$
+So the integrand is at most $2B/R^2$ in absolute value. Since $\mathcal C_+$ has length $\pi R$, this part contributes at most $\frac{1}{2\pi}\cdot\pi R\cdot\frac{2B}{R^2}=\frac BR$.</p>
+<p><i>The $g_T$ part over $\mathcal C_-$.</i> Since $g_T$ is entire, we may replace $\mathcal C_-$ by the left semicircle $\{|z|=R,\ x<0\}$ without changing this integral. There,
+$$|g_T(z)|=\Bigl|\int_0^Tf(t)\,e^{-zt}\,dt\Bigr|\le B\int_{-\infty}^Te^{-xt}\,dt=\frac{Be^{-xT}}{|x|}.$$
+The same computation as before shows that this part also contributes at most $B/R$.</p>
+<p><i>The $g$ part over $\mathcal C_-$.</i> Here the integrand is $g(z)\,(1+z^2/R^2)\,z^{-1}$, which does not depend on $T$ and is bounded on $\mathcal C_-$, times $e^{zT}$. On $\mathcal C_-$ we have $\operatorname{Re}z<0$, except at the two endpoints, so $e^{zT}\to0$ as $T\to\infty$. By dominated convergence, this part tends to $0$.</p>
+<p><i>Conclusion.</i> Adding the three parts, we obtain
+$$\limsup_{T\to\infty}|g(0)-g_T(0)|\le\frac{2B}R.$$
+Since $R$ was arbitrary, $g_T(0)=\int_0^Tf(t)\,dt\to g(0)$. <span class="qed">∎</span></p>
+</div></details></div>
+<figure class="viz" data-title="Newman's contour">
+<canvas id="newCv" height="340" aria-label="Newman's contour with the weight e to the zT shaded"></canvas>
+<div class="ctl">$T=$ <input type="range" id="newT" min="0" max="40" value="6"><button class="pri" id="newPlay">Animate</button><span class="out" id="newOut"></span></div>
+<figcaption><b>Figure 7.</b> Newman's contour, consisting of the right half of the circle $|z|=R$ and a short segment at $\operatorname{Re}z=-\delta$. Shading shows the size of $e^{zT}$. As $T$ grows the left side goes dark, which kills the $g$ part, while on the right the bound $|g-g_T|\le Be^{-xT}/x$ cancels the growth of $e^{zT}$ exactly. The moving dot traces the contour.</figcaption>
+</figure>
+<div class="box rem" id="r-pnt"><div class="bar"><span class="hd"><b>Remark</b> (Where this leads)</span></div><div class="bd">
+<p>Apply Theorem 2.19 to $f(t)=e^{-t}\psi(e^t)-1$. Its transform is $\frac{-\zeta'(z+1)}{(z+1)\zeta(z+1)}-\frac1z$, which is holomorphic on $\operatorname{Re}z\ge0$ exactly when $\zeta$ has no zeros on $\operatorname{Re}s=1$. The conclusion $\int^\infty(\psi(x)-x)x^{-2}dx\lt\infty$ then forces $\psi(x)\sim x$. Chapter 4 carries this out in full.</p></div></div>
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (Tauber to Newman)</span></div><div class="bd"><p>Alfred Tauber proved the first converse to Abel's theorem in 1897, with the condition $a_n=o(1/n)$. Hardy and Littlewood began the systematic theory in 1914, Karamata found his short proof in 1930, and Ikehara (1931) and Wiener (1932) gave the Tauberian route to the Prime Number Theorem. Newman's contour argument (1980), polished by Zagier (1997), is now the shortest known complete proof.</p></div></div>
+
+<div class="box rem" id="ex-2-6-1"><div class="bar"><span class="hd"><b>Example</b> (The circle problem by a Tauberian theorem)</span></div><div class="bd"><p>Let $A(t)=\#\{(m,n)\in\mathbb Z^2\colon m^2+n^2\le t\}$. Then $\int_0^\infty e^{-xt}dA(t)=\bigl(\sum_ne^{-n^2x}\bigr)^2\sim\frac\pi x$ as $x\to0^+$, by Exercise 2.3.3 with $t=x/\pi$. Theorem 2.18 with $\rho=1$, $C=\pi$ gives $A(t)\sim\pi t$, the area of the disc, without any geometry.</p></div></div>
+<div class="box rem" id="ex-2-6-2"><div class="bar"><span class="hd"><b>Example</b> (Monotonicity cannot be dropped)</span></div><div class="bd"><p>For $a_n=(-1)^n$, $\sum_na_ne^{-nx}=\frac{-e^{-x}}{1+e^{-x}}\to-\frac12$, so the Laplace transform is of the form $Cx^{-\rho}$ with $\rho=0$ in a degenerate sense. But the partial sums alternate between $-1$ and $0$ and have no limit. Tauberian theorems need a side condition such as monotonicity of $A$.</p></div></div>
+<div class="box exr" id="sx-2-6-1"><div class="bar"><span class="hd"><b>Exercise 2.6.1</b></span></div><div class="bd"><p>Apply Theorem 2.18 to the counting function of the squares.</p></div>
+<details><summary>Solution</summary><div><p>$\sum_{n\ge1}e^{-n^2x}=\frac12(\sum_{n\in\mathbb Z}e^{-n^2x}-1)\sim\frac12\sqrt{\pi/x}$. With $\rho=\frac12$, $C=\frac{\sqrt\pi}2$, the theorem gives $A(t)\sim\frac{\sqrt\pi/2}{\Gamma(3/2)}t^{1/2}=\sqrt t$, the number of squares up to $t$.</p></div></details></div>
+<div class="box exr" id="sx-2-6-2"><div class="bar"><span class="hd"><b>Exercise 2.6.2</b></span></div><div class="bd"><p>Use $\sum_n\sigma(n)e^{-nx}\sim\frac{\pi^2}{6x^2}$ to find $\sum_{n\le t}\sigma(n)$ asymptotically.</p></div>
+<details><summary>Solution</summary><div><p>Theorem 2.18 with $\rho=2$, $C=\frac{\pi^2}6$ gives $\sum_{n\le t}\sigma(n)\sim\frac{\pi^2}{6\Gamma(3)}t^2=\frac{\pi^2}{12}t^2$. The hypothesis follows from $\sum_n\sigma(n)e^{-nx}=\sum_m\frac{me^{-mx}}{1-e^{-mx}}$ and comparison with $\frac1{x^2}\int_0^\infty\frac{u\,du}{e^u-1}=\frac{\zeta(2)}{x^2}$.</p></div></details></div>
+<div class="box exr" id="sx-2-6-3"><div class="bar"><span class="hd"><b>Exercise 2.6.3</b></span></div><div class="bd"><p>Why does Theorem 2.19 fail for $f(t)=e^{it}$?</p></div>
+<details><summary>Solution</summary><div><p>$f$ is bounded, but $g(z)=\frac1{z-i}$ has a pole at $z=i$ on the line $\operatorname{Re}z=0$, so the hypothesis fails. Correspondingly $\int_0^Te^{it}dt=\frac{e^{iT}-1}i$ does not converge as $T\to\infty$.</p></div></details></div>
+</section>
+
+<!-- EXERCISES -->
+<section class="sec" id="exercises" data-t="Exercises">
+<h2><span class="num">2.7</span>Exercises</h2>
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Use <a href="#t-em">Theorem 2.2</a> with $K=2$ to show $\log N!=N\log N-N+\frac12\log N+\rho+\frac1{12N}+O(N^{-2})$ for a constant $\rho$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Apply <a href="#t-em">Theorem 2.2</a> to $f=\log$ on $[1,N]$ with $K=2$. Then $f'(t)=1/t$, $f''(t)=-1/t^2$, and $\log1=0$, so
+$$\log N!=\int_1^N\log t\,dt+\frac{\log N}{2}+\frac{B_2}{2}\Bigl(\frac1N-1\Bigr)+\frac12\int_1^N\frac{\psi_2(t)}{t^2}\,dt.$$
+We evaluate the terms one by one.</p>
+<ul>
+<li>The first term is $N\log N-N+1$.</li>
+<li>Since $B_2=\frac16$, the third term is $\frac1{12N}-\frac1{12}$.</li>
+<li>Write the last integral as $\int_1^\infty-\int_N^\infty$. Since $\psi_2=\psi_3'/3$ and $\psi_3$ is bounded, integration by parts gives
+$$\int_N^\infty\frac{\psi_2(t)}{t^2}\,dt=\Bigl[\frac{\psi_3(t)}{3t^2}\Bigr]_N^\infty+\frac23\int_N^\infty\frac{\psi_3(t)}{t^3}\,dt=O\Bigl(\frac1{N^2}\Bigr).$$</li>
+</ul>
+<p>Collecting the constant terms into $\rho$, we obtain
+$$\log N!=N\log N-N+\frac12\log N+\rho+\frac{1}{12N}+O\Bigl(\frac1{N^2}\Bigr).$$
+By <a href="#t-stir">Theorem 2.8</a>, $\rho=\frac12\log2\pi$.</p>
+</div></details></div>
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show $|\Gamma(\frac12+it)|^2=\pi/\cosh(\pi t)$ and $|\Gamma(1+it)|^2=\pi t/\sinh(\pi t)$, and compare with Stirling.</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $\Gamma$ is real on the positive axis, the reflection principle gives $\Gamma(\bar s)=\overline{\Gamma(s)}$. Hence, by the reflection formula (<a href="#t-refl">Theorem 2.7</a>),
+$$\bigl|\Gamma\bigl(\tfrac12+it\bigr)\bigr|^2=\Gamma\bigl(\tfrac12+it\bigr)\,\Gamma\bigl(\tfrac12-it\bigr)=\frac{\pi}{\sin\bigl(\frac\pi2+\pi it\bigr)}=\frac{\pi}{\cos(\pi it)}=\frac{\pi}{\cosh\pi t}.$$
+Similarly, using $\Gamma(1+it)=it\,\Gamma(it)$ and $\sin(\pi it)=i\sinh\pi t$,
+$$|\Gamma(1+it)|^2=it\,\Gamma(it)\,\Gamma(1-it)=\frac{\pi it}{\sin\pi it}=\frac{\pi t}{\sinh\pi t}.$$
+As $|t|\to\infty$, the first is $\sim2\pi e^{-\pi|t|}$ and the second is $\sim2\pi|t|\,e^{-\pi|t|}$. Both agree with $2\pi|t|^{2\sigma-1}e^{-\pi|t|}$, the square of <a href="#t-stir">Theorem 2.8</a>, at $\sigma=\frac12$ and $\sigma=1$.</p>
+</div></details></div>
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>For $a\gt0$, prove $\displaystyle\sum_{n\in\mathbb Z}\frac1{n^2+a^2}=\frac\pi a\coth\pi a$.</p></div>
+<details><summary>Solution</summary><div>
+<p><i>The Fourier transform.</i> Let $f(x)=(x^2+a^2)^{-1}$. For $\xi<0$, the function $e^{-2\pi iz\xi}$ decays in the upper half-plane, so we close the contour there. The only pole inside is $z=ia$, with residue $e^{2\pi a\xi}/(2ia)$. Hence
+$$\hat f(\xi)=2\pi i\cdot\frac{e^{2\pi a\xi}}{2ia}=\frac\pi a\,e^{-2\pi a|\xi|}.$$
+Since $f$ is even, the same formula holds for $\xi\ge0$.</p>
+<p><i>Poisson summation.</i> We have $f(x)\ll(1+|x|)^{-2}$, and $\hat f$ decays exponentially, so <a href="#t-poisson">Theorem 2.10</a> applies. With $q=e^{-2\pi a}$, it gives
+$$\sum_{n\in\mathbb Z}\frac1{n^2+a^2}=\frac\pi a\sum_{k\in\mathbb Z}q^{|k|}=\frac\pi a\cdot\frac{1+q}{1-q}=\frac\pi a\coth\pi a.$$</p>
+<p><i>The value of $\zeta(2)$.</i> Separating the term $n=0$, we get
+$$2\sum_{n\ge1}\frac1{n^2+a^2}=\frac\pi a\coth\pi a-\frac1{a^2}.$$
+Since $\coth z=\frac1z+\frac z3+O(z^3)$ as $z\to0$, the right-hand side tends to $\frac{\pi^2}3$ as $a\to0$. The left-hand side tends to $2\sum_{n\ge1}n^{-2}$, by monotone convergence. Hence $\sum_{n\ge1}n^{-2}=\pi^2/6$.</p>
+</div></details></div>
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>For $\operatorname{Re}s\gt1$, show $\displaystyle\int_0^\infty\frac{x^{s-1}}{e^x-1}\,dx=\Gamma(s)\zeta(s)$ and $\displaystyle\int_0^\infty\frac{\theta(x)-1}2\,x^{s/2-1}dx=\pi^{-s/2}\Gamma(s/2)\zeta(s)$.</p></div>
+<details><summary>Solution</summary><div>
+<p><i>The first identity.</i> For $x>0$, expand $\frac1{e^x-1}=\sum_{n\ge1}e^{-nx}$. For each $n$, the substitution $u=nx$ gives
+$$\int_0^\infty e^{-nx}x^{s-1}\,dx=\frac{\Gamma(s)}{n^s}.$$
+For real $s>1$ all the terms are positive, so we may integrate term by term, by Tonelli's theorem. For complex $s$ with $\operatorname{Re}s=\sigma>1$, the series of absolute values is dominated by the case $s=\sigma$, which is finite. So Fubini's theorem applies, and
+$$\int_0^\infty\frac{x^{s-1}}{e^x-1}\,dx=\Gamma(s)\sum_{n\ge1}n^{-s}=\Gamma(s)\,\zeta(s).$$</p>
+<p><i>The second identity.</i> Similarly, $\frac{\theta(x)-1}2=\sum_{n\ge1}e^{-\pi n^2x}$. The substitution $u=\pi n^2x$ gives
+$$\int_0^\infty e^{-\pi n^2x}x^{s/2-1}\,dx=\Gamma\Bigl(\frac s2\Bigr)\,(\pi n^2)^{-s/2}.$$
+Summing over $n$, again justified by Fubini's theorem, we obtain
+$$\int_0^\infty\frac{\theta(x)-1}{2}\,x^{s/2-1}\,dx=\pi^{-s/2}\,\Gamma\Bigl(\frac s2\Bigr)\,\zeta(s).$$
+Combined with <a href="#t-theta">Theorem 2.12</a>, this is Riemann's route to the functional equation, carried out in Chapter 3.</p>
+</div></details></div>
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5 (why Tauberian conditions matter)</b></span></div><div class="bd"><p>Let $a_n=1+\cos(\log n)\ge0$. (a) Show $\sum a_nn^{-s}=\frac1{s-1}+O(1)$ as $s\to1^+$, yet $\sum_{n\le x}a_n\not\sim x$. (b) Deduce that $\sum a_ne^{-n/X}\not\sim X$, and explain why this does not contradict <a href="#t-hlk">Theorem 2.18</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p><i>Part (a), the Dirichlet series.</i> Since $\cos(\log n)=\frac12\bigl(n^{i}+n^{-i}\bigr)$, for $\operatorname{Re}s>1$ we have
+$$\sum_{n\ge1}\frac{a_n}{n^s}=\zeta(s)+\frac12\bigl(\zeta(s-i)+\zeta(s+i)\bigr).$$
+The function $\zeta$ has only one pole, a simple pole at $1$ with residue $1$ (Chapter 3). So $\zeta(s\mp i)$ is holomorphic near $s=1$, with poles only at $1\pm i$. Hence the series equals $\frac1{s-1}+O(1)$ as $s\to1^+$.</p>
+<p><i>Part (a), the partial sums.</i> Apply <a href="#t-em">Theorem 2.2</a> with $K=1$ to $f(t)=t^{i}$ on $[1,x]$. The boundary terms are $O(1)$. In the remainder $\int\psi_1(t)\,i\,t^{i-1}\,dt$, integrate by parts once more using the bounded antiderivative $\Psi$ of $\psi_1$; this shows that it is also $O(1)$. Hence
+$$\sum_{n\le x}n^{i}=\int_1^xt^{i}\,dt+O(1)=\frac{x^{1+i}}{1+i}+O(1).$$
+Taking real parts, and writing $\frac1{1+i}=\frac{e^{-i\pi/4}}{\sqrt2}$, we obtain
+$$\sum_{n\le x}a_n=x+\frac{x}{\sqrt2}\cos\Bigl(\log x-\frac\pi4\Bigr)+O(1).$$
+So $\frac1x\sum_{n\le x}a_n$ oscillates between $1-\frac1{\sqrt2}$ and $1+\frac1{\sqrt2}$, and in particular $\sum_{n\le x}a_n\not\sim x$.</p>
+<p><i>Part (b).</i> Suppose that $\sum_na_ne^{-n/X}\sim X$ as $X\to\infty$. Since $a_n\ge0$, <a href="#t-hlk">Theorem 2.18</a> with $\rho=C=1$ would give $\sum_{n\le x}a_n\sim x$, contradicting part (a). Hence $\sum_na_ne^{-n/X}\not\sim X$.</p>
+<p>This does not contradict <a href="#t-hlk">Theorem 2.18</a>. The theorem needs the asymptotic behaviour of the Laplace transform as $x\to0^+$. Knowing the Dirichlet series only as $s\to1^+$ is weaker information. What rules out the poles at $1\pm i$ is information on the whole line $\operatorname{Re}s=1$, which is exactly the hypothesis of Newman's theorem (<a href="#t-newman">Theorem 2.19</a>).</p>
+</div></details></div>
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6 (the Abelian direction)</b></span></div><div class="bd"><p>Show that if $A(t)=\sum_{n\le t}a_n\sim t$ then $\sum_na_ne^{-nx}\sim1/x$ as $x\to0^+$, with no sign condition.</p></div>
+<details><summary>Solution</summary><div>
+<p><i>Step 1. Partial summation.</i> Since $A(t)\sim t$, we have $A(t)=O(t)$, and $A(T)e^{-xT}\to0$ as $T\to\infty$ for each $x>0$. Abel summation with $f(t)=e^{-xt}$ therefore gives
+$$\sum_{n\ge1}a_ne^{-nx}=x\int_0^\infty A(t)\,e^{-xt}\,dt.$$</p>
+<p><i>Step 2. Comparison with $A(t)=t$.</i> We have $x\int_0^\infty t\,e^{-xt}\,dt=\frac1x$. Let $\varepsilon>0$, and choose $t_0$ such that $|A(t)-t|\le\varepsilon t$ for $t\ge t_0$. The function $A$ is bounded on $[0,t_0]$. Hence
+$$\Bigl|x\int_0^\infty\bigl(A(t)-t\bigr)e^{-xt}\,dt\Bigr|\le x\int_0^{t_0}|A(t)-t|\,dt+\varepsilon x\int_0^\infty t\,e^{-xt}\,dt=O_{t_0}(x)+\frac{\varepsilon}{x}.$$</p>
+<p><i>Step 3. Conclusion.</i> Multiplying by $x$, we get
+$$\Bigl|x\sum_{n\ge1}a_ne^{-nx}-1\Bigr|\le O_{t_0}(x^2)+\varepsilon.$$
+So the $\limsup$ as $x\to0^+$ is at most $\varepsilon$. Since $\varepsilon$ is arbitrary, $\sum_na_ne^{-nx}\sim1/x$.</p>
+</div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Use Theorem 2.2 to show that
+$$\sum_{n\gt N}\frac1{n^2}=\frac1N-\frac1{2N^2}+\frac1{6N^3}-\frac1{30N^5}+O\Bigl(\frac1{N^7}\Bigr),$$
+and use it with $N=10$ to compute $\zeta(2)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Apply Theorem 2.2 to $f(t)=t^{-2}$ on $[N,M]$ and let $M\to\infty$. The integral gives $\frac1N$. With $f^{(k-1)}(t)=(-1)^{k-1}k!\,t^{-k-1}$, the term with $B_1=-\frac12$ is $\frac12\bigl(0-f(N)\bigr)=-\frac1{2N^2}$, the term with $B_2=\frac16$ is $\frac{B_2}{2}\bigl(0-f'(N)\bigr)=\frac1{12}\cdot\frac2{N^3}=\frac1{6N^3}$, and the term with $B_4=-\frac1{30}$ is $\frac{B_4}{24}\bigl(0-f'''(N)\bigr)=-\frac1{720}\cdot\frac{24}{N^5}=-\frac1{30N^5}$. The odd Bernoulli numbers $B_3,B_5$ vanish, and the remainder with $K=6$ is $O(N^{-7})$.</p><p>For $N=10$, $\sum_{n\le10}n^{-2}\approx1.5497677312$, and adding the correction gives $1.6449340645$, while $\zeta(2)=\frac{\pi^2}6\approx1.6449340668$. The error $2.3\cdot10^{-9}$ is of the size of the next term $\frac1{42N^7}$, whereas the crude tail estimate $\frac1N$ alone leaves an error of $0.0048$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Show that $\int_0^1\frac{dt}{\sqrt{1-t^4}}=\frac{\Gamma(\frac14)^2}{4\sqrt{2\pi}}$, using Theorems 2.6 and 2.7.</p></div>
+<details><summary>Solution</summary><div>
+<p>Substitute $u=t^4$, so $dt=\frac14u^{-3/4}du$, giving $\frac14\int_0^1u^{-3/4}(1-u)^{-1/2}du=\frac14B(\frac14,\frac12)$. By Theorem 2.6 this is $\frac{\Gamma(\frac14)\Gamma(\frac12)}{4\Gamma(\frac34)}$. Reflection with $s=\frac14$ gives $\Gamma(\frac14)\Gamma(\frac34)=\frac\pi{\sin(\pi/4)}=\pi\sqrt2$, so $\frac1{\Gamma(3/4)}=\frac{\Gamma(1/4)}{\pi\sqrt2}$. With $\Gamma(\frac12)=\sqrt\pi$,
+$$\int_0^1\frac{dt}{\sqrt{1-t^4}}=\frac{\Gamma(\frac14)^2\sqrt\pi}{4\pi\sqrt2}=\frac{\Gamma(\frac14)^2}{4\sqrt{2\pi}}\approx1.3110287771.$$
+This is half the lemniscate constant, and numerical quadrature agrees to ten digits.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Compare the exact value of $|\Gamma(2+10i)|$, obtained from Exercise 2 and Theorem 2.5, with the approximation of Theorem 2.8, and explain the size of the error.</p></div>
+<details><summary>Solution</summary><div>
+<p>By Theorem 2.5, $\Gamma(2+it)=(1+it)\Gamma(1+it)$, so by Exercise 2, $|\Gamma(2+it)|^2=(1+t^2)\frac{\pi t}{\sinh\pi t}$. For $t=10$ this gives $|\Gamma(2+10i)|\approx1.20052\cdot10^{-5}$. Theorem 2.8 gives $\sqrt{2\pi}\,t^{3/2}e^{-\pi t/2}\approx1.19456\cdot10^{-5}$. The ratio is $1.00499$, which is $\sqrt{1+t^{-2}}\,(1-e^{-2\pi t})^{-1/2}$ exactly, so the relative error is about $\frac1{2t^2}=0.005$, within the $O(1/|t|)$ of the theorem. At $t=1$ the ratio is already $1.416$, so the formula is only asymptotic.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Use Theorem 2.12 to compute $\theta(0.01)$ to many digits with essentially no work, and explain why the transformation is useful numerically.</p></div>
+<details><summary>Solution</summary><div>
+<p>Directly, $\theta(0.01)=\sum_ne^{-0.01\pi n^2}$ needs about $30$ terms on each side before the terms drop below $10^{-12}$. By Theorem 2.12 with $t=100$, $\theta(0.01)=\theta(1/100)=10\,\theta(100)$, and $\theta(100)=1+2e^{-100\pi}+\cdots$, where $e^{-100\pi}\approx10^{-136}$. Hence $\theta(0.01)=10$ to about $135$ digits. In general one evaluates $\theta(t)$ for $t\lt1$ through $\theta(1/t)$, whose series converges extremely fast. At the fixed point $t=1$ one has $\theta(1)=\pi^{1/4}/\Gamma(\frac34)\approx1.0864348$.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>Use Theorem 2.6 to show that the Mellin transform of $f(x)=\frac1{1+x}$ is $\frac\pi{\sin\pi s}$ for $0\lt\operatorname{Re}s\lt1$, and state the inversion formula given by Theorem 2.14.</p></div>
+<details><summary>Solution</summary><div>
+<p>Substitute $x=\frac t{1-t}$, so $1+x=\frac1{1-t}$ and $dx=\frac{dt}{(1-t)^2}$. Then
+$$\int_0^\infty\frac{x^{s-1}}{1+x}dx=\int_0^1t^{s-1}(1-t)^{1-s}(1-t)\frac{dt}{(1-t)^2}=\int_0^1t^{s-1}(1-t)^{-s}dt=B(s,1-s),$$
+which by Theorems 2.6 and 2.7 equals $\Gamma(s)\Gamma(1-s)=\frac\pi{\sin\pi s}$. The integral converges absolutely exactly for $0\lt\operatorname{Re}s\lt1$. For $c\in(0,1)$, $|\frac\pi{\sin\pi(c+it)}|\ll e^{-\pi|t|}$, so Theorem 2.14 applies and gives
+$$\frac1{1+x}=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{\pi}{\sin\pi s}x^{-s}\,ds\qquad(x\gt0).$$
+Shifting the contour to the left past the poles at $s=0,-1,-2,\ldots$, with residues $(-1)^kx^k$, recovers the geometric series for $x\lt1$.</p></div></details></div>
+
+<div class="box exr" id="e12"><div class="bar"><span class="hd"><b>Exercise 12</b></span></div><div class="bd"><p>Show that the growth condition in Theorem 2.16 cannot be dropped, using $f(s)=\exp\bigl(e^{-i\pi s}\bigr)$ on the strip $-\frac12\le\sigma\le\frac12$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $s=\sigma+it$ we have $e^{-i\pi s}=e^{\pi t}e^{-i\pi\sigma}$. On $\sigma=\pm\frac12$ this equals $\mp ie^{\pi t}$, which is purely imaginary, so $|f(\pm\frac12+it)|=1$ and the boundary hypotheses hold with $\alpha=\beta=0$. On the line $\sigma=0$, however, $f(it)=\exp(e^{\pi t})$, which is not bounded by any power of $|t|$. The theorem does not apply because $|f(s)|\le\exp(e^{\pi|t|})$ is a double exponential, not $\exp(C|t|^A)$ with $A\lt2$. The proof compares $f$ with $\exp(\varepsilon s^2)$-type factors, which beat $\exp(C|t|^A)$ for $A\lt2$ but not this $f$.</p></div></details></div>
+
+<div class="box exr" id="e13"><div class="bar"><span class="hd"><b>Exercise 13</b></span></div><div class="bd"><p>Show that Theorem 2.19 fails for $f(t)=e^{it}$, and identify which hypothesis is violated.</p></div>
+<details><summary>Solution</summary><div>
+<p>The function $f$ is bounded and locally integrable, and for $\operatorname{Re}z\gt0$,
+$$g(z)=\int_0^\infty e^{it}e^{-zt}dt=\frac1{z-i}.$$
+This extends holomorphically to $\mathbb C\setminus\{i\}$, but not to a neighbourhood of the closed half plane, because of the pole at $z=i$ on the line $\operatorname{Re}z=0$. The conclusion also fails, since $\int_0^Te^{it}dt=-i(e^{iT}-1)$ does not converge as $T\to\infty$, although $g(0)=i$ exists. So the hypothesis on the whole line, not only at $z=0$, is essential. In the proof of the Prime Number Theorem this is the role of $\zeta(1+it)\ne0$.</p></div></details></div>
+</section>
+
+<!-- BIB -->
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows; the proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bou17">[Bou17] J. Bourgain, <i>Decoupling, exponential sums and the Riemann zeta function</i>, J. Amer. Math. Soc. 30 (2017), 205–224.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Springer GTM 74, 2000. <a href="https://doi.org/10.1007/978-1-4757-5927-3">doi:10.1007/978-1-4757-5927-3</a>.</li>
+<li id="b-exp">[ExpDB] T. Tao, T. Trudgian, A. Yang et al., <i>Analytic Number Theory Exponent Database</i>. <a href="https://teorth.github.io/expdb/">teorth.github.io/expdb</a>.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-kor04">[Kor04] J. Korevaar, <i>Tauberian Theory: A Century of Developments</i>, Springer Grundlehren 329, 2004.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I: Classical Theory</i>, Cambridge University Press, 2007. <a href="https://doi.org/10.1017/CBO9780511618314">doi:10.1017/CBO9780511618314</a>.</li>
+<li id="b-new80">[New80] D. J. Newman, <i>Simple analytic proof of the prime number theorem</i>, Amer. Math. Monthly 87 (1980), 693–696.</li>
+<li id="b-ssf">[SS03a] E. M. Stein, R. Shakarchi, <i>Fourier Analysis: An Introduction</i>, Princeton University Press, 2003.</li>
+<li id="b-ssc">[SS03b] E. M. Stein, R. Shakarchi, <i>Complex Analysis</i>, Princeton University Press, 2003.</li>
+<li id="b-ten15">[Ten15] G. Tenenbaum, <i>Introduction to Analytic and Probabilistic Number Theory</i>, 3rd ed., AMS GSM 163, 2015. <a href="https://doi.org/10.1090/gsm/163">doi:10.1090/gsm/163</a>.</li>
+<li id="b-tit39">[Tit39] E. C. Titchmarsh, <i>The Theory of Functions</i>, 2nd ed., Oxford University Press, 1939.</li>
+<li id="b-tit86">[Tit86] E. C. Titchmarsh, <i>The Theory of the Riemann Zeta-Function</i>, 2nd ed., rev. D. R. Heath-Brown, Oxford University Press, 1986.</li>
+<li id="b-ww">[WW] E. T. Whittaker, G. N. Watson, <i>A Course of Modern Analysis</i>, 4th ed., Cambridge University Press, 1927.</li>
+<li id="b-zag97">[Zag97] D. Zagier, <i>Newman's short proof of the prime number theorem</i>, Amer. Math. Monthly 104 (1997), 705–708.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+/* ---------- 1. Bernoulli waves ---------- */
+{
+  const get=canvas('bernCv');
+  const B=[x=>x-.5,x=>x*x-x+1/6,x=>x**3-1.5*x*x+.5*x,x=>x**4-2*x**3+x*x-1/30];
+  const F=[1,2,6,24],cols=()=>[C.thm,C.def,C.lem,C.rem];
+  const B2k=[1/6,-1/30,1/42,-1/30,5/66,-691/2730];
+  let H=0;for(let n=1;n<=10;n++)H+=1/n;const g=0.5772156649015329;
+  const w=widget('bernCv',t=>{
+    const [x,Wd,Hh]=get();const L=44,R=Wd-12,T=14,Bm=Hh-26;const PX=xmap(L,R,0,3),PY=xmap(Bm,T,-.55,.55);
+    axes(x,L,R,T,Bm,[0,1,2,3].map(v=>[PX(v),String(v)]),[-.5,0,.5].map(v=>[PY(v),String(v)]));
+    x.strokeStyle=C.line;x.beginPath();x.moveTo(L,PY(0));x.lineTo(R,PY(0));x.stroke();
+    const show=t*4;
+    B.forEach((f,k)=>{if(show<k)return;const frac=Math.min(1,show-k);const pts=[];
+      for(let u=0;u<=3*frac;u+=.004){const fr=u-Math.floor(u);if(k===0&&fr<.004&&u>0)pts.push(null);pts.push([PX(u),PY(f(fr)/F[k])])}
+      line(x,pts,cols()[k],2.2)});
+    x.font='600 13px Inter,sans-serif';['ψ₁','ψ₂/2','ψ₃/6','ψ₄/24'].forEach((s,k)=>{x.fillStyle=cols()[k];x.fillText(s,L+10+k*64,T+12)});
+    const errs=[1,2,3].map(K=>{let v=Math.log(10)+g+1/20;for(let k=1;k<=K;k++)v-=B2k[k-1]/(2*k*10**(2*k));return Math.abs(H-v)});
+    $('bernOut').textContent=`Error in Σ1/n (n ≤ 10): ${errs.map((e,i)=>`K=${2*i+2}: ${e.toExponential(1)}`).join(' · ')}`;
+  });
+  const play=()=>anim('bern',4500,t=>{w.t=t;w.draw(t)});$('bernPlay').onclick=play;w.autoplay=play;
+}
+
+/* ---------- 2. Gamma on the real line ---------- */
+{
+  const get=canvas('gamCv');
+  const w=widget('gamCv',t=>{
+    const xv=+$('gamX').value/100;const [x,Wd,H]=get();const L=40,R=Wd-12,T=12,B=H-26;
+    const PX=xmap(L,R,-4.2,5.2),PY=xmap(B,T,-6,6);
+    axes(x,L,R,T,B,[-4,-3,-2,-1,0,1,2,3,4,5].map(v=>[PX(v),String(v)]),[-5,0,5].map(v=>[PY(v),String(v)]));
+    x.strokeStyle=C.line;x.beginPath();x.moveTo(L,PY(0));x.lineTo(R,PY(0));x.stroke();
+    [0,-1,-2,-3,-4].forEach(p=>{x.setLineDash([3,4]);x.strokeStyle=alpha(C.mute,.6);x.beginPath();x.moveTo(PX(p),T);x.lineTo(PX(p),B);x.stroke();x.setLineDash([])});
+    const end=-4.2+t*9.4,pts=[];
+    for(let u=-4.2;u<=end;u+=.004){const near=Math.abs(u-Math.round(u))<.004&&u<=0.001;if(near){pts.push(null);continue}const v=gammaR(u);pts.push(Math.abs(v)>7?null:[PX(u),PY(v)])}
+    line(x,pts,C.thm,2.4);
+    const pole=xv<=.02&&Math.abs(xv-Math.round(xv))<.02;
+    if(!pole){const a=gammaR(xv),b=gammaR(xv+1);
+      if(Math.abs(a)<6.5){x.fillStyle=C.def;x.beginPath();x.arc(PX(xv),PY(a),5,0,7);x.fill()}
+      if(Math.abs(b)<6.5){x.fillStyle=C.rem;x.beginPath();x.arc(PX(xv+1),PY(b),5,0,7);x.fill();
+        if(Math.abs(a)<6.5){x.strokeStyle=C.rem;x.lineWidth=1.5;x.beginPath();x.moveTo(PX(xv),PY(a));x.quadraticCurveTo(PX(xv+.5),PY(Math.max(a,b))-30,PX(xv+1),PY(b));x.stroke()}}
+      $('gamOut').textContent=`Γ(${xv.toFixed(2)}) = ${a.toFixed(4)}, Γ(${(xv+1).toFixed(2)}) = ${xv.toFixed(2)} × Γ(${xv.toFixed(2)}) = ${b.toFixed(4)}`}
+    else $('gamOut').textContent='At a pole: Γ is infinite there.';
+  });
+  $('gamX').addEventListener('input',()=>{w.t=1;w.draw(1)});
+  w.autoplay=()=>anim('gam',3500,t=>{w.t=t;w.draw(t)});
+}
+
+/* ---------- 3. Stirling ratio ---------- */
+{
+  const get=canvas('stirCv');const r=v=>gammaR(v)/(Math.sqrt(2*Math.PI)*v**(v-.5)*Math.exp(-v));
+  const w=widget('stirCv',t=>{
+    const [x,Wd,H]=get();const L=50,R=Wd-12,T=12,B=H-26;const PX=xmap(L,R,.5,12),PY=xmap(B,T,.98,1.2);
+    axes(x,L,R,T,B,[1,2,4,6,8,10,12].map(v=>[PX(v),String(v)]),[1,1.05,1.1,1.15,1.2].map(v=>[PY(v),v.toFixed(2)]));
+    x.strokeStyle=C.line;x.beginPath();x.moveTo(L,PY(1));x.lineTo(R,PY(1));x.stroke();
+    const end=.5+t*11.5,a=[],b=[];for(let v=.5;v<=end;v+=.02){a.push([PX(v),PY(r(v))]);b.push([PX(v),PY(1+1/(12*v))])}
+    line(x,b,C.lem,2,[6,5]);line(x,a,C.thm,2.6);
+    $('stirOut').textContent=`x = ${end.toFixed(2)}: ratio ${r(end).toFixed(5)}, 1 + 1/(12x) = ${(1+1/(12*end)).toFixed(5)}`;
+  });
+  const play=()=>anim('stir',4000,t=>{w.t=t;w.draw(t)});$('stirPlay').onclick=play;w.autoplay=play;
+}
+
+/* ---------- 4. Poisson ---------- */
+{
+  const get=canvas('poisCv');const M=8;
+  const w=widget('poisCv',t=>{
+    const tt=+$('poisT').value/100;const [x,Wd,H]=get();const L=40,R=Wd-12,T=12,B=H-26;
+    const top=Math.max(1.2,1/Math.sqrt(tt)*1.15);const PX=xmap(L,R,-1.5,1.5),PY=xmap(B,T,0,top);
+    axes(x,L,R,T,B,[-1.5,-1,-.5,0,.5,1,1.5].map(v=>[PX(v),String(v)]),[0,top/2,top].map(v=>[PY(v),v.toFixed(1)]));
+    const m=Math.floor(t*M);
+    const exact=u=>{let s=0;for(let n=-30;n<=30;n++)s+=Math.exp(-Math.PI*tt*(u+n)**2);return s};
+    const copies=u=>{let s=0;for(let n=-m;n<=m;n++)s+=Math.exp(-Math.PI*tt*(u+n)**2);return s};
+    const modes=u=>{let s=0;for(let k=-m;k<=m;k++)s+=Math.exp(-Math.PI*k*k/tt)*Math.cos(2*Math.PI*k*u);return s/Math.sqrt(tt)};
+    const P=f=>{const a=[];for(let u=-1.5;u<=1.5;u+=.006)a.push([PX(u),PY(f(u))]);return a};
+    line(x,P(exact),alpha(C.ink,.35),6);line(x,P(copies),C.thm,2.2);line(x,P(modes),C.def,2.2,[7,5]);
+    x.font='600 13px Inter,sans-serif';x.fillStyle=C.thm;x.fillText(`copies |n| ≤ ${m}`,L+10,T+14);x.fillStyle=C.def;x.fillText(`modes |k| ≤ ${m}`,L+10,T+32);
+    let th=0,th2=0;for(let n=-40;n<=40;n++){th+=Math.exp(-Math.PI*n*n*tt);th2+=Math.exp(-Math.PI*n*n/tt)}
+    $('poisOut').textContent=`t = ${tt.toFixed(2)}: θ(t) = ${th.toFixed(6)}, θ(1/t)/√t = ${(th2/Math.sqrt(tt)).toFixed(6)}`;
+  });
+  const play=()=>anim('pois',4500,t=>{w.t=t;w.draw(t)});$('poisPlay').onclick=play;$('poisT').addEventListener('input',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+
+/* ---------- 5. Perron ---------- */
+{
+  const get=canvas('perCv');const c=.5;
+  const I=(y,T)=>{const Lg=Math.log(y),n=Math.max(400,Math.ceil(T*Math.max(Math.abs(Lg),.05)*40)),h=T/n;let s=0;
+    for(let i=0;i<=n;i++){const tt=i*h,f=(c*Math.cos(tt*Lg)+tt*Math.sin(tt*Lg))/(c*c+tt*tt);s+=(i===0||i===n?1:i%2?4:2)*f}
+    return y**c/Math.PI*s*h/3};
+  const w=widget('perCv',t=>{
+    const T=Math.max(1,+$('perT').value*(t<1?t:1));const [x,Wd,H]=get();const L=44,R=Wd-12,T0=12,B=H-26;
+    const PX=xmap(L,R,Math.log(.25),Math.log(4)),PY=xmap(B,T0,-.4,1.4);
+    axes(x,L,R,T0,B,[.25,.5,1,2,4].map(v=>[PX(Math.log(v)),String(v)]),[0,.5,1].map(v=>[PY(v),String(v)]));
+    line(x,[[PX(Math.log(.25)),PY(0)],[PX(0),PY(0)],null,[PX(0),PY(1)],[PX(Math.log(4)),PY(1)]],C.ink,1.5,[5,5]);
+    x.fillStyle=C.ink;x.beginPath();x.arc(PX(0),PY(.5),4,0,7);x.fill();
+    const pts=[];for(let i=0;i<=320;i++){const ly=Math.log(.25)+i/320*Math.log(16);pts.push([PX(ly),PY(I(Math.exp(ly),T))])}
+    line(x,pts,C.thm,2.2);
+    $('perOut').textContent=`T = ${T.toFixed(1)}: I(1,T) = ${I(1,T).toFixed(4)} (target 0.5), I(2,T) = ${I(2,T).toFixed(4)} (target 1)`;
+  });
+  const play=()=>anim('per',5000,t=>{w.t=t;w.draw(t)});$('perPlay').onclick=play;$('perT').addEventListener('input',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+
+/* ---------- 6. zeta on vertical lines ---------- */
+{
+  const get=canvas('zetaCv');
+  const B2=[1/6,-1/30,1/42,-1/30,5/66,-691/2730,7/6,-3617/510];
+  const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+  const npow=(n,s)=>{const m=Math.exp(-s[0]*Math.log(n)),a=-s[1]*Math.log(n);return[m*Math.cos(a),m*Math.sin(a)]};
+  function zeta(s){const N=40;let z=[0,0];for(let n=1;n<N;n++){const p=npow(n,s);z[0]+=p[0];z[1]+=p[1]}
+    const Ns=npow(N,s);const a=cd(cm(Ns,[N,0]),[s[0]-1,s[1]]);z[0]+=a[0]+Ns[0]/2;z[1]+=a[1]+Ns[1]/2;
+    let fac=1,prod=[s[0],s[1]],Np=[Ns[0]/N,Ns[1]/N];
+    for(let k=1;k<=8;k++){fac*=(2*k-1)*(2*k);const term=cm(prod,Np);z[0]+=B2[k-1]/fac*term[0];z[1]+=B2[k-1]/fac*term[1];
+      prod=cm(cm(prod,[s[0]+2*k-1,s[1]]),[s[0]+2*k,s[1]]);Np=[Np[0]/(N*N),Np[1]/(N*N)]}
+    return z}
+  let cache={};
+  const w=widget('zetaCv',t=>{
+    const sg=+$('zetaS').value/100;const [x,Wd,H]=get();const L=40,R=Wd-12,T=12,B=H-26,TM=100;
+    const key=sg.toFixed(2);if(!cache[key]){const a=[];for(let i=0;i<=2000;i++){const tt=i/2000*TM;const z=zeta([sg,tt]);a.push([tt,Math.hypot(z[0],z[1])])}cache={[key]:a}}
+    const data=cache[key];const top=Math.max(4.5,...data.filter(d=>d[0]>2).map(d=>d[1]))*1.05;
+    const PX=xmap(L,R,0,TM),PY=xmap(B,T,0,top);
+    axes(x,L,R,T,B,[0,20,40,60,80,100].map(v=>[PX(v),String(v)]),[0,Math.round(top/2),Math.round(top)].map(v=>[PY(v),String(v)]));
+    const lim=t*TM;
+    line(x,data.filter(d=>d[0]>=1).map(d=>[PX(d[0]),PY(d[0]**.25)]),C.def,1.6,[6,5]);
+    line(x,data.filter(d=>d[0]>=1).map(d=>[PX(d[0]),PY(d[0]**(13/84))]),C.lem,1.6,[2,4]);
+    line(x,data.filter(d=>d[0]<=lim&&d[0]>.3).map(d=>[PX(d[0]),PY(d[1])]),C.thm,1.8);
+    x.font='600 13px Inter,sans-serif';x.fillStyle=C.def;x.fillText('t^(1/4)',PX(92),PY(100**.25)-8);x.fillStyle=C.lem;x.fillText('t^(13/84)',PX(84),PY(100**(13/84))+16);
+    const z14=zeta([.5,14.134725]);
+    $('zetaOut').textContent=`σ = ${sg.toFixed(2)}; check: |ζ(½ + 14.134725 i)| = ${Math.hypot(...z14).toExponential(1)}`;
+  });
+  const play=()=>anim('zeta',5000,t=>{w.t=t;w.draw(t)});$('zetaPlay').onclick=play;$('zetaS').addEventListener('input',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+  const LR=[['Convexity (Phragmén–Lindelöf)',1/4,'1/4'],['Weyl, Hardy–Littlewood 1921',1/6,'1/6'],['Bombieri–Iwaniec 1986',9/56,'9/56'],['Huxley 2005',32/205,'32/205'],['Bourgain 2017',13/84,'13/84'],['Lindelöf hypothesis',0,'0']];
+  $('lindRows').innerHTML=LR.map(([a,v,s],i)=>`<div class="r${i===LR.length-1?' c':''}"><span>${a}</span><span><i data-w="${Math.max(1,v/.25*100)}" style="width:0%;transition:width 1.2s ${i*.08}s"></i></span><b>${s}</b></div>`).join('');
+}
+
+/* ---------- 7. Newman's contour ---------- */
+{
+  const get=canvas('newCv');const Rr=1,dl=.18;
+  const w=widget('newCv',t=>{
+    const T=+$('newT').value/4;const [x,Wd,H]=get();const cx=Wd/2,cy=H/2,S=Math.min(Wd*.38,H*.42);
+    const P=(a,b)=>[cx+a*S,cy-b*S];
+    const st=4;for(let py=cy-Rr*S;py<=cy+Rr*S;py+=st)for(let px=cx-dl*S;px<=cx+Rr*S;px+=st){const a=(px-cx)/S,b=(cy-py)/S;if(a*a+b*b>Rr*Rr)continue;
+      const v=Math.pow(Math.exp(a*T)/Math.exp(Rr*T),.35);x.fillStyle=`rgba(255,160,50,${(0.08+v*0.62).toFixed(3)})`;x.fillRect(px,py,st,st)}
+    x.strokeStyle=C.line;x.beginPath();x.moveTo(cx-1.35*S,cy);x.lineTo(cx+1.35*S,cy);x.moveTo(cx,cy-1.25*S);x.lineTo(cx,cy+1.25*S);x.stroke();
+    const th0=Math.asin(Math.min(1,dl/Rr)),pts=[];
+    for(let a=-Math.PI/2-th0;a<=Math.PI/2+th0;a+=.01)pts.push(P(Rr*Math.cos(a),Rr*Math.sin(a)));
+    const yb=Math.sqrt(Rr*Rr-dl*dl);pts.push(P(-dl,yb));pts.push(P(-dl,-yb));
+    line(x,pts,C.thm,2.6);
+    const u=(performance.now()/3000)%1,k=Math.floor(u*pts.length);if(pts[k]){x.fillStyle=C.def;x.beginPath();x.arc(...pts[k],6,0,7);x.fill()}
+    x.fillStyle=C.ink;x.beginPath();x.arc(cx,cy,3.5,0,7);x.fill();
+    x.font='600 13px Inter,sans-serif';x.fillStyle=C.mute;x.fillText('0',cx+6,cy+16);x.fillText('R',cx+Rr*S*.72,cy-Rr*S*.72-6);x.fillText('−δ',cx-dl*S-24,cy+16);
+    x.fillStyle=C.thm;x.fillText('C₊',cx+Rr*S+8,cy-6);x.fillText('C₋',cx-dl*S-30,cy-yb*S*.5);
+    $('newOut').textContent=`T = ${T.toFixed(1)}: on the left edge |e^{zT}| = e^{−δT} = ${Math.exp(-dl*T).toFixed(3)}`;
+  });
+  let spin=null;
+  const play=()=>{anim('new',6000,t=>{$('newT').value=Math.round(t*40);w.t=1;w.draw(1)})};
+  $('newPlay').onclick=play;$('newT').addEventListener('input',()=>w.draw(1));w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

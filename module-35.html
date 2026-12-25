@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 35</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 35: absolute values and Ostrowski's theorem, p-adic numbers, the product formula, adeles and Tate's thesis, the von Staudt-Clausen theorem, p-adic interpolation of Bernoulli numbers, the Kubota-Leopoldt p-adic zeta function and irregular primes, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md on"><a href="module-35.html#start"><b>35</b>Adèles and p-adic L-functions</a><ol id="toc"></ol></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 35</p>
+<h1>Adèles and $p$-adic $L$-functions</h1>
+
+</div>
+<p class="lede">The real numbers are one completion of $\mathbb Q$, and Ostrowski's theorem says that the others are the fields $\mathbb Q_p$ of $p$-adic numbers, one for each prime. The adèle ring puts all completions together, and in it $\mathbb Q$ sits as a discrete cocompact subgroup, just as $\mathbb Z$ sits in $\mathbb R$. Tate showed in his thesis of 1950 that the Euler product of $\zeta(s)$ is a product of local integrals over these completions, and that its functional equation is Poisson summation on the adèles.</p>
+<p>The $p$-adic completions also carry analytic functions of their own. Kummer discovered in 1851 that the values $\zeta(1-k)=-B_k/k$ satisfy congruences modulo powers of $p$, and Kubota and Leopoldt showed in 1964 that, after removing the Euler factor at $p$, these values are the values at negative integers of a continuous $p$-adic function. We prove the $p$-adic limit formula behind this, and the theorem of von Staudt and Clausen on the denominators of Bernoulli numbers.</p>
+<p><i>Prerequisites.</i> <a href="module-02.html#d-bern">Definition 2.1</a> for Bernoulli numbers, Chapter 3, and Chapter 34.</p>
+</section>
+
+<!-- 35.1 -->
+<section class="sec" id="padic" data-t="p-adic numbers">
+<h2><span class="num">35.1</span>Absolute values and $p$-adic numbers</h2>
+
+<div class="box def" id="d-abs"><div class="bar"><span class="hd"><b>Definition 35.1</b> (Absolute values and $\mathbb Q_p$)</span><span class="src"><a class="cite" href="#b-gou20">[Gou20, Ch. 2–3]</a><a class="cite" href="#b-kob84">[Kob84, Ch. I]</a></span></div><div class="bd">
+<p>An <b>absolute value</b> on a field $F$ is a function $|\cdot|\colon F\to[0,\infty)$ with $|x|=0$ only for $x=0$, $|xy|=|x||y|$, and $|x+y|\le|x|+|y|$. It is <b>non-archimedean</b> if moreover $|x+y|\le\max(|x|,|y|)$. Two absolute values are <b>equivalent</b> if one is a positive power of the other. For a prime $p$, the <b>$p$-adic absolute value</b> on $\mathbb Q$ is defined by $|0|_p=0$ and
+$$|x|_p=p^{-v_p(x)}\qquad(x\ne0),$$
+where $v_p(x)$ is the exponent of $p$ in the factorisation of $x$. The field $\mathbb Q_p$ of <b>$p$-adic numbers</b> is the completion of $\mathbb Q$ with respect to $|\cdot|_p$, and $\mathbb Z_p=\{x\in\mathbb Q_p\mid|x|_p\le1\}$ is the ring of <b>$p$-adic integers</b>. We write $|\cdot|_\infty$ for the usual absolute value, and $\mathbb Q_\infty=\mathbb R$.</p></div></div>
+
+<p>Every $x\in\mathbb Q_p$ has a unique expansion $x=\sum_{i\ge m}a_ip^i$ with digits $a_i\in\{0,\ldots,p-1\}$, convergent because $|a_ip^i|_p\le p^{-i}$, and $x\in\mathbb Z_p$ exactly when $a_i=0$ for $i\lt 0$. The ring $\mathbb Z_p$ is compact, being the inverse limit of the finite rings $\mathbb Z/p^N\mathbb Z$, and $\mathbb Z$ is dense in it. Two $p$-adic numbers are close when they agree in many low digits, so that, for example, $1+p+p^2+\cdots=\frac1{1-p}$ in $\mathbb Q_p$.</p>
+
+<div class="box thm" id="t-ostr"><div class="bar"><span class="hd"><b>Theorem 35.2</b> (Ostrowski's theorem, 1916)</span><span class="src"><a class="cite" href="#b-ost16">[Ost16]</a><a class="cite" href="#b-gou20">[Gou20, Ch. 3]</a><a class="cite" href="#b-kob84">[Kob84, Ch. I]</a></span></div><div class="bd">
+<p>Every nontrivial absolute value on $\mathbb Q$ is equivalent to $|\cdot|_\infty$ or to $|\cdot|_p$ for exactly one prime $p$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A key inequality.</i> Let $m,n>1$ be integers. For $k\ge1$, write $m^k$ in base $n$ as $m^k=\sum_{i=0}^da_in^i$, with digits $0\le a_i\lt n$ and $d\le\frac{k\log m}{\log n}$. Since $|a_i|\le a_i|1|\lt n$ by the triangle inequality,
+$$|m|^k\le\sum_{i=0}^d|a_i|\,|n|^i\le(d+1)\,n\,\max(1,|n|)^d\le\Bigl(\frac{k\log m}{\log n}+1\Bigr)n\max(1,|n|)^{k\log m/\log n}.$$
+Taking $k$-th roots and letting $k\to\infty$, the factors in front tend to $1$, and
+$$|m|\le\max(1,|n|)^{\log m/\log n}.\qquad(\ast)$$</p>
+<p><i>Step 2. The archimedean case.</i> Suppose $|n_0|>1$ for some integer $n_0$. If some $n>1$ had $|n|\le1$, then $(\ast)$ would give $|m|\le1$ for every $m>1$, a contradiction. So $|n|>1$ for all $n>1$, and $(\ast)$ reads $|m|^{1/\log m}\le|n|^{1/\log n}$. Exchanging $m$ and $n$ gives equality, so $|n|^{1/\log n}$ is a constant $e^\alpha$ with $\alpha>0$, that is, $|n|=n^\alpha=|n|_\infty^\alpha$ for all $n>1$. By multiplicativity, $|x|=|x|_\infty^\alpha$ for all $x\in\mathbb Q$, and $\alpha\le1$ is forced by the triangle inequality $|2|\le2$.</p>
+<p><i>Step 3. The non-archimedean case.</i> Suppose $|n|\le1$ for all integers $n$. Then the absolute value is non-archimedean, because, by the binomial theorem and $|\binom ki|\le1$,
+$$|x+y|^k\le\sum_{i=0}^k|x|^i|y|^{k-i}\le(k+1)\max(|x|,|y|)^k,$$
+and taking $k$-th roots and letting $k\to\infty$ gives $|x+y|\le\max(|x|,|y|)$. Let $I=\{n\in\mathbb Z\mid|n|\lt 1\}$. By the ultrametric inequality and multiplicativity, $I$ is an ideal of $\mathbb Z$. It does not contain $1$, and it is nonzero, since otherwise $|n|=1$ for all $n\ne0$ and the absolute value would be trivial. It is prime, since $|ab|=|a||b|\lt 1$ forces $|a|\lt 1$ or $|b|\lt 1$. So $I=p\mathbb Z$ for a prime $p$. Writing $n=p^vu$ with $p\nmid u$ gives $|n|=|p|^v$, so $|x|=|p|^{v_p(x)}=|x|_p^\alpha$ with $\alpha=-\log|p|/\log p>0$.</p>
+<p><i>Step 4. Uniqueness.</i> The absolute values $|\cdot|_\infty$ and $|\cdot|_p$ for different $p$ are inequivalent, because $|p|_p\lt 1$ while $|p|_q=1$ for $q\ne p$ and $|p|_\infty>1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-prod"><div class="bar"><span class="hd"><b>Lemma 35.3</b> (The product formula)</span><span class="src"><a class="cite" href="#b-neu99">[Neu99, Ch. III, §1]</a><a class="cite" href="#b-gou20">[Gou20, Ch. 3]</a></span></div><div class="bd">
+<p>For every $x\in\mathbb Q^\times$, we have $|x|_p=1$ for all but finitely many $p$, and
+$$|x|_\infty\prod_p|x|_p=1.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $x=\pm\prod_pp^{v_p(x)}$, with only finitely many nonzero exponents. Then $|x|_p=p^{-v_p(x)}$ equals $1$ unless $p$ divides the numerator or the denominator of $x$, and $|x|_\infty=\prod_pp^{v_p(x)}$. The product is therefore $\prod_pp^{v_p(x)}p^{-v_p(x)}=1$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The product formula is the reason why a nonzero rational number cannot be small at every place, and it is the source of most lower bounds in Diophantine analysis, Chapters 39 and 40. For instance, if $x$ is a nonzero integer, then $|x|_p\le1$ for all $p$, and the product formula gives $|x|_\infty\ge1$, the Liouville principle.</p>
+
+<div class="box rem" id="ex-35-1-1"><div class="bar"><span class="hd"><b>Example</b> (The product formula for $-12/35$)</span></div><div class="bd"><p>For $x=-\frac{12}{35}$, $|x|_\infty=\frac{12}{35}$, $|x|_2=\frac14$, $|x|_3=\frac13$, $|x|_5=5$, $|x|_7=7$, and $|x|_p=1$ for all other $p$. The product is $\frac{12}{35}\cdot\frac1{12}\cdot35=1$, as <a href="#l-prod">Lemma 35.3</a> states.</p></div></div>
+<div class="box rem" id="ex-35-1-2"><div class="bar"><span class="hd"><b>Example</b> (A $5$-adic expansion)</span></div><div class="bd"><p>In $\mathbb Q_5$, $\frac13=2+3\cdot5+1\cdot5^2+3\cdot5^3+1\cdot5^4+\cdots$, with the digits $3,1$ repeating. The first digit is $2$ since $3\cdot2\equiv1\pmod5$, and each step replaces $r$ by $(r-c)/5$, which gives $-\frac13$, $-\frac23$, $-\frac13$, and so on. Also $-1=4+4\cdot5+4\cdot5^2+\cdots$.</p></div></div>
+<div class="box exr" id="sx-35-1-1"><div class="bar"><span class="hd"><b>Exercise 35.1.1</b></span></div><div class="bd"><p>Find a square root of $-1$ modulo $125$ by Hensel lifting, and conclude that $\sqrt{-1}\in\mathbb Q_5$.</p></div>
+<details><summary>Solution</summary><div><p>$2^2\equiv-1\pmod5$. Writing $x=2+5t$, $x^2+1=5+20t+25t^2\equiv0\pmod{25}$ gives $1+4t\equiv0\pmod5$, so $t=1$ and $x=7$. Then $x=7+25u$ gives $50+350u\equiv0\pmod{125}$, so $2+14u\equiv0\pmod5$ and $u=2$, $x=57$. Indeed $57^2+1=3250=26\cdot125$. The lifting continues forever since the derivative $2x$ is a unit.</p></div></details></div>
+<div class="box exr" id="sx-35-1-2"><div class="bar"><span class="hd"><b>Exercise 35.1.2</b></span></div><div class="bd"><p>Compute $|2^{10}-1|_p$ for every prime $p$ and verify <a href="#l-prod">Lemma 35.3</a>.</p></div>
+<details><summary>Solution</summary><div><p>$2^{10}-1=1023=3\cdot11\cdot31$. So $|1023|_3=\frac13$, $|1023|_{11}=\frac1{11}$, $|1023|_{31}=\frac1{31}$, and the product with $|1023|_\infty=1023$ is $1$.</p></div></details></div>
+<div class="box exr" id="sx-35-1-3"><div class="bar"><span class="hd"><b>Exercise 35.1.3</b></span></div><div class="bd"><p>Show that $|\cdot|_p$ is non-archimedean, and that $|n|_p\le1$ for every integer $n$.</p></div>
+<details><summary>Solution</summary><div><p>If $p^a\parallel x$ and $p^b\parallel y$ with $a\le b$, then $p^a$ divides $x+y$, so $|x+y|_p\le p^{-a}=\max(|x|_p,|y|_p)$. Integers have $a\ge0$, so $|n|_p\le1$.</p></div></details></div>
+</section>
+
+<!-- 35.2 -->
+<section class="sec" id="adeles" data-t="Adèles and Tate">
+<h2><span class="num">35.2</span>Adèles and Tate's thesis</h2>
+
+<div class="box def" id="d-adele"><div class="bar"><span class="hd"><b>Definition 35.4</b> (Adèles and idèles)</span><span class="src"><a class="cite" href="#b-rv99">[RV99, Ch. 5]</a><a class="cite" href="#b-tat67">[Tat67]</a></span></div><div class="bd">
+<p>The <b>adèle ring</b> $\mathbb A=\mathbb A_{\mathbb Q}$ is the set of sequences $x=(x_\infty,x_2,x_3,x_5,\ldots)$ with $x_\infty\in\mathbb R$ and $x_p\in\mathbb Q_p$, such that $x_p\in\mathbb Z_p$ for all but finitely many $p$, with componentwise operations. Its topology is the one in which the sets $U_\infty\times\prod_{p\in S}U_p\times\prod_{p\notin S}\mathbb Z_p$, for finite $S$ and open $U_v$, form a basis. The <b>idèle group</b> $\mathbb A^\times$ is the group of units of $\mathbb A$, the sequences with $x_v\ne0$ for all $v$ and $|x_p|_p=1$ for almost all $p$, and the <b>idèle norm</b> is $|x|=|x_\infty|_\infty\prod_p|x_p|_p$. The field $\mathbb Q$ embeds diagonally in $\mathbb A$, and by <a href="#l-prod">Lemma 35.3</a> every element of $\mathbb Q^\times$ has idèle norm $1$.</p></div></div>
+
+<div class="box thm" id="t-cocpt"><div class="bar"><span class="hd"><b>Theorem 35.5</b> ($\mathbb Q$ is discrete and cocompact in $\mathbb A$)</span><span class="src"><a class="cite" href="#b-rv99">[RV99, Ch. 5]</a><a class="cite" href="#b-neu99">[Neu99, Ch. VI, §1]</a></span></div><div class="bd">
+<p>Every adèle $x$ can be written uniquely as $x=r+y$ with $r\in\mathbb Q$ and
+$$y\in D=[0,1)\times\prod_p\mathbb Z_p.$$
+Consequently $\mathbb Q$ is a discrete subgroup of $\mathbb A$, and the quotient $\mathbb A/\mathbb Q$ is compact.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Existence.</i> Let $S$ be the finite set of primes $p$ with $x_p\notin\mathbb Z_p$. For $p\in S$, let $r_p=\sum_{i\lt 0}a_ip^i$ be the part of the $p$-adic expansion of $x_p$ with negative exponents. It is a rational number with only powers of $p$ in its denominator, so $r_p\in\mathbb Z_q$ for every prime $q\ne p$, and $x_p-r_p\in\mathbb Z_p$. Put $r'=\sum_{p\in S}r_p\in\mathbb Q$. Then $x_q-r'\in\mathbb Z_q$ for every prime $q$, since for $q\in S$ the term $r_q$ removes the non-integral part and the other terms are $q$-integral, and for $q\notin S$ all terms are $q$-integral. Finally let $n=\lfloor x_\infty-r'\rfloor\in\mathbb Z$ and $r=r'+n$. Since $n\in\mathbb Z_q$ for all $q$, the adèle $y=x-r$ has $y_\infty\in[0,1)$ and $y_q\in\mathbb Z_q$ for all $q$.</p>
+<p><i>Uniqueness.</i> If $r+y=r'+y'$ with $y,y'\in D$, then $s=r-r'=y'-y$ is a rational number with $s\in\mathbb Z_p$ for every $p$, so $s\in\mathbb Z$, and with $|s|_\infty\lt 1$, so $s=0$.</p>
+<p><i>Discreteness and compactness.</i> The open set $(-1,1)\times\prod_p\mathbb Z_p$ meets $\mathbb Q$ only in $0$, by the argument of the uniqueness step, so $\mathbb Q$ is discrete. The set $[0,1]\times\prod_p\mathbb Z_p$ is compact by Tychonoff's theorem, and by the existence step it maps onto $\mathbb A/\mathbb Q$, which is therefore compact. <span class="qed">∎</span></p></div></details></div>
+
+<p>On each $\mathbb Q_p$ there is a Haar measure $dx_p$, normalised by $\operatorname{vol}(\mathbb Z_p)=1$, and a multiplicative Haar measure $d^\times x_p$ on $\mathbb Q_p^\times$, normalised by $\operatorname{vol}(\mathbb Z_p^\times)=1$. On $\mathbb R^\times$ we use $d^\times x=dx/|x|$. Tate's insight was that the local factors of the Euler product are integrals for these measures.</p>
+
+<div class="box thm" id="t-local"><div class="bar"><span class="hd"><b>Theorem 35.6</b> (Local zeta integrals)</span><span class="src"><a class="cite" href="#b-tat67">[Tat67, §2]</a><a class="cite" href="#b-rv99">[RV99, Ch. 7]</a></span></div><div class="bd">
+<p>For every prime $p$ and $\operatorname{Re}s>0$,
+$$\int_{\mathbb Q_p^\times}\mathbf 1_{\mathbb Z_p}(x)\,|x|_p^s\,d^\times x=\frac1{1-p^{-s}},$$
+and for $\operatorname{Re}s>0$,
+$$\int_{\mathbb R^\times}e^{-\pi x^2}|x|^s\,d^\times x=\pi^{-s/2}\,\Gamma\Bigl(\frac s2\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Every $x\in\mathbb Q_p^\times$ is uniquely $x=p^nu$ with $n\in\mathbb Z$ and $u\in\mathbb Z_p^\times$, so $\mathbb Q_p^\times$ is the disjoint union of the shells $p^n\mathbb Z_p^\times$. Each shell has measure $1$, by the invariance of $d^\times x$ under multiplication by $p^n$, and on it $|x|_p^s=p^{-ns}$. The shell lies in $\mathbb Z_p$ exactly when $n\ge0$. Hence the first integral is $\sum_{n\ge0}p^{-ns}$, a geometric series with ratio $|p^{-s}|=p^{-\operatorname{Re}s}\lt 1$, whose sum is $(1-p^{-s})^{-1}$.</p>
+<p>For the second, the integrand is even, so it equals $2\int_0^\infty e^{-\pi x^2}x^{s-1}\,dx$. The substitution $u=\pi x^2$, with $x=(u/\pi)^{1/2}$ and $\frac{dx}x=\frac{du}{2u}$, turns it into
+$$2\int_0^\infty e^{-u}\Bigl(\frac u\pi\Bigr)^{s/2}\frac{du}{2u}=\pi^{-s/2}\int_0^\infty e^{-u}u^{s/2-1}\,du=\pi^{-s/2}\Gamma\Bigl(\frac s2\Bigr).$$
+<span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-tate"><div class="bar"><span class="hd"><b>Theorem 35.7</b> (Tate's thesis, 1950)</span><span class="src"><a class="cite" href="#b-tat67">[Tat67]</a><a class="cite" href="#b-rv99">[RV99, Ch. 7]</a></span></div><div class="bd">
+<p>Let $f=f_\infty\otimes\bigotimes_pf_p$ with $f_\infty(x)=e^{-\pi x^2}$ and $f_p=\mathbf 1_{\mathbb Z_p}$, and let $d^\times x=\prod_vd^\times x_v$. For $\operatorname{Re}s>1$, the global zeta integral
+$$Z(f,s)=\int_{\mathbb A^\times}f(x)\,|x|^s\,d^\times x$$
+converges absolutely and equals $\Lambda(s)=\pi^{-s/2}\Gamma(\frac s2)\zeta(s)$. It continues meromorphically to $\mathbb C$ and satisfies $Z(f,s)=Z(\hat f,1-s)$, where $\hat f$ is the adelic Fourier transform of $f$, which here equals $f$. The same construction, with $f$ twisted by a character of $\mathbb A^\times/\mathbb Q^\times$, gives the continuation and functional equation of every Dirichlet and Hecke $L$-function.</p></div>
+<details><summary>Proof</summary><div>
+<p>Since $f$ and $|x|^s$ factor over places, the integral is the product of the local integrals, and <a href="#t-local">Theorem 35.6</a> gives
+$$Z(f,s)=\pi^{-s/2}\Gamma\Bigl(\frac s2\Bigr)\prod_p\frac1{1-p^{-s}}=\Lambda(s),$$
+the product converging absolutely for $\operatorname{Re}s>1$. For the continuation, Tate writes $\mathbb A^\times=\mathbb Q^\times\times(\mathbb R_{>0}\times\prod_p\mathbb Z_p^\times)$, folds the integral over $\mathbb Q^\times$, and splits the remaining integral at idèle norm $1$. On the part of norm less than $1$, the adelic Poisson summation formula $\sum_{\gamma\in\mathbb Q}f(\gamma x)=|x|^{-1}\sum_{\gamma\in\mathbb Q}\hat f(\gamma x^{-1})$, which holds because $\mathbb Q$ is a self-dual lattice in $\mathbb A$ with compact quotient by <a href="#t-cocpt">Theorem 35.5</a>, converts it into an integral over norm greater than $1$ with $s$ replaced by $1-s$, plus two boundary terms that produce the poles at $s=0$ and $s=1$. This is the adelic form of Riemann's theta function proof, <a href="module-03.html#t-fe">Theorem 3.11</a>. See [Tat67, §4]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-35-2-1"><div class="bar"><span class="hd"><b>Example</b> (Decomposing an adèle)</span></div><div class="bd"><p>Let $x$ have $x_\infty=3.7$, $x_2=\frac14$ and $x_p=0$ for $p\gt2$. <a href="#t-cocpt">Theorem 35.5</a> asks for $r\in\mathbb Q$ with $x_p-r\in\mathbb Z_p$ for all $p$ and $x_\infty-r\in[0,1)$. Then $r\in\frac14+\mathbb Z$, and $3.7-r\in[0,1)$ gives $r=\frac{13}4$. So $y=(0.45,-3,-\frac{13}4,-\frac{13}4,\dots)$, which lies in $D$.</p></div></div>
+<div class="box rem" id="ex-35-2-2"><div class="bar"><span class="hd"><b>Example</b> (Local zeta integrals at $s=2$)</span></div><div class="bd"><p>For $p=2$, <a href="#t-local">Theorem 35.6</a> gives $\int\mathbf1_{\mathbb Z_2}|x|_2^2\,d^\times x=\frac1{1-1/4}=\frac43$. At the real place, $\int_{\mathbb R^\times}e^{-\pi x^2}|x|^2\frac{dx}{|x|}=2\int_0^\infty xe^{-\pi x^2}dx=\frac1\pi=\pi^{-1}\Gamma(1)$.</p></div></div>
+<div class="box exr" id="sx-35-2-1"><div class="bar"><span class="hd"><b>Exercise 35.2.1</b></span></div><div class="bd"><p>Evaluate $Z(f,2)$ in <a href="#t-tate">Theorem 35.7</a>.</p></div>
+<details><summary>Solution</summary><div><p>$Z(f,2)=\Lambda(2)=\pi^{-1}\Gamma(1)\zeta(2)=\frac1\pi\cdot\frac{\pi^2}6=\frac\pi6$.</p></div></details></div>
+<div class="box exr" id="sx-35-2-2"><div class="bar"><span class="hd"><b>Exercise 35.2.2</b></span></div><div class="bd"><p>Prove the first formula of <a href="#t-local">Theorem 35.6</a> by splitting $\mathbb Z_p\setminus\{0\}$ into the shells $p^k\mathbb Z_p^\times$.</p></div>
+<details><summary>Solution</summary><div><p>On $p^k\mathbb Z_p^\times$ we have $|x|_p^s=p^{-ks}$, and the shell has multiplicative measure $1$ when $d^\times x$ gives $\mathbb Z_p^\times$ measure $1$. Summing over $k\ge0$ gives $\sum_kp^{-ks}=(1-p^{-s})^{-1}$.</p></div></details></div>
+<div class="box exr" id="sx-35-2-3"><div class="bar"><span class="hd"><b>Exercise 35.2.3</b></span></div><div class="bd"><p>Why is $\mathbb Q$ discrete in $\mathbb A$?</p></div>
+<details><summary>Solution</summary><div><p>The open set $U=(-\frac12,\frac12)\times\prod_p\mathbb Z_p$ meets $\mathbb Q$ only in $0$. A rational $r$ in $U$ lies in $\mathbb Z_p$ for every $p$, so $r\in\mathbb Z$, and $|r|\lt\frac12$ then forces $r=0$.</p></div></details></div>
+</section>
+<!-- 35.3 -->
+<section class="sec" id="interpolation" data-t="p-adic interpolation">
+<h2><span class="num">35.3</span>Bernoulli numbers and $p$-adic interpolation</h2>
+
+<p>Recall from <a href="module-02.html#d-bern">Definition 2.1</a> that $\frac t{e^t-1}=\sum_{k\ge0}B_k\frac{t^k}{k!}$, and from Chapter 3 that $\zeta(1-k)=-\frac{B_k}k$ for $k\ge2$, which follows from <a href="module-03.html#c-fe">Corollary 3.12</a> and Euler's evaluation of $\zeta(k)$ for even $k$. Throughout this section $p$ is an odd prime.</p>
+
+<div class="box lem" id="l-faul"><div class="bar"><span class="hd"><b>Lemma 35.8</b> (Sums of powers)</span><span class="src"><a class="cite" href="#b-was97">[Was97, Ch. 4]</a><a class="cite" href="#b-ir90">[IR90, Ch. 15]</a></span></div><div class="bd">
+<p>For all integers $M\ge1$ and $k\ge0$,
+$$\sum_{a=0}^{M-1}a^k=\sum_{j=0}^k\binom kj\frac{B_j\,M^{k+1-j}}{k+1-j}=B_kM+\sum_{j=0}^{k-1}\binom kj\frac{B_j\,M^{k+1-j}}{k+1-j}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Sum the geometric progression and factor,
+$$\sum_{a=0}^{M-1}e^{at}=\frac{e^{Mt}-1}{e^t-1}=\frac{e^{Mt}-1}t\cdot\frac t{e^t-1}=\Bigl(\sum_{m\ge1}\frac{M^mt^{m-1}}{m!}\Bigr)\Bigl(\sum_{j\ge0}\frac{B_jt^j}{j!}\Bigr).$$
+The coefficient of $\frac{t^k}{k!}$ on the left is $\sum_aa^k$. On the right, it is $k!$ times the sum over $j+m-1=k$ of $\frac{M^m}{m!}\frac{B_j}{j!}$, that is,
+$$\sum_{j=0}^k\frac{k!}{j!\,(k+1-j)!}B_jM^{k+1-j}=\sum_{j=0}^k\binom kj\frac{B_jM^{k+1-j}}{k+1-j}.$$
+<span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-vsc"><div class="bar"><span class="hd"><b>Theorem 35.9</b> (The theorem of von Staudt and Clausen, 1840)</span><span class="src"><a class="cite" href="#b-ir90">[IR90, Ch. 15]</a><a class="cite" href="#b-was97">[Was97, Ch. 5]</a></span></div><div class="bd">
+<p>Let $p$ be an odd prime and $k\ge2$ even. Then $pB_k\in\mathbb Z_p$, and
+$$pB_k\equiv\begin{cases}-1\pmod p,&(p-1)\mid k,\\[2pt]0\pmod p,&(p-1)\nmid k.\end{cases}$$
+In particular $B_k\in\mathbb Z_p$ when $(p-1)\nmid k$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Power sums modulo $p$.</i> Let $g$ be a primitive root modulo $p$, and $S=\sum_{a=1}^{p-1}a^k\equiv\sum_{i=0}^{p-2}g^{ik}$. If $(p-1)\mid k$, every term is $1$ modulo $p$, so $S\equiv p-1\equiv-1$. Otherwise $g^k\not\equiv1$, and $(g^k-1)S\equiv g^{k(p-1)}-1\equiv0$, so $S\equiv0$.</p>
+<p><i>Step 2. Induction.</i> We prove by induction on $k\ge0$ that $v_p(B_k)\ge-1$. This holds for $B_0=1$, $B_1=-\frac12$, and for odd $k\ge3$, where $B_k=0$. Let $k\ge2$ be even and assume it for all $j\lt k$. Apply <a href="#l-faul">Lemma 35.8</a> with $M=p$,
+$$\sum_{a=0}^{p-1}a^k=pB_k+\sum_{j=0}^{k-1}T_j,\qquad T_j=\binom kj\frac{B_j\,p^{r}}{r},\quad r=k+1-j\ge2.$$
+For $r\ge2$ we have $r-v_p(r)\ge2$, since either $v_p(r)=0$, or $v=v_p(r)\ge1$ and $r\ge p^v\ge3^v\ge v+2$. Hence, by the induction hypothesis,
+$$v_p(T_j)\ge-1+r-v_p(r)\ge1.$$
+So $pB_k\equiv\sum_{a=1}^{p-1}a^k\pmod{p\mathbb Z_p}$, and Step 1 gives the congruence. It shows in particular that $pB_k\in\mathbb Z_p$, completing the induction. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-plim"><div class="bar"><span class="hd"><b>Theorem 35.10</b> (A $p$-adic limit formula for Bernoulli numbers)</span><span class="src"><a class="cite" href="#b-was97">[Was97, Ch. 5]</a><a class="cite" href="#b-kob84">[Kob84, Ch. II]</a></span></div><div class="bd">
+<p>For every $k\ge1$, in $\mathbb Q_p$,
+$$B_k=\lim_{N\to\infty}\frac1{p^N}\sum_{a=0}^{p^N-1}a^k,\qquad(1-p^{k-1})B_k=\lim_{N\to\infty}\frac1{p^N}\sum_{\substack{0\lt a\lt p^N\\p\nmid a}}a^k.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Apply <a href="#l-faul">Lemma 35.8</a> with $M=p^N$ and divide by $M$,
+$$\frac1{p^N}\sum_{a=0}^{p^N-1}a^k-B_k=\sum_{j=0}^{k-1}\binom kj\frac{B_j\,p^{N(k-j)}}{k+1-j}.$$
+By Step 2 of the proof of <a href="#t-vsc">Theorem 35.9</a>, $v_p(B_j)\ge-1$, and $v_p(k+1-j)\le\log_p(k+1)$, so the term with index $j$ has valuation at least $N(k-j)-1-\log_p(k+1)$, which tends to infinity with $N$, since $k-j\ge1$. This proves the first formula.</p>
+<p>For the second, the terms with $p\mid a$ are $a=pb$ with $0\le b\lt p^{N-1}$, and they contribute
+$$\frac1{p^N}\sum_{b=0}^{p^{N-1}-1}(pb)^k=p^{k-1}\cdot\frac1{p^{N-1}}\sum_{b=0}^{p^{N-1}-1}b^k\longrightarrow p^{k-1}B_k$$
+by the first formula. Subtracting gives $(1-p^{k-1})B_k$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The factor $1-p^{k-1}$ is the Euler factor at $p$ of $\zeta(1-k)$, and <a href="#t-plim">Theorem 35.10</a> shows that removing it makes the value an integral over $\mathbb Z_p^\times$ of the function $a\mapsto a^k$, in a regularised sense. Since $a^k$ depends $p$-adically continuously on $k$ when $a\in\mathbb Z_p^\times$ and $k$ runs over a residue class modulo $p-1$, the values $(1-p^{k-1})B_k$ inherit this continuity, once a further regularisation removes the factor $\frac1{p^N}$. This is the content of the next theorem. Figure 1 shows the convergence in <a href="#t-plim">Theorem 35.10</a>, digit by digit.</p>
+
+<figure class="viz" data-title="p-adic convergence"><canvas id="pdCv" height="300" aria-label="p-adic digits of the approximations to a Bernoulli number with its Euler factor removed"></canvas>
+<div class="ctl"><label>prime and weight <select id="pdS"><option value="0" selected>p = 5, k = 2</option><option value="1">p = 7, k = 4</option><option value="2">p = 11, k = 6</option><option value="3">p = 13, k = 10</option></select></label> <button class="pri" id="pdPlay">Approximate</button><span class="out" id="pdOut"></span></div>
+<figcaption><b>Figure 1.</b> Row $N$ shows the first ten $p$-adic digits, lowest first, of $y_N=p^{-N}\sum_{0\lt a\lt p^N,\,p\nmid a}a^k$, computed exactly, and the last row shows those of the limit $(1-p^{k-1})B_k$, for instance $(1-5)\cdot\frac16=-\frac23$ in $\mathbb Z_5$. A digit is green when it agrees with the limit. By the proof of <a href="#t-plim">Theorem 35.10</a>, the number of agreeing digits grows at least linearly in $N$, and the readout reports it.</figcaption></figure>
+
+<div class="box thm" id="t-kl"><div class="bar"><span class="hd"><b>Theorem 35.11</b> (Kummer congruences and the Kubota–Leopoldt $p$-adic zeta function)</span><span class="src"><a class="cite" href="#b-kl64">[KL64]</a><a class="cite" href="#b-was97">[Was97, Ch. 5]</a><a class="cite" href="#b-kob84">[Kob84, Ch. II]</a></span></div><div class="bd">
+<p>Let $p$ be an odd prime. If $k,k'\ge2$ are even, not divisible by $p-1$, and $k\equiv k'\pmod{(p-1)p^m}$, then
+$$(1-p^{k-1})\frac{B_k}k\equiv(1-p^{k'-1})\frac{B_{k'}}{k'}\pmod{p^{m+1}}.$$
+More precisely, for each even residue class $i$ modulo $p-1$ there is a continuous function $\zeta_{p,i}$ on $\mathbb Z_p$, minus the point $1$ when $i=0$, such that
+$$\zeta_{p,i}(1-k)=-(1-p^{k-1})\frac{B_k}k=(1-p^{k-1})\zeta(1-k)$$
+for every $k\ge2$ with $k\equiv i\pmod{p-1}$. For $i=0$ it has a simple pole at $s=1$ with residue $1-\frac1p$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix an integer $c>1$ prime to $p$. A regularised form of <a href="#t-plim">Theorem 35.10</a>, due to Mazur, shows that there is a $\mathbb Z_p$-valued measure $E_c$ on $\mathbb Z_p^\times$ with
+$$\int_{\mathbb Z_p^\times}x^{k-1}\,dE_c(x)=-(1-c^k)(1-p^{k-1})\frac{B_k}k\qquad(k\ge1).$$
+If $k\equiv k'\pmod{(p-1)p^m}$, then $x^{k-1}\equiv x^{k'-1}\pmod{p^{m+1}}$ for every $x\in\mathbb Z_p^\times$, since $(\mathbb Z/p^{m+1})^\times$ has order $(p-1)p^m$, and integrating against a $\mathbb Z_p$-valued measure preserves this congruence. Choosing $c$ to be a primitive root modulo $p$, the factor $1-c^k$ is a unit when $(p-1)\nmid k$, and it is congruent to $1-c^{k'}$ modulo $p^{m+1}$, which gives the congruences. The function $\zeta_{p,i}(s)$ is defined by integrating $x\mapsto\omega(x)^{i-1}\langle x\rangle^{-s}$, where $\omega(x)$ is the root of unity congruent to $x$ and $\langle x\rangle=x/\omega(x)$, and dividing by $1-c^{1-s}$ in the same sense. See [Was97, Ch. 5, Ch. 12]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box def" id="d-reg"><div class="bar"><span class="hd"><b>Definition 35.12</b> (Regular and irregular primes)</span><span class="src"><a class="cite" href="#b-was97">[Was97, Ch. 5–6]</a></span></div><div class="bd">
+<p>An odd prime $p$ is <b>regular</b> if $p$ does not divide the class number of the cyclotomic field $\mathbb Q(\zeta_p)$, and <b>irregular</b> otherwise. A pair $(p,k)$, with $k$ even and $2\le k\le p-3$, is an <b>irregular pair</b> if $p$ divides the numerator of $B_k$, and the number of such $k$ is the <b>index of irregularity</b> of $p$.</p></div></div>
+
+<div class="box thm" id="t-kummer"><div class="bar"><span class="hd"><b>Theorem 35.13</b> (Kummer's criterion and the Herbrand–Ribet theorem)</span><span class="src"><a class="cite" href="#b-was97">[Was97, Ch. 5–6]</a><a class="cite" href="#b-rib76">[Rib76]</a></span></div><div class="bd">
+<p>An odd prime $p$ is irregular if and only if it has an irregular pair. More precisely, let $A$ be the $p$-part of the class group of $\mathbb Q(\zeta_p)$, decomposed under $\operatorname{Gal}(\mathbb Q(\zeta_p)/\mathbb Q)\cong(\mathbb Z/p)^\times$ into eigenspaces $A_j$ for the characters $\omega^j$. For even $k$ with $2\le k\le p-3$,
+$$A_{1-k}\ne0\iff p\mid B_k.$$
+If $p$ is regular, the equation $x^p+y^p=z^p$ has no solution in nonzero integers.</p></div>
+<details><summary>Proof</summary><div>
+<p>Kummer proved the criterion in 1850 via the analytic class number formula for $\mathbb Q(\zeta_p)$, in which the relative class number is a product of generalised Bernoulli numbers $B_{1,\omega^{j}}$, each congruent modulo $p$ to $\frac{B_{j+1}}{j+1}$ by <a href="#t-kl">Theorem 35.11</a>. Herbrand proved in 1932 that $A_{1-k}\ne0$ implies $p\mid B_k$, using Stickelberger's theorem. Ribet proved the converse in 1976 by constructing, from a congruence between an Eisenstein series of weight $k$ and a cusp form modulo $p$, an unramified extension of $\mathbb Q(\zeta_p)$ with the required Galois action [Rib76]. Kummer's proof of Fermat's Last Theorem for regular $p$ uses the factorisation $x^p+y^p=\prod_j(x+\zeta_p^jy)$ in $\mathbb Z[\zeta_p]$, in which the ideals $(x+\zeta_p^jy)$ are coprime $p$-th powers, hence principal when $p\nmid h$. See [Was97, Ch. 1, Ch. 6]. <span class="qed">∎</span></p></div></details></div>
+
+<p>The first irregular prime is $37$, which divides the numerator of $B_{32}$. Jensen proved in 1915 that there are infinitely many irregular primes, but it is not known whether infinitely many primes are regular. If the numerators of $B_2,\ldots,B_{p-3}$ behaved like random residues modulo $p$, the probability that $p$ is regular would be $(1-\frac1p)^{(p-3)/2}\to e^{-1/2}\approx0.607$, Siegel's heuristic, and this agrees well with the data in Figure 2. The Main Conjecture of Iwasawa theory, proved by Mazur and Wiles in 1984, identifies the Kubota–Leopoldt functions with characteristic power series of Iwasawa chapters of class groups up the cyclotomic tower [MW84].</p>
+
+<figure class="viz" data-title="Irregular primes"><canvas id="irCv" height="300" aria-label="Irregular pairs, with p on the horizontal axis and k divided by p on the vertical axis"></canvas>
+<div class="ctl"><label>primes up to <select id="irP"><option value="1000" selected>1000</option><option value="2000">2000</option></select></label> <button class="pri" id="irPlay">Search</button><span class="out" id="irOut"></span></div>
+<figcaption><b>Figure 2.</b> Each dot is an irregular pair $(p,k)$, plotted at $(p,\,k/p)$, found by computing $B_k/k!$ modulo $p$ for all even $k\le p-3$ from the reciprocal of the power series $\sum_{n\ge0}\frac{t^n}{(n+1)!}$, which is legitimate because all factorials involved are prime to $p$. The pairs are spread evenly in $k/p$, and the readout compares the proportion of regular primes with Siegel's prediction $e^{-1/2}$.</figcaption></figure>
+
+<div class="box rem" id="ex-35-3-1"><div class="bar"><span class="hd"><b>Example</b> (Bernoulli numbers and power sums)</span></div><div class="bd"><p><a href="#l-faul">Lemma 35.8</a> with $M=10$ and $k=2$ reads $\sum_{a=0}^9a^2=\frac{B_0M^3}3+B_1M^2+B_2M=\frac{1000}3-50+\frac{10}6=285$. Von Staudt–Clausen, <a href="#t-vsc">Theorem 35.9</a>, is visible in $B_2=\frac16$, $B_4=-\frac1{30}$ and $B_{12}=-\frac{691}{2730}$, whose denominators are $\prod_{(p-1)\mid k}p$, namely $6$, $30$ and $2\cdot3\cdot5\cdot7\cdot13=2730$.</p></div></div>
+<div class="box rem" id="ex-35-3-2"><div class="bar"><span class="hd"><b>Example</b> (Kummer congruences for $p=5$)</span></div><div class="bd"><p>For $k=2$, $(1-5)\frac{B_2}2=-\frac13$. For $k'=6\equiv2\pmod4$, $(1-5^5)\frac{B_6}6=-\frac{781}{63}$, and the difference has $5$-adic valuation $1$. For $k'=22\equiv2\pmod{20}$, the difference has valuation $2$, as <a href="#t-kl">Theorem 35.11</a> predicts with $m=1$.</p></div></div>
+<div class="box exr" id="sx-35-3-1"><div class="bar"><span class="hd"><b>Exercise 35.3.1</b></span></div><div class="bd"><p>Verify <a href="#t-vsc">Theorem 35.9</a> for $B_2$ with $p=3$ and for $B_4$ with $p=5$ and $p=7$.</p></div>
+<details><summary>Solution</summary><div><p>$3B_2=\frac12\equiv2\equiv-1\pmod3$, since $2\mid2$. $5B_4=-\frac16\equiv-1\pmod5$, since $4\mid4$. $7B_4=-\frac7{30}\equiv0\pmod7$, since $6\nmid4$.</p></div></details></div>
+<div class="box exr" id="sx-35-3-2"><div class="bar"><span class="hd"><b>Exercise 35.3.2</b></span></div><div class="bd"><p>Use the formula $\sum_{a=0}^{M-1}a^2=\frac{(M-1)M(2M-1)}6$ to check the first limit of <a href="#t-plim">Theorem 35.10</a> for $k=2$.</p></div>
+<details><summary>Solution</summary><div><p>$\frac1M\sum_{a\lt M}a^2=\frac{(M-1)(2M-1)}6$. With $M=p^N\to0$ in $\mathbb Q_p$, this tends to $\frac{(-1)(-1)}6=\frac16=B_2$.</p></div></details></div>
+<div class="box exr" id="sx-35-3-3"><div class="bar"><span class="hd"><b>Exercise 35.3.3</b></span></div><div class="bd"><p>Which primes below $100$ are irregular, and with which $k$?</p></div>
+<details><summary>Solution</summary><div><p>Checking the numerators of $B_k$ for even $k\le p-3$ gives exactly $37$, $59$ and $67$, with $37\mid B_{32}$, $59\mid B_{44}$ and $67\mid B_{58}$. By <a href="#t-kummer">Theorem 35.13</a> these are the irregular primes below $100$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Hensel introduced $p$-adic numbers in 1897, by analogy with Laurent expansions of algebraic functions, and Ostrowski classified the absolute values on $\mathbb Q$ in 1916. Chevalley introduced idèles in 1936 to give class field theory a form without analysis, and Weil introduced adèles and used them for the theory of algebraic groups. In his Princeton thesis of 1950, supervised by Artin, Tate proved the analytic continuation and functional equation of all Hecke $L$-functions by harmonic analysis on the adèles, and Iwasawa found the same theory independently.</p>
+<p>The congruences of Kummer date from 1851, and the theorem of von Staudt and Clausen from 1840, proved independently by both. Kubota and Leopoldt constructed $p$-adic $L$-functions in 1964 [KL64], Iwasawa related them to class groups in cyclotomic towers from 1959 onward, and Mazur and Wiles proved Iwasawa's Main Conjecture in 1984 [MW84], with a different proof by Rubin using Kolyvagin's Euler systems. Ribet's construction of 1976 was an early instance of the use of congruences between modular forms that led, through Mazur's work on the Eisenstein ideal, to the proof of Fermat's Last Theorem by Wiles and Taylor in 1995.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that the series $\sum_{n\ge0}n!$ converges in $\mathbb Q_p$ for every prime $p$.</p></div>
+<details><summary>Solution</summary><div>
+<p>In a non-archimedean complete field, a series converges if and only if its terms tend to $0$, because the partial sums then form a Cauchy sequence by the ultrametric inequality. Here $v_p(n!)\ge\lfloor n/p\rfloor\to\infty$, so $|n!|_p\to0$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Given $B_{12}=-\frac{691}{2730}$, show that $(691,12)$ is an irregular pair, and relate this to Ramanujan's congruence for $\tau(n)$ in Chapter 27.</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $691$ is prime, $12\le691-3$, and $691$ divides the numerator of $B_{12}$, the pair is irregular, so $691$ is an irregular prime. The same numerator appears in the Eisenstein series $E_{12}=1+\frac{65520}{691}\sum\sigma_{11}(n)q^n$, and the congruence $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$ expresses a congruence between the cusp form $\Delta$ and $E_{12}$, which is exactly the input of Ribet's proof in <a href="#t-kummer">Theorem 35.13</a>.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that $\mathbb Z$ is dense in $\mathbb Z_p$, and that $\mathbb Q$ is dense in $\mathbb Q_p$.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $x=\sum_{i\ge0}a_ip^i\in\mathbb Z_p$, the integers $x_N=\sum_{i\lt N}a_ip^i$ satisfy $|x-x_N|_p\le p^{-N}\to0$. For $x\in\mathbb Q_p$, write $x=p^{-m}u$ with $u\in\mathbb Z_p$, and approximate $u$ by integers, which gives rationals $p^{-m}u_N$ converging to $x$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Check <a href="#l-prod">Lemma 35.3</a> for $x=-\frac{90}{49}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $90=2\cdot3^2\cdot5$ and $49=7^2$. Hence $|x|_\infty=\frac{90}{49}$, $|x|_2=\frac12$, $|x|_3=\frac19$, $|x|_5=\frac15$, $|x|_7=7^2=49$, and $|x|_p=1$ for every other prime. The product is
+$$\frac{90}{49}\cdot\frac12\cdot\frac19\cdot\frac15\cdot49=\frac{90}{49}\cdot\frac1{90}\cdot49=1.$$
+The sign of $x$ plays no role, and the formula expresses that the archimedean size of a rational number is exactly compensated by its $p$-adic sizes.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Check <a href="#t-vsc">Theorem 35.9</a> for $B_{12}=-\frac{691}{2730}$, by verifying that $B_{12}+\sum_{(p-1)\mid12}\frac1p$ is an integer.</p></div>
+<details><summary>Solution</summary><div>
+<p>The primes with $(p-1)\mid12$ are $2,3,5,7,13$, and $2730=2\cdot3\cdot5\cdot7\cdot13$ is their product. Then
+$$\frac12+\frac13+\frac15+\frac17+\frac1{13}=\frac{1365+910+546+390+210}{2730}=\frac{3421}{2730},$$
+and $B_{12}+\frac{3421}{2730}=\frac{-691+3421}{2730}=\frac{2730}{2730}=1$. For each such $p$, $pB_{12}\equiv-1\pmod p$, for instance $13B_{12}=-\frac{691}{210}$, and $-691\cdot210^{-1}\equiv-1\pmod{13}$ since $691\equiv2$ and $210\equiv2\pmod{13}$. For $p=11$, with $10\nmid12$, $B_{12}$ is an $11$-adic integer, consistent with $11\nmid2730$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Check <a href="#t-kl">Theorem 35.11</a> for $p=5$ with $k=2$, $k'=6$ and $k''=22$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Put $f(k)=(1-5^{k-1})\frac{B_k}k$. With $B_2=\frac16$, $B_6=\frac1{42}$ and $B_{22}=\frac{854513}{138}$, we get $f(2)=-\frac13$, $f(6)=-\frac{781}{63}$ and $f(22)=-\frac{9260535240173320423}{69}$. Since $6\equiv2\pmod4$, the theorem with $m=0$ predicts $f(2)\equiv f(6)\pmod5$, and indeed both reduce to $3$ modulo $5$, using $3^{-1}\equiv2$ and $63\equiv3$, $781\equiv1$. Since $22\equiv2\pmod{20}$, the case $m=1$ predicts $f(2)\equiv f(22)\pmod{25}$, and both reduce to $8$ modulo $25$, while $f(6)\equiv13\pmod{25}$ shows that the congruence for $(2,6)$ does not hold modulo $25$. These congruences are the continuity of $\zeta_{5,2}$ at $s=-1$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Construct the $5$-adic integer $x$ with $x^2=-1$ and $x\equiv2\pmod5$, by finding its residues modulo $5^n$ for $n\le5$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Start with $x_1=2$, since $2^2+1=5$. Given $x_n$ with $x_n^2\equiv-1\pmod{5^n}$, look for $x_{n+1}=x_n+t5^n$. Then $x_{n+1}^2+1\equiv x_n^2+1+2tx_n5^n\pmod{5^{n+1}}$, and since $2x_n\equiv4\not\equiv0\pmod5$, there is exactly one $t\in\{0,\ldots,4\}$ that works. This gives
+$$x_2=7,\quad x_3=57,\quad x_4=182,\quad x_5=2057,$$
+for instance $182^2+1=33125=5^4\cdot53$. The sequence converges in $\mathbb Z_5$ to a root of $x^2+1$, with $5$-adic digits $2,1,2,1,3,\ldots$. So $\mathbb Q_5$ contains $\sqrt{-1}$, while $\mathbb Q_3$ does not, since $-1$ is not a square modulo $3$. The local field depends on the prime, a fact used in Chapter 41.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Use <a href="#t-plim">Theorem 35.10</a> with $k=2$ and $p=3$ to compute $B_2$ as a $3$-adic limit, using the closed form for $\sum a^2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $M=3^N$, $\sum_{a=0}^{M-1}a^2=\frac{(M-1)M(2M-1)}6$, so
+$$\frac1M\sum_{a=0}^{M-1}a^2=\frac{(M-1)(2M-1)}6.$$
+As $N\to\infty$, $M=3^N\to0$ in $\mathbb Q_3$, so the right side tends to $\frac{(-1)(-1)}6=\frac16=B_2$. The convergence is in the $3$-adic sense, although $\frac16$ is not a $3$-adic integer. Over the reals the same expression tends to infinity. The point of <a href="#t-plim">Theorem 35.10</a> is that Bernoulli numbers are $p$-adic averages of the functions $a^k$, which is the start of $p$-adic integration and of the Kubota–Leopoldt function.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Find the irregular primes below $100$ by checking <a href="#d-reg">Definition 35.12</a> directly, and state what <a href="#t-kummer">Theorem 35.13</a> says for $p=37$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For each odd prime $p\lt100$ and even $k$ with $2\le k\le p-3$, test whether $p$ divides the numerator of $B_k$. The only irregular pairs are $(37,32)$, $(59,44)$ and $(67,58)$, so the irregular primes below $100$ are $37$, $59$ and $67$, each of index $1$. All other odd primes below $100$ are regular, so Kummer's theorem proves Fermat's last theorem for those exponents. For $p=37$, <a href="#t-kummer">Theorem 35.13</a> with $k=32$ says $A_{1-32}=A_{-31}\ne0$, and since $-31\equiv5\pmod{36}$, the $\omega^5$-eigenspace of the $37$-part of the class group of $\mathbb Q(\zeta_{37})$ is nonzero. In fact the class number of $\mathbb Q(\zeta_{37})$ is $37$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-gou20">[Gou20] F. Q. Gouvêa, <i>p-adic Numbers. An Introduction</i>, 3rd ed., Universitext, Springer, 2020.</li>
+<li id="b-ir90">[IR90] K. Ireland, M. Rosen, <i>A Classical Introduction to Modern Number Theory</i>, 2nd ed., Graduate Texts in Mathematics 84, Springer, 1990.</li>
+<li id="b-kl64">[KL64] T. Kubota, H.-W. Leopoldt, Eine p-adische Theorie der Zetawerte. I. Einführung der p-adischen Dirichletschen L-Funktionen, <i>J. Reine Angew. Math.</i> 214/215 (1964), 328–339.</li>
+<li id="b-kob84">[Kob84] N. Koblitz, <i>p-adic Numbers, p-adic Analysis, and Zeta-Functions</i>, 2nd ed., Graduate Texts in Mathematics 58, Springer, 1984.</li>
+<li id="b-mw84">[MW84] B. Mazur, A. Wiles, Class fields of abelian extensions of Q, <i>Invent. Math.</i> 76 (1984), 179–330.</li>
+<li id="b-neu99">[Neu99] J. Neukirch, <i>Algebraic Number Theory</i>, Grundlehren 322, Springer, 1999.</li>
+<li id="b-ost16">[Ost16] A. Ostrowski, Über einige Lösungen der Funktionalgleichung φ(x)·φ(y)=φ(xy), <i>Acta Math.</i> 41 (1916), 271–284.</li>
+<li id="b-rib76">[Rib76] K. A. Ribet, A modular construction of unramified p-extensions of Q(μ<sub>p</sub>), <i>Invent. Math.</i> 34 (1976), 151–162.</li>
+<li id="b-rv99">[RV99] D. Ramakrishnan, R. J. Valenza, <i>Fourier Analysis on Number Fields</i>, Graduate Texts in Mathematics 186, Springer, 1999.</li>
+<li id="b-tat67">[Tat67] J. T. Tate, Fourier analysis in number fields and Hecke's zeta-functions, in <i>Algebraic Number Theory</i>, J. W. S. Cassels and A. Fröhlich, eds., Academic Press, 1967, 305–347.</li>
+<li id="b-was97">[Was97] L. C. Washington, <i>Introduction to Cyclotomic Fields</i>, 2nd ed., Graduate Texts in Mathematics 83, Springer, 1997.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- 1. p-adic digits ---------- */
+{
+  const get=canvas('pdCv');const DG=10;const cache={};
+  const PAIRS=[[5,2,1n,6n,8],[7,4,-1n,30n,6],[11,6,1n,42n,5],[13,10,5n,66n,5]];
+  const inv=(a,m)=>{a=((a%m)+m)%m;let g=m,x=0n,y=a,u=1n;while(y){const q=g/y;[g,y]=[y,g-q*y];[x,u]=[u,x-q*u]}return ((x%m)+m)%m};
+  const digs=(v,p)=>{const out=[];for(let i=0;i<DG;i++){out.push(Number(v%p));v/=p}return out};
+  const data=i=>{if(cache[i])return cache[i];const [pp,kk,bn,bd,NM]=PAIRS[i];const p=BigInt(pp),k=BigInt(kk);const mod=p**BigInt(DG);
+    const lim=(((1n-p**(k-1n))*bn)%mod+mod)%mod*inv(bd,mod)%mod;const L=digs(lim,p);const rows=[];
+    for(let N=1;N<=NM;N++){const M=p**BigInt(N);const big=M*mod;let s=0n;for(let a=1n;a<M;a++){if(a%p===0n)continue;let t=1n;for(let e=0n;e<k;e++)t=t*a%big;s+=t}s%=big;const ok=s%M===0n;const y=(s/M)%mod;const d=digs(y,p);let ag=0;while(ag<DG&&d[ag]===L[ag])ag++;rows.push({N,d,ag,ok})}
+    return cache[i]={rows,L,p:pp,k:kk}};
+  const w=widget('pdCv',t=>{const i=+$('pdS').value;const D=data(i);const [x,W,H]=get();const L=70,R=W-12,Tp=10,B=H-10;const nr=D.rows.length+1;const cw=(R-L)/DG,ch=(B-Tp)/nr;
+    const show=Math.max(1,Math.min(D.rows.length,Math.ceil(t*D.rows.length)));x.font='13px system-ui';x.textAlign='center';x.textBaseline='middle';
+    const cell=(r,j,dgt,good,lab)=>{const X=L+j*cw,Y=Tp+r*ch;x.fillStyle=good?alpha(C.lem,0.55):alpha(C.mute,0.18);x.fillRect(X+2,Y+2,cw-4,ch-4);x.fillStyle=C.ink;x.fillText(String(dgt),X+cw/2,Y+ch/2)};
+    for(let r=0;r<show;r++){const R0=D.rows[r];x.textAlign='right';x.fillStyle=C.ink;x.fillText('N = '+R0.N,L-8,Tp+r*ch+ch/2);x.textAlign='center';for(let j=0;j<DG;j++)cell(r,j,R0.d[j],j<R0.ag)}
+    x.textAlign='right';x.fillStyle=C.thm;x.fillText('limit',L-8,Tp+(nr-1)*ch+ch/2);x.textAlign='center';for(let j=0;j<DG;j++){const X=L+j*cw,Y=Tp+(nr-1)*ch;x.fillStyle=alpha(C.thm,0.25);x.fillRect(X+2,Y+2,cw-4,ch-4);x.fillStyle=C.ink;x.fillText(String(D.L[j]),X+cw/2,Y+ch/2)}
+    const R1=D.rows[show-1];$('pdOut').textContent=`p = ${D.p}, k = ${D.k}, N = ${R1.N}, the first ${R1.ag} digits agree with (1 − p^{k−1})B_k`+(R1.ok?'':' (sum not divisible by p^N)');
+  });
+  const play=()=>anim('pd',5000,t=>{w.t=t;w.draw(t)});$('pdPlay').onclick=play;$('pdS').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. irregular primes ---------- */
+{
+  const get=canvas('irCv');const cache={};
+  const data=P=>{if(cache[P])return cache[P];const sv=new Uint8Array(P+1);const ps=[];for(let n=2;n<=P;n++){if(sv[n])continue;if(n>=5)ps.push(n);for(let m=n*n;m<=P;m+=n)sv[m]=1}
+    const pairs=[],idx=[];
+    for(const p of ps){const pw=(b,e)=>{let r=1;b%=p;while(e>0){if(e&1)r=r*b%p;b=b*b%p;e>>=1}return r};const n=p-3;const c=new Array(n+1);let f=1;for(let i=0;i<=n;i++){f=f*(i+1)%p;c[i]=pw(f,p-2)}
+      const b=new Array(n+1);b[0]=1;for(let m=1;m<=n;m++){let s=0;for(let i=1;i<=m;i++)s=(s+c[i]*b[m-i])%p;b[m]=(p-s)%p}
+      let cnt=0;for(let k=2;k<=n;k+=2)if(b[k]===0){pairs.push([p,k]);cnt++}idx.push([p,cnt])}
+    return cache[P]={ps,pairs,idx}};
+  const w=widget('irCv',t=>{const P=+$('irP').value;const D=data(P);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0,P),PY=xmap(B,Tp,0,1);
+    axes(x,L,R,Tp,B,[0,P/2,P].map(v=>[PX(v),String(v)]),[0,0.5,1].map(v=>[PY(v),String(v)]));const pm=Math.max(5,t*P);
+    x.fillStyle=C.thm;let ir=0,tot=0,first=[],mx=0;for(const [p,c] of D.idx){if(p>pm)break;tot++;if(c>0){ir++;if(first.length<8)first.push(p)}if(c>mx)mx=c}
+    for(const [p,k] of D.pairs){if(p>pm)break;x.beginPath();x.arc(PX(p),PY(k/p),2.6,0,7);x.fill()}
+    $('irOut').textContent=`${tot} primes from 5 to ${Math.floor(pm)}, ${ir} irregular, proportion regular ${(1-ir/Math.max(1,tot)).toFixed(3)} against e^{−1/2} = 0.607, first irregular primes ${first.join(', ')}, largest index ${mx}`;
+  });
+  const play=()=>anim('ir',6000,t=>{w.t=t;w.draw(t)});$('irPlay').onclick=play;$('irP').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 33</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 33: trace functions, Gauss sums and complete character sums, the Riemann Hypothesis over finite fields as quasi-orthogonality, the discrete Fourier transform and completion, Kloosterman sums and their correlations, and trace functions over the primes, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md on"><a href="module-33.html#start"><b>33</b>Trace functions</a><ol id="toc"></ol></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 33</p>
+<h1>Trace Functions</h1>
+
+</div>
+<p class="lede">Many of the deepest arguments in analytic number theory end with a complete exponential sum over a finite field, a Gauss sum, a Kloosterman sum, or a sum of a character over the values of a polynomial. The functions that appear in these sums are trace functions of $\ell$-adic sheaves, and the Riemann Hypothesis over finite fields, proved by Weil for curves and by Deligne in general, says that such functions behave like orthonormal vectors in the space of functions on $\mathbb F_p$, up to errors of size $p^{-1/2}$.</p>
+<p>This chapter develops the part of the theory that an analytic number theorist uses. We prove the classical evaluations of Gauss sums and quadratic character sums, set up the discrete Fourier transform and the completion method in a form that applies to every trace function, compute the Fourier transform of the Kloosterman sum exactly, and derive from it exact correlation identities. The deep input, the Riemann Hypothesis of Deligne, is stated and cited. We end with the theorem of Fouvry, Kowalski and Michel on sums of trace functions over the primes.</p>
+<p><i>Notation.</i> Throughout, $p$ is an odd prime, $e(z)=e^{2\pi iz}$, and for $x\in\mathbb F_p^\times$ we write $\bar x$ for the inverse of $x$ in $\mathbb F_p$. We identify functions on $\mathbb F_p$ with $p$-periodic functions on $\mathbb Z$.</p>
+<p><i>Prerequisites.</i> Chapter 5 for characters and Gauss sums, and Chapter 30 for Kloosterman sums.</p>
+</section>
+
+<!-- 33.1 -->
+<section class="sec" id="complete" data-t="Complete sums">
+<h2><span class="num">33.1</span>Trace functions and complete sums</h2>
+
+<div class="box def" id="d-trace"><div class="bar"><span class="hd"><b>Definition 33.1</b> (Trace functions)</span><span class="src"><a class="cite" href="#b-fkms19">[FKMS19, §§1–3]</a><a class="cite" href="#b-kat88">[Kat88, Ch. 4]</a></span></div><div class="bd">
+<p>A <b>trace function</b> modulo $p$ is a function $K\colon\mathbb F_p\to\mathbb C$ which, at every point $x$ outside a finite set of singularities, is the trace of the Frobenius element at $x$ acting on the stalk of a middle-extension $\ell$-adic sheaf $\mathcal F$ on the affine line over $\mathbb F_p$, transported to $\mathbb C$ by a fixed isomorphism $\overline{\mathbb Q}_\ell\cong\mathbb C$. The sheaf is <b>pure of weight $0$</b> when every eigenvalue of Frobenius at every point outside the singularities has absolute value $1$. The <b>conductor</b> of $\mathcal F$ is
+$$\operatorname{cond}(\mathcal F)=\operatorname{rank}(\mathcal F)+\sum_{x}\bigl(1+\operatorname{Swan}_x(\mathcal F)\bigr),$$
+where $x$ runs over the singularities of $\mathcal F$ in $\mathbb P^1(\overline{\mathbb F}_p)$. It measures the complexity of $K$, and every estimate below is uniform in $p$ when the conductor is bounded.</p></div></div>
+
+<p>The construction of sheaves is beyond this book, and we shall never need it. What we use are the following examples, whose conductors are bounded in terms of the degrees of the polynomials involved, together with the Riemann Hypothesis, which is stated as <a href="#t-rh">Theorem 33.5</a>.</p>
+<ul>
+<li>For a polynomial $f\in\mathbb F_p[X]$, the function $K(x)=e(f(x)/p)$, the trace function of an Artin–Schreier sheaf.</li>
+<li>For a nontrivial Dirichlet character $\chi$ modulo $p$ and a polynomial $g$, the function $K(x)=\chi(g(x))$, the trace function of a Kummer sheaf.</li>
+<li>The normalised Kloosterman sum, defined for $x\in\mathbb F_p$ by
+$$\operatorname{Kl}(x)=-\frac1{\sqrt p}\sum_{y\in\mathbb F_p^\times}e\Bigl(\frac{xy+\bar y}p\Bigr)=-\frac{S(x,1;p)}{\sqrt p},$$
+the trace function of the Kloosterman sheaf of Deligne, which has rank $2$ and conductor $5$. By Weil's bound, <a href="module-30.html#t-weil">Theorem 30.4</a>, the inequality $|\operatorname{Kl}(x)|\le2$ holds for every $x\in\mathbb F_p^\times$, and $\operatorname{Kl}(0)=p^{-1/2}$.</li>
+</ul>
+
+<div class="box thm" id="t-gauss"><div class="bar"><span class="hd"><b>Theorem 33.2</b> (Absolute value of Gauss sums)</span><span class="src"><a class="cite" href="#b-ir90">[IR90, Ch. 8]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 2]</a></span></div><div class="bd">
+<p>Let $\chi$ be a nontrivial Dirichlet character modulo $p$, and let $\tau(\chi)=\sum_{x\in\mathbb F_p}\chi(x)e(x/p)$ be its Gauss sum. Then $|\tau(\chi)|=\sqrt p$. More generally, for every $a\in\mathbb F_p$, we have
+$$\sum_{x\in\mathbb F_p}\chi(x)e\Bigl(\frac{ax}p\Bigr)=\bar\chi(a)\tau(\chi),$$
+which is $0$ when $a=0$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Suppose first that $a\ne0$. Substituting $x=\bar a u$, which permutes $\mathbb F_p^\times$, and using $\chi(\bar au)=\bar\chi(a)\chi(u)$, we get
+$$\sum_x\chi(x)e\Bigl(\frac{ax}p\Bigr)=\bar\chi(a)\sum_u\chi(u)e\Bigl(\frac up\Bigr)=\bar\chi(a)\tau(\chi).$$
+When $a=0$, the sum is $\sum_x\chi(x)=0$, since $\chi$ is nontrivial, and this also equals $\bar\chi(0)\tau(\chi)=0$.</p>
+<p>Now take absolute values squared and sum over $a\in\mathbb F_p$. On the right, the sum is $(p-1)|\tau(\chi)|^2$, since $|\bar\chi(a)|=1$ for $a\ne0$. On the left, expanding the square, we get
+$$\begin{aligned}\sum_a\Bigl|\sum_x\chi(x)e\Bigl(\frac{ax}p\Bigr)\Bigr|^2&=\sum_{x,y}\chi(x)\bar\chi(y)\sum_ae\Bigl(\frac{a(x-y)}p\Bigr)\\&=p\sum_x|\chi(x)|^2=p(p-1),\end{aligned}$$
+because the inner sum over $a$ is $p$ when $x=y$, and $0$ otherwise. Comparing the two sides, $(p-1)|\tau(\chi)|^2=p(p-1)$, so $|\tau(\chi)|^2=p$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="p-quad"><div class="bar"><span class="hd"><b>Proposition 33.3</b> (Quadratic character sums)</span><span class="src"><a class="cite" href="#b-ir90">[IR90, Ch. 8]</a><a class="cite" href="#b-ik04">[IK04, Ch. 11]</a></span></div><div class="bd">
+<p>Let $\bigl(\frac\cdot p\bigr)$ be the Legendre symbol, and let $a,b,c\in\mathbb F_p$ with $a\ne0$. Put $\Delta=b^2-4ac$. Then
+$$\sum_{x\in\mathbb F_p}\Bigl(\frac{ax^2+bx+c}p\Bigr)=\begin{cases}-\bigl(\frac ap\bigr),&\Delta\ne0,\\[2pt](p-1)\bigl(\frac ap\bigr),&\Delta=0.\end{cases}$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Completing the square, $4a(ax^2+bx+c)=(2ax+b)^2-\Delta$. Since $\bigl(\frac{4a}p\bigr)=\bigl(\frac ap\bigr)$, and since $x\mapsto 2ax+b$ is a bijection of $\mathbb F_p$, the sum equals
+$$\Bigl(\frac ap\Bigr)\sum_{u\in\mathbb F_p}\Bigl(\frac{u^2-\Delta}p\Bigr).$$
+If $\Delta=0$, every term with $u\ne0$ equals $1$, and the term $u=0$ vanishes, so the sum is $p-1$.</p>
+<p>If $\Delta\ne0$, we count the solutions of $v^2=u^2-\Delta$ in $\mathbb F_p^2$ in two ways. For fixed $u$, the number of $v$ is $1+\bigl(\frac{u^2-\Delta}p\bigr)$, so the total is $p+\sum_u\bigl(\frac{u^2-\Delta}p\bigr)$. On the other hand, the equation is $(u-v)(u+v)=\Delta$, and the substitution $s=u-v$, $t=u+v$ is invertible because $p$ is odd, so the solutions correspond to the pairs $(s,t)$ with $st=\Delta$, of which there are $p-1$. Hence $p+\sum_u\bigl(\frac{u^2-\Delta}p\bigr)=p-1$, and the sum is $-1$. <span class="qed">∎</span></p></div></details></div>
+
+<p><a href="#p-quad">Proposition 33.3</a> is the simplest instance of square-root cancellation in a complete sum, and here the cancellation is total. For polynomials of higher degree, no such evaluation exists, and one needs the geometry of curves over finite fields.</p>
+
+<div class="box thm" id="t-weil"><div class="bar"><span class="hd"><b>Theorem 33.4</b> (Weil's bounds for complete sums)</span><span class="src"><a class="cite" href="#b-wei48">[Wei48]</a><a class="cite" href="#b-ik04">[IK04, Ch. 11]</a></span></div><div class="bd">
+<p>Let $f\in\mathbb F_p[X]$ have degree $d$ with $1\le d\lt p$. Then
+$$\Bigl|\sum_{x\in\mathbb F_p}e\Bigl(\frac{f(x)}p\Bigr)\Bigr|\le(d-1)\sqrt p.$$
+Let $\chi$ be a Dirichlet character modulo $p$ of order $r>1$, and let $g\in\mathbb F_p[X]$ have $m$ distinct roots in $\overline{\mathbb F}_p$, and not be a constant multiple of an $r$-th power. Then
+$$\Bigl|\sum_{x\in\mathbb F_p}\chi(g(x))\Bigr|\le(m-1)\sqrt p.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Both bounds follow from the Riemann Hypothesis for the curves $y^p-y=f(x)$ and $y^r=g(x)$ over $\mathbb F_p$, proved by Weil in 1948. The sums are, up to sign, sums of $d-1$, respectively at most $m-1$, eigenvalues of Frobenius acting on a piece of the first cohomology, each of absolute value $\sqrt p$. We refer to [IK04, Ch. 11] for a complete proof by the elementary method of Stepanov, as developed by Bombieri and Schmidt. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-rh"><div class="bar"><span class="hd"><b>Theorem 33.5</b> (Riemann Hypothesis over finite fields, in the form of quasi-orthogonality, Deligne)</span><span class="src"><a class="cite" href="#b-del80">[Del80]</a><a class="cite" href="#b-fkms19">[FKMS19, §3]</a></span></div><div class="bd">
+<p>Let $K_1$ and $K_2$ be trace functions modulo $p$ of geometrically irreducible sheaves $\mathcal F_1$ and $\mathcal F_2$ which are pure of weight $0$, with conductors at most $M$. Then there is a constant $C(M)$, depending only on $M$ and at most polynomial in $M$, such that
+$$\Bigl|\sum_{x\in\mathbb F_p}K_1(x)\overline{K_2(x)}\Bigr|\le C(M)\sqrt p$$
+if $\mathcal F_1$ and $\mathcal F_2$ are not geometrically isomorphic, while if they are geometrically isomorphic there is a complex number $\alpha$ with $|\alpha|=1$ such that
+$$\Bigl|\sum_{x\in\mathbb F_p}K_1(x)\overline{K_2(x)}-\alpha p\Bigr|\le C(M)\sqrt p.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>The Grothendieck–Lefschetz trace formula expresses the sum as an alternating sum of traces of Frobenius on the compactly supported cohomology groups $H^i_c$ of the sheaf $\mathcal F_1\otimes\mathcal F_2^\vee$ on an open subset of the affine line, for $i=0,1,2$. The group $H^0_c$ vanishes. The group $H^2_c$ is the space of geometric coinvariants, which by Schur's lemma has dimension $1$ when the two sheaves are geometrically isomorphic and $0$ otherwise, and Frobenius acts on it by a scalar of absolute value $p$. Deligne's theorem in Weil II states that the eigenvalues of Frobenius on $H^1_c$ have absolute value at most $\sqrt p$, and the Euler–Poincaré formula bounds the dimension of $H^1_c$ polynomially in the conductors. See [FKMS19, §3] for the details. <span class="qed">∎</span></p></div></details></div>
+
+<p><a href="#t-rh">Theorem 33.5</a> is the form in which the Riemann Hypothesis enters analytic number theory. It says that trace functions of distinct irreducible sheaves, normalised to have norm about $1$ in $\ell^2(\mathbb F_p)$ with the counting measure divided by $p$, are almost orthogonal, with inner products of size $p^{-1/2}$. Applied with $K_2=1$, it gives square-root cancellation in $\sum_xK_1(x)$, which contains <a href="#t-weil">Theorem 33.4</a> and Weil's bound for Kloosterman sums.</p>
+
+<div class="box rem" id="ex-33-1-1"><div class="bar"><span class="hd"><b>Example</b> (Kloosterman sums modulo seven)</span></div><div class="bd"><p>The values $S(x,1;7)$ for $x=1,\dots,6$ are $2.049$, $-2.357$, $-1.604$, $-2.692$, $4.494$, $1.110$. All lie in $[-2\sqrt7,2\sqrt7]=[-5.29,5.29]$, and their squares add up to $41=7^2-7-1$, as <a href="#c-mom2">Corollary 33.13</a> states.</p></div></div>
+<div class="box rem" id="ex-33-1-2"><div class="bar"><span class="hd"><b>Example</b> (A quadratic character sum)</span></div><div class="bd"><p>For $p=7$ and $ax^2+bx+c=x^2+1$, $\Delta=-4\ne0$, so <a href="#p-quad">Proposition 33.3</a> gives $\sum_x\bigl(\frac{x^2+1}7\bigr)=-\bigl(\frac17\bigr)=-1$. Directly, $x^2+1$ takes the values $1,2,5,3,3,5,2$, with symbols $1,1,-1,-1,-1,-1,1$, summing to $-1$.</p></div></div>
+<div class="box exr" id="sx-33-1-1"><div class="bar"><span class="hd"><b>Exercise 33.1.1</b></span></div><div class="bd"><p>Evaluate $\bigl|\sum_{x\in\mathbb F_7}e(x^3/7)\bigr|$ and compare with <a href="#t-weil">Theorem 33.4</a>.</p></div>
+<details><summary>Solution</summary><div><p>Numerically the sum has absolute value $4.741$, within $(3-1)\sqrt7=5.292$.</p></div></details></div>
+<div class="box exr" id="sx-33-1-2"><div class="bar"><span class="hd"><b>Exercise 33.1.2</b></span></div><div class="bd"><p>Show that $\sum_{x\in\mathbb F_p}\bigl(\frac{x^2-1}p\bigr)=-1$ for every odd prime $p$.</p></div>
+<details><summary>Solution</summary><div><p>Here $a=1$, $b=0$, $c=-1$ and $\Delta=4\ne0$, so <a href="#p-quad">Proposition 33.3</a> gives $-\bigl(\frac1p\bigr)=-1$.</p></div></details></div>
+<div class="box exr" id="sx-33-1-3"><div class="bar"><span class="hd"><b>Exercise 33.1.3</b></span></div><div class="bd"><p>Use <a href="#t-gauss">Theorem 33.2</a> to evaluate $\sum_{x\in\mathbb F_p}\chi(x)e(3x/p)$ for the Legendre symbol modulo $p=5$.</p></div>
+<details><summary>Solution</summary><div><p>It equals $\bar\chi(3)\tau(\chi)=\bigl(\frac35\bigr)\sqrt5=-\sqrt5$, since $3$ is a non-residue modulo $5$ and $\tau=\sqrt5$ for $p\equiv1\pmod4$.</p></div></details></div>
+</section>
+
+<!-- 33.2 -->
+<section class="sec" id="fourier" data-t="Fourier transform">
+<h2><span class="num">33.2</span>The Fourier transform and completion</h2>
+
+<div class="box def" id="d-ft"><div class="bar"><span class="hd"><b>Definition 33.6</b> (Normalised Fourier transform)</span><span class="src"><a class="cite" href="#b-fkms19">[FKMS19, §2]</a><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a></span></div><div class="bd">
+<p>For a function $K\colon\mathbb F_p\to\mathbb C$, the <b>normalised Fourier transform</b> of $K$ is the function $\hat K\colon\mathbb F_p\to\mathbb C$ defined by
+$$\hat K(h)=\frac1{\sqrt p}\sum_{x\in\mathbb F_p}K(x)e\Bigl(\frac{hx}p\Bigr).$$</p></div></div>
+
+<div class="box lem" id="l-plan"><div class="bar"><span class="hd"><b>Lemma 33.7</b> (Inversion and Plancherel)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 3]</a></span></div><div class="bd">
+<p>For all functions $K,L\colon\mathbb F_p\to\mathbb C$, and all $x\in\mathbb F_p$,
+$$K(x)=\frac1{\sqrt p}\sum_{h\in\mathbb F_p}\hat K(h)e\Bigl(-\frac{hx}p\Bigr),\qquad \sum_{x\in\mathbb F_p}K(x)\overline{L(x)}=\sum_{h\in\mathbb F_p}\hat K(h)\overline{\hat L(h)}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Both identities rest on the orthogonality relation $\sum_{h\in\mathbb F_p}e(hz/p)=p$ if $z=0$ in $\mathbb F_p$, and $0$ otherwise, which holds because the sum is a geometric progression whose ratio $e(z/p)$ is a nontrivial $p$-th root of unity when $z\ne0$.</p>
+<p>For the inversion formula, insert the definition of $\hat K$ and exchange the sums,
+$$\frac1{\sqrt p}\sum_h\hat K(h)e\Bigl(-\frac{hx}p\Bigr)=\frac1p\sum_yK(y)\sum_he\Bigl(\frac{h(y-x)}p\Bigr)=K(x).$$
+For the Plancherel formula, expand both transforms,
+$$\begin{aligned}\sum_h\hat K(h)\overline{\hat L(h)}&=\frac1p\sum_{x,y}K(x)\overline{L(y)}\sum_he\Bigl(\frac{h(x-y)}p\Bigr)\\&=\sum_xK(x)\overline{L(x)}.\end{aligned}$$
+<span class="qed">∎</span></p></div></details></div>
+
+<p>For a trace function $K$ of a sheaf $\mathcal F$ that is not of the form $\mathcal L_\psi$, an Artin–Schreier sheaf, the transform $\hat K$ is again a trace function, of the Fourier sheaf of Deligne and Laumon, and its conductor is bounded polynomially in that of $\mathcal F$ [FKMS19, §5]. In particular $\|\hat K\|_\infty$ is bounded in terms of the conductor alone. This is the key to the following method, which goes back to Pólya and Vinogradov.</p>
+
+<div class="box thm" id="t-compl"><div class="bar"><span class="hd"><b>Theorem 33.8</b> (The completion method)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a><a class="cite" href="#b-fkms19">[FKMS19, §5]</a></span></div><div class="bd">
+<p>Let $K\colon\mathbb F_p\to\mathbb C$ be any function, and let $I$ be an interval of integers of length $|I|\le p$. Then
+$$\Bigl|\sum_{n\in I}K(n)\Bigr|\le\frac{|\hat K(0)|\,|I|}{\sqrt p}+\|\hat K\|_\infty\sqrt p\,(1+\log p).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>By the inversion formula of <a href="#l-plan">Lemma 33.7</a>,
+$$\sum_{n\in I}K(n)=\frac1{\sqrt p}\sum_{h\in\mathbb F_p}\hat K(h)\sum_{n\in I}e\Bigl(-\frac{hn}p\Bigr).$$
+The term $h=0$ contributes $\hat K(0)|I|/\sqrt p$. For $h\ne0$, represent $h$ by an integer with $0\lt |h|\lt p/2$. The inner sum is a geometric progression, and the standard bound gives
+$$\Bigl|\sum_{n\in I}e\Bigl(-\frac{hn}p\Bigr)\Bigr|\le\frac1{|\sin(\pi h/p)|}\le\frac p{2|h|},$$
+where we used $\sin(\pi t)\ge2t$ for $0\le t\le\frac12$. Summing over $h$,
+$$\begin{aligned}\Bigl|\sum_{n\in I}K(n)-\frac{\hat K(0)|I|}{\sqrt p}\Bigr|&\le\frac{\|\hat K\|_\infty}{\sqrt p}\sum_{0\lt |h|\lt p/2}\frac p{2|h|}\\&=\|\hat K\|_\infty\sqrt p\sum_{1\le h\le(p-1)/2}\frac1h\\&\le\|\hat K\|_\infty\sqrt p\,(1+\log p),\end{aligned}$$
+since the harmonic sum up to $H$ is at most $1+\log H$. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $K=\chi$, a nontrivial character, <a href="#t-gauss">Theorem 33.2</a> gives $\hat K(h)=\bar\chi(h)\tau(\chi)/\sqrt p$, so $\hat K(0)=0$ and $\|\hat K\|_\infty=1$, and <a href="#t-compl">Theorem 33.8</a> is the Pólya–Vinogradov inequality, <a href="module-05.html#t-pv">Theorem 5.14</a>. The bound is nontrivial only when $|I|$ is larger than $\sqrt p\log p$. Below that length, the completion method fails for a single interval, and the problem of short sums is one of the central difficulties in the subject. On average over translates, however, square-root cancellation holds in every range.</p>
+
+<div class="box thm" id="t-avg"><div class="bar"><span class="hd"><b>Theorem 33.9</b> (Short sums on average over shifts)</span><span class="src"><a class="cite" href="#b-fkms19">[FKMS19, §5]</a></span></div><div class="bd">
+<p>Let $K\colon\mathbb F_p\to\mathbb C$ satisfy $\hat K(0)=0$, and let $1\le X\le p$. Then
+$$\sum_{a\in\mathbb F_p}\Bigl|\sum_{1\le n\le X}K(a+n)\Bigr|^2\le\|\hat K\|_\infty^2\,pX.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Fix $X$ and define $S(a)=\sum_{1\le n\le X}K(a+n)$, a function of $a\in\mathbb F_p$. Its Fourier transform is
+$$\hat S(h)=\frac1{\sqrt p}\sum_a\sum_{n\le X}K(a+n)e\Bigl(\frac{ha}p\Bigr)=\hat K(h)\sum_{n\le X}e\Bigl(-\frac{hn}p\Bigr),$$
+after the substitution $x=a+n$ in the sum over $a$. By the Plancherel formula of <a href="#l-plan">Lemma 33.7</a>, and using $\hat K(0)=0$,
+$$\begin{aligned}\sum_a|S(a)|^2&=\sum_{h\ne0}|\hat K(h)|^2\Bigl|\sum_{n\le X}e\Bigl(-\frac{hn}p\Bigr)\Bigr|^2\\&\le\|\hat K\|_\infty^2\sum_{h\in\mathbb F_p}\Bigl|\sum_{n\le X}e\Bigl(-\frac{hn}p\Bigr)\Bigr|^2.\end{aligned}$$
+By Plancherel once more, now applied to the indicator function of $\{1,\ldots,\lfloor X\rfloor\}$, whose transform at $h$ is $p^{-1/2}$ times the inner sum with $h$ replaced by $-h$, the last sum equals $p\lfloor X\rfloor\le pX$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Since there are $p$ shifts, <a href="#t-avg">Theorem 33.9</a> says that a typical sum of length $X$ has size at most of order $\sqrt X$, which is exactly the size of a sum of $X$ independent random variables of variance $1$.</p>
+
+<div class="box rem" id="ex-33-2-1"><div class="bar"><span class="hd"><b>Example</b> (Completing a Legendre sum)</span></div><div class="bd"><p>For $p=101$ and $K(n)=\bigl(\frac n{101}\bigr)$, $\hat K(0)=0$ and $|\hat K(h)|=1$ for $h\ne0$, by <a href="#t-gauss">Theorem 33.2</a>. <a href="#t-compl">Theorem 33.8</a> bounds every interval sum by $\sqrt{101}(1+\log101)=56.4$. The actual maximum of $\bigl|\sum_{n\le X}\bigl(\frac n{101}\bigr)\bigr|$ over $X$ is $7$.</p></div></div>
+<div class="box rem" id="ex-33-2-2"><div class="bar"><span class="hd"><b>Example</b> (Averaging over shifts)</span></div><div class="bd"><p>With the same $K$ and $X=10$, $\sum_{a\in\mathbb F_{101}}\bigl|\sum_{n=1}^{10}K(a+n)\bigr|^2=910$, against the bound $\|\hat K\|_\infty^2pX=1010$ of <a href="#t-avg">Theorem 33.9</a>. On average a sum of $10$ Legendre symbols has square $9.0$, close to the value $10$ for random signs.</p></div></div>
+<div class="box exr" id="sx-33-2-1"><div class="bar"><span class="hd"><b>Exercise 33.2.1</b></span></div><div class="bd"><p>Compute $\hat K$ for $K=\delta_0$, the indicator of $0$, and check Plancherel.</p></div>
+<details><summary>Solution</summary><div><p>$\hat K(h)=p^{-1/2}$ for every $h$. Then $\sum_h|\hat K(h)|^2=p\cdot\frac1p=1=\sum_x|K(x)|^2$.</p></div></details></div>
+<div class="box exr" id="sx-33-2-2"><div class="bar"><span class="hd"><b>Exercise 33.2.2</b></span></div><div class="bd"><p>Compute $\hat K$ for $K(x)=e(ax/p)$ and explain why <a href="#t-compl">Theorem 33.8</a> is then weak.</p></div>
+<details><summary>Solution</summary><div><p>$\hat K(h)=\sqrt p\,\mathbf1[h=-a]$, so $\|\hat K\|_\infty=\sqrt p$ and the bound is of order $p\log p$, worse than trivial. Additive characters are exactly the functions that completion cannot handle.</p></div></details></div>
+<div class="box exr" id="sx-33-2-3"><div class="bar"><span class="hd"><b>Exercise 33.2.3</b></span></div><div class="bd"><p>Show that $\|\hat K\|_\infty\le\sqrt p\max|K|$, and that $\|\hat K\|_\infty=1$ for the Legendre symbol.</p></div>
+<details><summary>Solution</summary><div><p>$|\hat K(h)|\le p^{-1/2}\sum_x|K(x)|\le\sqrt p\max|K|$. For the Legendre symbol, $\hat K(h)=p^{-1/2}\bigl(\frac hp\bigr)\tau$ by <a href="#t-gauss">Theorem 33.2</a>, of absolute value $1$ for $h\ne0$ and $0$ for $h=0$.</p></div></details></div>
+</section>
+<!-- 33.3 -->
+<section class="sec" id="kloosterman" data-t="Kloosterman sums">
+<h2><span class="num">33.3</span>Kloosterman sums as trace functions</h2>
+
+<p>The Kloosterman sum is the most important trace function in analytic number theory, and its Fourier transform can be computed exactly. Everything in this section follows from that computation and the lemmas of Section 33.2.</p>
+
+<div class="box lem" id="l-klft"><div class="bar"><span class="hd"><b>Lemma 33.10</b> (The Fourier transform of the Kloosterman sum)</span><span class="src"><a class="cite" href="#b-fkms19">[FKMS19, §5]</a><a class="cite" href="#b-ik04">[IK04, Ch. 11]</a></span></div><div class="bd">
+<p>For every $h\in\mathbb F_p$,
+$$\widehat{\operatorname{Kl}}(h)=\begin{cases}-e\bigl(-\bar h/p\bigr),&h\ne0,\\[2pt]0,&h=0.\end{cases}$$
+In particular $\|\widehat{\operatorname{Kl}}\|_\infty=1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Insert the definition of $\operatorname{Kl}$ into that of the Fourier transform and exchange the order of summation,
+$$\begin{aligned}\widehat{\operatorname{Kl}}(h)&=-\frac1p\sum_{x\in\mathbb F_p}\sum_{y\in\mathbb F_p^\times}e\Bigl(\frac{xy+\bar y}p\Bigr)e\Bigl(\frac{hx}p\Bigr)\\&=-\frac1p\sum_{y\in\mathbb F_p^\times}e\Bigl(\frac{\bar y}p\Bigr)\sum_{x\in\mathbb F_p}e\Bigl(\frac{x(y+h)}p\Bigr).\end{aligned}$$
+By orthogonality, the inner sum is $p$ if $y=-h$, and $0$ otherwise. If $h=0$, the only candidate is $y=0$, which is excluded, so $\widehat{\operatorname{Kl}}(0)=0$. If $h\ne0$, the single term $y=-h$ survives, and it gives $-e(\overline{-h}/p)=-e(-\bar h/p)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="c-inc"><div class="bar"><span class="hd"><b>Corollary 33.11</b> (Incomplete Kloosterman sums)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 12]</a></span></div><div class="bd">
+<p>For every interval $I$ of integers of length at most $p$,
+$$\Bigl|\sum_{n\in I}S(n,1;p)\Bigr|\le p\,(1+\log p).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Since $S(n,1;p)=-\sqrt p\operatorname{Kl}(n)$, apply <a href="#t-compl">Theorem 33.8</a> to $K=\operatorname{Kl}$. By <a href="#l-klft">Lemma 33.10</a>, $\widehat{\operatorname{Kl}}(0)=0$ and $\|\widehat{\operatorname{Kl}}\|_\infty=1$, so $|\sum_{n\in I}\operatorname{Kl}(n)|\le\sqrt p(1+\log p)$. Multiplying by $\sqrt p$ gives the claim. <span class="qed">∎</span></p></div></details></div>
+
+<p>Weil's bound gives the trivial estimate $2\sqrt p\,|I|$ for the same sum, so <a href="#c-inc">Corollary 33.11</a> is better once $|I|$ exceeds $\frac12\sqrt p\log p$. Figure 1 shows a partial sum together with the exact bound that comes out of the proof of <a href="#t-compl">Theorem 33.8</a>, namely
+$$B(X)=\frac1{\sqrt p}\sum_{h=1}^{p-1}\Bigl|\frac{\sin(\pi hX/p)}{\sin(\pi h/p)}\Bigr|.$$</p>
+
+<figure class="viz" data-title="Completion of Kloosterman sums"><canvas id="cpCv" height="300" aria-label="Partial sums of normalised Kloosterman sums against the completion bound and the trivial bound"></canvas>
+<div class="ctl"><label>prime $p$ <select id="cpP"><option value="1009">1009</option><option value="4001" selected>4001</option><option value="10007">10007</option></select></label> <button class="pri" id="cpPlay">Sum</button><span class="out" id="cpOut"></span></div>
+<figcaption><b>Figure 1.</b> The partial sum $M(X)=\sum_{1\le n\le X}\operatorname{Kl}(n)$ for $1\le X\le p$ (blue), the completion bound $\pm B(X)$ from the proof of <a href="#t-compl">Theorem 33.8</a> (magenta), and the trivial bound $\pm2X$ from Weil's inequality (grey). The completion bound is of order $\sqrt p\log p$ and vanishes at $X=p$, where the sum is complete and equals $\sqrt p\,\widehat{\operatorname{Kl}}(0)=0$. The actual sum is smaller still, of the order $\sqrt p$, as for a random walk of $p$ steps conditioned to return to the origin.</figcaption></figure>
+
+<div class="box thm" id="t-dil"><div class="bar"><span class="hd"><b>Theorem 33.12</b> (Affine correlations of Kloosterman sums)</span><span class="src"><a class="cite" href="#b-fkms19">[FKMS19, §5]</a></span></div><div class="bd">
+<p>For every $a\in\mathbb F_p^\times$ and $b\in\mathbb F_p$,
+$$\sum_{x\in\mathbb F_p}\operatorname{Kl}(x)\operatorname{Kl}(ax+b)=\begin{cases}p-1,&(a,b)=(1,0),\\[2pt]S(\bar ab,a-1;p),&(a,b)\ne(1,0).\end{cases}$$
+In particular the correlation equals $-1$ for pure translations ($a=1$, $b\ne0$) and for pure dilations ($a\ne1$, $b=0$), and it is at most $2\sqrt p$ in absolute value in every case except $(a,b)=(1,0)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Put $L(x)=\operatorname{Kl}(ax+b)$. Its Fourier transform is obtained by the substitution $u=ax+b$, so that $x=\bar a(u-b)$,
+$$\hat L(h)=\frac1{\sqrt p}\sum_{u\in\mathbb F_p}\operatorname{Kl}(u)e\Bigl(\frac{h\bar a(u-b)}p\Bigr)=e\Bigl(-\frac{h\bar ab}p\Bigr)\widehat{\operatorname{Kl}}(h\bar a).$$
+By <a href="#l-klft">Lemma 33.10</a> this is $0$ for $h=0$, and $-e\bigl(-(h\bar ab+a\bar h)/p\bigr)$ for $h\ne0$, since $\overline{h\bar a}=a\bar h$. The function $\operatorname{Kl}$ is real valued, because replacing $y$ by $-y$ conjugates each term of $S(x,1;p)$. So the Plancherel formula of <a href="#l-plan">Lemma 33.7</a> gives
+$$\begin{aligned}\sum_x\operatorname{Kl}(x)\operatorname{Kl}(ax+b)&=\sum_{h\ne0}e\Bigl(-\frac{\bar h}p\Bigr)e\Bigl(\frac{h\bar ab+a\bar h}p\Bigr)\\&=\sum_{h\in\mathbb F_p^\times}e\Bigl(\frac{\bar ab\,h+(a-1)\bar h}p\Bigr)=S(\bar ab,a-1;p).\end{aligned}$$
+If $(a,b)=(1,0)$, every term is $1$ and the sum is $p-1$. If exactly one of $\bar ab$ and $a-1$ vanishes, the sum is a Ramanujan sum $\sum_{h\ne0}e(ch/p)$ with $c\ne0$, which equals $-1$, after replacing $h$ by $\bar h$ if needed. If both are nonzero, Weil's bound, <a href="module-30.html#t-weil">Theorem 30.4</a>, gives at most $2\sqrt p$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="c-mom2"><div class="bar"><span class="hd"><b>Corollary 33.13</b> (The second moment)</span><span class="src"><a class="cite" href="#b-ik04">[IK04, Ch. 11]</a></span></div><div class="bd">
+<p>We have $\displaystyle\sum_{x\in\mathbb F_p^\times}\operatorname{Kl}(x)^2=p-1-\frac1p$, or equivalently $\displaystyle\sum_{x\in\mathbb F_p^\times}S(x,1;p)^2=p^2-p-1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Take $(a,b)=(1,0)$ in <a href="#t-dil">Theorem 33.12</a> and remove the term $x=0$, which equals $\operatorname{Kl}(0)^2=\frac1p$. Multiplying by $p$ gives the second form. <span class="qed">∎</span></p></div></details></div>
+
+<p>Writing $\operatorname{Kl}(x)=2\cos\theta_x$ with $\theta_x\in[0,\pi]$ for $x\ne0$, <a href="#c-mom2">Corollary 33.13</a> says that the mean of $4\cos^2\theta_x$ over $\mathbb F_p^\times$ tends to $1$, which is the second moment of the Sato–Tate measure $\frac2\pi\sin^2\theta\,d\theta$. Katz proved that all moments match.</p>
+
+<div class="box thm" id="t-katz"><div class="bar"><span class="hd"><b>Theorem 33.14</b> (Vertical Sato–Tate law, Katz, 1988)</span><span class="src"><a class="cite" href="#b-kat88">[Kat88]</a><a class="cite" href="#b-fkms19">[FKMS19, §4]</a></span></div><div class="bd">
+<p>As $p\to\infty$, the angles $\theta_x$, for $x\in\mathbb F_p^\times$, become equidistributed in $[0,\pi]$ with respect to the measure $\mu_{ST}=\frac2\pi\sin^2\theta\,d\theta$. More precisely, for every $n\ge1$,
+$$\Bigl|\frac1{p-1}\sum_{x\in\mathbb F_p^\times}U_n(\cos\theta_x)\Bigr|\le\frac{n+1}{\sqrt p},$$
+where $U_n$ is the Chebyshev polynomial of the second kind.</p></div>
+<details><summary>Proof</summary><div>
+<p>The function $U_n(\cos\theta_x)$ is the trace function of $\operatorname{Sym}^n$ of the Kloosterman sheaf, which is lisse on $\mathbb G_m$ of rank $n+1$, pure of weight $0$, tamely ramified at $0$ and wildly ramified at $\infty$ with all breaks equal to $\frac12$. Katz showed that the geometric monodromy group of the Kloosterman sheaf is $\mathrm{SL}_2$, so that $\operatorname{Sym}^n$ is geometrically irreducible and nontrivial for $n\ge1$. Hence $H^2_c$ and $H^0_c$ vanish. By the Euler–Poincaré formula of Grothendieck, Ogg and Shafarevich, since the sheaf is tame at $0$ and its Swan conductor at $\infty$ is at most $\frac{n+1}2$, the dimension of $H^1_c$ is at most $\frac{n+1}2$. By the trace formula and Deligne's theorem, $\bigl|\sum_{x\ne0}U_n(\cos\theta_x)\bigr|\le\frac{n+1}2\sqrt p$, and dividing by $p-1\ge\frac p2$ gives the bound. The approximation argument of Step 3 of <a href="module-32.html#t-serre">Theorem 32.5</a> then gives the equidistribution. See [Kat88, Ch. 11 and Ch. 13]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Compare <a href="module-32.html#t-serre">Theorem 32.5</a>, the horizontal Sato–Tate law, in which the prime varies and the form is fixed. In the vertical law, the prime is fixed and large, and the parameter $x$ varies. The vertical law is a theorem for every family of trace functions whose monodromy group is known, and it is far easier than the horizontal law, because the Riemann Hypothesis over finite fields is a theorem.</p>
+
+<p><a href="#t-dil">Theorem 33.12</a> shows that the Kloosterman sum is quasi-orthogonal to all its images under the affine group, with the Riemann Hypothesis entering only through Weil's bound. For other trace functions built from $\operatorname{Kl}$, no Fourier identity is available, and Deligne's theorem is indispensable. The simplest example is the trace function of the symmetric square, $\operatorname{Kl}_2(x)=\operatorname{Kl}(x)^2-1=U_2(\cos\theta_x)$ for $x\ne0$.</p>
+
+<div class="box thm" id="t-trans"><div class="bar"><span class="hd"><b>Theorem 33.15</b> (Correlations of the symmetric square)</span><span class="src"><a class="cite" href="#b-fkm15">[FKM15]</a><a class="cite" href="#b-fkms19">[FKMS19, §5]</a></span></div><div class="bd">
+<p>Put $\operatorname{Kl}_2(x)=\operatorname{Kl}(x)^2-1$ for $x\in\mathbb F_p$. There is an absolute constant $C$ such that, for every odd prime $p$ and every $h\in\mathbb F_p^\times$,
+$$\Bigl|\sum_{x\in\mathbb F_p}\operatorname{Kl}_2(x)\operatorname{Kl}_2(x+h)\Bigr|\le C\sqrt p,$$
+while for $h=0$ the sum equals $p+O(\sqrt p)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>On $\mathbb G_m$, the function $\operatorname{Kl}_2$ is the trace function of $\operatorname{Sym}^2\mathcal K\ell$, which has rank $3$, is pure of weight $0$, and has bounded conductor. It is geometrically irreducible, because the geometric monodromy group of $\mathcal K\ell$ is $\mathrm{SL}_2$ by Katz's theorem, and the symmetric square of the standard representation of $\mathrm{SL}_2$ is irreducible. It is ramified at $0$. Its translate by $h$, whose trace function is $x\mapsto\operatorname{Kl}_2(x+h)$, is ramified at $-h$ instead, and two geometrically isomorphic sheaves have the same singularities, so the two sheaves are not geometrically isomorphic when $h\ne0$. <a href="#t-rh">Theorem 33.5</a> then bounds the sum over the $p-2$ points where both sheaves are lisse by $C\sqrt p$, and the two remaining terms, $x=0$ and $x=-h$, are each at most $3$ in absolute value. For $h=0$, the second case of <a href="#t-rh">Theorem 33.5</a> applies, with $\alpha=1$ because the sheaf is self-dual and the summands $\operatorname{Kl}_2(x)^2$ are nonnegative. <span class="qed">∎</span></p></div></details></div>
+
+<p>Figure 2 shows both kinds of correlation, normalised by $\sqrt p$. The bounded band in the last two modes is the Riemann Hypothesis made visible, through Weil's bound for the affine maps $x\mapsto hx+1$, and through Deligne's theorem for the symmetric square.</p>
+
+<figure class="viz" data-title="Correlations of Kloosterman sums"><canvas id="acCv" height="300" aria-label="Normalised correlations of Kloosterman sums with their translates or dilates"></canvas>
+<div class="ctl"><label>prime $p$ <select id="acP"><option value="499">499</option><option value="1009" selected>1009</option><option value="2003">2003</option></select></label> <label>shift <select id="acM"><option value="t">Kl, translates x+h</option><option value="d">Kl, dilates hx</option><option value="a" selected>Kl, affine hx+1</option><option value="s">Kl₂, translates x+h</option></select></label> <button class="pri" id="acPlay">Correlate</button><span class="out" id="acOut"></span></div>
+<figcaption><b>Figure 2.</b> The normalised correlations $C(h)=\frac1{\sqrt p}\sum_xK(x)K(\gamma_hx)$ for $h=1,\ldots,p-1$. For translates and dilates of $K=\operatorname{Kl}$, every value is $-1/\sqrt p$, except $h=1$ for dilates, where it is $(p-1)/\sqrt p$ and off the scale. For the affine maps $\gamma_hx=hx+1$, <a href="#t-dil">Theorem 33.12</a> gives $C(h)=S(\bar h,h-1;p)/\sqrt p$, which lies in $[-2,2]$ by Weil's bound and, by <a href="#t-katz">Theorem 33.14</a>, follows the Sato–Tate law. For $K=\operatorname{Kl}_2$ and translates, the values stay in a band of bounded width, as <a href="#t-trans">Theorem 33.15</a> predicts.</figcaption></figure>
+
+<div class="box rem" id="ex-33-3-1"><div class="bar"><span class="hd"><b>Example</b> (Correlations modulo thirteen)</span></div><div class="bd"><p>For $p=13$ one finds $\sum_x\operatorname{Kl}(x)\operatorname{Kl}(x+1)=-1$ and $\sum_x\operatorname{Kl}(x)\operatorname{Kl}(2x)=-1$, in agreement with <a href="#t-dil">Theorem 33.12</a>. In the second case $(a,b)=(2,0)$ and $S(0,1;13)=-1$ is a Ramanujan sum.</p></div></div>
+<div class="box rem" id="ex-33-3-2"><div class="bar"><span class="hd"><b>Example</b> (Sato–Tate moments for $p=101$)</span></div><div class="bd"><p>Write $\operatorname{Kl}(x)=2\cos\theta_x$. For $p=101$ the averages of $U_n(\cos\theta_x)$ over $x\in\mathbb F_p^\times$ are $-0.00100$, $-0.00010$, $0.1005$ and $-0.0100$ for $n=1,2,3,4$, all within the bound $\frac{n+1}{\sqrt{101}}$ of <a href="#t-katz">Theorem 33.14</a>, which ranges from $0.199$ to $0.498$.</p></div></div>
+<div class="box exr" id="sx-33-3-1"><div class="bar"><span class="hd"><b>Exercise 33.3.1</b></span></div><div class="bd"><p>Show that $\sum_{x\in\mathbb F_p^\times}\operatorname{Kl}(x)=-\frac1{\sqrt p}$.</p></div>
+<details><summary>Solution</summary><div><p>$\sum_{x\ne0}S(x,1;p)=\sum_{y\ne0}e(\bar y/p)\sum_{x\ne0}e(xy/p)=\sum_{y\ne0}e(\bar y/p)\cdot(-1)=1$, using the Ramanujan sum $\sum_{y\ne0}e(\bar y/p)=-1$. So $\sum\operatorname{Kl}(x)=-\frac1{\sqrt p}$, and the average of $U_1(\cos\theta_x)=2\cos\theta_x$ is $-\frac1{\sqrt p(p-1)}=-0.000995$ for $p=101$.</p></div></details></div>
+<div class="box exr" id="sx-33-3-2"><div class="bar"><span class="hd"><b>Exercise 33.3.2</b></span></div><div class="bd"><p>Deduce the exact average of $U_2(\cos\theta_x)$ from <a href="#c-mom2">Corollary 33.13</a>.</p></div>
+<details><summary>Solution</summary><div><p>$U_2(\cos\theta)=4\cos^2\theta-1=\operatorname{Kl}^2-1$. So the average is $\frac{p-1-1/p}{p-1}-1=-\frac1{p(p-1)}$, which is $-0.000099$ for $p=101$.</p></div></details></div>
+<div class="box exr" id="sx-33-3-3"><div class="bar"><span class="hd"><b>Exercise 33.3.3</b></span></div><div class="bd"><p>Check <a href="#c-mom2">Corollary 33.13</a> for $p=13$.</p></div>
+<details><summary>Solution</summary><div><p>The twelve values of $S(x,1;13)$ have squares adding up to $155=169-13-1$.</p></div></details></div>
+</section>
+
+<!-- 33.4 -->
+<section class="sec" id="primes" data-t="Sums over primes">
+<h2><span class="num">33.4</span>Trace functions over the primes</h2>
+
+<p>The completion method controls $\sum_{n\le X}K(n)$ for $X$ a little larger than $\sqrt p$. Sums over primes are much harder, and even the Generalised Riemann Hypothesis does not obviously help, since $K$ is not a character. A trace function is called <b>exceptional</b> when it is proportional to $\chi(x)e(ax/p)$ for a Dirichlet character $\chi$ modulo $p$ and some $a\in\mathbb F_p$, either of which may be trivial. For these, a bound for $\sum_{q\le X}K(q)$ with a power saving for $X$ near $p$ would amount to a quasi-Riemann Hypothesis for $L(s,\chi)$ or a deep bound of Vinogradov type, so they must be excluded.</p>
+
+<div class="box thm" id="t-fkm"><div class="bar"><span class="hd"><b>Theorem 33.16</b> (Trace functions over the primes, Fouvry–Kowalski–Michel, 2014)</span><span class="src"><a class="cite" href="#b-fkm14">[FKM14, Thm. 1.5]</a></span></div><div class="bd">
+<p>Let $K$ be the trace function of a geometrically isotypic sheaf modulo $p$, pure of weight $0$, which is not exceptional. Then, for every $X\ge2$ and every $\eta\lt \frac1{24}$,
+$$\sum_{\substack{q\le X\\q\text{ prime}}}K(q)\ll X\Bigl(1+\frac pX\Bigr)^{1/12}p^{-\eta/2},$$
+where the implied constant depends only on $\eta$ and, polynomially, on the conductor of the sheaf.</p></div>
+<details><summary>Proof</summary><div>
+<p>We describe the structure. By a combinatorial identity for the von Mangoldt function, that of Heath-Brown, of the kind used for Vinogradov's theorem in Chapter 19, the sum over primes is reduced to sums of type I, $\sum_m\alpha_m\sum_nK(mn)$ with $n$ long and smooth, and sums of type II, $\sum_m\sum_n\alpha_m\beta_nK(mn)$ with both variables of moderate length. The type I sums with smooth weights are bounded by the authors' theory of algebraic twists of modular forms [FKM15], applied to Eisenstein series, whose Fourier coefficients are divisor functions. The type II sums are treated by Cauchy–Schwarz in $m$, which leads to the correlation sums $\sum_xK(mx)\overline{K(m'x)}$, and these are bounded by <a href="#t-rh">Theorem 33.5</a> unless $m\equiv m'$ modulo $p$, or unless $K$ is invariant under the dilation $x\mapsto\bar m'mx$. The non-exceptional hypothesis guarantees that the group of such dilations is small, uniformly in the conductor. Balancing the two ranges gives the exponents. <span class="qed">∎</span></p></div></details></div>
+
+<p>The bound is nontrivial as soon as $X\ge p^{1-6\eta}$, so for every $X\ge p^{3/4+\varepsilon}$. For the Kloosterman sum it gives, for instance,
+$$\sum_{\substack{q\le X\\q\text{ prime}}}S(q,1;p)=o\bigl(\sqrt p\,\pi(X)\bigr)\qquad(X\ge p^{3/4+\varepsilon}),$$
+which says that the angles $\theta_q$, with $q$ restricted to primes, still have mean $\int2\cos\theta\,d\mu_{ST}=0$.</p>
+
+<div class="box def" id="r-zhang"><div class="bar"><span class="hd"><b>Remark 33.17</b> (Bounded gaps between primes)</span><span class="src"><a class="cite" href="#b-zha14">[Zha14]</a><a class="cite" href="#b-pol14">[Pol14]</a></span></div><div class="bd">
+<p>Zhang's proof in 2013 that $\liminf(p_{n+1}-p_n)\lt 7\cdot10^7$ rests on an equidistribution estimate for primes in arithmetic progressions to smooth moduli slightly beyond the range of the Bombieri–Vinogradov theorem. Its hardest step reduces, after dispersion and completion, to bounds for incomplete sums of products of Kloosterman sums in three variables, for which Zhang used Deligne's theorem through a bound of Birch and Bombieri. The Polymath project rewrote this step in the language of trace functions, and Theorems 33.5 and 33.8 are exactly the tools that appear there. Maynard's sieve, Chapter 18, later made the bounded gaps theorem independent of this input.</p></div></div>
+
+<div class="box rem" id="ex-33-4-1"><div class="bar"><span class="hd"><b>Example</b> (Kloosterman sums at primes modulo $1009$)</span></div><div class="bd"><p>For $p=1009$, the $168$ primes $q\lt p$ give $\sum_q\operatorname{Kl}(q)=-7.45$, and the mean of $\operatorname{Kl}(q)^2$ is $1.038$, close to the Sato–Tate mean $1$. The sum is of the size $\sqrt{168}=13$ expected from random signs, far below the trivial $2\cdot168$.</p></div></div>
+<div class="box rem" id="ex-33-4-2"><div class="bar"><span class="hd"><b>Example</b> (The exponent in Theorem 33.16)</span></div><div class="bd"><p>For $X=p$ the bound reads $X\cdot2^{1/12}p^{-\eta/2}$, a saving of nearly $p^{1/48}$ over $X$ when $\eta$ is close to $\frac1{24}$. The trivial bound is $2\pi(X)\approx2X/\log X$, so, ignoring the implied constant, the theorem only wins once $p^{1/48}\gt\frac12\log p$, that is for $p$ beyond about $10^{99}$. This shows how delicate the result is.</p></div></div>
+<div class="box exr" id="sx-33-4-1"><div class="bar"><span class="hd"><b>Exercise 33.4.1</b></span></div><div class="bd"><p>Why does <a href="#t-fkm">Theorem 33.16</a> exclude exceptional sheaves, such as $K(x)=e(ax/p)$?</p></div>
+<details><summary>Solution</summary><div><p>For $K(x)=e(ax/p)$ the sum over primes is a sum of $e(aq/p)$, which depends on primes in residue classes modulo $p$, and for $X\lt p$ with $a$ small it can be of order $\pi(X)$. For instance, when $aX\lt p/10$ every phase $aq/p$ lies in $[0,\frac1{10})$, so every term has real part at least $\cos\frac\pi5\gt0.8$.</p></div></details></div>
+<div class="box exr" id="sx-33-4-2"><div class="bar"><span class="hd"><b>Exercise 33.4.2</b></span></div><div class="bd"><p>Use <a href="#t-fkm">Theorem 33.16</a> with $X=p^{2}$ to show cancellation in $\sum_{q\le X}\operatorname{Kl}(q)$.</p></div>
+<details><summary>Solution</summary><div><p>The bound is $\ll X(1+p^{-1})^{1/12}p^{-\eta/2}\ll Xp^{-\eta/2}$, which is $o(\pi(X))$ since $\pi(X)\asymp X/\log X$ and $p^{\eta/2}$ grows faster than $\log X=2\log p$.</p></div></details></div>
+<div class="box exr" id="sx-33-4-3"><div class="bar"><span class="hd"><b>Exercise 33.4.3</b></span></div><div class="bd"><p>How does the factor $(1+p/X)^{1/12}$ limit <a href="#t-fkm">Theorem 33.16</a> for short ranges?</p></div>
+<details><summary>Solution</summary><div><p>For $X=p^{\theta}$ with $\theta\lt1$, the factor is about $p^{(1-\theta)/12}$, so the bound beats the trivial $X$ only when $\frac{1-\theta}{12}\lt\frac\eta2$. With $\eta$ close to $\frac1{24}$, this needs $\theta\gt\frac34$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Gauss evaluated the quadratic Gauss sum, including its sign, in 1805, after four years of effort. Kloosterman introduced his sums in 1926 to count representations by quaternary quadratic forms, and proved the bound $p^{3/4}$ of <a href="module-30.html#t-kloost">Theorem 30.3</a>. Hasse proved the Riemann Hypothesis for elliptic curves in 1933, and Weil proved it for all curves over finite fields in 1940 and 1948, deducing the bound $2\sqrt p$ for Kloosterman sums and the bounds of <a href="#t-weil">Theorem 33.4</a> [Wei48]. Weil's conjectures for varieties of every dimension were proved by Deligne in 1974 [Del74], and in 1980 he extended the result to sheaves [Del80], which is the form needed for <a href="#t-rh">Theorem 33.5</a>. Stepanov in 1969, followed by Bombieri and Schmidt, found elementary proofs for curves.</p>
+<p>Katz developed the theory of monodromy of exponential sums in the 1980s, proving the vertical Sato–Tate law for Kloosterman sums in 1988 [Kat88]. Fouvry, Kowalski and Michel, from 2012 onward, made the theory into a tool for analytic number theory, with the notions of conductor and quasi-orthogonality used in this chapter [FKM14, FKM15, FKMS19], and with Sawin they obtained bounds for bilinear forms with Kloosterman sums below the Pólya–Vinogradov range [KMS17].</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Deduce from Theorems 33.2 and 33.8 that $\bigl|\sum_{n\in I}\bigl(\frac np\bigr)\bigr|\le\sqrt p(1+\log p)$ for every interval $I$ of length at most $p$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $K(n)=\bigl(\frac np\bigr)$, a nontrivial character. By <a href="#t-gauss">Theorem 33.2</a>, $\hat K(h)=\bigl(\frac hp\bigr)\tau(K)/\sqrt p$, so $\hat K(0)=0$ and $|\hat K(h)|=1$ for $h\ne0$. <a href="#t-compl">Theorem 33.8</a> then gives the bound $\sqrt p(1+\log p)$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that the number of solutions of $x^2+y^2=1$ in $\mathbb F_p^2$ is $p-\bigl(\frac{-1}p\bigr)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For fixed $x$, the number of $y$ is $1+\bigl(\frac{1-x^2}p\bigr)$. So the count is $p+\sum_x\bigl(\frac{-x^2+1}p\bigr)$. Apply <a href="#p-quad">Proposition 33.3</a> with $a=-1$, $b=0$, $c=1$, for which $\Delta=4\ne0$, to get $-\bigl(\frac{-1}p\bigr)$ for the sum.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $1\le X\le p$ and $\lambda>0$. Show that the number of $a\in\mathbb F_p$ with $\bigl|\sum_{1\le n\le X}\operatorname{Kl}(a+n)\bigr|>\lambda\sqrt X$ is at most $p/\lambda^2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#l-klft">Lemma 33.10</a>, $\widehat{\operatorname{Kl}}(0)=0$ and $\|\widehat{\operatorname{Kl}}\|_\infty=1$, so <a href="#t-avg">Theorem 33.9</a> gives $\sum_a|S(a)|^2\le pX$, where $S(a)$ is the sum in question. Each $a$ in the exceptional set contributes more than $\lambda^2X$, so their number $E$ satisfies $E\lambda^2X\le pX$, that is, $E\le p/\lambda^2$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Count the points of the elliptic curve $y^2=x^3+x+1$ over $\mathbb F_{13}$, including the point at infinity, and check the bound that <a href="#t-weil">Theorem 33.4</a> gives.</p></div>
+<details><summary>Solution</summary><div>
+<p>For each $x$ the number of $y$ with $y^2=g(x)$ is $1+\bigl(\frac{g(x)}{13}\bigr)$, where $g=x^3+x+1$. Summing over the $13$ values of $x$, a direct computation gives $\sum_x\bigl(\frac{g(x)}{13}\bigr)=4$, so there are $17$ affine points and $18$ points in all. The discriminant of $g$ is $-4-27=-31\equiv8\pmod{13}$, so $g$ has $m=3$ distinct roots and is not a constant times a square. <a href="#t-weil">Theorem 33.4</a> with the quadratic character gives $|\sum_x(\frac{g(x)}{13})|\le2\sqrt{13}\approx7.21$, which is Hasse's bound $|\#E(\mathbb F_{13})-14|\le2\sqrt{13}$, and indeed $|18-14|=4$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Verify <a href="#l-klft">Lemma 33.10</a> for $p=5$ by computing $\widehat{\operatorname{Kl}}(h)$ for $h=0,\ldots,4$, recalling $\operatorname{Kl}(x)=-S(x,1;p)/\sqrt p$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Numerically, from <a href="#d-ft">Definition 33.6</a>,
+$$\widehat{\operatorname{Kl}}(0)=0,\quad\widehat{\operatorname{Kl}}(1)\approx-0.309+0.951i,\quad\widehat{\operatorname{Kl}}(2)\approx0.809-0.588i,$$
+and $\widehat{\operatorname{Kl}}(3),\widehat{\operatorname{Kl}}(4)$ are the complex conjugates of $\widehat{\operatorname{Kl}}(2),\widehat{\operatorname{Kl}}(1)$. The inverses modulo $5$ are $\bar1=1$, $\bar2=3$, $\bar3=2$, $\bar4=4$, and $-e(-\frac15)\approx-0.309+0.951i$, $-e(-\frac35)\approx0.809-0.588i$, in agreement. Conceptually, $\sum_xS(x,1;p)e(\frac{hx}p)=\sum_y e(\frac{\bar y}p)\sum_xe(\frac{x(y+h)}p)=p\,e(-\frac{\bar h}p)$ for $h\ne0$, because only $y=-h$ survives, and this gives the lemma after normalising.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Check <a href="#t-dil">Theorem 33.12</a> for $p=7$ with $(a,b)=(1,1)$, $(2,0)$, $(2,1)$ and $(3,5)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The theorem predicts $-1$ for $(1,1)$ and $(2,0)$. For $(2,1)$, $\bar2=4$ modulo $7$, so the value is $S(4,1;7)$, and for $(3,5)$, $\bar3=5$ and $\bar ab=25\equiv4$, so it is $S(4,2;7)$. Direct summation over $x\in\mathbb F_7$ of $\operatorname{Kl}(x)\operatorname{Kl}(ax+b)$ gives
+$$-1,\qquad-1,\qquad-2.6920,\qquad2.0489,$$
+and $S(4,1;7)\approx-2.6920$, $S(4,2;7)\approx2.0489$, as predicted. All are at most $2\sqrt7\approx5.29$ in absolute value, so distinct affine images of $\operatorname{Kl}$ are almost orthogonal, in line with <a href="#t-rh">Theorem 33.5</a>.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Compute exactly the averages in <a href="#t-katz">Theorem 33.14</a> for $n=1$ and $n=2$, and compare with the bound $\frac{n+1}{\sqrt p}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $\operatorname{Kl}(x)=2\cos\theta_x$, we have $U_1(\cos\theta_x)=\operatorname{Kl}(x)$ and $U_2(\cos\theta_x)=4\cos^2\theta_x-1=\operatorname{Kl}(x)^2-1$. Summing $S(x,1;p)$ over all $x$ gives $0$, and $S(0,1;p)=-1$, so $\sum_{x\ne0}\operatorname{Kl}(x)=-\frac1{\sqrt p}\bigl(0-(-1)\bigr)=-\frac1{\sqrt p}$. By <a href="#c-mom2">Corollary 33.13</a>, $\sum_{x\ne0}(\operatorname{Kl}(x)^2-1)=p-1-\frac1p-(p-1)=-\frac1p$. Hence
+$$\frac1{p-1}\sum_{x\ne0}U_1(\cos\theta_x)=-\frac1{(p-1)\sqrt p},\qquad\frac1{p-1}\sum_{x\ne0}U_2(\cos\theta_x)=-\frac1{p(p-1)},$$
+far smaller than $\frac2{\sqrt p}$ and $\frac3{\sqrt p}$. Since $\int U_n\,d\mu_{ST}=0$ for $n\ge1$, these are the first two Weyl sums of the vertical Sato–Tate law. For $n\ge3$ the cancellation is only of size $p^{-1/2}$, which requires Deligne's theorem.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>For which lengths $|I|$ is <a href="#c-inc">Corollary 33.11</a> better than the trivial bound from <a href="module-30.html#t-weil">Theorem 30.4</a>, and what does it give for $|I|=p^{3/4}$?</p></div>
+<details><summary>Solution</summary><div>
+<p>The Weil bound gives $|S(n,1;p)|\le2\sqrt p$ for $p\nmid n$, so trivially $|\sum_{n\in I}S(n,1;p)|\le2\sqrt p\,|I|+1$. <a href="#c-inc">Corollary 33.11</a> gives $p(1+\log p)$, which is smaller once $|I|\gt\frac12\sqrt p(1+\log p)$. For $|I|=p^{3/4}$ the trivial bound is $2p^{5/4}$, while the corollary gives $p(1+\log p)$, a saving of $p^{1/4}/\log p$. In normalised form, the average of $\operatorname{Kl}(n)$ over $n\in I$ is $O(p^{-1/4}\log p)$. The method needs only $\|\widehat{\operatorname{Kl}}\|_\infty=1$, a consequence of <a href="#l-klft">Lemma 33.10</a>, and works for any trace function with bounded Fourier transform.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Show that the hypothesis in <a href="#t-weil">Theorem 33.4</a> that $g$ is not a constant multiple of an $r$-th power is necessary, using $g(x)=x^2$ and the Legendre symbol.</p></div>
+<details><summary>Solution</summary><div>
+<p>For the quadratic character $\chi$ we have $r=2$. With $g(x)=x^2$, $\chi(g(x))=1$ for every $x\ne0$ and $\chi(0)=0$, so the sum is $p-1$, while $g$ has $m=1$ distinct root and the bound would be $0$. More generally, if $g=c\,h^r$, then $\chi(g(x))=\chi(c)$ whenever $h(x)\ne0$, so the sum is $\chi(c)(p-\#\{h=0\})$, of size $p$. Geometrically, the sheaf $\mathcal L_\chi(g)$ is then trivial, and the sum is a main term instead of a fluctuation, as in the second case of <a href="#t-rh">Theorem 33.5</a>.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.</li>
+<li id="b-del74">[Del74] P. Deligne, La conjecture de Weil. I, <i>Publ. Math. IHÉS</i> 43 (1974), 273–307.</li>
+<li id="b-del80">[Del80] P. Deligne, La conjecture de Weil. II, <i>Publ. Math. IHÉS</i> 52 (1980), 137–252.</li>
+<li id="b-fkm14">[FKM14] É. Fouvry, E. Kowalski, Ph. Michel, Algebraic trace functions over the primes, <i>Duke Math. J.</i> 163 (2014), 1683–1736.</li>
+<li id="b-fkm15">[FKM15] É. Fouvry, E. Kowalski, Ph. Michel, Algebraic twists of modular forms and Hecke orbits, <i>Geom. Funct. Anal.</i> 25 (2015), 580–657.</li>
+<li id="b-fkms19">[FKMS19] É. Fouvry, E. Kowalski, Ph. Michel, W. Sawin, Lectures on applied ℓ-adic cohomology, in <i>Analytic Methods in Arithmetic Geometry</i>, Contemp. Math. 740, American Mathematical Society, 2019, 113–195.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-ir90">[IR90] K. Ireland, M. Rosen, <i>A Classical Introduction to Modern Number Theory</i>, 2nd ed., Graduate Texts in Mathematics 84, Springer, 1990.</li>
+<li id="b-kat88">[Kat88] N. M. Katz, <i>Gauss Sums, Kloosterman Sums, and Monodromy Groups</i>, Annals of Mathematics Studies 116, Princeton University Press, 1988.</li>
+<li id="b-kms17">[KMS17] E. Kowalski, Ph. Michel, W. Sawin, Bilinear forms with Kloosterman sums and applications, <i>Ann. of Math.</i> 186 (2017), 413–500.</li>
+<li id="b-pol14">[Pol14] D. H. J. Polymath, New equidistribution estimates of Zhang type, <i>Algebra Number Theory</i> 8 (2014), 2067–2199.</li>
+<li id="b-wei48">[Wei48] A. Weil, On some exponential sums, <i>Proc. Nat. Acad. Sci. U.S.A.</i> 34 (1948), 204–207.</li>
+<li id="b-zha14">[Zha14] Y. Zhang, Bounded gaps between primes, <i>Ann. of Math.</i> 179 (2014), 1121–1174.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- shared Kloosterman table ---------- */
+const KLC={};
+function klTable(p){if(KLC[p])return KLC[p];const cs=new Float64Array(p);for(let i=0;i<p;i++)cs[i]=Math.cos(2*Math.PI*i/p);
+  const inv=new Int32Array(p);inv[1]=1;for(let i=2;i<p;i++)inv[i]=(p-Math.floor(p/i)*inv[p%i]%p)%p;
+  const K=new Float64Array(p);const r=1/Math.sqrt(p);for(let x=0;x<p;x++){let s=0;for(let y=1;y<p;y++)s+=cs[(x*y+inv[y])%p];K[x]=-s*r}return KLC[p]=K}
+/* ---------- 1. completion ---------- */
+{
+  const get=canvas('cpCv');const cache={};
+  const data=p=>{if(cache[p])return cache[p];const K=klTable(p);const M=new Float64Array(p+1);for(let n=1;n<=p;n++)M[n]=M[n-1]+K[n%p];
+    const NS=300,B=[];const sp=new Float64Array(p);for(let h=1;h<p;h++)sp[h]=Math.abs(Math.sin(Math.PI*h/p));
+    for(let i=0;i<=NS;i++){const X=Math.max(1,Math.round(p*i/NS));let s=0;for(let h=1;h<p;h++)s+=Math.abs(Math.sin(Math.PI*h*X/p))/sp[h];B.push([X,s/Math.sqrt(p)])}
+    let mb=0,mm=0;for(const b of B)mb=Math.max(mb,b[1]);for(let n=1;n<=p;n++)mm=Math.max(mm,Math.abs(M[n]));return cache[p]={M,B,mb,mm}};
+  const w=widget('cpCv',t=>{const p=+$('cpP').value;const D=data(p);const [x,W,H]=get();const L=48,R=W-12,Tp=12,B=H-28;const ym=1.1*D.mb;
+    const PX=xmap(L,R,0,p),PY=xmap(B,Tp,-ym,ym);axes(x,L,R,Tp,B,[0,p/2,p].map(v=>[PX(v),String(Math.round(v))]),[-Math.round(ym),0,Math.round(ym)].map(v=>[PY(v),String(v)]));
+    const Xt=Math.max(1,Math.round(t*p));
+    line(x,[[PX(0),PY(0)],[PX(Math.min(p,ym/2)),PY(Math.min(2*p,ym))]],C.mute,1.2);line(x,[[PX(0),PY(0)],[PX(Math.min(p,ym/2)),PY(-Math.min(2*p,ym))]],C.mute,1.2);
+    line(x,D.B.map(b=>[PX(b[0]),PY(b[1])]),C.thm,1.4,[5,4]);line(x,D.B.map(b=>[PX(b[0]),PY(-b[1])]),C.thm,1.4,[5,4]);
+    const st=Math.max(1,Math.floor(p/1500));const pts=[];for(let n=1;n<=Xt;n+=st)pts.push([PX(n),PY(D.M[n])]);pts.push([PX(Xt),PY(D.M[Xt])]);line(x,pts,C.def,1.6);
+    const bi=D.B.reduce((a,b)=>Math.abs(b[0]-Xt)<Math.abs(a[0]-Xt)?b:a);
+    $('cpOut').textContent=`X = ${Xt}, M(X) = ${D.M[Xt].toFixed(2)}, completion bound ≈ ${bi[1].toFixed(1)}, trivial bound 2X = ${2*Xt}, √p = ${Math.sqrt(p).toFixed(1)}, max |M| = ${D.mm.toFixed(2)}`;
+  });
+  const play=()=>anim('cp',6000,t=>{w.t=t;w.draw(t)});$('cpPlay').onclick=play;$('cpP').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. correlations ---------- */
+{
+  const get=canvas('acCv');const cache={};
+  const data=(p,m)=>{const k=p+m;if(cache[k])return cache[k];const K=klTable(p);const C=new Float64Array(p);const r=1/Math.sqrt(p);
+    const Q=m==='s'?K.map(v=>v*v-1):K;for(let h=1;h<p;h++){let s=0;if(m==='t'||m==='s'){for(let x=0;x<p;x++)s+=Q[x]*Q[(x+h)%p]}else if(m==='d'){for(let x=0;x<p;x++)s+=K[x]*K[(x*h)%p]}else{for(let x=0;x<p;x++)s+=K[x]*K[(x*h+1)%p]}C[h]=s*r}
+    let mx=0,mh=1;for(let h=1;h<p;h++){if(m==='d'&&h===1)continue;if(Math.abs(C[h])>mx){mx=Math.abs(C[h]);mh=h}}return cache[k]={C,mx,mh}};
+  const w=widget('acCv',t=>{const p=+$('acP').value,m=$('acM').value;const D=data(p,m);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const ym=4;
+    const PX=xmap(L,R,0,p),PY=xmap(B,Tp,-ym,ym);axes(x,L,R,Tp,B,[1,Math.round(p/2),p-1].map(v=>[PX(v),String(v)]),[-4,-2,0,2,4].map(v=>[PY(v),String(v)]));
+    line(x,[[L,PY(0)],[R,PY(0)]],C.mute,1,[4,4]);const K=Math.max(1,Math.round(t*(p-1)));x.fillStyle=alpha({t:C.def,d:C.lem,a:C.thm,s:C.def}[m],0.8);if(m==='a'){line(x,[[L,PY(2)],[R,PY(2)]],C.line,1,[2,4]);line(x,[[L,PY(-2)],[R,PY(-2)]],C.line,1,[2,4])}
+    for(let h=1;h<=K;h++){const v=D.C[h];if(Math.abs(v)>ym)continue;x.fillRect(PX(h)-1.2,PY(v)-1.2,2.4,2.4)}
+    $('acOut').textContent=m==='a'?`h ≤ ${K}, largest |C(h)| = ${D.mx.toFixed(3)} at h = ${D.mh}, Weil's bound is 2`:m==='s'?`h ≤ ${K}, largest |C(h)| over h ≠ 0 is ${D.mx.toFixed(3)} at h = ${D.mh}`:m==='t'?`h ≤ ${K}, every value is ${D.C[1].toFixed(5)}, and −1/√p = ${(-1/Math.sqrt(p)).toFixed(5)}`:`h ≤ ${K}, C(1) = ${D.C[1].toFixed(3)} = (p−1)/√p, every other value is ${D.C[2].toFixed(5)}, and −1/√p = ${(-1/Math.sqrt(p)).toFixed(5)}, largest deviation ${D.mx.toFixed(5)}`;
+  });
+  const play=()=>anim('ac',5000,t=>{w.t=t;w.draw(t)});$('acPlay').onclick=play;$('acP').addEventListener('change',play);$('acM').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

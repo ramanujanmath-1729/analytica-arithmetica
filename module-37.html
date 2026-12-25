@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 37</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 37: elliptic curves over finite fields, Hasse's bound, complex multiplication, Birch's moments, the Mordell-Weil and Mazur theorems, modularity, the Sato-Tate law, the Birch and Swinnerton-Dyer conjecture and average ranks, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md on"><a href="module-37.html#start"><b>37</b>Elliptic curves</a><ol id="toc"></ol></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 37</p>
+<h1>Elliptic Curves</h1>
+
+</div>
+<p class="lede">An elliptic curve over $\mathbb Q$ is a smooth cubic curve with a rational point, and its rational points form a finitely generated abelian group. Reducing modulo primes gives curves over finite fields whose point counts $p+1-a_p$ are the coefficients of an $L$-function. The modularity theorem identifies this $L$-function with that of a weight $2$ newform, so the analytic theory of Chapters 27 to 32 applies, and the conjecture of Birch and Swinnerton-Dyer predicts that the rank of the group of rational points is the order of vanishing of the $L$-function at the centre of the critical strip.</p>
+<p>We prove the formula for $a_p$ as a character sum, the vanishing of $a_p$ for supersingular primes of a curve with complex multiplication, Hasse's bound from the theory of isogenies, and Birch's exact second moment of $a_p$ over all curves modulo $p$. The global theorems are stated with their sources and the structure of their proofs.</p>
+<p><i>Prerequisites.</i> Chapters 27, 28 and 32, and Chapter 33 for character sums.</p>
+</section>
+
+<!-- 37.1 -->
+<section class="sec" id="finite" data-t="Over finite fields">
+<h2><span class="num">37.1</span>Elliptic curves over finite fields</h2>
+
+<div class="box def" id="d-ec"><div class="bar"><span class="hd"><b>Definition 37.1</b> (Elliptic curves and the numbers $a_p$)</span><span class="src"><a class="cite" href="#b-sil09">[Sil09, Ch. III]</a><a class="cite" href="#b-st15">[ST15, Ch. 1]</a></span></div><div class="bd">
+<p>Let $F$ be a field of characteristic not $2$ or $3$. An <b>elliptic curve</b> over $F$ is given by a Weierstrass equation $y^2=x^3+Ax+B$ with $A,B\in F$ and discriminant $\Delta=-16(4A^3+27B^2)\ne0$, together with the point $O$ at infinity. The chord and tangent construction makes the set $E(F)$ of points with coordinates in $F$, together with $O$, an abelian group with identity $O$, in which three points sum to $O$ exactly when they are collinear. For $E$ over $\mathbb Q$ with integral $A,B$ and a prime $p\nmid6\Delta$, the reduction $E_p$ modulo $p$ is an elliptic curve over $\mathbb F_p$, and we define $a_p$ by
+$$\#E_p(\mathbb F_p)=p+1-a_p.$$</p></div></div>
+
+<div class="box lem" id="p-chsum"><div class="bar"><span class="hd"><b>Proposition 37.2</b> ($a_p$ as a character sum)</span><span class="src"><a class="cite" href="#b-ir90">[IR90, Ch. 18]</a></span></div><div class="bd">
+<p>Let $p$ be an odd prime and $f(x)=x^3+Ax+B\in\mathbb F_p[x]$. Then
+$$a_p=-\sum_{x\in\mathbb F_p}\Bigl(\frac{f(x)}p\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>For each $x\in\mathbb F_p$, the number of $y\in\mathbb F_p$ with $y^2=f(x)$ is $1+\bigl(\frac{f(x)}p\bigr)$, which is $2$, $1$ or $0$ according as $f(x)$ is a nonzero square, zero, or a non-square. Adding the point at infinity,
+$$\#E(\mathbb F_p)=1+\sum_x\Bigl(1+\Bigl(\frac{f(x)}p\Bigr)\Bigr)=p+1+\sum_x\Bigl(\frac{f(x)}p\Bigr),$$
+and comparison with the definition of $a_p$ gives the formula. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-hasse"><div class="bar"><span class="hd"><b>Theorem 37.3</b> (Hasse's bound, 1933)</span><span class="src"><a class="cite" href="#b-sil09">[Sil09, Thm. V.1.1]</a><a class="cite" href="#b-was08">[Was08, Ch. 4]</a></span></div><div class="bd">
+<p>For every elliptic curve $E$ over $\mathbb F_p$, $|a_p|\le2\sqrt p$.</p></div>
+<details><summary>Proof</summary><div>
+<p>We use three facts from the theory of isogenies [Sil09, Ch. III]. The endomorphisms of $E$ over $\overline{\mathbb F}_p$ form a ring, and the degree $\deg\colon\operatorname{End}(E)\to\mathbb Z$ is a positive definite quadratic form, with $\deg0=0$. The Frobenius map $\phi(x,y)=(x^p,y^p)$ is an endomorphism of degree $p$. The endomorphism $1-\phi$ is separable, so its degree equals the number of points in its kernel, which is the set of points fixed by $\phi$, that is, $E(\mathbb F_p)$.</p>
+<p>Since $\deg$ is a quadratic form, the expression $\langle\alpha,\beta\rangle=\frac12(\deg(\alpha+\beta)-\deg\alpha-\deg\beta)$ is a symmetric bilinear form, and $\deg(1-\phi)=\deg1-2\langle1,\phi\rangle+\deg\phi$. With the facts above, this reads
+$$\#E(\mathbb F_p)=1-2\langle1,\phi\rangle+p,\qquad\text{so}\qquad a_p=2\langle1,\phi\rangle.$$
+By the Cauchy–Schwarz inequality for the positive semidefinite form $\langle\cdot,\cdot\rangle$, $|\langle1,\phi\rangle|\le\sqrt{\deg1\cdot\deg\phi}=\sqrt p$, so $|a_p|\le2\sqrt p$. <span class="qed">∎</span></p></div></details></div>
+
+<p>By <a href="#p-chsum">Proposition 37.2</a>, Hasse's bound is square-root cancellation in a sum of $p$ Legendre symbols, a special case of <a href="module-33.html#t-weil">Theorem 33.4</a>. Writing $a_p=2\sqrt p\cos\theta_p$ with $\theta_p\in[0,\pi]$ defines the <b>Frobenius angle</b> of $E$ at $p$.</p>
+
+<div class="box lem" id="p-cm"><div class="bar"><span class="hd"><b>Proposition 37.4</b> (The curve $y^2=x^3-x$)</span><span class="src"><a class="cite" href="#b-ir90">[IR90, Ch. 18, §4]</a></span></div><div class="bd">
+<p>Let $E\colon y^2=x^3-x$ and let $p$ be an odd prime. If $p\equiv3\pmod 4$, then $a_p=0$. If $p\equiv1\pmod4$, write $p=a^2+b^2$ with $a$ odd, $b$ even and $a+b\equiv1\pmod4$, then $a_p=2a$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $f(x)=x^3-x$, so that $f(-x)=-f(x)$. If $p\equiv3\pmod4$, then $\bigl(\frac{-1}p\bigr)=-1$, so the terms for $x$ and $-x$ in <a href="#p-chsum">Proposition 37.2</a> cancel,
+$$\Bigl(\frac{f(-x)}p\Bigr)=\Bigl(\frac{-1}p\Bigr)\Bigl(\frac{f(x)}p\Bigr)=-\Bigl(\frac{f(x)}p\Bigr),$$
+while the term $x=0$ vanishes. So the sum is $0$, and $a_p=0$. For $p\equiv1\pmod 4$, the sum is expressed through a Jacobi sum for a quartic character, which is a Gaussian integer of norm $p$ congruent to $1$ modulo $2+2i$, and this determines $a$ and its sign. See [IR90, Ch. 18, Thm. 5]. We have also checked the sign convention numerically for all $p\lt 400$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The curve $y^2=x^3-x$ has complex multiplication by $\mathbb Z[i]$, through the endomorphism $(x,y)\mapsto(-x,iy)$, and the vanishing of $a_p$ for half of all primes is typical of such curves, since the primes that are inert in the field of complex multiplication are supersingular. For curves without complex multiplication, the supersingular primes, those with $a_p=0$, have density $0$, and Elkies proved in 1987 that there are infinitely many of them.</p>
+
+<div class="box thm" id="t-birch"><div class="bar"><span class="hd"><b>Theorem 37.5</b> (Birch's second moment, 1968)</span><span class="src"><a class="cite" href="#b-bir68">[Bir68]</a></span></div><div class="bd">
+<p>For an odd prime $p$ and $A,B\in\mathbb F_p$, let $a_p(A,B)=-\sum_{x\in\mathbb F_p}\bigl(\frac{x^3+Ax+B}p\bigr)$. Then
+$$\sum_{A,B\in\mathbb F_p}a_p(A,B)^2=p^2(p-1).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $\chi$ for the Legendre symbol and expand the square,
+$$\sum_{A,B}a_p(A,B)^2=\sum_{x,y\in\mathbb F_p}\ \sum_{A,B}\chi(x^3+Ax+B)\,\chi(y^3+Ay+B).$$
+If $x=y$, the inner sum is the number of $(A,B)$ with $x^3+Ax+B\ne0$, which is $p^2-p$, since for each $A$ exactly one $B$ is excluded. There are $p$ such diagonal pairs, contributing $p(p^2-p)$.</p>
+<p>If $x\ne y$, the map $(A,B)\mapsto(u,v)=(x^3+Ax+B,\ y^3+Ay+B)$ is an affine bijection of $\mathbb F_p^2$, because its linear part has determinant $x-y\ne0$. So the inner sum is
+$$\sum_{u,v}\chi(u)\chi(v)=\Bigl(\sum_u\chi(u)\Bigr)^2=0.$$
+The total is $p(p^2-p)=p^2(p-1)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Since the singular curves, those with $4A^3+27B^2=0$, number $p$ and have $|a_p|\le p$, <a href="#t-birch">Theorem 37.5</a> says that the average of $(a_p/\sqrt p)^2$ over the $p^2-p$ elliptic curves modulo $p$ is $1+O(p^{-1})$, which is the second moment $\int(2\cos\theta)^2d\mu_{ST}=1$ of the Sato–Tate measure. Birch computed all moments and found that they converge to the Sato–Tate moments, which is the vertical Sato–Tate law for elliptic curves, the analogue of <a href="module-33.html#t-katz">Theorem 33.14</a>. Figure 1 draws the points of a curve over $\mathbb F_p$.</p>
+
+<figure class="viz" data-title="Points over a finite field"><canvas id="ptCv" height="320" aria-label="The points of an elliptic curve over a finite field"></canvas>
+<div class="ctl"><label>curve <select id="ptE"><option value="0" selected>y² = x³ − x</option><option value="1">y² + y = x³ − x² − 10x − 20</option><option value="2">y² = x³ + 17</option></select></label> <label>prime $p$ <select id="ptP"><option value="97">97</option><option value="211" selected>211</option><option value="401">401</option></select></label> <button class="pri" id="ptPlay">Plot</button><span class="out" id="ptOut"></span></div>
+<figcaption><b>Figure 1.</b> The solutions $(x,y)\in\mathbb F_p^2$ of the chosen equation, plotted in the square $[0,p)^2$ as $x$ increases. The points come in pairs symmetric about the line $y=\frac p2$, or $y=\frac{p-1}2$ for the second curve, because $y$ and $-y$, or $y$ and $-1-y$, give the same left-hand side. The readout compares $\#E(\mathbb F_p)=p+1-a_p$ with Hasse's interval. The second curve is the curve of conductor $11$, and for $y^2=x^3-x$ the count is exactly $p+1$ when $p\equiv3\pmod4$, by <a href="#p-cm">Proposition 37.4</a>.</figcaption></figure>
+
+<div class="box rem" id="ex-37-1-1"><div class="bar"><span class="hd"><b>Example</b> (Counting points on $y^2=x^3+x+1$)</span></div><div class="bd"><p><a href="#p-chsum">Proposition 37.2</a> gives $a_5=-3$, $a_7=3$ and $a_{11}=-2$ for this curve, so $|E(\mathbb F_p)|=p+1-a_p$ equals $9$, $5$ and $14$. All three satisfy Hasse's bound $|a_p|\le2\sqrt p$, which allows $|a_p|\le4.47$, $5.29$, $6.63$.</p></div></div>
+<div class="box rem" id="ex-37-1-2"><div class="bar"><span class="hd"><b>Example</b> (The curve $y^2=x^3-x$)</span></div><div class="bd"><p>For $p=13=3^2+2^2$, the choice $a=3$, $b=-2$ satisfies $a+b\equiv1\pmod4$, so <a href="#p-cm">Proposition 37.4</a> gives $a_{13}=6$. For $p=5=1^2+2^2$, $a=-1$ and $b=2$ give $a_5=-2$, and for $p=29=25+4$, $a=-5$ and $b=2$ give $a_{29}=-10$. Direct counts with <a href="#p-chsum">Proposition 37.2</a> agree, and $a_3=a_7=0$.</p></div></div>
+<div class="box exr" id="sx-37-1-1"><div class="bar"><span class="hd"><b>Exercise 37.1.1</b></span></div><div class="bd"><p>Verify <a href="#t-birch">Theorem 37.5</a> for $p=5$.</p></div>
+<details><summary>Solution</summary><div><p>Computing $a_5(A,B)$ for all $25$ pairs and summing the squares gives $100=5^2\cdot4$. For $p=7$ the same computation gives $294=7^2\cdot6$.</p></div></details></div>
+<div class="box exr" id="sx-37-1-2"><div class="bar"><span class="hd"><b>Exercise 37.1.2</b></span></div><div class="bd"><p>Find $a_{17}$ for $y^2=x^3-x$ from <a href="#p-cm">Proposition 37.4</a>.</p></div>
+<details><summary>Solution</summary><div><p>$17=1^2+4^2$. With $a$ odd and $b$ even, the condition $a+b\equiv1\pmod4$ holds for $a=1$, $b=\pm4$. So $a_{17}=2$.</p></div></details></div>
+<div class="box exr" id="sx-37-1-3"><div class="bar"><span class="hd"><b>Exercise 37.1.3</b></span></div><div class="bd"><p>Show that $a_p=0$ for $y^2=x^3-x$ when $p\equiv3\pmod4$, using <a href="#p-chsum">Proposition 37.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>$f(x)=x^3-x$ is odd, so $f(-x)=-f(x)$, and $\bigl(\frac{-1}p\bigr)=-1$ for $p\equiv3\pmod4$. The terms for $x$ and $-x$ cancel, and $x=0$ gives $0$, so the sum vanishes.</p></div></details></div>
+</section>
+<!-- 37.2 -->
+<section class="sec" id="rational" data-t="Rational points">
+<h2><span class="num">37.2</span>Rational points</h2>
+
+<div class="box thm" id="t-mw"><div class="bar"><span class="hd"><b>Theorem 37.6</b> (The Mordell–Weil theorem, 1922, 1928)</span><span class="src"><a class="cite" href="#b-sil09">[Sil09, Ch. VIII]</a><a class="cite" href="#b-st15">[ST15, Ch. 3]</a></span></div><div class="bd">
+<p>For an elliptic curve $E$ over $\mathbb Q$, the group $E(\mathbb Q)$ is finitely generated, so that $E(\mathbb Q)\cong E(\mathbb Q)_{\mathrm{tors}}\oplus\mathbb Z^r$ with a finite torsion subgroup. The integer $r=\operatorname{rank}E(\mathbb Q)$ is the <b>rank</b> of $E$.</p></div>
+<details><summary>Proof</summary><div>
+<p>The proof has two parts. The weak Mordell–Weil theorem says that $E(\mathbb Q)/2E(\mathbb Q)$ is finite. It is proved by embedding this group into the group of homomorphisms from the absolute Galois group to $E[2]$ that are unramified outside $2\Delta$, which is finite by Hermite's theorem, the finiteness of the number of fields of bounded degree unramified outside a finite set. The descent part uses the canonical height $\hat h(P)=\lim_n4^{-n}h(2^nP)$, where $h$ is the logarithmic height of the $x$-coordinate, which is a positive definite quadratic form on $E(\mathbb Q)\otimes\mathbb R$ with only finitely many points of bounded height. Coset representatives of $2E(\mathbb Q)$, together with the points of height below a bound depending on them, generate $E(\mathbb Q)$. See [Sil09, Ch. VIII]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-mazur"><div class="bar"><span class="hd"><b>Theorem 37.7</b> (Mazur's torsion theorem, 1977)</span><span class="src"><a class="cite" href="#b-maz77">[Maz77]</a><a class="cite" href="#b-sil09">[Sil09, Ch. VIII]</a></span></div><div class="bd">
+<p>The torsion subgroup of $E(\mathbb Q)$ is isomorphic to one of the fifteen groups $\mathbb Z/n\mathbb Z$ for $1\le n\le10$ or $n=12$, and $\mathbb Z/2\mathbb Z\times\mathbb Z/2n\mathbb Z$ for $1\le n\le4$, and each of them occurs.</p></div>
+<details><summary>Proof</summary><div>
+<p>A rational point of exact order $N$ on some $E$ gives a non-cuspidal rational point on the modular curve $X_1(N)$. For the fifteen groups listed, the corresponding modular curves have genus $0$, so they have infinitely many rational points, and each group occurs for infinitely many curves. Mazur proved that $X_1(N)$ has no non-cuspidal rational points for the other $N$, through his study of the Eisenstein ideal in the Hecke algebra of level $N$ prime, which controls the rational points of a quotient of the Jacobian of $X_0(N)$. See [Maz77]. <span class="qed">∎</span></p></div></details></div>
+
+<p>The rank is far more mysterious. Elkies found in 2006 a curve of rank at least $28$, and Elkies and Klagsbrun found in 2024 a curve of rank exactly $29$, assuming the Generalised Riemann Hypothesis for the rank computation. Whether ranks are bounded is open, and the heuristics of Park, Poonen, Voight and Wood predict that only finitely many curves have rank above $21$.</p>
+
+<div class="box rem" id="ex-37-2-1"><div class="bar"><span class="hd"><b>Example</b> (Torsion points on $y^2=x^3+1$)</span></div><div class="bd"><p>The points $(-1,0)$, $(0,\pm1)$, $(2,\pm3)$ and $O$ form a group of order $6$. The point $(2,3)$ has order $6$, with $2(2,3)=(0,1)$ and $3(2,3)=(-1,0)$. This is $\mathbb Z/6\mathbb Z$, one of the groups in Mazur's list, <a href="#t-mazur">Theorem 37.7</a>.</p></div></div>
+<div class="box rem" id="ex-37-2-2"><div class="bar"><span class="hd"><b>Example</b> (A point of infinite order)</span></div><div class="bd"><p>On $y^2=x^3-25x$, the point $P=(-4,6)$ satisfies $36=-64+100$. It has infinite order, since by Nagell–Lutz a torsion point has integral coordinates with $y=0$ or $y^2\mid\Delta$, and $2P=(\frac{1681}{144},-\frac{62279}{1728})$ is not integral. So $5$ is a congruent number and $E(\mathbb Q)$ has rank at least $1$.</p></div></div>
+<div class="box exr" id="sx-37-2-1"><div class="bar"><span class="hd"><b>Exercise 37.2.1</b></span></div><div class="bd"><p>Compute $2P$ for $P=(3,5)$ on $y^2=x^3-2$.</p></div>
+<details><summary>Solution</summary><div><p>The tangent slope is $\lambda=\frac{3x^2}{2y}=\frac{27}{10}$. Then $x(2P)=\lambda^2-2x=\frac{729}{100}-6=\frac{129}{100}$ and $y(2P)=-y-\lambda(x(2P)-x)=-5+\frac{27}{10}\cdot\frac{171}{100}=-\frac{383}{1000}$. As a check, $\frac{129^3}{10^6}-2=\frac{146689}{10^6}=\frac{383^2}{10^6}$.</p></div></details></div>
+<div class="box exr" id="sx-37-2-2"><div class="bar"><span class="hd"><b>Exercise 37.2.2</b></span></div><div class="bd"><p>Which of the groups $\mathbb Z/11$, $\mathbb Z/12$, $\mathbb Z/2\times\mathbb Z/10$ can occur as $E(\mathbb Q)_{\mathrm{tors}}$?</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-mazur">Theorem 37.7</a>, $\mathbb Z/12$ occurs, while $\mathbb Z/11$ and $\mathbb Z/2\times\mathbb Z/10$ do not, since $n\le10$ or $n=12$ in the cyclic case and $2n\le8$ in the other.</p></div></details></div>
+<div class="box exr" id="sx-37-2-3"><div class="bar"><span class="hd"><b>Exercise 37.2.3</b></span></div><div class="bd"><p>Show that reduction modulo $p$ bounds the torsion by computing, for $y^2=x^3+1$, $|E(\mathbb F_5)|$ and $|E(\mathbb F_7)|$.</p></div>
+<details><summary>Solution</summary><div><p>Here $\Delta=-432$, so every $p\ge5$ is a good prime, and for such $p$ the torsion subgroup injects into $E(\mathbb F_p)$. The values $x^3+1$ modulo $5$ give $|E(\mathbb F_5)|=6$, and modulo $7$ give $|E(\mathbb F_7)|=12$. The torsion order $6$ divides both.</p></div></details></div>
+</section>
+
+<!-- 37.3 -->
+<section class="sec" id="lfunction" data-t="L-functions and BSD">
+<h2><span class="num">37.3</span>$L$-functions, modularity and the conjecture of Birch and Swinnerton-Dyer</h2>
+
+<div class="box def" id="d-lec"><div class="bar"><span class="hd"><b>Definition 37.8</b> (The $L$-function of an elliptic curve)</span><span class="src"><a class="cite" href="#b-sil09">[Sil09, App. C, §16]</a><a class="cite" href="#b-kna92">[Kna92, Ch. X]</a></span></div><div class="bd">
+<p>Let $E$ be an elliptic curve over $\mathbb Q$ with conductor $N$, an integer divisible exactly by the primes of bad reduction. Its $L$-function is defined for $\operatorname{Re}s>\frac32$ by
+$$L(E,s)=\prod_{p\mid N}\bigl(1-a_pp^{-s}\bigr)^{-1}\prod_{p\nmid N}\bigl(1-a_pp^{-s}+p^{1-2s}\bigr)^{-1}=\sum_{n\ge1}\frac{a_n}{n^s},$$
+where, for $p\mid N$, $a_p\in\{0,1,-1\}$ according as the reduction is additive, split multiplicative or non-split multiplicative. The product converges absolutely for $\operatorname{Re}s>\frac32$ by <a href="#t-hasse">Theorem 37.3</a>.</p></div></div>
+
+<div class="box thm" id="t-mod"><div class="bar"><span class="hd"><b>Theorem 37.9</b> (Modularity, Wiles, Taylor–Wiles, Breuil–Conrad–Diamond–Taylor)</span><span class="src"><a class="cite" href="#b-wil95">[Wil95]</a><a class="cite" href="#b-tw95">[TW95]</a><a class="cite" href="#b-bcdt01">[BCDT01]</a></span></div><div class="bd">
+<p>For every elliptic curve $E$ over $\mathbb Q$ of conductor $N$, there is a normalised newform $f=\sum a_nq^n$ of weight $2$ on $\Gamma_0(N)$ with $L(E,s)=L(f,s)$. Consequently $L(E,s)$ extends to an entire function, and the completed function $\Lambda(E,s)=N^{s/2}(2\pi)^{-s}\Gamma(s)L(E,s)$ satisfies $\Lambda(E,s)=\varepsilon_E\Lambda(E,2-s)$ with root number $\varepsilon_E=\pm1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Wiles proved in 1995, with the help of Taylor for one step, that semistable curves are modular, by showing that the Galois representation on the $3$-adic Tate chapter, which is modular modulo $3$ by the Langlands–Tunnell theorem, is modular, through an identification of a universal deformation ring with a Hecke algebra, an $R=T$ theorem. The switch from $3$ to $5$ handles the curves whose representation modulo $3$ is reducible. Breuil, Conrad, Diamond and Taylor extended the result to all curves in 2001. The analytic continuation and functional equation then follow from Hecke's theory for $f$, <a href="module-28.html#t-fe">Theorem 28.8</a> adapted to level $N$, since $f$ is an eigenform of the Fricke involution with eigenvalue $-\varepsilon_E$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Writing $\lambda_E(p)=a_p/\sqrt p=2\cos\theta_p$, the normalised $L$-function $L(E,s+\frac12)$ is a degree $2$ $L$-function on $\mathrm{GL}_2$ in the sense of Chapter 32, and the analogue of <a href="module-32.html#t-serre">Theorem 32.5</a> holds.</p>
+
+<div class="box thm" id="t-st"><div class="bar"><span class="hd"><b>Theorem 37.10</b> (The Sato–Tate law for elliptic curves)</span><span class="src"><a class="cite" href="#b-blght11">[BLGHT11]</a><a class="cite" href="#b-hsbt10">[HSBT10]</a></span></div><div class="bd">
+<p>If $E$ over $\mathbb Q$ does not have complex multiplication, the angles $\theta_p$ for $p\nmid N$ are equidistributed in $[0,\pi]$ with respect to $\frac2\pi\sin^2\theta\,d\theta$. If $E$ has complex multiplication by an imaginary quadratic field $K$, then $a_p=0$ for the primes inert in $K$, and the angles of the primes split in $K$ are equidistributed with respect to $\frac{d\theta}\pi$.</p></div>
+<details><summary>Proof</summary><div>
+<p>In the non-CM case, <a href="module-32.html#t-serre">Theorem 32.5</a> reduces the statement to the analytic continuation and nonvanishing on $\operatorname{Re}s=1$ of all the symmetric power $L$-functions $L(s,\operatorname{Sym}^nE)$. Clozel, Harris, Shepherd-Barron and Taylor proved in 2008 that these are potentially automorphic, that is, automorphic after base change to a suitable totally real field, for curves with a prime of multiplicative reduction, and Barnet-Lamb, Geraghty, Harris and Taylor removed this condition in 2011. Potential automorphy, combined with Brauer's induction theorem, is enough to give the analytic properties. In the CM case, $L(E,s)$ is the $L$-function of a Hecke character of $K$, and the equidistribution of the angles of split primes is the equidistribution of the arguments of the Hecke character, which follows from the nonvanishing of Hecke $L$-functions on $\operatorname{Re}s=1$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="Sato–Tate and complex multiplication"><canvas id="sxCv" height="300" aria-label="Histogram of normalised Frobenius traces of an elliptic curve against the Sato-Tate or CM density"></canvas>
+<div class="ctl"><label>curve <select id="sxE"><option value="0" selected>11a, no CM</option><option value="1">y² = x³ − x, CM by ℤ[i]</option></select></label> <button class="pri" id="sxPlay">Collect primes</button><span class="out" id="sxOut"></span></div>
+<figcaption><b>Figure 2.</b> The histogram of $x_p=\frac{a_p}{2\sqrt p}=\cos\theta_p$ for primes $p\le30000$, with $a_p$ computed from <a href="#p-chsum">Proposition 37.2</a>. For the curve of conductor $11$, which has no complex multiplication, the limit is the semicircle density $\frac2\pi\sqrt{1-x^2}$ of <a href="#t-st">Theorem 37.10</a>. For $y^2=x^3-x$, half of the primes have $x_p=0$, drawn as the tall bar at the centre, and the other half follow the arcsine density $\frac1{\pi\sqrt{1-x^2}}$, scaled by $\frac12$. The readout gives the second moments of $2x_p$, which tend to $1$ in both cases.</figcaption></figure>
+
+<div class="box thm" id="c-bsd"><div class="bar"><span class="hd"><b>Conjecture 37.11</b> (The conjecture of Birch and Swinnerton-Dyer, 1965)</span><span class="src"><a class="cite" href="#b-bsd65">[BSD65]</a><a class="cite" href="#b-wil06">[Wil06]</a></span></div><div class="bd">
+<p>For every elliptic curve $E$ over $\mathbb Q$, the order of vanishing of $L(E,s)$ at $s=1$ equals the rank $r$ of $E(\mathbb Q)$. Moreover the Tate–Shafarevich group $\text{Ш}(E)$ is finite, and
+$$\lim_{s\to1}\frac{L(E,s)}{(s-1)^r}=\frac{\Omega_E\,\operatorname{Reg}_E\,|\text{Ш}(E)|\,\prod_{p\mid N}c_p}{|E(\mathbb Q)_{\mathrm{tors}}|^2},$$
+where $\Omega_E$ is the real period, $\operatorname{Reg}_E$ the regulator of the canonical height on a basis of $E(\mathbb Q)$ modulo torsion, and $c_p$ the Tamagawa numbers.</p></div></div>
+
+<p>The conjecture grew out of computations on the EDSAC computer in Cambridge around 1960, in which Birch and Swinnerton-Dyer observed that the products $\prod_{p\le x}\frac{\#E_p(\mathbb F_p)}p$ grow like $C(\log x)^r$. Heuristically, $\prod_p\frac{p+1-a_p}p$ is the value at $s=1$ of the Euler product, which diverges, but the rate of growth reflects the order of vanishing. It is one of the seven Millennium Prize Problems of the Clay Mathematics Institute.</p>
+
+<div class="box thm" id="t-gzk"><div class="bar"><span class="hd"><b>Theorem 37.12</b> (Analytic rank at most one, Gross–Zagier, Kolyvagin)</span><span class="src"><a class="cite" href="#b-gz86">[GZ86]</a><a class="cite" href="#b-kol88">[Kol88]</a></span></div><div class="bd">
+<p>If $\operatorname{ord}_{s=1}L(E,s)\le1$, then $\operatorname{rank}E(\mathbb Q)=\operatorname{ord}_{s=1}L(E,s)$ and $\text{Ш}(E)$ is finite.</p></div>
+<details><summary>Proof</summary><div>
+<p>Choose an imaginary quadratic field $K$ in which all primes dividing $N$ split, such that the twisted $L$-function has the right order of vanishing, which is possible by a nonvanishing theorem of Bump, Friedberg and Hoffstein, and of Murty and Murty. Heegner points on the modular curve $X_0(N)$, mapped to $E$ by the modular parametrisation of <a href="#t-mod">Theorem 37.9</a>, give a point $P_K\in E(K)$. Gross and Zagier proved that the canonical height of $P_K$ is a nonzero multiple of $L'(E/K,1)$, so $P_K$ has infinite order when the analytic rank of $E/K$ is $1$. Kolyvagin used the Heegner points over ring class fields of $K$ as an Euler system to bound the Selmer group, proving that $E(K)$ has rank $1$, generated up to finite index by $P_K$, and that $\text{Ш}(E/K)$ is finite. Descending from $K$ to $\mathbb Q$ gives the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-bs"><div class="bar"><span class="hd"><b>Theorem 37.13</b> (Average ranks, Bhargava–Shankar, 2015)</span><span class="src"><a class="cite" href="#b-bs15a">[BS15a]</a><a class="cite" href="#b-bs15b">[BS15b]</a></span></div><div class="bd">
+<p>When elliptic curves $y^2=x^3+Ax+B$ over $\mathbb Q$ are ordered by the height $\max(4|A|^3,27B^2)$, the average size of the $2$-Selmer group is $3$ and the average size of the $3$-Selmer group is $4$. Consequently the average rank is at most $\frac76$, a positive proportion of curves have rank $0$, and a positive proportion have rank $1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Elements of the $2$-Selmer group correspond to locally soluble integral binary quartic forms with the invariants of $E$, and elements of the $3$-Selmer group to ternary cubic forms. Bhargava and Shankar counted orbits of these forms with bounded invariants by the averaging method of <a href="module-36.html#t-bhar">Theorem 36.7</a>, and imposed the local solubility conditions by a sieve. Since $3^r\le|\mathrm{Sel}_3|$, the average of $3^r$ is at most $4$. The inequality $3^r\ge6r-3$, which holds for every integer $r\ge0$ with equality at $r=1$ and $r=2$, then gives $6\,\overline r-3\le4$, that is, an average rank $\overline r\le\frac76$. Combined with <a href="#t-gzk">Theorem 37.12</a> and the work of Skinner and Urban on the Iwasawa Main Conjecture for $\mathrm{GL}_2$, this gives the positive proportions. See [BS15a, BS15b]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Goldfeld conjectured that half of all curves have rank $0$ and half have rank $1$, in any natural ordering, so that the average rank is $\frac12$. Bhargava, Skinner and Zhang proved in 2014 that more than $66\%$ of all curves satisfy the rank part of Conjecture 37.11.</p>
+<div class="box fr claim" id="cl-bsd"><div class="bar"><span class="hd"><b>Unverified claim (2026)</b> (the rank part of Birch and Swinnerton-Dyer)</span><span class="tag2">Unverified claim</span><span class="src"><a class="cite" href="#b-oai26c">[OAI26c]</a></span></div><div class="bd"><p><b>The claim.</b> On 19 December 2026 OpenAI released an 896-page manuscript claiming that, for every elliptic curve $E$ over $\mathbb Q$, the rank of $E(\mathbb Q)$ equals the order of vanishing of $L(E,s)$ at $s=1$, the rank part of Conjecture 37.11. Companion manuscripts claim the finiteness of Tate–Shafarevich groups of abelian varieties over number fields and the Riemann hypothesis for the $L$-functions of elliptic curves and their symmetric powers.</p><p><b>Status.</b> As of 21 December 2026, the claim is two days old. The release contains over $23\,000$ Lean files. A. Sutherland reported on 20 December that his outside replay of the Lean checks passed, though the symmetric power results lie outside the formalization. No mathematician has assessed the argument. In October 2026 OpenAI withdrew three manuscripts after its own audit found a sign error, among them one on the Hodge conjecture for products of K3 surfaces. The formula for the leading coefficient of $L(E,s)$ is not claimed.</p><p><b>Assuming the claim is correct.</b></p><ul><li><a href="#t-gzk">Theorem 37.12</a> extends from analytic rank at most one to every rank.</li><li>Tunnell's criterion decides the congruent number problem completely. A squarefree $n$ is congruent exactly when $L(E_n,1)=0$, for $E_n\colon y^2=x^3-n^2x$, and every squarefree $n\equiv5,6,7\pmod8$ is congruent, because the root number forces odd analytic rank.</li><li>With the claimed finiteness of the Tate–Shafarevich group, the rank of any given curve can be computed by an algorithm that always stops.</li></ul></div></div>
+
+<div class="box rem" id="ex-37-3-1"><div class="bar"><span class="hd"><b>Example</b> (Sato–Tate for $y^2=x^3+x+1$)</span></div><div class="bd"><p>For the $427$ primes $5\le p\lt3000$ with $p\ne31$, the mean of $a_p^2/p=4\cos^2\theta_p$ is $0.960$ and the mean of $a_p^4/p^2$ is $1.875$. The Sato–Tate measure of <a href="#t-st">Theorem 37.10</a> gives the values $1$ and $2$. The largest $|a_p|/(2\sqrt p)$ is $0.992$.</p></div></div>
+<div class="box rem" id="ex-37-3-2"><div class="bar"><span class="hd"><b>Example</b> (BSD for the curve of conductor $11$)</span></div><div class="bd"><p>For the curve $11a$, $L(E,1)=0.253842$, the real period is $\Omega_E=1.269209$, the torsion has order $5$ and the Tamagawa number at $11$ is $5$. Conjecture 37.11 with $r=0$ and $|\text{Ш}|=1$ predicts $L(E,1)=\frac{1.269209\cdot5}{25}=0.253842$, which matches.</p></div></div>
+<div class="box exr" id="sx-37-3-1"><div class="bar"><span class="hd"><b>Exercise 37.3.1</b></span></div><div class="bd"><p>For the CM curve $y^2=x^3-x$, what proportion of primes have $a_p=0$?</p></div>
+<details><summary>Solution</summary><div><p>Exactly those $p\equiv3\pmod4$, so half of the primes, by Dirichlet's theorem. Numerically $50.6\%$ of the primes $5\le p\lt3000$.</p></div></details></div>
+<div class="box exr" id="sx-37-3-2"><div class="bar"><span class="hd"><b>Exercise 37.3.2</b></span></div><div class="bd"><p>Write the first terms of $L(E,s)$ for $y^2=x^3-x$, using $a_3=0$, $a_5=-2$, $a_7=0$, $a_9=a_3^2-3$.</p></div>
+<details><summary>Solution</summary><div><p>The Euler factor at $3$ gives $a_9=a_3^2-3=-3$. So $L(E,s)=1-\frac2{5^s}-\frac3{9^s}+\cdots$, the coefficients $a_2,a_4,\dots$ being $0$ since $2$ is a bad prime with $a_2=0$.</p></div></details></div>
+<div class="box exr" id="sx-37-3-3"><div class="bar"><span class="hd"><b>Exercise 37.3.3</b></span></div><div class="bd"><p>What does <a href="#t-bs">Theorem 37.13</a> say about the proportion of curves with rank $\ge2$?</p></div>
+<details><summary>Solution</summary><div><p>If a proportion $\delta_{\ge2}$ had rank at least $2$, the average rank would be at least $2\delta_{\ge2}$, so $2\delta_{\ge2}\le\frac76$. The stronger results of Bhargava–Shankar give a positive proportion with rank $0$ and rank $1$, consistent with the expectation that rank $\ge2$ has density $0$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Diophantus used chords and tangents to find rational points on cubic curves, and Fermat's method of descent proved that $y^2=x^3-x$ has only the obvious rational points, which is equivalent to $1$ not being a congruent number. Poincaré formulated the group law and conjectured finite generation in 1901, Mordell proved it in 1922, and Weil extended it to abelian varieties in 1928. Artin conjectured the bound $|a_p|\le2\sqrt p$ in his thesis of 1924, and Hasse proved it in 1933.</p>
+<p>Taniyama raised the question of modularity in 1955, Shimura refined it, and Weil showed in 1967 how the functional equations of twists characterise modular forms. Frey's observation of 1984, Serre's conjectures, and Ribet's level lowering theorem of 1986 reduced Fermat's Last Theorem to modularity of semistable curves, which Wiles proved in 1995. The Sato–Tate conjecture was formulated independently by Sato, from numerical data, and by Tate, from his conjecture on algebraic cycles, around 1963.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that for $E\colon y^2=x^3+B$ with $p\nmid6B$ and $p\equiv2\pmod 3$, we have $a_p=0$.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $p\equiv2\pmod3$, then $3\nmid p-1$, so $x\mapsto x^3$ is a bijection of $\mathbb F_p$, and so is $x\mapsto x^3+B$. By <a href="#p-chsum">Proposition 37.2</a>, $a_p=-\sum_u\bigl(\frac up\bigr)=0$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Deduce from <a href="#t-birch">Theorem 37.5</a> that, for every odd prime $p$, there is an elliptic curve over $\mathbb F_p$ with $|a_p|\ge\sqrt{p-1}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>There are $p$ pairs $(A,B)$ with $4A^3+27B^2=0$. For such a pair the cubic has a repeated root. If it is $(x-r)^2(x-s)$ with $r\ne s$, the character sum is $\sum_{x\ne r}\bigl(\frac{x-s}p\bigr)=-\bigl(\frac{r-s}p\bigr)$, of absolute value $1$, and if it is $x^3$, the sum is $\sum_x\bigl(\frac xp\bigr)=0$. So the singular pairs contribute at most $p$ to the sum of <a href="#t-birch">Theorem 37.5</a>, and the $p^2-p$ elliptic curves contribute at least $p^2(p-1)-p$. Their average value of $a_p^2$ is therefore at least $\frac{p^2(p-1)-p}{p(p-1)}=p-\frac1{p-1}\ge p-1$, so some curve has $a_p^2\ge p-1$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Compute $a_5$ for the curve $y^2=x^3-x$ directly from <a href="#p-chsum">Proposition 37.2</a>, and check it against <a href="#p-cm">Proposition 37.4</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The values of $x^3-x$ at $x=0,1,2,3,4$ modulo $5$ are $0,0,1,4,0$, whose Legendre symbols are $0,0,1,1,0$. So $a_5=-2$. On the other side, $5=(-1)^2+2^2$ with $a=-1$, $b=2$ and $a+b=1$, so <a href="#p-cm">Proposition 37.4</a> gives $a_5=-2$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Check <a href="#p-cm">Proposition 37.4</a> for $p=13$ and $p=17$ by computing $a_p$ for $y^2=x^3-x$ from <a href="#p-chsum">Proposition 37.2</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $p=13$, the decomposition $13=3^2+2^2$ with $a=3$, $b=2$ satisfies $a+b=5\equiv1\pmod4$, so the proposition predicts $a_{13}=6$. For $p=17=1^2+4^2$ we take $a=1$, $b=4$, with $a+b=5\equiv1\pmod4$, so $a_{17}=2$. Summing $-\bigl(\frac{x^3-x}p\bigr)$ over $x\in\mathbb F_p$ gives exactly $6$ and $2$. Hence $\#E(\mathbb F_{13})=13+1-6=8$ and $\#E(\mathbb F_{17})=16$. Both satisfy Hasse's bound, with $6\le2\sqrt{13}\approx7.21$. For the primes $3,7,11\equiv3\pmod4$ the same computation gives $a_p=0$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Find the torsion subgroup of $E(\mathbb Q)$ for $E\colon y^2=x^3-x$, using reduction modulo $3$ and $5$ and the fact that $E(\mathbb Q)_{\mathrm{tors}}$ injects into $E(\mathbb F_p)$ for primes $p\ge3$ of good reduction.</p></div>
+<details><summary>Solution</summary><div>
+<p>The points $(0,0)$, $(1,0)$, $(-1,0)$ have $y=0$, so they have order $2$, and together with $O$ they form a subgroup isomorphic to $\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z$. The discriminant is $-16(4\cdot(-1)^3)=64$, so every odd prime is of good reduction. By <a href="#p-cm">Proposition 37.4</a>, $a_3=0$ and $a_5=-2$, so $\#E(\mathbb F_3)=4$ and $\#E(\mathbb F_5)=8$. The order of the torsion subgroup divides $\gcd(4,8)=4$, and it is at least $4$, so $E(\mathbb Q)_{\mathrm{tors}}\cong\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z$, one of the groups in <a href="#t-mazur">Theorem 37.7</a>.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>The curve $E\colon y^2+y=x^3-x^2-10x-20$ has conductor $11$, and the newform attached to it by <a href="#t-mod">Theorem 37.9</a> is $f=q\prod_{n\ge1}(1-q^n)^2(1-q^{11n})^2$. Check $L(E,s)=L(f,s)$ at the primes $p\le19$, $p\ne11$, by counting points, and deduce that $E(\mathbb Q)$ has a point of order $5$ if its torsion is nontrivial.</p></div>
+<details><summary>Solution</summary><div>
+<p>Counting solutions of $y^2+y=x^3-x^2-10x-20$ modulo $p$ and adding the point at infinity gives $\#E(\mathbb F_p)=5,5,5,10,10,20,20$ for $p=2,3,5,7,13,17,19$, so $a_p=p+1-\#E(\mathbb F_p)=-2,-1,1,-2,4,-2,0$. Expanding the product gives $f=q-2q^2-q^3+2q^4+q^5+2q^6-2q^7-\cdots$, with the same coefficients $a_2,a_3,a_5,a_7$ and also $a_{13}=4$, $a_{17}=-2$, $a_{19}=0$. All the counts are divisible by $5$, which is what a rational point of order $5$ forces. Indeed $E(\mathbb Q)\cong\mathbb Z/5\mathbb Z$, generated by $(5,5)$. In general $5\mid p+1-a_p$ for all $p\ne11$ is a congruence between $f$ and an Eisenstein series modulo $5$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Verify <a href="#t-birch">Theorem 37.5</a> for $p=5$ by computing all $25$ values $a_5(A,B)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The sum of $a_5(A,B)^2$ over $A,B\in\mathbb F_5$, computed from the definition, equals $100=5^2\cdot4$, in agreement with the theorem. The singular pairs, those with $4A^3+27B^2=0$ in $\mathbb F_5$, are included in the sum. For example $(A,B)=(0,0)$ gives $a_5=-\sum_x(\frac{x^3}5)=-\sum_x(\frac x5)=0$. The theorem says that the average of $a_p^2$ over all Weierstrass equations is $\frac{p^2(p-1)}{p^2}=p-1$, matching the second moment $p\cdot\frac2\pi\int_0^\pi4\cos^2\theta\sin^2\theta\,d\theta=p$ of the Sato–Tate law up to the lower order term, which is the vertical analogue of <a href="#t-st">Theorem 37.10</a>.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>For $E\colon y^2=x^3-x$, which has complex multiplication by $\mathbb Q(i)$, about $50.4\%$ of the odd primes below $10^4$ have $a_p=0$. Explain this with <a href="#t-st">Theorem 37.10</a>, and contrast it with a curve without complex multiplication.</p></div>
+<details><summary>Solution</summary><div>
+<p>The primes inert in $\mathbb Q(i)$ are those with $p\equiv3\pmod4$, and for them $a_p=0$ by <a href="#p-cm">Proposition 37.4</a>. By Dirichlet's theorem they form half of all primes, and the observed $50.4\%$ reflects the slight excess of primes $3\bmod4$ below $10^4$, Chebyshev's bias. For the split primes $a_p=2a$ is never $0$, since $a$ is odd. For a curve without complex multiplication, such as the curve of conductor $11$ in Exercise 6, <a href="#t-st">Theorem 37.10</a> gives a continuous limiting distribution, so the density of $p$ with $a_p=0$ is zero. Elkies showed that there are still infinitely many such supersingular primes, but they are rare, conjecturally about $\sqrt x/\log x$ of them below $x$ by the Lang–Trotter conjecture.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Show that the Euler product in <a href="#d-lec">Definition 37.8</a> converges absolutely for $\operatorname{Re}s\gt\frac32$, and that the Dirichlet coefficients satisfy $|a_n|\le d(n)\sqrt n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $p\nmid N$ write $1-a_pX+pX^2=(1-\alpha_pX)(1-\beta_pX)$. By <a href="#t-hasse">Theorem 37.3</a> the discriminant $a_p^2-4p$ is at most $0$, so $\alpha_p,\beta_p$ are complex conjugates with $|\alpha_p|=|\beta_p|=\sqrt p$. Then $a_{p^k}=\sum_{i+j=k}\alpha_p^i\beta_p^j$ has absolute value at most $(k+1)p^{k/2}$, and the same holds trivially for $p\mid N$, where $|a_{p^k}|=|a_p|^k\le1$. By multiplicativity $|a_n|\le d(n)\sqrt n$. Hence $\sum|a_n|n^{-\sigma}\le\sum d(n)n^{1/2-\sigma}$, which converges for $\sigma\gt\frac32$, and the Euler product converges absolutely there. The point $s=1$ at the centre of the functional equation of <a href="#t-mod">Theorem 37.9</a> lies outside this region, which is why the conjecture of Birch and Swinnerton-Dyer needs the analytic continuation.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bcdt01">[BCDT01] C. Breuil, B. Conrad, F. Diamond, R. Taylor, On the modularity of elliptic curves over Q. Wild 3-adic exercises, <i>J. Amer. Math. Soc.</i> 14 (2001), 843–939.</li>
+<li id="b-bir68">[Bir68] B. J. Birch, How the number of points of an elliptic curve over a fixed prime field varies, <i>J. London Math. Soc.</i> 43 (1968), 57–60.</li>
+<li id="b-blght11">[BLGHT11] T. Barnet-Lamb, D. Geraghty, M. Harris, R. Taylor, A family of Calabi–Yau varieties and potential automorphy II, <i>Publ. Res. Inst. Math. Sci.</i> 47 (2011), 29–98.</li>
+<li id="b-bs15a">[BS15a] M. Bhargava, A. Shankar, Binary quartic forms having bounded invariants, and the boundedness of the average rank of elliptic curves, <i>Ann. of Math.</i> 181 (2015), 191–242.</li>
+<li id="b-bs15b">[BS15b] M. Bhargava, A. Shankar, Ternary cubic forms having bounded invariants, and the existence of a positive proportion of elliptic curves having rank 0, <i>Ann. of Math.</i> 181 (2015), 587–621.</li>
+<li id="b-bsd65">[BSD65] B. J. Birch, H. P. F. Swinnerton-Dyer, Notes on elliptic curves. II, <i>J. Reine Angew. Math.</i> 218 (1965), 79–108.</li>
+<li id="b-gz86">[GZ86] B. H. Gross, D. B. Zagier, Heegner points and derivatives of L-series, <i>Invent. Math.</i> 84 (1986), 225–320.</li>
+<li id="b-hsbt10">[HSBT10] M. Harris, N. Shepherd-Barron, R. Taylor, A family of Calabi–Yau varieties and potential automorphy, <i>Ann. of Math.</i> 171 (2010), 779–813.</li>
+<li id="b-ir90">[IR90] K. Ireland, M. Rosen, <i>A Classical Introduction to Modern Number Theory</i>, 2nd ed., Graduate Texts in Mathematics 84, Springer, 1990.</li>
+<li id="b-kna92">[Kna92] A. W. Knapp, <i>Elliptic Curves</i>, Mathematical Notes 40, Princeton University Press, 1992.</li>
+<li id="b-kol88">[Kol88] V. A. Kolyvagin, Finiteness of E(Q) and Ш(E,Q) for a subclass of Weil curves, <i>Izv. Akad. Nauk SSSR Ser. Mat.</i> 52 (1988), 522–540.</li>
+<li id="b-maz77">[Maz77] B. Mazur, Modular curves and the Eisenstein ideal, <i>Publ. Math. IHÉS</i> 47 (1977), 33–186.</li>
+<li id="b-oai26c">[OAI26c] OpenAI, a proof of the rank part of the conjecture of Birch and Swinnerton-Dyer, 896 pages with companion manuscripts, <a href="https://github.com/openai/math">openai/math repository</a>, 19 December 2026. Unrefereed.</li>
+<li id="b-sil09">[Sil09] J. H. Silverman, <i>The Arithmetic of Elliptic Curves</i>, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009.</li>
+<li id="b-st15">[ST15] J. H. Silverman, J. T. Tate, <i>Rational Points on Elliptic Curves</i>, 2nd ed., Undergraduate Texts in Mathematics, Springer, 2015.</li>
+<li id="b-tw95">[TW95] R. Taylor, A. Wiles, Ring-theoretic properties of certain Hecke algebras, <i>Ann. of Math.</i> 141 (1995), 553–572.</li>
+<li id="b-was08">[Was08] L. C. Washington, <i>Elliptic Curves. Number Theory and Cryptography</i>, 2nd ed., Chapman and Hall/CRC, 2008.</li>
+<li id="b-wil06">[Wil06] A. Wiles, The Birch and Swinnerton-Dyer conjecture, in <i>The Millennium Prize Problems</i>, Clay Mathematics Institute and American Mathematical Society, 2006, 31–41.</li>
+<li id="b-wil95">[Wil95] A. Wiles, Modular elliptic curves and Fermat's Last Theorem, <i>Ann. of Math.</i> 141 (1995), 443–551.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- 1. points over F_p ---------- */
+{
+  const get=canvas('ptCv');
+  const CV=[{l:(y,p)=>y*y%p,r:(x,p)=>((x*x%p*x-x)%p+p)%p},{l:(y,p)=>(y*y+y)%p,r:(x,p)=>(((x*x%p*x-x*x-10*x-20)%p)+p)%p},{l:(y,p)=>y*y%p,r:(x,p)=>((x*x%p*x+17)%p+p)%p}];
+  const cache={};
+  const data=(e,p)=>{const k=e+'_'+p;if(cache[k])return cache[k];const C0=CV[e];const inv=new Array(p).fill(null).map(()=>[]);for(let y=0;y<p;y++)inv[C0.l(y,p)].push(y);
+    const pts=[];for(let x=0;x<p;x++){for(const y of inv[C0.r(x,p)])pts.push([x,y])}return cache[k]=pts};
+  const w=widget('ptCv',t=>{const e=+$('ptE').value,p=+$('ptP').value;const P=data(e,p);const [x,W,H]=get();const S=Math.min(W-60,H-30);const L=(W-S)/2,Tp=10;
+    x.strokeStyle=C.line;x.lineWidth=1;x.strokeRect(L,Tp,S,S);const sc=S/p;const X=Math.floor(t*p);let n=0;x.fillStyle=C.def;
+    for(const [a,b] of P){if(a>X)continue;n++;x.beginPath();x.arc(L+(a+0.5)*sc,Tp+S-(b+0.5)*sc,Math.max(1.3,Math.min(3,sc*0.45)),0,7);x.fill()}
+    line(x,[[L+Math.min(X+1,p)*sc,Tp],[L+Math.min(X+1,p)*sc,Tp+S]],alpha(C.thm,0.6),1.2,[4,4]);
+    const N=P.length+1,ap=p+1-N;$('ptOut').textContent=`${n} affine points so far, #E(F_p) = ${N} = p + 1 − a_p with a_p = ${ap}, Hasse bound 2√p = ${(2*Math.sqrt(p)).toFixed(2)}`;
+  });
+  const play=()=>anim('pt',5000,t=>{w.t=t;w.draw(t)});$('ptPlay').onclick=play;$('ptE').addEventListener('change',play);$('ptP').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. Sato-Tate versus CM ---------- */
+{
+  const get=canvas('sxCv');const PM=30000;const cache={};const NB=41;
+  const F=[(x,p)=>(4*(x*x%p)%p*x-4*x*x-40*x-79),(x,p)=>(x*x%p*x-x)];const BAD=[[2,3,11],[2]];
+  const sv=new Uint8Array(PM+1);const PR=[];for(let n=2;n<=PM;n++){if(sv[n])continue;PR.push(n);for(let m=n*n;m<=PM;m+=n)sv[m]=1}
+  const data=e=>{if(cache[e])return cache[e];const xs=[];const f=F[e];for(const p of PR){if(BAD[e].includes(p))continue;const sq=new Int8Array(p).fill(-1);sq[0]=0;for(let y=1;y<p;y++)sq[y*y%p]=1;let s=0;for(let x=0;x<p;x++)s+=sq[((f(x,p)%p)+p)%p];xs.push([p,-s/(2*Math.sqrt(p)),-s])}return cache[e]=xs};
+  const w=widget('sxCv',t=>{const e=+$('sxE').value;const D=data(e);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,-1,1),PY=xmap(B,Tp,0,1.6);
+    axes(x,L,R,Tp,B,[-1,-0.5,0,0.5,1].map(v=>[PX(v),String(v)]),[0,0.5,1,1.5].map(v=>[PY(v),String(v)]));
+    const K=Math.max(1,Math.round(t*D.length));const b=new Float64Array(NB);let m2=0,z=0;for(let i=0;i<K;i++){const v=D[i][1];b[Math.min(NB-1,Math.max(0,Math.floor((v+1)/2*NB)))]++;m2+=4*v*v;if(D[i][2]===0)z++}
+    const bw=2/NB;for(let j=0;j<NB;j++){const dens=b[j]/K/bw;const y=PY(Math.min(1.6,dens));x.fillStyle=alpha(dens>1.6?C.thm:C.def,0.7);x.fillRect(PX(-1+j*bw)+0.5,y,PX(-1+(j+1)*bw)-PX(-1+j*bw)-1,B-y)}
+    const cv=[];for(let i=1;i<200;i++){const u=-1+2*i/200;cv.push([PX(u),PY(e===0?2/Math.PI*Math.sqrt(1-u*u):Math.min(1.6,0.5/(Math.PI*Math.sqrt(1-u*u))))])}line(x,cv,C.ink,1.6,[6,4]);
+    $('sxOut').textContent=`${K} primes up to ${D[K-1][0]}, mean of a_p²/p = ${(m2/K).toFixed(3)}, proportion with a_p = 0 is ${(z/K).toFixed(3)}`;
+  });
+  const play=()=>anim('sx',6000,t=>{w.t=t;w.draw(t)});$('sxPlay').onclick=play;$('sxE').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

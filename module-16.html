@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 16</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 16: the sieve of Eratosthenes and Legendre, Brun's pure sieve and the twin prime theorem, Selberg's upper bound sieve and the Brun-Titchmarsh inequality, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md on"><a href="module-16.html#start"><b>16</b>Classical sieves</a><ol id="toc"></ol></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 16</p>
+<h1>Classical Sieves</h1>
+
+</div>
+<p class="lede">A sieve estimates how many elements of a set of integers survive when all multiples of a given collection of primes are removed. The sieve of Eratosthenes does this exactly, by inclusion and exclusion, but the resulting formula of Legendre has far too many terms to be useful when many primes are removed. Brun's idea (1915–1920) was to truncate inclusion and exclusion at a point where the omitted terms are provably small, and with it he proved that the sum of the reciprocals of the twin primes converges. Selberg's idea (1947) was to replace the Möbius function by real weights chosen to minimise a quadratic form, which gives sharp upper bounds with remarkable simplicity.</p>
+<p>Sieves give upper bounds of the correct order of magnitude for primes in very general sets, but by themselves they cannot produce lower bounds for primes. This limitation, the parity problem, is the subject of Chapter 17.</p>
+<p><i>Prerequisites.</i> Chapter 1, and <a href="module-08.html#l-sumphi">Lemma 8.7</a>.</p>
+</section>
+
+<!-- 16.1 -->
+<section class="sec" id="setup" data-t="The sieve problem">
+<h2><span class="num">16.1</span>The sieve problem</h2>
+
+<div class="box def" id="d-sieve"><div class="bar"><span class="hd"><b>Definition 16.1</b> (Sifting functions)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 1]</a><a class="cite" href="#b-fi10">[FI10, Ch. 5]</a><a class="cite" href="#b-ik04">[IK04, Ch. 6]</a></span></div><div class="bd">
+<p>Let $\mathcal A$ be a finite sequence of positive integers, let $\mathcal P$ be a set of primes, and for $z\ge2$ let $P(z)$ be the product of the primes of $\mathcal P$ below $z$. The <b>sifting function</b> is
+$$S(\mathcal A,\mathcal P,z)=\#\bigl\{a\in\mathcal A\colon(a,P(z))=1\bigr\},$$
+the number of elements of $\mathcal A$ with no prime factor in $\mathcal P$ below $z$. For $d\mid P(z)$ let $\mathcal A_d$ be the subsequence of elements divisible by $d$. We assume that there are a number $X>0$ and a multiplicative function $g$ with $0\le g(p)\lt 1$ for $p\in\mathcal P$, such that
+$$|\mathcal A_d|=g(d)X+r_d\qquad(d\mid P(z)),$$
+where the <b>remainders</b> $r_d$ are expected to be small. We put
+$$W(z)=\prod_{p\mid P(z)}\bigl(1-g(p)\bigr).$$</p></div></div>
+
+<p>The heuristic expectation is $S(\mathcal A,\mathcal P,z)\approx XW(z)$, because divisibility by different primes should behave like independent events with probabilities $g(p)$. The simplest case is $\mathcal A=\{n\le x\}$, $\mathcal P$ the set of all primes, $X=x$ and $g(d)=\frac1d$, so that $|r_d|\le1$.</p>
+
+<div class="box thm" id="t-legendre"><div class="bar"><span class="hd"><b>Theorem 16.2</b> (The sieve of Eratosthenes and Legendre, 1808)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 1]</a><a class="cite" href="#b-fi10">[FI10, Ch. 6]</a></span></div><div class="bd">
+<p>In the setting of <a href="#d-sieve">Definition 16.1</a>,
+$$S(\mathcal A,\mathcal P,z)=\sum_{d\mid P(z)}\mu(d)|\mathcal A_d|=XW(z)+\sum_{d\mid P(z)}\mu(d)r_d.$$
+In particular, for $x\ge z\ge2$, the number of $n\le x$ with no prime factor below $z$ is $xW(z)+O(2^{\pi(z)})$ with $W(z)=\prod_{p\lt z}(1-\frac1p)$, and
+$$\pi(x)\ll\frac{x}{\log\log x}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The identity.</i> By <a href="module-01.html#c-ids">Corollary 1.8</a>, $\sum_{d\mid m}\mu(d)$ equals $1$ if $m=1$ and $0$ otherwise. Applying this with $m=(a,P(z))$ and summing over $a\in\mathcal A$,
+$$S(\mathcal A,\mathcal P,z)=\sum_{a\in\mathcal A}\sum_{d\mid(a,P(z))}\mu(d)=\sum_{d\mid P(z)}\mu(d)|\mathcal A_d|.$$
+Inserting $|\mathcal A_d|=g(d)X+r_d$, and using $\sum_{d\mid P(z)}\mu(d)g(d)=\prod_{p\mid P(z)}(1-g(p))=W(z)$, which holds because $g$ is multiplicative, gives the second form.</p>
+<p><i>Step 2. The integers up to $x$.</i> Here $|r_d|\le1$, and $P(z)$ has $2^{\pi(z)}$ divisors, which gives the error term.</p>
+<p><i>Step 3. Legendre's bound for $\pi(x)$.</i> Each prime $p\le x$ is either less than $z$ or has no prime factor below $z$. Hence, by Step 2 and Mertens' theorem (<a href="module-01.html#t-mertens">Theorem 1.16</a>(iii)),
+$$\pi(x)\le z+xW(z)+2^{\pi(z)}\ll z+\frac{x}{\log z}+2^{z}.$$
+The choice $z=\log x$ makes $2^z=x^{\log2}$, and gives $\pi(x)\ll\frac{x}{\log\log x}$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The bound $\frac{x}{\log\log x}$ is very weak, because the remainder term $2^{\pi(z)}$ forces $z$ to be tiny. Taking $z=\sqrt x$ in the identity would give the exact count $\pi(x)-\pi(\sqrt x)+1$, but the $2^{\pi(\sqrt x)}$ remainders overwhelm the main term. The rest of this chapter is about controlling the remainders by using fewer, or better weighted, divisors $d$.</p>
+
+<figure class="viz" data-title="The sieve of Eratosthenes">
+<canvas id="erCv" height="360" aria-label="Integers up to 600 crossed out prime by prime"></canvas>
+<div class="ctl"><button class="pri" id="erPlay">Animate</button><span class="out" id="erOut"></span></div>
+<figcaption><b>Figure 1.</b> The integers $2\le n\le600$ are sifted by the primes $2,3,5,\ldots$ in turn. The multiples of the current prime $p$ are struck out, beginning at $p^2$, since smaller multiples were removed earlier. After the primes below $\sqrt{600}$ have been used, the survivors are exactly the primes. The readout compares the number of survivors with no prime factor below $z$ against the Legendre prediction $xW(z)=x\prod_{p\lt z}(1-\frac1p)$, which is accurate for small $z$ and then falls below the truth, because for $z$ close to $\sqrt x$ the remainders dominate and Mertens' product is no longer the right main term.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-16-1-1"><div class="bar"><span class="hd"><b>Example</b> (Legendre's formula for $z=7$)</span></div><div class="bd"><p>Sift $\mathcal A=\{1,\dots,100\}$ by the primes $2,3,5$. <a href="#t-legendre">Theorem 16.2</a> gives $S=\sum_{d\mid30}\mu(d)\lfloor100/d\rfloor=100-50-33-20+16+10+6-3=26$, and indeed $26$ integers up to $100$ are coprime to $30$. The main term $XW(z)=100\cdot\frac12\cdot\frac23\cdot\frac45=26.67$.</p></div></div>
+<div class="box rem" id="ex-16-1-2"><div class="bar"><span class="hd"><b>Example</b> (A second sifting range)</span></div><div class="bd"><p>Sifting $\{1,\dots,1000\}$ by $2,3,5,7$ leaves $228$ integers, against $XW=1000\cdot\frac{48}{210}=228.57$. Here the sum of the remainders involves $2^4=16$ divisors, each $|r_d|\le1$, and the actual error is only $0.57$.</p></div></div>
+<div class="box exr" id="sx-16-1-1"><div class="bar"><span class="hd"><b>Exercise 16.1.1</b></span></div><div class="bd"><p>Show that for $\mathcal A=\{n\le x\}$ one has $g(d)=1/d$ and $|r_d|\le1$.</p></div>
+<details><summary>Solution</summary><div><p>$|\mathcal A_d|=\lfloor x/d\rfloor=\frac xd-\{\frac xd\}$, so $X=x$, $g(d)=\frac1d$ and $r_d=-\{x/d\}\in(-1,0]$.</p></div></details></div>
+<div class="box exr" id="sx-16-1-2"><div class="bar"><span class="hd"><b>Exercise 16.1.2</b></span></div><div class="bd"><p>Why does the error $O(2^{\pi(z)})$ in <a href="#t-legendre">Theorem 16.2</a> make Legendre's formula useless for $z=\sqrt x$?</p></div>
+<details><summary>Solution</summary><div><p>$2^{\pi(\sqrt x)}$ is about $2^{2\sqrt x/\log x}$, which is far larger than $x$. The sum of remainders swamps the main term $xW(\sqrt x)\asymp x/\log x$.</p></div></details></div>
+<div class="box exr" id="sx-16-1-3"><div class="bar"><span class="hd"><b>Exercise 16.1.3</b></span></div><div class="bd"><p>For $\mathcal A=\{n(n+2)\colon n\le x\}$ and an odd prime $p$, find $g(p)$.</p></div>
+<details><summary>Solution</summary><div><p>$p\mid n(n+2)$ when $n\equiv0$ or $n\equiv-2\pmod p$, two distinct classes, so $g(p)=\frac2p$. For $p=2$ there is one class, so $g(2)=\frac12$.</p></div></details></div>
+</section>
+
+<!-- 16.2 BRUN -->
+<section class="sec" id="brun" data-t="Brun's pure sieve">
+<h2><span class="num">16.2</span>Brun's pure sieve</h2>
+
+<p>Brun's first sieve truncates the Möbius sum at divisors with a bounded number of prime factors. The point is that the truncated sums of binomial coefficients alternate in sign, so that the truncated sum is an upper or lower bound according to the parity of the truncation.</p>
+
+<div class="box lem" id="l-bonf"><div class="bar"><span class="hd"><b>Lemma 16.3</b> (Truncated inclusion and exclusion)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 2]</a><a class="cite" href="#b-fi10">[FI10, Ch. 6]</a></span></div><div class="bd">
+<p>For integers $m\ge1$ and $\ell\ge0$,
+$$\sum_{j=0}^\ell(-1)^j\binom mj=(-1)^\ell\binom{m-1}\ell.$$
+Consequently, for every squarefree $n$, with $\omega(d)$ the number of prime factors of $d$,
+$$\Bigl|\sum_{d\mid n}\mu(d)-\sum_{\substack{d\mid n\\\omega(d)\le\ell}}\mu(d)\Bigr|\le\#\bigl\{d\mid n\colon\omega(d)=\ell+1\bigr\}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The identity.</i> By Pascal's rule $\binom mj=\binom{m-1}j+\binom{m-1}{j-1}$, the sum telescopes,
+$$\sum_{j=0}^\ell(-1)^j\Bigl(\binom{m-1}j+\binom{m-1}{j-1}\Bigr)=(-1)^\ell\binom{m-1}\ell,$$
+since the terms $(-1)^j\binom{m-1}{j}$ and $(-1)^{j+1}\binom{m-1}{j}$ cancel for $j\lt \ell$, and $\binom{m-1}{-1}=0$.</p>
+<p><i>Step 2. The inequality.</i> Let $m=\omega(n)$. If $m=0$, both sums equal $1$. If $m\ge1$, the full sum is $0$, and the number of $d\mid n$ with $\omega(d)=j$ is $\binom mj$, so the truncated sum is $\sum_{j\le\ell}(-1)^j\binom mj$, whose absolute value is $\binom{m-1}\ell$ by Step 1. If $m\le\ell$, this is $0$. If $m\ge\ell+1$, then
+$$\binom{m-1}{\ell}=\frac{\ell+1}{m}\binom{m}{\ell+1}\le\binom m{\ell+1},$$
+which is the number of $d\mid n$ with $\omega(d)=\ell+1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-brun"><div class="bar"><span class="hd"><b>Theorem 16.4</b> (Brun's pure sieve)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 2]</a><a class="cite" href="#b-fi10">[FI10, Ch. 6]</a><a class="cite" href="#b-ik04">[IK04, Ch. 6]</a></span></div><div class="bd">
+<p>In the setting of <a href="#d-sieve">Definition 16.1</a>, let $G$ be any number with $G\ge\sum_{p\mid P(z)}g(p)$. Then for every integer $\ell\ge0$,
+$$S(\mathcal A,\mathcal P,z)=XW(z)+O\Bigl(X\,\frac{G^{\ell+1}}{(\ell+1)!}\,e^G\Bigr)+O\Bigl(\sum_{\substack{d\mid P(z)\\\omega(d)\le\ell+1}}|r_d|\Bigr),$$
+with absolute implied constants.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Truncation.</i> Apply <a href="#l-bonf">Lemma 16.3</a> with $n=(a,P(z))$ for each $a\in\mathcal A$, and sum over $a$. The full Möbius sum gives $S(\mathcal A,\mathcal P,z)$, so
+$$S(\mathcal A,\mathcal P,z)=\sum_{\substack{d\mid P(z)\\\omega(d)\le\ell}}\mu(d)|\mathcal A_d|+O\Bigl(\sum_{\substack{d\mid P(z)\\\omega(d)=\ell+1}}|\mathcal A_d|\Bigr),$$
+where the implied constant is $1$.</p>
+<p><i>Step 2. Inserting the approximation.</i> Writing $|\mathcal A_d|=g(d)X+r_d$, the error term of Step 1 is at most $X\sum_{\omega(d)=\ell+1}g(d)+\sum_{\omega(d)=\ell+1}|r_d|$, and the main term is
+$$X\sum_{\substack{d\mid P(z)\\\omega(d)\le\ell}}\mu(d)g(d)+O\Bigl(\sum_{\omega(d)\le\ell}|r_d|\Bigr)=XW(z)-X\sum_{\substack{d\mid P(z)\\\omega(d)>\ell}}\mu(d)g(d)+O\Bigl(\sum_{\omega(d)\le\ell}|r_d|\Bigr).$$</p>
+<p><i>Step 3. Tails of the elementary symmetric functions.</i> For each $j$, the sum of $g(d)$ over $d\mid P(z)$ with $\omega(d)=j$ is the elementary symmetric function of degree $j$ in the numbers $g(p)$, and every term of it occurs $j!$ times in the expansion of $(\sum_pg(p))^j$, so it is at most $\frac1{j!}(\sum_pg(p))^j\le\frac{G^j}{j!}$. Hence
+$$\sum_{\substack{d\mid P(z)\\\omega(d)\ge\ell+1}}g(d)\le\sum_{j\ge\ell+1}\frac{G^j}{j!}\le\frac{G^{\ell+1}}{(\ell+1)!}\sum_{i\ge0}\frac{G^i}{i!}=\frac{G^{\ell+1}}{(\ell+1)!}e^G,$$
+using $(\ell+1+i)!\ge(\ell+1)!\,i!$. This bounds both the error term of Step 1 and the tail in Step 2. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-twin"><div class="bar"><span class="hd"><b>Corollary 16.5</b> (Brun's theorem on twin primes, 1919)</span><span class="src"><a class="cite" href="#b-bru19">[Bru19]</a><a class="cite" href="#b-hr74">[HR74, Ch. 2]</a><a class="cite" href="#b-fi10">[FI10, Ch. 6]</a></span></div><div class="bd">
+<p>Let $\pi_2(x)$ be the number of primes $p\le x$ such that $p+2$ is also prime. Then
+$$\pi_2(x)\ll\frac{x(\log\log x)^2}{(\log x)^2}.$$
+Consequently, the sum of $\frac1p$ over all primes $p$ for which $p+2$ is prime converges.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The sieve setting.</i> Let $\mathcal A=\{n(n+2)\colon n\le x\}$ and let $\mathcal P$ be the set of all primes. For squarefree $d$, the number of residues $n\bmod d$ with $d\mid n(n+2)$ is $\nu(d)=\prod_{p\mid d}\nu(p)$, by the Chinese remainder theorem, where $\nu(2)=1$ and $\nu(p)=2$ for $p$ odd. Each residue class contains $\frac xd+O(1)$ integers $n\le x$, so
+$$|\mathcal A_d|=\frac{\nu(d)}{d}x+r_d,\qquad|r_d|\le\nu(d)\le2^{\omega(d)}.$$
+So $X=x$ and $g(d)=\nu(d)/d$, and $0\le g(p)\lt 1$.</p>
+<p><i>Step 2. The main term.</i> Since $1-\frac2p\le(1-\frac1p)^2$, Mertens' theorem gives
+$$W(z)=\frac12\prod_{3\le p\lt z}\Bigl(1-\frac2p\Bigr)\le2\prod_{p\lt z}\Bigl(1-\frac1p\Bigr)^2\ll\frac1{(\log z)^2}.$$
+By <a href="module-01.html#t-mertens">Theorem 1.16</a>(ii), there is a constant $c\ge0$ such that $\sum_{p\lt z}g(p)\le2\log\log z+c$, and we take $G=2\log\log z+c$ in <a href="#t-brun">Theorem 16.4</a>. Then $e^G\ll(\log z)^2$.</p>
+<p><i>Step 3. Choice of $\ell$.</i> Take $\ell+1=\lceil e^2G\rceil$. By Stirling's inequality $(\ell+1)!\ge\bigl(\frac{\ell+1}e\bigr)^{\ell+1}$,
+$$\frac{G^{\ell+1}}{(\ell+1)!}e^G\le\Bigl(\frac{eG}{\ell+1}\Bigr)^{\ell+1}e^G\le e^{-(\ell+1)}e^G\le e^{-(e^2-1)G}.$$
+Since $G\ge2\log\log z$, this is at most $(\log z)^{-2(e^2-1)}\ll(\log z)^{-2}$. So the second term of <a href="#t-brun">Theorem 16.4</a> is $O(x/(\log z)^2)$.</p>
+<p><i>Step 4. The remainders.</i> With this choice, $\ell+1\le C\log\log z$ for a constant $C$. The number of $d\mid P(z)$ with $\omega(d)\le\ell+1$ is at most $\sum_{j\le\ell+1}\pi(z)^j\le2z^{\ell+1}$, and each $|r_d|\le2^{\ell+1}$. So the remainder term is at most $2(2z)^{\ell+1}\le z^{3C\log\log z}$ for large $z$. Choose $z=x^{1/(4C\log\log x)}$. Then $z^{3C\log\log z}\le x^{3/4}$, while $\log z=\frac{\log x}{4C\log\log x}$.</p>
+<p><i>Step 5. Conclusion.</i> A prime $p\ge z$ with $p+2$ prime gives an element $p(p+2)$ of $\mathcal A$ with no prime factor below $z$. Hence, by Steps 2 to 4,
+$$\pi_2(x)\le z+S(\mathcal A,\mathcal P,z)\ll z+\frac{x}{(\log z)^2}+x^{3/4}\ll\frac{x(\log\log x)^2}{(\log x)^2}.$$
+For the convergence, partial summation gives $\sum_{p\le x,\,p+2\text{ prime}}\frac1p=\frac{\pi_2(x)}x+\int_2^x\frac{\pi_2(t)}{t^2}dt$, and the integrand is $O\bigl(\frac{(\log\log t)^2}{t(\log t)^2}\bigr)$, which is integrable on $[3,\infty)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The sum $\sum\bigl(\frac1p+\frac1{p+2}\bigr)$ over twin prime pairs is <b>Brun's constant</b> $B_2=1.90216\ldots$, a value estimated from computations of twin primes by Brent, Nicely and others, whose decimal expansion converges notoriously slowly. In 1994 Nicely's computation of $B_2$ exposed the floating point division flaw of the Intel Pentium processor.</p>
+
+<div class="box rem" id="ex-16-2-1"><div class="bar"><span class="hd"><b>Example</b> (Truncated binomial sums)</span></div><div class="bd"><p>For $m=5$ and $\ell=2$, $\sum_{j\le2}(-1)^j\binom5j=1-5+10=6=(-1)^2\binom42$, as <a href="#l-bonf">Lemma 16.3</a> states. Truncating after an even number of terms overshoots, and after an odd number undershoots, the true value $0$.</p></div></div>
+<div class="box rem" id="ex-16-2-2"><div class="bar"><span class="hd"><b>Example</b> (Twin primes up to a million)</span></div><div class="bd"><p>There are $205$ twin prime pairs with $p\le10^4$ and $8169$ with $p\le10^6$. The Hardy–Littlewood main term $2C_2x/\log^2x$ with $C_2=0.66016$ gives $6917$ at $10^6$. <a href="#c-twin">Corollary 16.5</a> gives the weaker order $x(\log\log x)^2/\log^2x$.</p></div></div>
+<div class="box exr" id="sx-16-2-1"><div class="bar"><span class="hd"><b>Exercise 16.2.1</b></span></div><div class="bd"><p>Show that Brun's theorem implies that $\sum1/p$ over twin primes converges, and evaluate the partial sum up to $10^6$.</p></div>
+<details><summary>Solution</summary><div><p>Partial summation with $\pi_2(x)\ll x(\log\log x)^2/\log^2x$ gives $\sum_{p\le x}\frac1p\ll\int_2^x\frac{(\log\log t)^2}{t\log^2t}dt$, which converges. The sum of $\frac1p+\frac1{p+2}$ over pairs with $p\le10^6$ equals $1.7108$, while Brun's constant is about $1.902$, approached very slowly.</p></div></details></div>
+<div class="box exr" id="sx-16-2-2"><div class="bar"><span class="hd"><b>Exercise 16.2.2</b></span></div><div class="bd"><p>In <a href="#t-brun">Theorem 16.4</a> with $g(p)=1/p$ for $p\lt z$, estimate $G$ and choose $\ell$ to make the first error term smaller than $XW(z)$.</p></div>
+<details><summary>Solution</summary><div><p>$G=\sum_{p\lt z}\frac1p=\log\log z+O(1)$. The term $\frac{G^{\ell+1}}{(\ell+1)!}e^G$ is tiny once $\ell$ is a large multiple of $G$, say $\ell=10\log\log z$, since $(\ell+1)!\ge(\frac{\ell+1}e)^{\ell+1}$.</p></div></details></div>
+<div class="box exr" id="sx-16-2-3"><div class="bar"><span class="hd"><b>Exercise 16.2.3</b></span></div><div class="bd"><p>Verify <a href="#l-bonf">Lemma 16.3</a> for $m=3$ and every $\ell$.</p></div>
+<details><summary>Solution</summary><div><p>For $\ell=0,1,2,3$ the partial sums are $1$, $1-3=-2$, $-2+3=1$, $1-1=0$, and $(-1)^\ell\binom2\ell$ gives $1,-2,1,0$.</p></div></details></div>
+</section>
+
+<figure class="viz" data-title="Brun's truncations">
+<canvas id="bnCv" height="320" aria-label="Truncated inclusion exclusion sums alternating around the true sifted count"></canvas>
+<div class="ctl">$x=10^5$, $z=$ <select id="bnZ"><option value="20">20</option><option value="30" selected>30</option><option value="50">50</option></select><button class="pri" id="bnPlay">Animate</button><span class="out" id="bnOut"></span></div>
+<figcaption><b>Figure 2.</b> For $x=10^5$, the truncated Legendre sums $S_\ell=\sum_{d\mid P(z),\,\omega(d)\le\ell}\mu(d)\lfloor x/d\rfloor$ for $\ell=0,1,2,\ldots$ (bars), against the true number $S$ of $n\le x$ with no prime factor below $z$ (solid line) and the prediction $xW(z)$ (dashed line). By <a href="#l-bonf">Lemma 16.3</a>, $S_\ell\ge S$ for even $\ell$ and $S_\ell\le S$ for odd $\ell$, so the bars alternate around the line. For small $\ell$ the truncation error is large, and it shrinks as $\ell$ grows. In applications, however, each $d$ carries a remainder $r_d$, and the number of terms grows like the binomial coefficients $\binom{\pi(z)}{\ell}$, so $\ell$ cannot be taken too large. Brun's choice $\ell\approx e^2\sum_{p\lt z}g(p)$ balances the two effects.</figcaption>
+</figure>
+
+<!-- 16.3 SELBERG -->
+<section class="sec" id="selberg" data-t="Selberg's sieve">
+<h2><span class="num">16.3</span>Selberg's sieve</h2>
+
+<p>Selberg observed that for any real numbers $\lambda_d$ with $\lambda_1=1$, the square $\bigl(\sum_{d\mid n}\lambda_d\bigr)^2$ is nonnegative for every $n$ and equals $1$ when $n=1$. So it majorises the indicator of $n=1$, and summing it over $n=(a,P(z))$ gives an upper bound for $S(\mathcal A,\mathcal P,z)$. The weights can then be chosen to minimise the main term, which is a quadratic form.</p>
+
+<div class="box thm" id="t-selberg"><div class="bar"><span class="hd"><b>Theorem 16.6</b> (Selberg's upper bound sieve, 1947)</span><span class="src"><a class="cite" href="#b-sel47">[Sel47]</a><a class="cite" href="#b-hr74">[HR74, Ch. 3]</a><a class="cite" href="#b-fi10">[FI10, Ch. 7]</a><a class="cite" href="#b-ik04">[IK04, Ch. 6]</a></span></div><div class="bd">
+<p>In the setting of <a href="#d-sieve">Definition 16.1</a>, assume that $0\lt g(p)\lt 1$ for $p\mid P(z)$, and let $h$ be the multiplicative function supported on squarefree numbers with $h(p)=\frac{g(p)}{1-g(p)}$. Put
+$$G(z)=\sum_{\substack{d\lt z\\d\mid P(z)}}h(d).$$
+Then
+$$S(\mathcal A,\mathcal P,z)\le\frac{X}{G(z)}+\sum_{\substack{d_1,d_2\lt z\\d_1,d_2\mid P(z)}}\bigl|r_{[d_1,d_2]}\bigr|,$$
+where $[d_1,d_2]$ is the least common multiple.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. The majorant.</i> Let $\lambda_d$ be real numbers, defined for $d\mid P(z)$, with $\lambda_1=1$ and $\lambda_d=0$ for $d\ge z$. For every $a\in\mathcal A$, the number $\bigl(\sum_{d\mid(a,P(z))}\lambda_d\bigr)^2$ is nonnegative, and it equals $1$ when $(a,P(z))=1$. Summing over $a$ and expanding the square,
+$$S(\mathcal A,\mathcal P,z)\le\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}\bigl|\mathcal A_{[d_1,d_2]}\bigr|=XQ+R,$$
+where
+$$Q=\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}\,g\bigl([d_1,d_2]\bigr),\qquad R=\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}\,r_{[d_1,d_2]},$$
+because an element of $\mathcal A$ is divisible by both $d_1$ and $d_2$ exactly when it is divisible by $[d_1,d_2]$.</p>
+<p><i>Step 2. Diagonalising the quadratic form.</i> For squarefree $d_1,d_2$, multiplicativity gives $g([d_1,d_2])=\frac{g(d_1)g(d_2)}{g((d_1,d_2))}$. Moreover, for squarefree $m$ with $g(p)>0$ for $p\mid m$,
+$$\frac1{g(m)}=\prod_{p\mid m}\Bigl(1+\frac{1-g(p)}{g(p)}\Bigr)=\prod_{p\mid m}\Bigl(1+\frac1{h(p)}\Bigr)=\sum_{e\mid m}\frac1{h(e)}.$$
+Applying this with $m=(d_1,d_2)$ and exchanging the order of summation,
+$$Q=\sum_{d_1,d_2}\lambda_{d_1}g(d_1)\lambda_{d_2}g(d_2)\sum_{e\mid(d_1,d_2)}\frac1{h(e)}=\sum_{e}\frac{y_e^2}{h(e)},\qquad y_e=\sum_{d\colon e\mid d}\lambda_dg(d),$$
+where $e$ and $d$ run over divisors of $P(z)$ below $z$.</p>
+<p><i>Step 3. The constraint.</i> The map from $(\lambda_d)$ to $(y_e)$ is invertible, by Möbius inversion over the divisor lattice of $P(z)$, with $\lambda_dg(d)=\sum_{e\colon d\mid e}\mu(e/d)y_e$. In particular, the condition $\lambda_1=1$ becomes $\sum_e\mu(e)y_e=1$, and $\lambda_d=0$ for $d\ge z$ corresponds to $y_e=0$ for $e\ge z$. By the Cauchy–Schwarz inequality,
+$$1=\Bigl(\sum_{e\lt z}\mu(e)y_e\Bigr)^2\le\sum_{e\lt z}\frac{y_e^2}{h(e)}\cdot\sum_{e\lt z}h(e)=Q\cdot G(z),$$
+with equality for $y_e=\frac{\mu(e)h(e)}{G(z)}$. With this choice, $Q=\frac{1}{G(z)}$, which gives the main term.</p>
+<p><i>Step 4. The weights are bounded by $1$.</i> For the optimal choice and $d\mid P(z)$, $d\lt z$, writing $e=dm$ with $(m,d)=1$,
+$$\lambda_d=\frac{1}{g(d)}\sum_{\substack{m\lt z/d\\(m,d)=1}}\mu(m)\frac{\mu(dm)h(dm)}{G(z)}=\mu(d)\,\frac{h(d)}{g(d)}\cdot\frac{G_d(z/d)}{G(z)},\qquad G_d(y)=\sum_{\substack{m\lt y,\ m\mid P(z)\\(m,d)=1}}h(m).$$
+Now $\frac{h(d)}{g(d)}=\prod_{p\mid d}\frac1{1-g(p)}=\prod_{p\mid d}(1+h(p))=\sum_{f\mid d}h(f)$. Every product $fm$ with $f\mid d$ and $m\lt z/d$, $(m,d)=1$, is a divisor of $P(z)$ below $z$, and distinct pairs give distinct products, so
+$$G(z)\ge\sum_{f\mid d}h(f)\,G_d(z/d)=\frac{h(d)}{g(d)}\,G_d(z/d).$$
+Hence $|\lambda_d|\le1$.</p>
+<p><i>Step 5. The remainder.</i> By Step 4, $|R|\le\sum_{d_1,d_2}|r_{[d_1,d_2]}|$, summed over divisors of $P(z)$ below $z$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-bt"><div class="bar"><span class="hd"><b>Corollary 16.7</b> (The Brun–Titchmarsh inequality)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 3]</a><a class="cite" href="#b-fi10">[FI10, Ch. 7]</a><a class="cite" href="#b-mv73">[MV73]</a></span></div><div class="bd">
+<p>For $x\ge0$ and $y\ge3$,
+$$\pi(x+y)-\pi(x)\le\frac{2y}{\log y}+O\Bigl(\frac{y\log\log y}{(\log y)^2}\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $\mathcal A$ be the integers in $(x,x+y]$, $\mathcal P$ the set of all primes, $X=y$ and $g(d)=\frac1d$. Then $|r_d|\le1$, and $h(d)=\frac{\mu^2(d)}{\varphi(d)}$. By <a href="module-08.html#l-sumphi">Lemma 8.7</a>, $G(z)=\sum_{d\lt z}\frac{\mu^2(d)}{\varphi(d)}\ge\log z$. The remainder sum in <a href="#t-selberg">Theorem 16.6</a> has at most $z^2$ terms, each at most $1$. A prime in $(x,x+y]$ is either less than $z$ or has no prime factor below $z$, so
+$$\pi(x+y)-\pi(x)\le z+\frac{y}{\log z}+z^2.$$
+Take $z=\frac{y^{1/2}}{\log y}$. Then $z+z^2\ll\frac{y}{(\log y)^2}$ and $\log z=\frac12\log y-\log\log y$, so that
+$$\frac{y}{\log z}=\frac{2y}{\log y}\Bigl(1-\frac{2\log\log y}{\log y}\Bigr)^{-1}=\frac{2y}{\log y}+O\Bigl(\frac{y\log\log y}{(\log y)^2}\Bigr).$$
+<span class="qed">∎</span></p></div></details></div>
+
+<p>Montgomery and Vaughan (1973) removed the error term, proving $\pi(x+y)-\pi(x)\le\frac{2y}{\log y}$ for all $x\ge0$ and $y>1$, by means of the sharp large sieve inequality of Chapter 8. The constant $2$ is twice the expected value. For the analogous inequality for primes in arithmetic progressions, $\pi(x;q,a)\le\frac{2x}{\varphi(q)\log(x/q)}$, Motohashi (1979) showed that any improvement of the constant $2$ to $2-\delta$, uniformly in $q$, would rule out Siegel zeros (Chapter 7). This factor $2$ is a first manifestation of the parity problem of Chapter 17.</p>
+
+<p>The Selberg weights are not the only way to beat Brun's pure sieve. Section 16.4 proves the fundamental lemma, which gives an asymptotic formula rather than an upper bound when $z$ is a small power of the level.</p>
+
+<div class="box hist" id="h-sieves"><div class="bar"><span class="hd"><b>Historical note</b> (Brun and Selberg)</span></div><div class="bd">
+<p>The Norwegian mathematician Viggo Brun published his pure sieve in 1915 and his combinatorial sieve in 1919 and 1920. Besides the twin prime theorem, he proved that every large even number is a sum of two integers each having at most nine prime factors, the first result of its kind towards Goldbach's conjecture. His work was at first little noticed, partly because it appeared in Scandinavian journals, but Landau and Hardy soon recognised its importance. Atle Selberg, also Norwegian, found his $\Lambda^2$ sieve in the years around 1946, after working largely in isolation in Norway during the war, and published it in 1947. The same quadratic form idea led him, with Erdős, to the elementary proof of the prime number theorem in 1948, and Selberg's sieve weights reappear in the Goldston–Pintz–Yıldırım method and in Maynard's work on bounded gaps between primes (Chapter 18).</p></div></div>
+
+<div class="box rem" id="ex-16-3-1"><div class="bar"><span class="hd"><b>Example</b> (Selberg's sieve for small primes)</span></div><div class="bd"><p>Sift integers by the primes below $z=10$. With $g(p)=\frac1p$ we have $h(p)=\frac1{p-1}$, and $G(10)=\sum_{d\lt10,\,d\mid210}h(d)=1+1+\frac12+\frac14+\frac12+\frac16=3.417$. <a href="#t-selberg">Theorem 16.6</a> gives the density bound $\frac1{3.417}=0.293$, against the true density $W(10)=\frac{48}{210}=0.229$.</p></div></div>
+<div class="box rem" id="ex-16-3-2"><div class="bar"><span class="hd"><b>Example</b> (Brun–Titchmarsh in an interval)</span></div><div class="bd"><p>The interval $(10^6,10^6+10^4]$ contains $753$ primes. <a href="#c-bt">Corollary 16.7</a> gives the main term $2y/\log y=2171$ for $y=10^4$, and the expected count is $y/\log x=724$. The factor $2$ in Brun–Titchmarsh is the limit of the sieve method.</p></div></div>
+<div class="box exr" id="sx-16-3-1"><div class="bar"><span class="hd"><b>Exercise 16.3.1</b></span></div><div class="bd"><p>Show that $G(z)\ge\log z$ when $g(p)=1/p$ for all $p\lt z$.</p></div>
+<details><summary>Solution</summary><div><p>$h(d)=1/\varphi(d)$ for squarefree $d$, and $\frac1{\varphi(d)}=\frac1d\prod_{p\mid d}(1-\frac1p)^{-1}=\sum\frac1m$ over $m$ with the same prime factors as $d$. Summing over squarefree $d\lt z$ covers every $m\lt z$ at least once, so $G(z)\ge\sum_{m\lt z}\frac1m\ge\log z$.</p></div></details></div>
+<div class="box exr" id="sx-16-3-2"><div class="bar"><span class="hd"><b>Exercise 16.3.2</b></span></div><div class="bd"><p>How large must $z$ be to beat the Legendre bound with Selberg's sieve for $\mathcal A=\{n\le x\}$?</p></div>
+<details><summary>Solution</summary><div><p>The remainder in <a href="#t-selberg">Theorem 16.6</a> has at most $z^2$ pairs $d_1,d_2\lt z$, so it is $O(z^2)$. Taking $z=\sqrt x/\log x$ makes it $O(x/\log^2x)$, while Legendre's error would be $2^{\pi(z)}$.</p></div></details></div>
+<div class="box exr" id="sx-16-3-3"><div class="bar"><span class="hd"><b>Exercise 16.3.3</b></span></div><div class="bd"><p>Explain why the sieve cannot give $\pi(x+y)-\pi(x)\le(1-\varepsilon)\frac{2y}{\log y}$ alone.</p></div>
+<details><summary>Solution</summary><div><p>This is the parity problem. Let $\mathcal A'$ be the integers in $(x,x+y]$ with an odd number of prime factors. It has $X\approx y/2$ and essentially the same $g(d)=1/d$ as the full interval, yet it contains every prime of the interval. A sieve sees only $X$ and $g$. For $\mathcal A'$ the sieve bound $\frac{2X}{\log y}=\frac{y}{\log y}$ is attained, since $\mathcal A'$ contains all the primes, so the factor $2$ cannot be lowered using these data alone.</p></div></details></div>
+</section>
+
+<!-- 16.4 FUNDAMENTAL LEMMA -->
+<section class="sec" id="fundlemma" data-t="The fundamental lemma">
+<h2><span class="num">16.4</span>The fundamental lemma</h2>
+<p>Brun's pure sieve, <a href="#t-brun">Theorem 16.4</a>, needs $\sum_{p\mid P(z)}g(p)$ to be small compared with the truncation level $\ell$, which forces $z$ to be smaller than any fixed power of the level $D$ up to which the remainders are controlled. Brun's later idea was to truncate separately on each range of primes, allowing more prime factors from the ranges of small primes, which are cheap, than from the ranges of large primes. The result is an asymptotic formula for $S(\mathcal A,\mathcal P,z)$ whenever $z=D^{1/s}$ with $s$ large, with an error that decays exponentially in $s$. We work in the setting of <a href="#d-sieve">Definition 16.1</a> and assume, for a dimension $\kappa\gt0$ and a constant $A\ge1$, that
+$$g(p)\le1-\frac1A\quad(p\in\mathcal P),\qquad\sum_{\substack{p\in\mathcal P\\w\le p\lt w'}}g(p)\le\kappa\log\frac{\log w'}{\log w}+A\quad(2\le w\le w'\le z).\tag{Ω}$$
+For example, $g(p)=\frac1p$ satisfies (Ω) with $\kappa=1$, by <a href="module-01.html#t-mertens">Theorem 1.16</a>(ii), and $g(p)=\frac2p$ for $p\gt2$, as in the twin prime problem, satisfies it with $\kappa=2$.</p>
+
+<div class="box lem" id="l-brunprod"><div class="bar"><span class="hd"><b>Lemma 16.8</b> (Brun's product inequality)</span><span class="src"><a class="cite" href="#b-fi10">[FI10, Ch. 6]</a><a class="cite" href="#b-hr74">[HR74, Ch. 2]</a></span></div><div class="bd">
+<p>Let $a_1,\dots,a_J$, $b_1,\dots,b_J$ and $c_1,\dots,c_J$ be real numbers with $b_j\le a_j\le c_j$ and $0\le a_j$ for every $j$. Then
+$$\prod_{j}c_j-\sum_{j}(c_j-b_j)\prod_{i\ne j}c_i\ \le\ \prod_ja_j\ \le\ \prod_jc_j.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Since $0\le a_j\le c_j$, all $c_j$ are non-negative, and the upper bound follows by multiplying the inequalities $a_j\le c_j$. For the lower bound, the telescoping identity
+$$\prod_jc_j-\prod_ja_j=\sum_{j=1}^J(c_j-a_j)\prod_{i\lt j}a_i\prod_{i\gt j}c_i$$
+holds because consecutive terms cancel. Each term is at most $(c_j-b_j)\prod_{i\ne j}c_i$, because $0\le c_j-a_j\le c_j-b_j$ and $0\le a_i\le c_i$.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="t-fundlemma"><div class="bar"><span class="hd"><b>Theorem 16.9</b> (The fundamental lemma of sieve theory)</span><span class="src"><a class="cite" href="#b-fi10">[FI10, Ch. 6]</a><a class="cite" href="#b-hr74">[HR74, Ch. 2]</a><a class="cite" href="#b-ik04">[IK04, Ch. 6]</a><a class="cite" href="#b-ten15">[Ten15, Ch. I.4]</a></span></div><div class="bd">
+<p>Assume (Ω), and let $s\ge9$. There are real numbers $\lambda^\pm_d$, supported on divisors $d$ of $P(z)$ with $d\le z^s$, with $|\lambda^\pm_d|\le d(d)$, such that for every positive integer $n$
+$$\sum_{d\mid(n,P(z))}\lambda^-_d\ \le\ \mathbf 1_{(n,P(z))=1}\ \le\ \sum_{d\mid(n,P(z))}\lambda^+_d,$$
+and
+$$\sum_{d\mid P(z)}\lambda^\pm_d\,g(d)=W(z)\bigl(1+O(e^{-s})\bigr),$$
+where the implied constant depends only on $\kappa$ and $A$. Consequently
+$$S(\mathcal A,\mathcal P,z)=XW(z)\bigl(1+O(e^{-s})\bigr)+O\Bigl(\sum_{\substack{d\mid P(z)\\d\le z^s}}d(d)\,|r_d|\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Ranges of primes.</i> For $j=0,1,2,\dots,J$, let $P_j$ be the product of the primes of $\mathcal P$ in $I_j=[z^{2^{-j-1}},z^{2^{-j}})$, where $J$ is the least index with $z^{2^{-J-1}}\le2$, and let $W_j=\prod_{p\mid P_j}(1-g(p))$, so that $P(z)=\prod_jP_j$ and $W(z)=\prod_jW_j$. Applied to $I_j$, condition (Ω) gives $L_j:=\sum_{p\mid P_j}g(p)\le\kappa\log2+A=:L$. With $\log\frac1{1-u}\le Au$ for $0\le u\le1-\frac1A$, we also get $W_j\ge e^{-AL}=:c_0\gt0$.</p>
+<p><i>Step 2. Truncation levels.</i> Let $k_0=\lfloor\frac{s-4}4\rfloor\ge1$ and $k_j=k_0+j$. For an integer $m$ let
+$$\Sigma_j^{(m)}(n)=\sum_{\substack{d\mid(n,P_j)\\\omega(d)\le m}}\mu(d),\qquad c_j=\Sigma_j^{(2k_j)}(n),\qquad b_j=\Sigma_j^{(2k_j-1)}(n).$$
+By the first part of <a href="#l-bonf">Lemma 16.3</a>, applied to the $m'$ prime factors of $(n,P_j)$, a truncation at an even level gives a number at least $\mathbf 1_{(n,P_j)=1}$, and a truncation at an odd level a number at most $\mathbf 1_{(n,P_j)=1}$. So $b_j\le a_j\le c_j$ with $a_j=\mathbf 1_{(n,P_j)=1}\ge0$, and $\prod_ja_j=\mathbf 1_{(n,P(z))=1}$.</p>
+<p><i>Step 3. The weights.</i> Define $\sum_{d\mid(n,P(z))}\lambda^+_d=\prod_jc_j$ and $\sum_{d\mid(n,P(z))}\lambda^-_d=\prod_jc_j-\sum_j(c_j-b_j)\prod_{i\ne j}c_i$. Expanding the products, $\lambda^+_d=\mu(d)$ when $\omega(d_j)\le2k_j$ for every $j$, where $d_j=(d,P_j)$, and $\lambda^+_d=0$ otherwise. Similarly $\lambda^-_d=\mu(d)\bigl(1-m(d)\bigr)$ for the same $d$, where $m(d)$ is the number of $j$ with $\omega(d_j)=2k_j$, and $m(d)\le\omega(d)$ gives $|\lambda^-_d|\le d(d)$. <a href="#l-brunprod">Lemma 16.8</a> gives the sieve inequalities. Every $d$ in the support satisfies
+$$d=\prod_jd_j\le\prod_j\bigl(z^{2^{-j}}\bigr)^{2k_j}=z^{\sum_j2(k_0+j)2^{-j}}\le z^{4k_0+4}\le z^s.$$</p>
+<p><i>Step 4. The main terms on one range.</i> Let $N_j$ be a random squarefree divisor of $P_j$ that contains each prime $p$ independently with probability $g(p)$. Then $\mathbb E\bigl[\mathbf 1_{N_j=1}\bigr]=W_j$, and $\mathbb E\bigl[\Sigma_j^{(m)}(N_j)\bigr]=\sum_{d\mid P_j,\ \omega(d)\le m}\mu(d)g(d)$. Taking expectations in the second part of <a href="#l-bonf">Lemma 16.3</a>, and using $\sum_{\omega(d)=m+1}g(d)\le\frac{L_j^{m+1}}{(m+1)!}$, we get
+$$\Bigl|\sum_{\substack{d\mid P_j\\\omega(d)\le m}}\mu(d)g(d)-W_j\Bigr|\le\frac{L^{m+1}}{(m+1)!}\le\Bigl(\frac{eL}{m+1}\Bigr)^{m+1}.$$
+Write $C_j=W_j(1+\varepsilon_j)$ and $B_j=W_j(1-\varepsilon'_j)$ for the two truncations at levels $2k_j$ and $2k_j-1$. Then $|\varepsilon_j|,|\varepsilon'_j|\le c_0^{-1}\bigl(\frac{eL}{2k_j}\bigr)^{2k_j}$.</p>
+<p><i>Step 5. Summing the errors.</i> Since $k_j=k_0+j$, the sum $E=\sum_j(|\varepsilon_j|+|\varepsilon'_j|)$ is at most $2c_0^{-1}\sum_{m\ge2k_0}(\frac{eL}m)^m$. When $2k_0\ge2eL$ the terms decrease at least geometrically, with ratio $\frac12$, so $E\le4c_0^{-1}\bigl(\frac{eL}{2k_0}\bigr)^{2k_0}$, and since $2k_0\ge\frac s2-4$ this is $\ll e^{-s}$ once $s$ is large in terms of $L$. For the bounded range of $s$ below that point, $E$ is bounded in terms of $\kappa$ and $A$, which is also $O(e^{-s})$ with a suitable constant.</p>
+<p><i>Step 6. The main terms.</i> The sums $\sum_d\lambda^\pm_dg(d)$ are obtained from the products in Step 3 by replacing each $c_j$ by $C_j$ and each $b_j$ by $B_j$, because $g$ is multiplicative and the ranges are disjoint. So
+$$\begin{aligned}\sum_d\lambda^+_dg(d)&=W(z)\prod_j(1+\varepsilon_j),\\\sum_d\lambda^-_dg(d)&=W(z)\Bigl(\prod_j(1+\varepsilon_j)-\sum_j(\varepsilon_j+\varepsilon'_j)\prod_{i\ne j}(1+\varepsilon_i)\Bigr).\end{aligned}$$
+Since $\prod_j(1+|\varepsilon_j|)\le e^E$ and $e^E-1\le Ee^E$, both are $W(z)(1+O(E))=W(z)(1+O(e^{-s}))$.</p>
+<p><i>Step 7. The sifting function.</i> Summing the sieve inequalities over $n\in\mathcal A$ gives $\sum_d\lambda^-_d|\mathcal A_d|\le S(\mathcal A,\mathcal P,z)\le\sum_d\lambda^+_d|\mathcal A_d|$, and inserting $|\mathcal A_d|=g(d)X+r_d$ together with Step 6 and $|\lambda^\pm_d|\le d(d)$ gives the last statement.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="c-twinub"><div class="bar"><span class="hd"><b>Corollary 16.10</b> (The upper bound for twin primes)</span><span class="src"><a class="cite" href="#b-hr74">[HR74, Ch. 2]</a><a class="cite" href="#b-fi10">[FI10, Ch. 6]</a></span></div><div class="bd">
+<p>The number $\pi_2(x)$ of primes $p\le x$ with $p+2$ prime satisfies $\pi_2(x)\ll\frac x{\log^2x}$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Take $\mathcal A=\{n(n+2):n\le x\}$ and $\mathcal P$ the odd primes. For squarefree odd $d$, the number of $n\le x$ with $d\mid n(n+2)$ is $\frac{2^{\omega(d)}}dx+r_d$ with $|r_d|\le2^{\omega(d)}$, so $g(p)=\frac2p$ and (Ω) holds with $\kappa=2$. Take $s=9$ and $z=x^{1/(2s)}$, so that $z^s=\sqrt x$. <a href="#t-fundlemma">Theorem 16.9</a> and <a href="module-01.html#t-mertens">Theorem 1.16</a>(iii) give
+$$S(\mathcal A,\mathcal P,z)\ll xW(z)+\sum_{d\le\sqrt x}d(d)\,2^{\omega(d)}\ll\frac x{\log^2z}+\sqrt x\log^3x\ll\frac x{\log^2x}.$$
+Every twin prime pair with $p\gt z$ is counted, since then $p(p+2)$ has no prime factor below $z$, and there are at most $z$ others.<span class="qed">∎</span></p>
+</div></details></div>
+
+<div class="box thm" id="r-bilinear"><div class="bar"><span class="hd"><b>Remark</b> (Iwaniec's bilinear form of the remainder)</span><span class="src"><a class="cite" href="#b-iwa80">[Iwa80]</a><a class="cite" href="#b-fi10">[FI10, Ch. 12]</a></span></div><div class="bd">
+<p>In <a href="#t-fundlemma">Theorem 16.9</a> the remainders enter through $\sum_{d\le D}|r_d|$, which requires an estimate for each $d$ separately. Iwaniec (1980) showed that the weights $\lambda^\pm_d$ of the beta-sieve, the optimal form of the combinatorial sieve behind Theorem 17.4, can be chosen well-factorable. This means that for every factorisation $D=MN$ they can be written as a sum of $O_\varepsilon(D^{\varepsilon})$ convolutions $\alpha*\beta$, with $\alpha$ supported on $m\le M$ and $\beta$ on $n\le N$, both bounded by $1$. The remainder then takes the bilinear form $\sum_{m\le M}\sum_{n\le N}\alpha_m\beta_nr_{mn}$, and for many sequences such bilinear sums can be bounded by the dispersion method or by Kloosterman sum estimates when $D$ is larger than the level reachable for individual $r_d$. This is the input that allowed Bombieri, Friedlander and Iwaniec, <a href="module-09.html#t-bfi">Theorem 9.8</a>, to reach level $\frac47$ for primes in progressions with well-factorable weights, and it underlies Chen's theorem, Theorem 17.7, and the work of Friedlander and Iwaniec on primes of the form $a^2+b^4$, Theorem 43.5.</p></div></div>
+
+<div class="box rem" id="ex-16-4-1"><div class="bar"><span class="hd"><b>Example</b> (Brun's product inequality for two factors)</span></div><div class="bd"><p>Take $a=(0.5,0.6)$, $b=(0.4,0.5)$ and $c=(0.6,0.7)$. <a href="#l-brunprod">Lemma 16.8</a> gives the lower bound $0.42-(0.2\cdot0.7+0.2\cdot0.6)=0.16$ and the upper bound $0.42$ for $a_1a_2=0.30$.</p></div></div>
+<div class="box rem" id="ex-16-4-2"><div class="bar"><span class="hd"><b>Example</b> (The size of $e^{-s}$)</span></div><div class="bd"><p>In <a href="#t-fundlemma">Theorem 16.9</a> the relative error is $O(e^{-s})$. For $s=9$, $e^{-9}=1.23\cdot10^{-4}$, and with level $D=z^s=10^9$ one may sift by the primes below $z=10$. To sift by primes below $z=10^3$ with $s=9$ needs level $10^{27}$.</p></div></div>
+<div class="box exr" id="sx-16-4-1"><div class="bar"><span class="hd"><b>Exercise 16.4.1</b></span></div><div class="bd"><p>Use the fundamental lemma to show that the number of $n\le x$ with no prime factor below $z=x^{1/(10\log\log x)}$ is $\sim xW(z)$.</p></div>
+<details><summary>Solution</summary><div><p>Take $s=5\log\log x$, which is at least $9$ for large $x$. Then $z^s=\sqrt x$, and with $|r_d|\le1$ the remainder is at most $\sum_{d\le\sqrt x}d(d)\ll\sqrt x\log x$. The main term is $xW(z)\gg x/\log x$, so the remainder is negligible, and the relative error is $O(e^{-s})=O((\log x)^{-5})$.</p></div></details></div>
+<div class="box exr" id="sx-16-4-2"><div class="bar"><span class="hd"><b>Exercise 16.4.2</b></span></div><div class="bd"><p>Check (Ω) for $g(p)=\frac2p$ on $w\le p\lt w'$ with $\kappa=2$.</p></div>
+<details><summary>Solution</summary><div><p>$\sum_{w\le p\lt w'}\frac2p=2\log\frac{\log w'}{\log w}+O(1)$ by Mertens' theorem, and $g(p)\le\frac23$ for $p\ge3$, so (Ω) holds with $\kappa=2$ and a suitable $A$.</p></div></details></div>
+<div class="box exr" id="sx-16-4-3"><div class="bar"><span class="hd"><b>Exercise 16.4.3</b></span></div><div class="bd"><p>Use <a href="#c-twinub">Corollary 16.10</a> to bound the number of twin primes up to $10^6$ up to a constant, and compare.</p></div>
+<details><summary>Solution</summary><div><p>$x/\log^2x=5239$ at $x=10^6$, while $\pi_2(10^6)=8169$, so the implied constant must be at least $1.56$. The Hardy–Littlewood conjecture predicts the constant $2C_2=1.32$ asymptotically, with a slowly decaying correction.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Use <a href="#t-legendre">Theorem 16.2</a> to show that the number of $n\le x$ with no prime factor below $z=\log x$ is $(1+o(1))e^{-\gamma}\frac{x}{\log\log x}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#t-legendre">Theorem 16.2</a>, the count is $xW(z)+O(2^{\pi(z)})$ with $W(z)=\prod_{p\lt z}(1-\frac1p)$. The remainder is at most $2^z=x^{\log2}$. By <a href="module-01.html#t-mertens">Theorem 1.16</a>(iii), $xW(z)=(1+o(1))e^{-\gamma}\frac{x}{\log z}=(1+o(1))e^{-\gamma}\frac{x}{\log\log x}$, which is much larger than $x^{\log2}$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Apply <a href="#t-selberg">Theorem 16.6</a> to $\mathcal A=\{n(n+2)\colon n\le x\}$ to show that $\pi_2(x)\ll\frac{x}{(\log x)^2}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $g(p)=\frac{\nu(p)}p$ with $\nu(2)=1$ and $\nu(p)=2$ for odd $p$, so $h(p)=\frac{2}{p-2}\ge\frac2p$ for odd $p$. For odd squarefree $d$, $h(d)\ge\frac{2^{\omega(d)}}{d}\ge\frac{d_2(d)}{d}$, where $d_2$ is the divisor function, and so $G(z)\ge\sum_{d\lt z,\ d\text{ odd, squarefree}}\frac{2^{\omega(d)}}{d}\gg(\log z)^2$, by a standard estimate for this sum, which can be proved like <a href="module-08.html#l-sumphi">Lemma 8.7</a>. The remainders satisfy $|r_{[d_1,d_2]}|\le2^{\omega([d_1,d_2])}\le d_1^{\varepsilon}d_2^{\varepsilon}$, so the remainder term is $O(z^{2+2\varepsilon})$. Choosing $z=x^{1/3}$ gives $\pi_2(x)\le z+\frac{x}{G(z)}+O(z^{2+2\varepsilon})\ll\frac{x}{(\log x)^2}$. A careful evaluation of $G(z)$ gives the constant $8C_2$, where $C_2=\prod_{p>2}(1-\frac1{(p-1)^2})$ is the twin prime constant, which is four times the conjectured constant $2C_2$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Show that in <a href="#t-selberg">Theorem 16.6</a> one cannot do better than $\frac{X}{G(z)}$ with weights supported on $d\lt z$, in the sense that the minimum of the quadratic form $Q$ subject to $\lambda_1=1$ is exactly $\frac1{G(z)}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>This is the equality case of the Cauchy–Schwarz inequality in Step 3 of the proof. Every admissible choice of $(\lambda_d)$ gives a vector $(y_e)$ with $\sum\mu(e)y_e=1$, for which $Q=\sum y_e^2/h(e)\ge\frac1{G(z)}$, and the choice $y_e=\mu(e)h(e)/G(z)$ attains the bound.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Check <a href="#t-legendre">Theorem 16.2</a> for $x=1000$ and $z=10$, where the exact count of $n\le1000$ with no prime factor below $10$ is $228$. Then show that the main term $xW(z)$ is wrong for $z=\sqrt x$, by comparing $xW(\sqrt x)$ with the true count $\pi(x)-\pi(\sqrt x)+1$ asymptotically and at $x=10^6$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $W(10)=\frac12\cdot\frac23\cdot\frac45\cdot\frac67=\frac{16}{70}$, so $xW(z)=228.57$, and the remainder is $-0.57$, well inside the bound $2^{\pi(10)}=16$. For $z=\sqrt x$ the elements left are $1$ and the primes in $[\sqrt x,x]$, so the true count is $\pi(x)-\pi(\sqrt x)+1\sim\frac x{\log x}$. By Mertens' theorem $W(\sqrt x)\sim\frac{e^{-\gamma}}{\log\sqrt x}$, so
+$$xW(\sqrt x)\sim2e^{-\gamma}\frac x{\log x}\approx1.1229\,\frac{x}{\log x}.$$
+The two differ by the factor $2e^{-\gamma}$, so the error term in <a href="#t-legendre">Theorem 16.2</a>, of size up to $2^{\pi(\sqrt x)}$, is genuinely not small. At $x=10^6$ the count is $78331$ and $xW(1000)\approx80965$, a ratio of $1.034$, which tends to $1.1229$ only slowly. This failure of the expected main term at sifting level $\sqrt x$ is an instance of the parity phenomenon.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Use <a href="#l-bonf">Lemma 16.3</a> to show that the truncated sums $\sum_{d\mid n,\,\omega(d)\le\ell}\mu(d)$ are upper bounds for $\mathbf 1_{n=1}$ when $\ell$ is even and lower bounds when $\ell$ is odd. Check the identity of the lemma for $m=5$, $\ell=0,1,2,3$.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $n\gt1$ is squarefree with $m=\omega(n)\ge1$ prime factors, then $\sum_{d\mid n,\,\omega(d)\le\ell}\mu(d)=\sum_{j\le\ell}(-1)^j\binom mj=(-1)^\ell\binom{m-1}\ell$, which is $\ge0$ for even $\ell$ and $\le0$ for odd $\ell$. For $n=1$ both sides are $1$. This gives the two inequalities, the Bonferroni inequalities, on which Brun's pure sieve rests. For $m=5$ the partial sums are $1$, $1-5=-4$, $1-5+10=6$ and $1-5+10-10=-4$, and $\binom4\ell=1,4,6,4$ with alternating signs agrees.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show how <a href="#t-brun">Theorem 16.4</a> gives <a href="#c-twin">Corollary 16.5</a>. Take $\mathcal A=\{n(n+2):n\le x\}$, $z=x^{1/(20\log\log x)}$ and $\ell$ an even integer near $10\log\log x$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $g(p)=\frac2p$ for odd $p$, so $\sum_{p\lt z}g(p)=2\log\log z+O(1)$ and we may take $G=2\log\log x+O(1)$. With $\ell+1\ge10\log\log x\ge5G-O(1)$ and Stirling's formula $(\ell+1)!\ge(\frac{\ell+1}e)^{\ell+1}$,
+$$\frac{G^{\ell+1}}{(\ell+1)!}e^G\le\Bigl(\frac{eG}{\ell+1}\Bigr)^{\ell+1}e^G\le\Bigl(\frac e5\Bigr)^{10\log\log x}(\log x)^{2+o(1)}=(\log x)^{-4.09+o(1)},$$
+since $10\log\frac5e\approx6.09$. So the first error term is $O(x(\log x)^{-4})$. Each $|r_d|\le2^{\omega(d)}$, and the number of $d\mid P(z)$ with $\omega(d)\le\ell+1$ is at most $z^{\ell+1}\le x^{(10\log\log x+1)/(20\log\log x)}\le x^{0.6}$, so the second error term is $O(x^{0.7})$. The main term is $xW(z)\ll\frac{x}{(\log z)^2}=\frac{400x(\log\log x)^2}{(\log x)^2}$. Twin primes $p\gt z$ are counted, and those below $z$ number at most $z$, giving <a href="#c-twin">Corollary 16.5</a>. The loss $(\log\log x)^2$ comes from the small sifting level $z$, which the fundamental lemma removes in <a href="#c-twinub">Corollary 16.10</a>.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>The partial sums of $\sum\bigl(\frac1p+\frac1{p+2}\bigr)$ over twin primes $p\le X$ are $1.61689$, $1.71078$ and $1.75882$ for $X=10^4$, $10^6$ and $10^8$. Use <a href="#c-twinub">Corollary 16.10</a>, in the conjectured sharp form $\pi_2(x)\sim\frac{2C_2x}{(\log x)^2}$ with $C_2\approx0.66016$, to estimate the tail and hence Brun's constant.</p></div>
+<details><summary>Solution</summary><div>
+<p>By partial summation, with $\pi_2(t)\sim\frac{2C_2t}{\log^2t}$,
+$$\sum_{p\gt X}\Bigl(\frac1p+\frac1{p+2}\Bigr)\approx2\int_X^\infty\frac{2C_2}{t\log^2t}\,dt=\frac{4C_2}{\log X}.$$
+The tail estimates are $0.2867$, $0.1911$ and $0.1434$, and the corrected sums are $1.90360$, $1.90191$ and $1.90217$, all close to Brun's constant $B_2\approx1.90216$. <a href="#c-twinub">Corollary 16.10</a> alone proves that the tail is $O(\frac1{\log X})$, which is why the sum converges so slowly. The uncorrected sums would need $X$ astronomically large to reach $1.9$. The counts are $\pi_2(10^4)=205$, $\pi_2(10^6)=8169$ and $\pi_2(10^8)=440312$, against $\frac{2C_2X}{\log^2X}\approx156$, $6917$ and $389107$. The ratios $1.3$, $1.18$ and $1.13$ tend to $1$ slowly, and the integral $2C_2\int_2^X\frac{dt}{\log^2t}$ is a much better approximation.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Show that $G(z)\ge\log z$ in <a href="#t-selberg">Theorem 16.6</a> when $g(p)=\frac1p$ for all $p$, and compute $G(10)$. Deduce the upper bound $\pi(x+y)-\pi(x)\le\frac{2y}{\log y}(1+o(1))$ of <a href="#c-bt">Corollary 16.7</a> by choosing $z$.</p></div>
+<details><summary>Solution</summary><div>
+<p>With $g(p)=\frac1p$ we get $h(p)=\frac1{p-1}$ and $h(d)=\frac{\mu^2(d)}{\varphi(d)}$. For squarefree $d$,
+$$\frac1{\varphi(d)}=\frac1d\prod_{p\mid d}\Bigl(1-\frac1p\Bigr)^{-1}=\sum_{n\colon\operatorname{rad}(n)=d}\frac1n.$$
+Every $n\lt z$ has $\operatorname{rad}(n)\lt z$, so $G(z)\ge\sum_{n\lt z}\frac1n\ge\log z$. For $z=10$ the squarefree $d\lt10$ are $1,2,3,5,6,7$, so $G(10)=1+1+\frac12+\frac14+\frac12+\frac16=\frac{41}{12}\approx3.417$, against $\log10\approx2.303$.</p><p>For $\mathcal A=(x,x+y]\cap\mathbb Z$ we have $X=y$ and $|r_d|\le1$, so <a href="#t-selberg">Theorem 16.6</a> gives $\pi(x+y)-\pi(x)\le\frac y{\log z}+z^2+z$, the last $z$ counting primes below $z$. Take $z=\frac{\sqrt y}{\log y}$. Then $z^2=\frac y{\log^2y}$ and $\log z=\frac12\log y-\log\log y$, so the bound is $\frac{2y}{\log y}\bigl(1+O(\frac{\log\log y}{\log y})\bigr)$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Show that the constant $2$ in <a href="#c-bt">Corollary 16.7</a> cannot be replaced by any number below $1$. For $y=100$ and $y=1000$ the maxima of $\pi(x+y)-\pi(x)$ over $0\le x\le2\cdot10^6$ are $26$ and $168$, attained at the start. Compare with $\frac{2y}{\log y}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $x=0$ the left side is $\pi(y)\sim\frac y{\log y}$, so a bound $\frac{cy}{\log y}$ with $c\lt1$ fails for large $y$. The values $\frac{2y}{\log y}$ are $43.4$ and $289.5$, and $\frac y{\log y}$ are $21.7$ and $144.8$. So in practice the maximum lies between the two, and the maxima $26=\pi(101)-\pi(1)$ and $168=\pi(1000)$ come from the start, where the primes are densest. It is conjectured that $\pi(x+y)-\pi(x)\le\pi(y)$ for $x,y\ge2$, but this is believed to fail for some large $y$ because of admissible prime constellations. For the analogous inequality in arithmetic progressions, Motohashi showed that replacing $2$ by $2-\delta$ for moduli up to a small power of $x$ would rule out Siegel zeros, which shows how deep the constant $2$ is.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>With $X=10^7$, the number of $n\le X$ with no prime factor below $z=X^{1/s}$ is $1039400$ for $s=3$ and $1635877$ for $s=5$, against $XW(z)\approx1034022$ and $1635882$. Explain the agreement with <a href="#t-fundlemma">Theorem 16.9</a>, and why it is better for $s=5$.</p></div>
+<details><summary>Solution</summary><div>
+<p><a href="#t-fundlemma">Theorem 16.9</a> with $g(p)=\frac1p$, $\kappa=1$ and $|r_d|\le1$ gives
+$$S=XW(z)\bigl(1+O(e^{-s})\bigr)+O\Bigl(\sum_{d\le z^s}d(d)\Bigr).$$
+To make the remainder $o(XW(z))$ one needs $z^s\le X^{1-\varepsilon}$, so the theorem applies to $z=X^{1/s}$ with a slightly larger $s$. The relative error is then $O(e^{-s})$. The observed relative errors are $0.52\%$ for $s=3$ and $0.0003\%$ for $s=5$. In fact the true count is $XW(z)\,e^\gamma\omega(s)+O(\frac X{\log^2X})$, where $\omega$ is Buchstab's function, and $e^\gamma\omega(s)\to1$ faster than any $e^{-s}$, roughly like $s^{-s}$. So <a href="#t-fundlemma">Theorem 16.9</a> captures the right phenomenon, namely that for $s$ large the sieve behaves as if the events $p\mid n$ were independent, with an error decaying in $s$, while Exercise 4 shows that this fails badly for $s=2$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bru19">[Bru19] V. Brun, La série 1/5+1/7+1/11+1/13+1/17+1/19+1/29+1/31+1/41+1/43+1/59+1/61+…, où les dénominateurs sont nombres premiers jumeaux est convergente ou finie, <i>Bull. Sci. Math.</i> 43 (1919), 100–104 and 124–128.</li>
+<li id="b-fi10">[FI10] J. Friedlander, H. Iwaniec, <i>Opera de Cribro</i>, AMS Colloquium Publications 57, 2010.</li>
+<li id="b-hr74">[HR74] H. Halberstam, H.-E. Richert, <i>Sieve Methods</i>, London Math. Soc. Monographs 4, Academic Press, 1974; reprinted by Dover, 2011.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-iwa80">[Iwa80] H. Iwaniec, A new form of the error term in the linear sieve, <i>Acta Arith.</i> 37 (1980), 307–320.</li>
+<li id="b-mv73">[MV73] H. L. Montgomery, R. C. Vaughan, The large sieve, <i>Mathematika</i> 20 (1973), 119–134.</li>
+<li id="b-sel47">[Sel47] A. Selberg, On an elementary method in the theory of primes, <i>Norske Vid. Selsk. Forh. Trondhjem</i> 19 (1947), 64–67.</li>
+<li id="b-ten15">[Ten15] G. Tenenbaum, <i>Introduction to Analytic and Probabilistic Number Theory</i>, 3rd ed., Graduate Studies in Mathematics 163, AMS, 2015.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+/* ---------- 1. sieve of Eratosthenes ---------- */
+{
+  const get=canvas('erCv');const NX=600,PR=[2,3,5,7,11,13,17,19,23];
+  const w=widget('erCv',t=>{const [x,W,H]=get();x.clearRect(0,0,W,H);const cols=30,rows=Math.ceil(NX/cols),cw=(W-8)/cols,ch=(H-8)/rows;
+    const stage=t*PR.length;const k=Math.floor(stage),frac=stage-k;const dead=new Uint8Array(NX+1);dead[1]=1;
+    for(let i=0;i<Math.min(k,PR.length);i++){const p=PR[i];for(let m=p*p;m<=NX;m+=p)dead[m]=1}
+    let cur=null,curLim=0;if(k<PR.length){cur=PR[k];curLim=cur*cur+Math.floor(frac*(NX-cur*cur))}
+    const fs=Math.max(8,Math.min(12,ch*0.55));x.font=`${fs}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+    for(let n=1;n<=NX;n++){const r=Math.floor((n-1)/cols),c=(n-1)%cols;const cx=4+c*cw+cw/2,cy=4+r*ch+ch/2;
+      let hit=dead[n];let now=false;if(cur&&!hit&&n>=cur*cur&&n<=curLim&&n%cur===0){hit=1;now=true}
+      if(!hit){x.fillStyle=alpha(C.def,PR.slice(0,k).every(p=>true)?0.12:0.12);x.fillRect(cx-cw/2+1,cy-ch/2+1,cw-2,ch-2)}
+      x.fillStyle=now?C.thm:hit?alpha(C.mute,0.35):C.ink;x.fillText(String(n),cx,cy)}
+    const z=k<PR.length?PR[k]:29;let surv=0,Wz=1;for(const p of PR)if(p<z)Wz*=1-1/p;for(let n=1;n<=NX;n++){let ok=true;for(const p of PR)if(p<z&&n%p===0){ok=false;break}if(ok)surv++}
+    $('erOut').textContent=k<PR.length?`sifting by p = ${cur}; n ≤ 600 with no prime factor below ${z}: ${surv}, Legendre prediction xW(z) = ${(NX*Wz).toFixed(1)}`:`done, ${NX-dead.reduce((a,b)=>a+b,0)} survivors, which are the primes up to 600; π(600) = 109`;
+  });
+  const play=()=>anim('er',9000,t=>{w.t=t;w.draw(t)});$('erPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- 2. Brun's truncations ---------- */
+{
+  const get=canvas('bnCv');const X=100000;const cache={};
+  const data=z=>{if(cache[z])return cache[z];const ps=[];for(let p=2;p<z;p++){let q=true;for(let d=2;d*d<=p;d++)if(p%d===0)q=false;if(q)ps.push(p)}
+    const k=ps.length,Sl=new Float64Array(k+1);for(let m=0;m<(1<<k);m++){let d=1,w=0;for(let i=0;i<k;i++)if(m>>i&1){d*=ps[i];w++}const v=((w&1)?-1:1)*Math.floor(X/d);for(let l=w;l<=k;l++)Sl[l]+=v}
+    let Wz=1;for(const p of ps)Wz*=1-1/p;return cache[z]={Sl,k,S:Sl[k],XW:X*Wz}};
+  const w=widget('bnCv',t=>{const z=+$('bnZ').value;const D=data(z);const [x,W,H]=get();const L=58,R=W-12,Tp=12,B=H-26;
+    const vals=Array.from(D.Sl);const lo=Math.min(0,...vals),hi=Math.max(...vals);const pad=(hi-lo)*0.05;const PY=xmap(B,Tp,lo-pad,hi+pad),bw=(R-L)/(D.k+1);
+    axes(x,L,R,Tp,B,Array.from({length:D.k+1},(_,l)=>[L+bw*(l+0.5),String(l)]).filter((_,l)=>D.k<16||l%2===0),[lo,0,hi].map(v=>[PY(v),Math.round(v).toLocaleString('en-US')]));
+    const n=Math.min(D.k+1,Math.ceil(t*(D.k+1)+1e-9));
+    for(let l=0;l<n;l++){const v=D.Sl[l];x.fillStyle=alpha(l%2?C.lem:C.def,0.55);const y0=PY(0),y1=PY(v);x.fillRect(L+bw*l+2,Math.min(y0,y1),bw-4,Math.abs(y1-y0))}
+    line(x,[[L,PY(D.S)],[R,PY(D.S)]],C.thm,2);line(x,[[L,PY(D.XW)],[R,PY(D.XW)]],C.ink,1.2,[6,5]);
+    const l=n-1;$('bnOut').textContent=`π(z) = ${D.k}; S_${l} = ${Math.round(D.Sl[l]).toLocaleString('en-US')}; true S = ${D.S.toLocaleString('en-US')}; xW(z) = ${D.XW.toFixed(0)}`;
+  });
+  const play=()=>anim('bn',5000,t=>{w.t=t;w.draw(t)});$('bnPlay').onclick=play;$('bnZ').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

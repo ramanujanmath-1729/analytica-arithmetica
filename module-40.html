@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 40</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 40: transcendence of e and pi, the Lindemann-Weierstrass, Gelfond-Schneider and Baker theorems, heights and Mahler measure, Northcott and Kronecker, Lehmer's problem, and Apery's theorem on the irrationality of zeta(3) with Beukers' proof, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md on"><a href="module-40.html#start"><b>40</b>Transcendence and heights</a><ol id="toc"></ol></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 40</p>
+<h1>Transcendence and Heights</h1>
+
+</div>
+<p class="lede">A complex number is transcendental if it is not a root of a nonzero polynomial with integer coefficients. Every transcendence proof follows the same pattern. One constructs an auxiliary quantity that is a nonzero integer, hence at least $1$ in absolute value, and shows by analysis that it is smaller than $1$. Liouville's theorem in Chapter 39 is the simplest instance. In this chapter we carry out the pattern for $e$, following Hermite, and for $\zeta(3)$, following Apéry and Beukers, and we develop the height, which measures the arithmetic size of an algebraic number and controls the integers that appear in such arguments.</p>
+<p><i>Prerequisites.</i> Chapter 39, the prime number theorem of Chapter 4, and Chapter 35 for the product formula.</p>
+</section>
+
+<!-- 40.1 -->
+<section class="sec" id="transcendence" data-t="Transcendence">
+<h2><span class="num">40.1</span>Transcendental numbers</h2>
+
+<div class="box thm" id="t-e"><div class="bar"><span class="hd"><b>Theorem 40.1</b> (Hermite's theorem, 1873)</span><span class="src"><a class="cite" href="#b-bak75">[Bak75, Ch. 1]</a><a class="cite" href="#b-niv56">[Niv56, Ch. 2]</a></span></div><div class="bd">
+<p>The number $e$ is transcendental.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Setup.</i> Suppose $a_0+a_1e+\cdots+a_me^m=0$ with integers $a_k$, $a_0\ne0$, which we may assume by dividing by a power of $e$. For a prime $p$, let
+$$f(x)=\frac{x^{p-1}(x-1)^p(x-2)^p\cdots(x-m)^p}{(p-1)!},\qquad F(x)=\sum_{j\ge0}f^{(j)}(x),$$
+a finite sum since $f$ is a polynomial of degree $N=(m+1)p-1$. Since $F-F'=f$, we have $\frac d{dx}\bigl(e^{-x}F(x)\bigr)=-e^{-x}f(x)$, and integrating from $0$ to $k$ gives
+$$e^kF(0)-F(k)=e^k\int_0^ke^{-x}f(x)\,dx.$$
+Multiply by $a_k$ and sum over $k$. The terms with $F(0)$ cancel by the assumed relation, so
+$$-\sum_{k=0}^ma_kF(k)=\sum_{k=0}^ma_ke^k\int_0^ke^{-x}f(x)\,dx.\qquad(\ast)$$</p>
+<p><i>Step 2. The left side is a nonzero integer.</i> Write $f=\frac g{(p-1)!}$ with $g\in\mathbb Z[x]$. The $j$-th derivative of $x^i$ is $\frac{i!}{(i-j)!}x^{i-j}$, and $\frac{i!}{(i-j)!}$ is divisible by $j!$, so for $j\ge p$ every coefficient of $f^{(j)}$ is an integer divisible by $p$. For $1\le k\le m$, the point $k$ is a root of $g$ of multiplicity $p$, so $f^{(j)}(k)=0$ for $j\lt p$, and $F(k)\equiv0\pmod p$. At $k=0$ the multiplicity is $p-1$, so $f^{(j)}(0)=0$ for $j\lt p-1$, the terms with $j\ge p$ are divisible by $p$, and
+$$f^{(p-1)}(0)=\bigl((-1)(-2)\cdots(-m)\bigr)^p=(-1)^{mp}(m!)^p.$$
+Hence the left side of $(\ast)$ is $\mp a_0(m!)^p$ plus a multiple of $p$. If $p>\max(m,|a_0|)$, then $p\nmid a_0(m!)^p$, so the left side is a nonzero integer, of absolute value at least $1$.</p>
+<p><i>Step 3. The right side is small.</i> For $0\le x\le m$, each factor $|x-i|$ is at most $m$, so $|f(x)|\le\frac{m^{N}}{(p-1)!}\le\frac{(m^{m+1})^p}{(p-1)!}$. Hence the right side of $(\ast)$ is at most
+$$\sum_k|a_k|e^k\cdot m\cdot\frac{(m^{m+1})^p}{(p-1)!},$$
+which tends to $0$ as $p\to\infty$, because $(p-1)!$ grows faster than any exponential $c^p$. For large $p$ this contradicts Step 2. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-lw"><div class="bar"><span class="hd"><b>Theorem 40.2</b> (The Lindemann–Weierstrass theorem, 1882, 1885)</span><span class="src"><a class="cite" href="#b-bak75">[Bak75, Ch. 1]</a></span></div><div class="bd">
+<p>If $\alpha_1,\ldots,\alpha_n$ are distinct algebraic numbers, then $e^{\alpha_1},\ldots,e^{\alpha_n}$ are linearly independent over the field of algebraic numbers. In particular, $e^\alpha$ is transcendental for every nonzero algebraic $\alpha$.</p></div>
+<details><summary>Proof</summary><div>
+<p>The proof extends <a href="#t-e">Theorem 40.1</a>. Given a relation $\sum\beta_ke^{\alpha_k}=0$ with algebraic $\beta_k$, one first multiplies it by its Galois conjugates to obtain a relation with rational integer coefficients that is invariant under the Galois group, then uses an auxiliary function $f(x)=\ell^{np}\frac{x^{p-1}}{(p-1)!}\prod_k(x-\alpha_k)^p$, where $\ell$ is a common denominator of the $\alpha_k$. The sum over Galois conjugates of the analogue of the left side of $(\ast)$ is a rational integer, nonzero and divisible by $(p-1)!$ but not by $p!$, while the right side is at most $c^p$. See [Bak75, Ch. 1]. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="c-pi"><div class="bar"><span class="hd"><b>Corollary 40.3</b> (Lindemann's theorem)</span><span class="src"><a class="cite" href="#b-bak75">[Bak75, Ch. 1]</a></span></div><div class="bd">
+<p>The number $\pi$ is transcendental. Consequently the circle cannot be squared with ruler and compass.</p></div>
+<details><summary>Proof</summary><div>
+<p>If $\pi$ were algebraic, then so would be $i\pi$, a nonzero algebraic number, and <a href="#t-lw">Theorem 40.2</a> would make $e^{i\pi}=-1$ transcendental, which is absurd. Every length constructible with ruler and compass from a unit length is algebraic, of degree a power of $2$, so $\sqrt\pi$, the side of a square of area $\pi$, is not constructible. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-gs"><div class="bar"><span class="hd"><b>Theorem 40.4</b> (The Gelfond–Schneider theorem, 1934)</span><span class="src"><a class="cite" href="#b-bak75">[Bak75, Ch. 2]</a><a class="cite" href="#b-bw07">[BW07, Ch. 1]</a></span></div><div class="bd">
+<p>If $\alpha$ and $\beta$ are algebraic, $\alpha\ne0,1$, and $\beta$ is irrational, then every value of $\alpha^\beta=e^{\beta\log\alpha}$ is transcendental. Equivalently, if $\log\alpha_1$ and $\log\alpha_2$ are linearly independent over $\mathbb Q$, then they are linearly independent over the algebraic numbers.</p></div>
+<details><summary>Proof</summary><div>
+<p>Suppose $\gamma=\alpha^\beta$ is algebraic, and let $K=\mathbb Q(\alpha,\beta,\gamma)$. Gelfond constructs, by Siegel's lemma, an auxiliary function $\Phi(z)=\sum_{k,l}c_{kl}\alpha^{kz}\gamma^{lz}$ with integer coefficients $c_{kl}$, not all zero, which vanishes at many points $z=a+b\beta$ with $a,b$ integers, together with many derivatives, since there $\alpha^{kz}\gamma^{lz}$ lies in $K$. By the Schwarz lemma, $\Phi$ is then small on a larger disc, so its values at further points of the form $a+b\beta$ are algebraic numbers of $K$ that are very small, but whose norms are nonzero integers unless they vanish. Hence $\Phi$ vanishes at even more points, and iterating, $\Phi$ vanishes at too many points for an exponential polynomial of its size, a contradiction. See [Bak75, Ch. 2]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Thus $2^{\sqrt2}$ and $e^\pi=(-1)^{-i}$ are transcendental, which answers Hilbert's seventh problem. Baker extended <a href="#t-gs">Theorem 40.4</a> to any number of logarithms in 1966, with explicit bounds.</p>
+
+<div class="box thm" id="t-baker"><div class="bar"><span class="hd"><b>Theorem 40.5</b> (Baker's theorem on linear forms in logarithms, 1966)</span><span class="src"><a class="cite" href="#b-bak75">[Bak75, Ch. 2–3]</a><a class="cite" href="#b-bw07">[BW07, Ch. 2]</a></span></div><div class="bd">
+<p>Let $\alpha_1,\ldots,\alpha_n$ be nonzero algebraic numbers with fixed determinations of $\log\alpha_j$, and let $b_1,\ldots,b_n$ be integers with $|b_j|\le B$, $B\ge3$. If $\Lambda=b_1\log\alpha_1+\cdots+b_n\log\alpha_n\ne0$, then
+$$|\Lambda|>B^{-C},$$
+where $C>0$ is effectively computable in terms of $n$, the $\alpha_j$ and the chosen logarithms. If $\log\alpha_1,\ldots,\log\alpha_n$ are linearly independent over $\mathbb Q$, then they are linearly independent over the algebraic numbers.</p></div>
+<details><summary>Proof</summary><div>
+<p>Baker's proof uses an auxiliary function in several complex variables of the form $\Phi(z_1,\ldots,z_{n-1})=\sum c_{\lambda}\alpha_1^{\lambda_1z_1}\cdots\alpha_{n-1}^{\lambda_{n-1}z_{n-1}}\alpha_n^{\lambda_n(\beta_1z_1+\cdots)}$, restricted to a complex line, and an extrapolation argument on the multiplicities of zeros at integer points, which is where the method improves on Gelfond's. The modern forms, with constants of the shape $C\approx c^n\prod_jh'(\alpha_j)$ in terms of heights, are due to Baker and Wüstholz in 1993 and to Matveev in 2000. See [BW07]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Baker's theorem made Thue's finiteness theorem, <a href="module-39.html#c-thue">Corollary 39.9</a>, effective, gave the third solution of the class number one problem, <a href="module-34.html#t-cn1">Theorem 34.11</a>, and is the basis of the solution of many exponential Diophantine equations, including Tijdeman's theorem of 1976 that the Catalan equation $x^m-y^n=1$ has only finitely many solutions, effectively bounded. Mihăilescu proved in 2002, by algebraic methods, that $3^2-2^3=1$ is the only one.</p>
+
+<div class="box rem" id="ex-40-1-1"><div class="bar"><span class="hd"><b>Example</b> (Gelfond–Schneider in examples)</span></div><div class="bd"><p>$2^{\sqrt2}=2.665144\ldots$ is transcendental by <a href="#t-gs">Theorem 40.4</a> with $\alpha=2$, $\beta=\sqrt2$. So is $e^\pi=23.140693\ldots$, since $e^\pi=(-1)^{-i}$ with $\alpha=-1$ and $\beta=-i$, which is algebraic and not rational.</p></div></div>
+<div class="box rem" id="ex-40-1-2"><div class="bar"><span class="hd"><b>Example</b> (Linear forms in $\log2$ and $\log3$)</span></div><div class="bd"><p>$|8\log2-5\log3|=\log\frac{256}{243}=0.05212$ and $|19\log2-12\log3|=\log\frac{531441}{524288}=0.013551$, the Pythagorean comma. <a href="#t-baker">Theorem 40.5</a> says such forms with $|b_j|\le B$ are at least $B^{-C}$, so they cannot decay exponentially in $B$, and powers of $2$ and $3$ never get very close.</p></div></div>
+<div class="box exr" id="sx-40-1-1"><div class="bar"><span class="hd"><b>Exercise 40.1.1</b></span></div><div class="bd"><p>Deduce from <a href="#t-lw">Theorem 40.2</a> that $\log\alpha$ is transcendental for algebraic $\alpha\ne0,1$.</p></div>
+<details><summary>Solution</summary><div><p>If $\beta=\log\alpha$ were algebraic and nonzero, then $e^\beta=\alpha$ would be transcendental by <a href="#t-lw">Theorem 40.2</a>, a contradiction.</p></div></details></div>
+<div class="box exr" id="sx-40-1-2"><div class="bar"><span class="hd"><b>Exercise 40.1.2</b></span></div><div class="bd"><p>Show that $\frac{\log3}{\log2}$ is irrational, and then that it is transcendental.</p></div>
+<details><summary>Solution</summary><div><p>If $\frac{\log3}{\log2}=\frac pq$, then $3^q=2^p$, impossible by unique factorisation. If it were algebraic and irrational, <a href="#t-gs">Theorem 40.4</a> with $\alpha=2$, $\beta=\frac{\log3}{\log2}$ would make $2^\beta=3$ transcendental, a contradiction.</p></div></details></div>
+<div class="box exr" id="sx-40-1-3"><div class="bar"><span class="hd"><b>Exercise 40.1.3</b></span></div><div class="bd"><p>Use <a href="#t-baker">Theorem 40.5</a> to show that $|2^a-3^b|\to\infty$ as $a+b\to\infty$.</p></div>
+<details><summary>Solution</summary><div><p>If $2^a\ne3^b$, then $|2^a-3^b|=2^a|1-e^{\Lambda}|$ with $\Lambda=b\log3-a\log2$. When $|\Lambda|$ is small this is about $2^a|\Lambda|\ge2^aB^{-C}$ with $B=\max(a,b)$, which tends to infinity. Otherwise $|2^a-3^b|\gg2^a$.</p></div></details></div>
+</section>
+
+<!-- 40.2 -->
+<section class="sec" id="heights" data-t="Heights">
+<h2><span class="num">40.2</span>Heights and Mahler measure</h2>
+
+<div class="box def" id="d-height"><div class="bar"><span class="hd"><b>Definition 40.6</b> (Mahler measure and the Weil height)</span><span class="src"><a class="cite" href="#b-bg06">[BG06, Ch. 1]</a></span></div><div class="bd">
+<p>For a nonzero polynomial $f(x)=a_d\prod_{i=1}^d(x-\alpha_i)\in\mathbb C[x]$, the <b>Mahler measure</b> is
+$$M(f)=|a_d|\prod_{i=1}^d\max(1,|\alpha_i|).$$
+For an algebraic number $\alpha$ of degree $d$, with minimal polynomial $f\in\mathbb Z[x]$ having coprime coefficients, put $M(\alpha)=M(f)$, and define the <b>absolute logarithmic Weil height</b> $h(\alpha)=\frac1d\log M(\alpha)$. For a rational number $\alpha=\frac pq$ in lowest terms, $h(\alpha)=\log\max(|p|,|q|)$.</p></div></div>
+
+<p>Equivalently, by the product formula of <a href="module-35.html#l-prod">Lemma 35.3</a> extended to number fields, $h(\alpha)=\frac1{[K:\mathbb Q]}\sum_v[K_v:\mathbb Q_v]\log\max(1,|\alpha|_v)$ for any number field $K\ni\alpha$, the sum running over all places of $K$. From this description one sees that $h(\alpha\beta)\le h(\alpha)+h(\beta)$, $h(\alpha+\beta)\le h(\alpha)+h(\beta)+\log2$, $h(\alpha^n)=|n|h(\alpha)$ and $h(\alpha^{-1})=h(\alpha)$ [BG06, Ch. 1].</p>
+
+<div class="box thm" id="t-north"><div class="bar"><span class="hd"><b>Theorem 40.7</b> (Northcott's theorem, 1949)</span><span class="src"><a class="cite" href="#b-bg06">[BG06, Thm. 1.6.8]</a></span></div><div class="bd">
+<p>For all $D\ge1$ and $H\ge1$, there are only finitely many algebraic numbers $\alpha$ of degree at most $D$ with $M(\alpha)\le H$, and hence only finitely many of degree at most $D$ and height at most $\log H$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $\alpha$ have degree $d\le D$ and minimal polynomial $f=a_d\prod_i(x-\alpha_i)=\sum_ka_kx^k$. By Vieta's formulas, $a_{d-k}=(-1)^ka_d\,e_k(\alpha_1,\ldots,\alpha_d)$, where $e_k$ is the $k$-th elementary symmetric function, a sum of $\binom dk$ products of $k$ distinct roots. Each such product has absolute value at most $\prod_i\max(1,|\alpha_i|)$, so
+$$|a_{d-k}|\le\binom dk|a_d|\prod_i\max(1,|\alpha_i|)=\binom dkM(\alpha)\le2^DH.$$
+So the coefficients of $f$ are integers bounded in terms of $D$ and $H$, there are finitely many such polynomials, and each has at most $D$ roots. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="c-kron"><div class="bar"><span class="hd"><b>Corollary 40.8</b> (Kronecker's theorem, 1857)</span><span class="src"><a class="cite" href="#b-bg06">[BG06, Thm. 1.5.9]</a></span></div><div class="bd">
+<p>Let $\alpha\ne0$ be algebraic. Then $h(\alpha)=0$ if and only if $\alpha$ is a root of unity. Equivalently, an algebraic integer all of whose conjugates lie in the closed unit disc is $0$ or a root of unity.</p></div>
+<details><summary>Proof</summary><div>
+<p>If $\alpha^m=1$, then $mh(\alpha)=h(\alpha^m)=h(1)=0$. Conversely, suppose $h(\alpha)=0$, so that $M(\alpha)=1$. Since $|a_d|\ge1$ and each factor $\max(1,|\alpha_i|)\ge1$, we get $|a_d|=1$, so $\alpha$ is an algebraic integer, and all its conjugates satisfy $|\alpha_i|\le1$. The powers $\alpha^n$ for $n\ge1$ lie in $\mathbb Q(\alpha)$, so they have degree at most $d$, and their conjugates are the $\alpha_i^n$, also of absolute value at most $1$, so $M(\alpha^n)\le1$. By <a href="#t-north">Theorem 40.7</a>, the powers $\alpha^n$ take only finitely many values, so $\alpha^m=\alpha^n$ for some $m>n$, and $\alpha^{m-n}=1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-lehmer"><div class="bar"><span class="hd"><b>Conjecture 40.9</b> (Lehmer's problem, 1933)</span><span class="src"><a class="cite" href="#b-leh33">[Leh33]</a><a class="cite" href="#b-smy08">[Smy08]</a></span></div><div class="bd">
+<p>There is a constant $c>1$ such that $M(\alpha)\ge c$ for every algebraic number $\alpha$ that is neither $0$ nor a root of unity. The smallest known value greater than $1$ is
+$$M(\ell)\approx1.17628,$$
+attained by the root $\ell$ outside the unit circle of Lehmer's polynomial $x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$.</p></div></div>
+
+<p>Smyth proved in 1971 that $M(\alpha)\ge\theta_0\approx1.32472$, the real root of $x^3-x-1$, whenever the minimal polynomial of $\alpha$ is not reciprocal, and Dobrowolski proved in 1979 that $M(\alpha)\ge1+c\bigl(\frac{\log\log d}{\log d}\bigr)^3$ for $\alpha$ of degree $d\ge3$, the best general bound known [Smy08]. Lehmer's number is a Salem number, a real algebraic integer greater than $1$ whose other conjugates lie in the closed unit disc, with at least one on the circle. Figure 2 computes the roots of such polynomials and their Mahler measures.</p>
+
+<div class="box rem" id="ex-40-2-1"><div class="bar"><span class="hd"><b>Example</b> (Mahler measures)</span></div><div class="bd"><p>For $x^2-x-1$, $M=\phi=1.618$ and $h(\phi)=\frac12\log\phi=0.2406$. For $x^2-x+1$, both roots are sixth roots of unity, so $M=1$ and $h=0$, as <a href="#c-kron">Corollary 40.8</a> requires. For $2x-1$, $M=2$ and $h(\frac12)=\log2$.</p></div></div>
+<div class="box rem" id="ex-40-2-2"><div class="bar"><span class="hd"><b>Example</b> (Lehmer's polynomial)</span></div><div class="bd"><p>The polynomial $x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1$ has one real root $1.176281$ outside the unit circle, its reciprocal $0.850137$ inside, and eight roots of absolute value $1$. So $M=1.176281$, the value in Conjecture 40.9.</p></div></div>
+<div class="box exr" id="sx-40-2-1"><div class="bar"><span class="hd"><b>Exercise 40.2.1</b></span></div><div class="bd"><p>Show that $M(fg)=M(f)M(g)$.</p></div>
+<details><summary>Solution</summary><div><p>The roots of $fg$ are those of $f$ and of $g$, with leading coefficient $a_fa_g$, so the product defining $M$ splits.</p></div></details></div>
+<div class="box exr" id="sx-40-2-2"><div class="bar"><span class="hd"><b>Exercise 40.2.2</b></span></div><div class="bd"><p>Find all monic integer polynomials of degree $2$ with $M\le1$ and both roots on or inside the unit circle.</p></div>
+<details><summary>Solution</summary><div><p>Then $|c|=|\alpha_1\alpha_2|\le1$ and $|b|=|\alpha_1+\alpha_2|\le2$ for $x^2+bx+c$. Checking all cases, the irreducible ones with roots of absolute value $1$ are $x^2+1$, $x^2\pm x+1$, and the reducible ones are products of $x$, $x\pm1$. All roots are $0$ or roots of unity, as <a href="#c-kron">Corollary 40.8</a> states.</p></div></details></div>
+<div class="box exr" id="sx-40-2-3"><div class="bar"><span class="hd"><b>Exercise 40.2.3</b></span></div><div class="bd"><p>Why does Northcott's theorem fail without the degree bound?</p></div>
+<details><summary>Solution</summary><div><p>The roots of unity of every order have height $0$, so infinitely many algebraic numbers have height at most $0$. Likewise $2^{1/n}$ has height $\frac{\log2}n$ for every $n$.</p></div></details></div>
+</section>
+<!-- 40.3 -->
+<section class="sec" id="apery" data-t="Apéry's theorem">
+<h2><span class="num">40.3</span>The irrationality of $\zeta(3)$</h2>
+
+<p>Euler showed that $\zeta(2k)$ is a rational multiple of $\pi^{2k}$, so $\zeta(2k)$ is transcendental by <a href="#c-pi">Corollary 40.3</a>. Nothing comparable is known for odd arguments. In 1978 Apéry announced, to general disbelief, a proof that $\zeta(3)$ is irrational, and Beukers found the following short proof the next year. Throughout, $d_n=\operatorname{lcm}(1,2,\ldots,n)$.</p>
+
+<div class="box lem" id="l-beu1"><div class="bar"><span class="hd"><b>Lemma 40.10</b> (A family of double integrals)</span><span class="src"><a class="cite" href="#b-beu79">[Beu79]</a></span></div><div class="bd">
+<p>For integers $r,s\ge0$, put $J_{r,s}=\displaystyle\int_0^1\!\!\int_0^1\frac{-\log(xy)}{1-xy}\,x^ry^s\,dx\,dy$. Then
+$$J_{r,r}=2\Bigl(\zeta(3)-\sum_{m=1}^r\frac1{m^3}\Bigr),\qquad J_{r,s}=\frac1{r-s}\sum_{m=s+1}^r\frac1{m^2}\quad(r>s).$$
+Consequently $d_r^3J_{r,s}$ is an integer for $r>s$, and $d_r^3J_{r,r}$ is $2d_r^3\zeta(3)$ minus an integer.</p></div>
+<details><summary>Proof</summary><div>
+<p>For $\sigma\ge0$, expand $\frac1{1-xy}=\sum_{k\ge0}(xy)^k$ and integrate term by term, which is justified by positivity,
+$$\int_0^1\!\!\int_0^1\frac{x^{r+\sigma}y^{s+\sigma}}{1-xy}\,dx\,dy=\sum_{k\ge0}\frac1{(k+r+\sigma+1)(k+s+\sigma+1)}.$$
+Differentiating in $\sigma$ brings down a factor $\log(xy)$ on the left, so $J_{r,s}$ is minus the derivative of the right side at $\sigma=0$. If $r=s$, the right side is $\sum_k(k+r+\sigma+1)^{-2}$, whose derivative at $0$ is $-2\sum_{m>r}m^{-3}$, which gives the first formula. If $r>s$, partial fractions give
+$$\sum_{k\ge0}\frac1{r-s}\Bigl(\frac1{k+s+\sigma+1}-\frac1{k+r+\sigma+1}\Bigr)=\frac1{r-s}\sum_{m=s+1}^r\frac1{m+\sigma},$$
+the series telescoping, and differentiating at $\sigma=0$ gives the second formula. Finally $d_r/(r-s)$ and $d_r^2/m^2$ are integers for $1\le r-s\le r$ and $m\le r$, as is $d_r^3/m^3$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box lem" id="l-beu2"><div class="bar"><span class="hd"><b>Lemma 40.11</b> (Beukers' triple integral)</span><span class="src"><a class="cite" href="#b-beu79">[Beu79]</a></span></div><div class="bd">
+<p>Let $P_n(x)=\frac1{n!}\frac{d^n}{dx^n}\bigl(x^n(1-x)^n\bigr)$, a polynomial of degree $n$ with integer coefficients, and
+$$I_n=\int_0^1\!\!\int_0^1\frac{-\log(xy)}{1-xy}P_n(x)P_n(y)\,dx\,dy.$$
+Then $I_n=\dfrac{A_n+B_n\zeta(3)}{d_n^3}$ with integers $A_n,B_n$, and
+$$I_n=\int_0^1\!\!\int_0^1\!\!\int_0^1\frac{x^n(1-x)^ny^n(1-y)^nw^n(1-w)^n}{\bigl(1-(1-xy)w\bigr)^{n+1}}\,dx\,dy\,dw,$$
+so that $0\lt I_n\le2\zeta(3)\bigl(\sqrt2-1\bigr)^{4n}$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Integrality.</i> The coefficients of $P_n$ are integers, since $\frac1{n!}\frac{d^n}{dx^n}x^{n+k}=\binom{n+k}nx^k$. Expanding $P_n(x)P_n(y)$ into monomials $x^ry^s$ with $r,s\le n$ and applying <a href="#l-beu1">Lemma 40.10</a>, using $d_r\mid d_n$, gives the form $(A_n+B_n\zeta(3))/d_n^3$.</p>
+<p><i>First integration by parts.</i> Since $\int_0^1\frac{dz}{1-(1-xy)z}=\frac{-\log(xy)}{1-xy}$,
+$$I_n=\int_0^1\!\!\int_0^1\!\!\int_0^1\frac{P_n(x)P_n(y)}{1-(1-xy)z}\,dx\,dy\,dz.$$
+In the $x$-integral, integrate by parts $n$ times, moving the $n$ derivatives from $x^n(1-x)^n$ to $g(x)=(1-(1-xy)z)^{-1}$. The boundary terms vanish because $x^n(1-x)^n$ vanishes to order $n$ at $0$ and $1$, and $g^{(n)}(x)=(-1)^nn!\,(yz)^n(1-(1-xy)z)^{-n-1}$, so
+$$I_n=\int\!\!\int\!\!\int\frac{(xyz)^n(1-x)^nP_n(y)}{\bigl(1-(1-xy)z\bigr)^{n+1}}\,dx\,dy\,dz.$$</p>
+<p><i>A change of variables.</i> For fixed $x,y$, put $u=1-xy$ and substitute $w=\frac{1-z}{1-uz}$, a decreasing bijection of $[0,1]$ with inverse $z=\frac{1-w}{1-uw}$. Then $1-uz=\frac{xy}{1-uw}$ and $|dz|=\frac{xy}{(1-uw)^2}dw$, and the integrand becomes
+$$\frac{(xy)^nz^n(1-uw)^{n+1}}{(xy)^{n+1}}\cdot\frac{xy}{(1-uw)^2}=z^n(1-uw)^{n-1}=\frac{(1-w)^n}{1-uw},$$
+so that $I_n=\int\!\!\int\!\!\int\frac{(1-x)^n(1-w)^nP_n(y)}{1-(1-xy)w}\,dx\,dy\,dw$.</p>
+<p><i>Second integration by parts.</i> Now integrate by parts $n$ times in $y$, in the same way. The $n$-th derivative of $(1-(1-xy)w)^{-1}$ in $y$ is $(-1)^nn!(xw)^n(1-(1-xy)w)^{-n-1}$, which gives the triple integral of the statement.</p>
+<p><i>The bound.</i> The integrand is positive inside the cube, so $I_n>0$. An elementary maximisation shows that
+$$\frac{x(1-x)y(1-y)w(1-w)}{1-(1-xy)w}\le(\sqrt2-1)^4$$
+on the cube, with equality at $x=y=\sqrt2-1$ and $w=\frac1{\sqrt2}$ [Beu79]. Hence $I_n\le(\sqrt2-1)^{4n}\int\!\!\int\!\!\int\frac{dx\,dy\,dw}{1-(1-xy)w}=(\sqrt2-1)^{4n}J_{0,0}=2\zeta(3)(\sqrt2-1)^{4n}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-apery"><div class="bar"><span class="hd"><b>Theorem 40.12</b> (Apéry's theorem, 1978)</span><span class="src"><a class="cite" href="#b-ape79">[Apé79]</a><a class="cite" href="#b-beu79">[Beu79]</a><a class="cite" href="#b-vdp79">[vdP79]</a></span></div><div class="bd">
+<p>The number $\zeta(3)$ is irrational.</p></div>
+<details><summary>Proof</summary><div>
+<p>By the prime number theorem, <a href="module-04.html#t-pnt">Theorem 4.3</a>, $\log d_n=\psi(n)=n+o(n)$, so $d_n\lt 3^n$ for all large $n$. Suppose $\zeta(3)=\frac pq$. By <a href="#l-beu2">Lemma 40.11</a>, the number $q(A_n+B_n\zeta(3))=qA_n+pB_n=qd_n^3I_n$ is a positive integer, so it is at least $1$. On the other hand,
+$$qd_n^3I_n\le2q\zeta(3)\bigl(27(\sqrt2-1)^4\bigr)^n,$$
+and $27(\sqrt2-1)^4\approx0.795\lt 1$, so the right side tends to $0$, a contradiction. <span class="qed">∎</span></p></div></details></div>
+
+<p>With $d_n^3\approx e^{3n}$, the linear forms $A_n+B_n\zeta(3)$ decay like $\bigl(e^3(\sqrt2-1)^4\bigr)^n\approx0.59^n$, while $B_n$ grows like $\bigl(e^3(\sqrt2+1)^4\bigr)^n\approx679^n$. The rational numbers $-A_n/B_n$ are therefore approximations to $\zeta(3)$ with an irrationality exponent, and they give $\zeta(3)$ an irrationality measure of about $13.42$, since any rational approximation $p/q$ much better than these would contradict their existence. Figure 1 computes $A_n$ and $B_n$ exactly.</p>
+
+<figure class="viz" data-title="Apéry's approximations"><canvas id="apCv" height="300" aria-label="Sizes of the Apery integers and of the linear forms in zeta of 3"></canvas>
+<div class="ctl"><button class="pri" id="apPlay">Compute</button><span class="out" id="apOut"></span></div>
+<figcaption><b>Figure 1.</b> For $n=1,\ldots,40$, the base ten logarithms of $|B_n|$ (blue) and of $A_n+B_n\zeta(3)=d_n^3I_n$ (magenta), with $A_n,B_n$ computed exactly from <a href="#l-beu1">Lemma 40.10</a> with integer arithmetic, and $\zeta(3)$ to $200$ digits. The magenta points lie below $0$ for every $n$, starting with $A_1+B_1\zeta(3)=10\zeta(3)-12\approx0.0206$, so the integer combination is a positive number smaller than $1$, which is the contradiction in the proof of <a href="#t-apery">Theorem 40.12</a> once $\zeta(3)$ is assumed rational and the combination is multiplied by its denominator, since the points also keep decreasing. The slopes approach $\log_{10}\bigl(e^3(\sqrt2+1)^4\bigr)\approx2.83$ and $\log_{10}\bigl(e^3(\sqrt2-1)^4\bigr)\approx-0.23$ only slowly, because $d_n$ is still well below $e^n$ in this range, and the readout reports the number of correct digits of $\zeta(3)$ in $-A_n/B_n$.</figcaption></figure>
+
+<div class="box thm" id="t-br"><div class="bar"><span class="hd"><b>Theorem 40.13</b> (Odd zeta values, Ball–Rivoal, Zudilin)</span><span class="src"><a class="cite" href="#b-br01">[BR01]</a><a class="cite" href="#b-zud01">[Zud01]</a></span></div><div class="bd">
+<p>Infinitely many of the numbers $\zeta(3),\zeta(5),\zeta(7),\ldots$ are irrational, and more precisely the dimension of the $\mathbb Q$-vector space spanned by $1,\zeta(3),\ldots,\zeta(2k+1)$ is at least $\frac{1-o(1)}{1+\log2}\log k$. At least one of $\zeta(5),\zeta(7),\zeta(9),\zeta(11)$ is irrational.</p></div>
+<details><summary>Proof</summary><div>
+<p>Ball and Rivoal consider very well poised hypergeometric series of the form $\sum_tR_n(t)$ with $R_n$ a rational function with symmetric numerator and denominator, which equal linear forms in $1$ and the odd zeta values only, with coefficients whose denominators divide a power of $d_n$. The saddle point method gives the size of the forms and of the coefficients, and Nesterenko's linear independence criterion turns these estimates into a lower bound for the dimension. Zudilin refined the construction with arithmetic gains in the denominators. See [BR01, Zud01]. <span class="qed">∎</span></p></div></details></div>
+
+<p>Whether $\zeta(5)$ is irrational, and whether $\zeta(3)$ is transcendental, are open. Schanuel's conjecture, that $\mathbb Q(z_1,\ldots,z_n,e^{z_1},\ldots,e^{z_n})$ has transcendence degree at least $n$ whenever $z_1,\ldots,z_n$ are linearly independent over $\mathbb Q$, would contain all of the theorems of Section 40.1 and imply, for instance, that $e$ and $\pi$ are algebraically independent.</p>
+
+<figure class="viz" data-title="Mahler measure"><canvas id="mmCv" height="320" aria-label="Roots of integer polynomials in the complex plane with the unit circle, found by the Durand-Kerner iteration"></canvas>
+<div class="ctl"><label>polynomial <select id="mmF"><option value="0" selected>Lehmer, degree 10</option><option value="1">x³ − x − 1</option><option value="2">x⁴ − x³ − x² − x + 1</option><option value="3">cyclotomic Φ₁₅</option></select></label> <button class="pri" id="mmPlay">Find roots</button><span class="out" id="mmOut"></span></div>
+<figcaption><b>Figure 2.</b> The roots of the chosen polynomial in the complex plane, found by the Durand–Kerner iteration, which the animation runs from a spiral of starting points. The circle is $|z|=1$. The Mahler measure is the product of the absolute values of the roots outside the circle. Lehmer's polynomial has one root $\ell\approx1.17628$ outside, its reciprocal inside, and eight on the circle. The plastic number $\theta_0\approx1.32472$, the real root of $x^3-x-1$, is the smallest Mahler measure of a non-reciprocal polynomial by Smyth's theorem, and $x^4-x^3-x^2-x+1$ has the smallest Salem number of degree $4$, about $1.72208$. The cyclotomic polynomial has all roots on the circle and Mahler measure $1$, as <a href="#c-kron">Corollary 40.8</a> requires.</figcaption></figure>
+
+<div class="box rem" id="ex-40-3-1"><div class="bar"><span class="hd"><b>Example</b> (Beukers' integral for $n=1$)</span></div><div class="bd"><p>Here $P_1(x)=1-2x$, and <a href="#l-beu1">Lemma 40.10</a> gives $I_1=J_{0,0}-4J_{1,0}+4J_{1,1}=2\zeta(3)-4+8(\zeta(3)-1)=10\zeta(3)-12=0.020569$. So $A_1=-12$ and $B_1=10$.</p></div></div>
+<div class="box rem" id="ex-40-3-2"><div class="bar"><span class="hd"><b>Example</b> (The next two integrals)</span></div><div class="bd"><p>Expanding with <a href="#l-beu1">Lemma 40.10</a>, $I_2=\frac{-1404+1168\zeta(3)}{d_2^3}=0.00030786$ with $d_2=2$, and $I_3=\frac{-750372+624240\zeta(3)}{d_3^3}=5.687\cdot10^{-6}$ with $d_3=6$. The ratios $I_{n+1}/I_n$ approach $(\sqrt2-1)^4=0.0294$, which beats the growth $d_n^3\approx e^{3n}$ and proves <a href="#t-apery">Theorem 40.12</a>.</p></div></div>
+<div class="box exr" id="sx-40-3-1"><div class="bar"><span class="hd"><b>Exercise 40.3.1</b></span></div><div class="bd"><p>Compute $J_{1,0}$, $J_{2,1}$ and $J_{1,1}$ from <a href="#l-beu1">Lemma 40.10</a>.</p></div>
+<details><summary>Solution</summary><div><p>$J_{1,0}=1$, $J_{2,1}=\frac14$ and $J_{1,1}=2(\zeta(3)-1)=0.404114$.</p></div></details></div>
+<div class="box exr" id="sx-40-3-2"><div class="bar"><span class="hd"><b>Exercise 40.3.2</b></span></div><div class="bd"><p>Show that $d_n^3I_n\to0$, using $I_n\approx(\sqrt2-1)^{4n}$, and explain its role in Apéry's proof.</p></div>
+<details><summary>Solution</summary><div><p>$d_n=e^{n(1+o(1))}$ by the prime number theorem, so $d_n^3I_n\approx(e^3(\sqrt2-1)^4)^n=(20.09\cdot0.0294)^n=0.59^n\to0$. Since $d_n^3I_n=A_n+B_n\zeta(3)$ is a nonzero integer combination, $\zeta(3)$ cannot be rational.</p></div></details></div>
+<div class="box exr" id="sx-40-3-3"><div class="bar"><span class="hd"><b>Exercise 40.3.3</b></span></div><div class="bd"><p>If $\zeta(3)=\frac ab$, why would $b(A_n+B_n\zeta(3))$ be a nonzero integer?</p></div>
+<details><summary>Solution</summary><div><p>It equals $bA_n+aB_n\in\mathbb Z$, and it is nonzero because $I_n\gt0$, the integrand of the triple integral being positive. So it is at least $1$ in absolute value, contradicting $b\,d_n^3I_n\to0$.</p></div></details></div>
+</section>
+
+<section class="sec" id="history" data-t="Historical notes">
+<h2>Historical notes</h2>
+<div class="box hist"><div class="bd">
+<p>Lambert proved in 1761 that $\pi$ is irrational, using a continued fraction for $\tan x$. Liouville exhibited the first transcendental numbers in 1844, Cantor showed in 1874 that almost all real numbers are transcendental, by a countability argument, and Hermite proved the transcendence of $e$ in 1873. Lindemann proved that of $\pi$ in 1882, settling the ancient problem of squaring the circle, and Weierstrass gave the general theorem in 1885. Hilbert's seventh problem of 1900 was solved independently by Gelfond and by Schneider in 1934.</p>
+<p>Baker's theory of linear forms in logarithms, from 1966, earned him the Fields Medal in 1970. Weil introduced heights in his thesis of 1928 in the proof of the Mordell–Weil theorem, and Northcott proved his finiteness theorem in 1949. Apéry presented his proof at the Journées Arithmétiques in Marseille in 1978, and van der Poorten's account of the event [vdP79] describes how the audience checked his formulas over the following weeks.</p>
+</div></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Prove that $e$ is irrational by considering $n!\,e$.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $e=\frac ab$, take $n\ge b$. Then $n!e$ is an integer, and so is $n!\sum_{k\le n}\frac1{k!}$. Their difference is $\sum_{k>n}\frac{n!}{k!}$, which is positive and less than $\sum_{j\ge1}(n+1)^{-j}=\frac1n\le1$, a contradiction.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Compute $M(x^3-x-1)$ and $h(\theta_0)$, given that $x^3-x-1$ has one real root $\theta_0\approx1.32472$ and two complex conjugate roots.</p></div>
+<details><summary>Solution</summary><div>
+<p>The product of the roots is $1$, so the complex roots have $|\beta|^2=\theta_0^{-1}\lt 1$. Only $\theta_0$ lies outside the unit circle, so $M=\theta_0\approx1.32472$ and $h(\theta_0)=\frac13\log\theta_0\approx0.0937$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Using <a href="#l-beu1">Lemma 40.10</a>, compute $J_{1,0}$ and $J_{1,1}$.</p></div>
+<details><summary>Solution</summary><div>
+<p>$J_{1,0}=\frac11\cdot\frac1{1^2}=1$, and $J_{1,1}=2(\zeta(3)-1)$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Deduce from <a href="#t-lw">Theorem 40.2</a> that $\log2$, $e^{\sqrt2}$ and $\cos1$ are transcendental.</p></div>
+<details><summary>Solution</summary><div>
+<p>If $\log2=\alpha$ were algebraic, then $\alpha\ne0$ and $e^\alpha=2$ would be transcendental by <a href="#t-lw">Theorem 40.2</a>, which is absurd. The number $e^{\sqrt2}$ is $e^\alpha$ with $\alpha=\sqrt2$ algebraic and nonzero, so it is transcendental. Finally $\cos1=\frac12(e^i+e^{-i})$. If it were an algebraic number $c$, then $e^i+e^{-i}-2c\,e^0=0$ would be a nontrivial linear relation with algebraic coefficients between $e^{i}$, $e^{-i}$, $e^0$, whose exponents $i,-i,0$ are distinct algebraic numbers, contradicting <a href="#t-lw">Theorem 40.2</a>. The same argument shows that $\sin\alpha$, $\cos\alpha$ and $\tan\alpha$ are transcendental for every nonzero algebraic $\alpha$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Use <a href="#t-gs">Theorem 40.4</a> to show that $2^{\sqrt2}$, $e^\pi$ and $\frac{\log3}{\log2}$ are transcendental.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $2^{\sqrt2}$ take $\alpha=2$ and $\beta=\sqrt2$, which is algebraic and irrational. For $e^\pi$ note that $e^\pi=e^{-i\cdot i\pi}=(-1)^{-i}$, with $\alpha=-1$ and $\beta=-i$, which is algebraic and not rational, and $\log(-1)=i\pi$ is one of its logarithms. For the ratio, suppose $\beta=\frac{\log3}{\log2}$ were algebraic. It is irrational, since $2^q=3^p$ has no solution with $q\ge1$. Then $2^\beta=3$ would be transcendental by <a href="#t-gs">Theorem 40.4</a>, a contradiction. So $\log2$ and $\log3$ are linearly independent over the algebraic numbers, which is the second form of the theorem.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Compute $I_1$ in <a href="#l-beu2">Lemma 40.11</a> from <a href="#l-beu1">Lemma 40.10</a>, and check the bound $0\lt I_1$ numerically.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $P_1(x)=\frac{d}{dx}\bigl(x(1-x)\bigr)=1-2x$, so $P_1(x)P_1(y)=1-2x-2y+4xy$ and
+$$I_1=J_{0,0}-2J_{1,0}-2J_{0,1}+4J_{1,1}.$$
+By <a href="#l-beu1">Lemma 40.10</a> and symmetry, $J_{0,0}=2\zeta(3)$, $J_{1,0}=J_{0,1}=1$ and $J_{1,1}=2(\zeta(3)-1)$. Hence $I_1=2\zeta(3)-4+8\zeta(3)-8=10\zeta(3)-12\approx0.0205690$, so $A_1=-12$, $B_1=10$ and $d_1=1$. The triple integral of <a href="#l-beu2">Lemma 40.11</a> for $n=1$ evaluates numerically to the same $0.0205690$, which is positive. For a single $n$ this proves nothing. The proof uses that $d_n^3I_n$ is a nonzero number of the form $A+B\zeta(3)$ with integers $A,B$, and that it tends to $0$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Compute $\frac1n\log d_n$ for $n=10,20,50,100$, where $d_n=\operatorname{lcm}(1,\ldots,n)$, and explain why $e^3(\sqrt2-1)^4\lt1$ is what makes the proof of <a href="#t-apery">Theorem 40.12</a> work.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $d_{10}=2520$ and $d_{20}=232792560$, and $\frac1n\log d_n\approx0.783$, $0.963$, $0.990$, $0.940$ for $n=10,20,50,100$. Since $\log d_n=\psi(n)$, the prime number theorem gives $d_n=e^{n(1+o(1))}$, so $d_n^3\le e^{(3+o(1))n}$. The triple integral of <a href="#l-beu2">Lemma 40.11</a> satisfies $0\lt I_n\le(\sqrt2-1)^{4n}\cdot2\zeta(3)$, from the maximum of the integrand. Hence
+$$0\lt d_n^3|A_n+B_n\zeta(3)|\le2\zeta(3)\,d_n^3(\sqrt2-1)^{4n}=\bigl(e^3(\sqrt2-1)^4+o(1)\bigr)^n\cdot O(1),$$
+and $e^3(\sqrt2-1)^4\approx0.591\lt1$. If $\zeta(3)=\frac ab$, then $b\,d_n^3(A_n+B_n\zeta(3))$ would be a nonzero integer tending to $0$, a contradiction. The margin is not large, and Chebyshev's bound $d_n\le e^{1.04n}$ for large $n$ would suffice, but the bound $4^n$ would not, since $64(\sqrt2-1)^4\approx1.88$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Use <a href="#c-kron">Corollary 40.8</a> to list the monic quadratics $x^2+bx+c\in\mathbb Z[x]$ with all roots in the closed unit disc, and compute their Mahler measures.</p></div>
+<details><summary>Solution</summary><div>
+<p>If both roots lie in the closed unit disc, then $|c|\le1$ and $|b|\le2$, so there are finitely many candidates, as <a href="#t-north">Theorem 40.7</a> predicts. Checking them, the polynomials with all roots in $|z|\le1$ are
+$$x^2,\quad x^2\pm x,\quad x^2-1,\quad x^2+1,\quad x^2\pm x+1,\quad x^2\pm2x+1.$$
+Their nonzero roots are $\pm1$, $\pm i$ and the primitive cube and sixth roots of unity, all roots of unity, as <a href="#c-kron">Corollary 40.8</a> requires, and all have $M=1$. For instance $x^2-x-1$, with $|c|=1$, has the root $\frac{1+\sqrt5}2$ outside the disc and Mahler measure $\frac{1+\sqrt5}2\approx1.618$, much larger than Lehmer's $1.17628$, which needs degree $10$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Find the integers $1\le b\le59$ for which $|a\log2-b\log3|$ is smallest with $a$ the nearest integer to $b\log_23$, and explain what <a href="#t-baker">Theorem 40.5</a> says about $|2^a-3^b|$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The four best values are $(a,b)=(84,53)$, $(65,41)$, $(19,12)$, $(46,29)$, with $|a\log2-b\log3|\approx0.00209$, $0.01146$, $0.01355$, $0.02501$. The pair $(19,12)$ is the Pythagorean comma $\frac{3^{12}}{2^{19}}=\frac{531441}{524288}$, and $(84,53)$ underlies the $53$-tone scale. These come from the convergents and intermediate fractions of $\log_23=[1;1,1,2,2,3,1,5,\ldots]$. <a href="#t-baker">Theorem 40.5</a> with $n=2$ gives $|a\log2-b\log3|\gt B^{-C}$ with $B=\max(a,b)$, and since $|2^a-3^b|=2^a|1-e^{-\Lambda}|\gg2^a|\Lambda|$ for small $\Lambda$, we get $|2^a-3^b|\gg2^aa^{-C}$. So powers of $2$ and $3$ never come very close, which gives an effective proof that the equation $3^b-2^a=k$ has finitely many solutions for each $k\ne0$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-ape79">[Apé79] R. Apéry, Irrationalité de ζ(2) et ζ(3), <i>Astérisque</i> 61 (1979), 11–13.</li>
+<li id="b-bak75">[Bak75] A. Baker, <i>Transcendental Number Theory</i>, Cambridge University Press, 1975.</li>
+<li id="b-beu79">[Beu79] F. Beukers, A note on the irrationality of ζ(2) and ζ(3), <i>Bull. London Math. Soc.</i> 11 (1979), 268–272.</li>
+<li id="b-bg06">[BG06] E. Bombieri, W. Gubler, <i>Heights in Diophantine Geometry</i>, New Mathematical Monographs 4, Cambridge University Press, 2006.</li>
+<li id="b-br01">[BR01] K. Ball, T. Rivoal, Irrationalité d'une infinité de valeurs de la fonction zêta aux entiers impairs, <i>Invent. Math.</i> 146 (2001), 193–207.</li>
+<li id="b-bw07">[BW07] A. Baker, G. Wüstholz, <i>Logarithmic Forms and Diophantine Geometry</i>, New Mathematical Monographs 9, Cambridge University Press, 2007.</li>
+<li id="b-leh33">[Leh33] D. H. Lehmer, Factorization of certain cyclotomic functions, <i>Ann. of Math.</i> 34 (1933), 461–479.</li>
+<li id="b-niv56">[Niv56] I. Niven, <i>Irrational Numbers</i>, Carus Mathematical Monographs 11, Mathematical Association of America, 1956.</li>
+<li id="b-smy08">[Smy08] C. Smyth, The Mahler measure of algebraic numbers. A survey, in <i>Number Theory and Polynomials</i>, London Math. Soc. Lecture Note Ser. 352, Cambridge University Press, 2008, 322–349.</li>
+<li id="b-vdp79">[vdP79] A. van der Poorten, A proof that Euler missed. Apéry's proof of the irrationality of ζ(3), <i>Math. Intelligencer</i> 1 (1979), 195–203.</li>
+<li id="b-zud01">[Zud01] W. Zudilin, One of the numbers ζ(5), ζ(7), ζ(9), ζ(11) is irrational, <i>Russian Math. Surveys</i> 56 (2001), 774–776.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- 1. Apery approximations ---------- */
+{
+  const get=canvas('apCv');const NM=40;let S=null;
+  const data=()=>{if(S)return S;const SC=10n**215n;let z=0n;let c=1n;for(let k=1n;k<=370n;k++){c=c*(2n*(2n*k-1n))/k;const t=SC/(k*k*k*c);z+=(k%2n?t:-t)}z=z*5n/2n;const Z=z/10n**15n;const SC2=10n**200n;
+    const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};const out=[];let d=1n;
+    for(let n=1;n<=NM;n++){const N=BigInt(n);d=d*N/gcd(d,N);const d3=d*d*d;const bin=(a,b)=>{let r=1n;for(let i=0n;i<b;i++)r=r*(a-i)/(i+1n);return r};
+      const cf=[];for(let k=0;k<=n;k++){const K=BigInt(k);cf.push((k%2?-1n:1n)*bin(N,K)*bin(N+K,K))}
+      const H3=[0n];for(let m=1;m<=n;m++){const M=BigInt(m);H3.push(H3[m-1]+d3/(M*M*M))}
+      let A=0n,B=0n;for(let r=0;r<=n;r++){B+=2n*d3*cf[r]*cf[r];A-=2n*cf[r]*cf[r]*H3[r];for(let s=0;s<r;s++){let t=0n;for(let m=s+1;m<=r;m++){const M=BigInt(m);t+=d3/(BigInt(r-s)*M*M)}A+=2n*cf[r]*cf[s]*t}}
+      const L=A*SC2+B*Z;const lg=v=>{if(v<0n)v=-v;const s=v.toString();return s.length-1+Math.log10(+('0.'+s.slice(0,15))*10)};
+      out.push({n,lB:lg(B),lL:lg(L)-200,pos:L>0n})}
+    return S=out};
+  const w=widget('apCv',t=>{const D=data();const [x,W,H]=get();const L0=48,R=W-12,Tp=12,B0=H-28;const PX=xmap(L0,R,0,NM),PY=xmap(B0,Tp,-12,115);
+    axes(x,L0,R,Tp,B0,[0,10,20,30,40].map(v=>[PX(v),'n = '+v]),[0,25,50,75,100].map(v=>[PY(v),String(v)]));line(x,[[L0,PY(0)],[R,PY(0)]],C.ink,1,[5,4]);
+    const K=Math.max(1,Math.round(t*NM));for(let i=0;i<K;i++){const q=D[i];x.fillStyle=C.def;x.beginPath();x.arc(PX(q.n),PY(q.lB),3,0,7);x.fill();x.fillStyle=C.thm;x.beginPath();x.arc(PX(q.n),PY(q.lL),3,0,7);x.fill()}
+    const q=D[K-1];$('apOut').textContent=`n = ${q.n}, log₁₀|B_n| = ${q.lB.toFixed(2)}, log₁₀(A_n + B_n ζ(3)) = ${q.lL.toFixed(2)}${q.pos?'':' (sign error)'}, −A_n/B_n agrees with ζ(3) to about ${(q.lB-q.lL).toFixed(1)} digits`;
+  });
+  const play=()=>anim('ap',5000,t=>{w.t=t;w.draw(t)});$('apPlay').onclick=play;w.autoplay=play;
+}
+/* ---------- 2. Mahler measure ---------- */
+{
+  const get=canvas('mmCv');const IT=80;
+  const POL=[[1,1,0,-1,-1,-1,-1,-1,0,1,1],[1,0,-1,-1],[1,-1,-1,-1,1],[1,-1,0,1,-1,1,0,-1,1]];
+  const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const q=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/q,(a[1]*b[0]-a[0]*b[1])/q]};
+  const cache={};
+  const data=k=>{if(cache[k])return cache[k];const c=POL[k];const n=c.length-1;const ev=z=>{let v=[c[0],0];for(let i=1;i<=n;i++){v=cm(v,z);v[0]+=c[i]}return v};
+    let r=[];let s=[1,0];for(let i=0;i<n;i++){r.push(s.slice());s=cm(s,[0.4,0.9])}const hist=[r.map(z=>z.slice())];
+    for(let it=0;it<IT;it++){const nr=r.map((z,i)=>{let den=[1,0];r.forEach((w,j)=>{if(j!==i)den=cm(den,[z[0]-w[0],z[1]-w[1]])});const d=cd(ev(z),den);return [z[0]-d[0],z[1]-d[1]]});r=nr;hist.push(r.map(z=>z.slice()))}
+    return cache[k]={hist,n}};
+  const w=widget('mmCv',t=>{const k=+$('mmF').value;const D=data(k);const [x,W,H]=get();const S=Math.min(W,H)-30;const cx=W/2,cy=H/2,sc=S/2/2;
+    x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(cx-S/2,cy);x.lineTo(cx+S/2,cy);x.moveTo(cx,cy-S/2);x.lineTo(cx,cy+S/2);x.stroke();
+    x.strokeStyle=C.ink;x.lineWidth=1.4;x.beginPath();x.arc(cx,cy,sc,0,7);x.stroke();
+    const it=Math.min(IT,Math.round(t*IT));const R=D.hist[it];
+    for(let j=0;j<D.n;j++){const tr=[];for(let i=0;i<=it;i++){const z=D.hist[i][j];tr.push([cx+z[0]*sc,cy-z[1]*sc])}line(x,tr,alpha(C.mute,0.5),1)}
+    let M=1;R.forEach(z=>{const a=Math.hypot(z[0],z[1]);if(a>1+1e-9)M*=a;x.fillStyle=a>1+1e-6?C.thm:(a<1-1e-6?C.def:C.lem);x.beginPath();x.arc(cx+z[0]*sc,cy-z[1]*sc,4,0,7);x.fill()});
+    const out=R.filter(z=>Math.hypot(z[0],z[1])>1+1e-6).length;$('mmOut').textContent=`iteration ${it}, ${out} root(s) outside the unit circle, Mahler measure ≈ ${M.toFixed(5)}`;
+  });
+  const play=()=>anim('mm',5000,t=>{w.t=t;w.draw(t)});$('mmPlay').onclick=play;$('mmF').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

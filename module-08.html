@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 8</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 8: Gallagher's inequality, the analytic large sieve, the large sieve for Dirichlet characters, Montgomery's arithmetic large sieve, the Brun-Titchmarsh inequality and sets resembling the squares, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md on"><a href="module-08.html#start"><b>8</b>The large sieve and character sums</a><ol id="toc"></ol></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 8</p>
+<h1>The Large Sieve</h1>
+
+</div>
+<p class="lede">An exponential sum $S(\alpha)=\sum a_ne(n\alpha)$ of length $N$ can be as large as $\sum|a_n|$ at a single point, but it cannot be large at many well-spaced points at once. The large sieve inequality makes this precise. It says that the mean square of $S$ over any $\delta$-spaced set of points is at most $(\pi N+\delta^{-1})\sum|a_n|^2$, which for $\delta\approx1/N$ is what one would expect if $S$ were a random sum.</p>
+<p>Applied to the Farey fractions $a/q$ with $q\le Q$, the inequality becomes a statement about the distribution of a sequence in residue classes to all moduli up to $Q$ simultaneously, and through Gauss sums a mean value theorem for character sums. These two forms are the engines behind the Bombieri–Vinogradov theorem of Chapter 9, the Brun–Titchmarsh inequality, and many results on the distribution of quadratic residues.</p>
+<p><i>Prerequisites.</i> Chapter 5, and Mertens' theorems from Chapter 1.</p>
+</section>
+
+<!-- 8.1 ANALYTIC LARGE SIEVE -->
+<section class="sec" id="als" data-t="The analytic large sieve">
+<h2><span class="num">8.1</span>The analytic large sieve</h2>
+
+<p>Throughout, $e(x)=e^{2\pi ix}$, and $\|x\|$ denotes the distance from the real number $x$ to the nearest integer. Real numbers $\alpha_1,\dots,\alpha_R$ are called <b>$\delta$-spaced</b> modulo $1$ if $\|\alpha_r-\alpha_s\|\ge\delta$ whenever $r\ne s$. For complex numbers $a_n$ we write
+$$S(\alpha)=\sum_{M\lt n\le M+N}a_n\,e(n\alpha),\qquad \|a\|^2=\sum_{M\lt n\le M+N}|a_n|^2.$$</p>
+
+<div class="box lem" id="l-gallagher"><div class="bar"><span class="hd"><b>Lemma 8.1</b> (Gallagher's inequality, 1967)</span><span class="src"><a class="cite" href="#b-gal67">[Gal67]</a><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a></span></div><div class="bd">
+<p>Let $h>0$, and let $f$ be continuously differentiable on the interval $I=[x_0-\frac h2,\,x_0+\frac h2]$. Then
+$$|f(x_0)|\le\frac1h\int_I|f(x)|\,dx+\frac12\int_I|f'(x)|\,dx.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Define the weight $w(x)=x-x_0+\frac h2$ for $x_0-\frac h2\le x\le x_0$, and $w(x)=x-x_0-\frac h2$ for $x_0\lt x\le x_0+\frac h2$. On each half of $I$ the weight has derivative $1$, it vanishes at the outer endpoints, and it jumps by $-h$ at $x_0$, from $\frac h2$ to $-\frac h2$. Integrating by parts on each half, we find
+$$\int_{x_0-h/2}^{x_0}w f'\,dx=\frac h2f(x_0)-\int_{x_0-h/2}^{x_0}f\,dx,\qquad\int_{x_0}^{x_0+h/2}wf'\,dx=\frac h2f(x_0)-\int_{x_0}^{x_0+h/2}f\,dx.$$
+Adding, we get
+$$h\,f(x_0)=\int_If(x)\,dx+\int_Iw(x)f'(x)\,dx.$$
+Since $|w(x)|\le\frac h2$ on $I$, dividing by $h$ and taking absolute values gives the claim. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-als"><div class="bar"><span class="hd"><b>Theorem 8.2</b> (The analytic large sieve)</span><span class="src"><a class="cite" href="#b-gal67">[Gal67]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 27]</a><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a></span></div><div class="bd">
+<p>Let $0\lt \delta\le1$, and let $\alpha_1,\dots,\alpha_R$ be $\delta$-spaced modulo $1$. Then, for all complex numbers $a_n$,
+$$\sum_{r=1}^{R}|S(\alpha_r)|^2\le\bigl(\pi N+\delta^{-1}\bigr)\|a\|^2.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Centring the sum.</i> Let $K$ be an integer with $|n-K|\le\frac N2$ for all $n$ in $(M,M+N]$, for instance the integer nearest to $M+\frac N2$. Replacing $S(\alpha)$ by $e(-K\alpha)S(\alpha)=\sum_na_ne((n-K)\alpha)$ changes no value of $|S(\alpha)|$, so we may assume that $|n|\le\frac N2$ for every $n$ with $a_n\ne0$.</p>
+<p><i>Step 2. One point at a time.</i> Apply <a href="#l-gallagher">Lemma 8.1</a> to $f=S^2$, with $h=\delta$ and $x_0=\alpha_r$. Since $f'=2SS'$, writing $I_r$ for the interval of length $\delta$ centred at $\alpha_r$,
+$$|S(\alpha_r)|^2\le\frac1\delta\int_{I_r}|S(\alpha)|^2\,d\alpha+\int_{I_r}|S(\alpha)S'(\alpha)|\,d\alpha.$$</p>
+<p><i>Step 3. Summing over the points.</i> Because the points are $\delta$-spaced, the intervals $I_r$ do not overlap modulo $1$, except at endpoints. The functions $|S|^2$ and $|SS'|$ have period $1$. Hence, summing Step 2 over $r$,
+$$\sum_r|S(\alpha_r)|^2\le\frac1\delta\int_0^1|S|^2\,d\alpha+\int_0^1|SS'|\,d\alpha.$$</p>
+<p><i>Step 4. Parseval.</i> By orthogonality of the functions $e(n\alpha)$ on $[0,1]$, we have $\int_0^1|S|^2=\|a\|^2$. Also $S'(\alpha)=2\pi i\sum_nn\,a_ne(n\alpha)$, so
+$$\int_0^1|S'|^2\,d\alpha=4\pi^2\sum_nn^2|a_n|^2\le\pi^2N^2\|a\|^2,$$
+by Step 1. By the Cauchy–Schwarz inequality,
+$$\int_0^1|SS'|\,d\alpha\le\Bigl(\int_0^1|S|^2\Bigr)^{1/2}\Bigl(\int_0^1|S'|^2\Bigr)^{1/2}\le\pi N\|a\|^2.$$
+Inserting these bounds into Step 3 proves the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="rem-sharp"><div class="bar"><span class="hd"><b>Remark</b> (The sharp constant)</span><span class="src"><a class="cite" href="#b-mv73">[MV73]</a><a class="cite" href="#b-mon78">[Mon78]</a></span></div><div class="bd">
+<p>Selberg and, independently, Montgomery and Vaughan (1973) proved <a href="#t-als">Theorem 8.2</a> with the constant $N-1+\delta^{-1}$ in place of $\pi N+\delta^{-1}$. Selberg's proof uses an extremal majorant of the indicator function of an interval, and Montgomery and Vaughan's proof uses a weighted form of Hilbert's inequality. The constant $N-1+\delta^{-1}$ is best possible in general, as Exercise 2 indicates. For all the applications in this book the constant $\pi N+\delta^{-1}$ is enough, and only numerical constants in the final results are affected.</p></div></div>
+
+<div class="box thm" id="c-farey"><div class="bar"><span class="hd"><b>Corollary 8.3</b> (The large sieve at Farey fractions)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 27]</a></span></div><div class="bd">
+<p>For $Q\ge1$ and all complex numbers $a_n$,
+$$\sum_{q\le Q}\ \mathop{\sum\nolimits^{*}}_{b\bmod q}\Bigl|S\Bigl(\frac bq\Bigr)\Bigr|^2\le\bigl(\pi N+Q^2\bigr)\|a\|^2,$$
+where $\sum^*$ indicates that $b$ runs over the residues modulo $q$ with $(b,q)=1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>The fractions $b/q$ with $q\le Q$, $1\le b\le q$ and $(b,q)=1$ are distinct modulo $1$, since a reduced fraction determines its denominator. For two of them, $b/q\ne b'/q'$, and any integer $m$,
+$$\Bigl|\frac bq-\frac{b'}{q'}-m\Bigr|=\frac{|bq'-b'q-mqq'|}{qq'}\ge\frac1{qq'}\ge\frac1{Q^2},$$
+because the numerator is a non-zero integer. So the points are $Q^{-2}$-spaced, and <a href="#t-als">Theorem 8.2</a> applies with $\delta=Q^{-2}$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="The large sieve at work">
+<canvas id="lsCv" height="300" aria-label="An exponential sum over primes evaluated at Farey fractions"></canvas>
+<div class="ctl">$Q=$ <input type="range" id="lsQ" min="1" max="30" value="12"><button class="pri" id="lsPlay">Animate</button><span class="out" id="lsOut"></span></div>
+<figcaption><b>Figure 1.</b> The normalised sum $|S(\alpha)|/\|a\|$ for $S(\alpha)=\sum_{p\le N}e(p\alpha)$, with $N=400$, on $0\le\alpha\le1$. The dots mark the Farey fractions $b/q$ with $q\le Q$. The sum is huge near $\alpha=0$ and near fractions with small square-free denominators, where $|S(b/q)|$ is about $\mu^2(q)\pi(N)/\varphi(q)$, and small elsewhere. The readout compares the total $\sum_{q\le Q}\sum^*_b|S(b/q)|^2$ with the bound $(\pi N+Q^2)\|a\|^2$ of <a href="#c-farey">Corollary 8.3</a> and with the sharp bound $(N-1+Q^2)\|a\|^2$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-8-1-1"><div class="bar"><span class="hd"><b>Example</b> (Gallagher's inequality for a linear function)</span></div><div class="bd"><p>Take $f(x)=x$, $x_0=\frac12$ and $h=1$, so $I=[0,1]$. <a href="#l-gallagher">Lemma 8.1</a> gives $|f(\frac12)|=\frac12\le\int_0^1x\,dx+\frac12\int_0^11\,dx=\frac12+\frac12=1$. The first term alone already equals $f(x_0)$ here, because $f$ is linear and its mean over $I$ is its value at the centre.</p></div></div>
+<div class="box rem" id="ex-8-1-2"><div class="bar"><span class="hd"><b>Example</b> (Farey fractions for a short sum)</span></div><div class="bd"><p>Let $N=10$ and $a_n=1$ for $1\le n\le10$, so $\|a\|^2=10$. The fractions with $q\le3$ are $0,\frac12,\frac13,\frac23$. One finds $|S(0)|^2=100$, $S(\frac12)=0$ and $|S(\frac13)|^2=|S(\frac23)|^2=1$, so the left side of <a href="#c-farey">Corollary 8.3</a> is $102$. The bound is $(10\pi+9)\cdot10=404.2$, and the sharp constant $N-1+Q^2$ of the remark gives $180$.</p></div></div>
+<div class="box exr" id="sx-8-1-1"><div class="bar"><span class="hd"><b>Exercise 8.1.1</b></span></div><div class="bd"><p>Show that <a href="#t-als">Theorem 8.2</a> with $R=1$, $\alpha_1=0$ and $a_n=1$ is sharp up to the constant.</p></div>
+<details><summary>Solution</summary><div><p>The left side is $N^2$ and the right side is $(\pi N+\delta^{-1})N$ with $\delta=1$. With the sharp constant $N-1+\delta^{-1}=N$ of the remark, equality holds.</p></div></details></div>
+<div class="box exr" id="sx-8-1-2"><div class="bar"><span class="hd"><b>Exercise 8.1.2</b></span></div><div class="bd"><p>What spacing $\delta$ do the Farey fractions of order $Q$ have, and how does this give <a href="#c-farey">Corollary 8.3</a>?</p></div>
+<details><summary>Solution</summary><div><p>For $\frac bq\ne\frac{b'}{q'}$ with $q,q'\le Q$, $|\frac bq-\frac{b'}{q'}|\ge\frac1{qq'}\ge\frac1{Q^2}$, also modulo $1$. So $\delta=Q^{-2}$ and $\delta^{-1}=Q^2$ in <a href="#t-als">Theorem 8.2</a>.</p></div></details></div>
+<div class="box exr" id="sx-8-1-3"><div class="bar"><span class="hd"><b>Exercise 8.1.3</b></span></div><div class="bd"><p>Check the Cauchy–Schwarz bound $|S(\alpha)|^2\le N\|a\|^2$ against <a href="#t-als">Theorem 8.2</a> when $R$ is large.</p></div>
+<details><summary>Solution</summary><div><p>Summing the trivial bound over $R$ points gives $RN\|a\|^2$. A $\delta$-spaced set has $R\le\delta^{-1}$, so the trivial total is up to $\delta^{-1}N\|a\|^2$, while <a href="#t-als">Theorem 8.2</a> gives $(\pi N+\delta^{-1})\|a\|^2$, smaller by a factor of about $\min(N,\delta^{-1})$.</p></div></details></div>
+</section>
+
+<!-- 8.2 MULTIPLICATIVE LARGE SIEVE -->
+<section class="sec" id="mls" data-t="The multiplicative large sieve">
+<h2><span class="num">8.2</span>The multiplicative large sieve</h2>
+
+<div class="box thm" id="t-mls"><div class="bar"><span class="hd"><b>Theorem 8.4</b> (The large sieve for characters)</span><span class="src"><a class="cite" href="#b-dav00">[Dav00, Ch. 27]</a><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a><a class="cite" href="#b-mv07">[MV07, Ch. 9]</a></span></div><div class="bd">
+<p>For $Q\ge1$ and all complex numbers $a_n$,
+$$\sum_{q\le Q}\frac{q}{\varphi(q)}\ \mathop{\sum\nolimits^{*}}_{\chi\bmod q}\Bigl|\sum_{M\lt n\le M+N}a_n\chi(n)\Bigr|^2\le\bigl(\pi N+Q^2\bigr)\|a\|^2,$$
+where now $\sum^*$ indicates that $\chi$ runs over the primitive characters modulo $q$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. From characters to exponentials.</i> Let $\chi$ be primitive modulo $q$. By <a href="module-05.html#t-gauss">Theorem 5.10</a> applied to $\bar\chi$, we have $\chi(n)\,\tau(\bar\chi)=\tau(\bar\chi,n)=\sum_{b\bmod q}\bar\chi(b)e(bn/q)$ for every integer $n$. Multiplying by $a_n$ and summing over $n$,
+$$\tau(\bar\chi)\sum_na_n\chi(n)=\sum_{b\bmod q}\bar\chi(b)\,S\Bigl(\frac bq\Bigr).$$
+Since $|\tau(\bar\chi)|^2=q$, again by <a href="module-05.html#t-gauss">Theorem 5.10</a>, and $\bar\chi(b)=0$ unless $(b,q)=1$,
+$$q\,\Bigl|\sum_na_n\chi(n)\Bigr|^2=\Bigl|\mathop{\sum\nolimits^{*}}_{b\bmod q}\bar\chi(b)\,S\Bigl(\frac bq\Bigr)\Bigr|^2.$$</p>
+<p><i>Step 2. Summing over characters.</i> The right-hand side makes sense for every character modulo $q$, and is non-negative. So the sum over primitive $\chi$ is at most the sum over all $\chi$ modulo $q$. Expanding the square and using the orthogonality relation of <a href="module-05.html#t-orth">Theorem 5.3</a> in the form $\sum_\chi\bar\chi(b)\chi(b')=\varphi(q)$ if $b\equiv b'$ and $0$ otherwise, for $b,b'$ coprime to $q$, we get
+$$q\ \mathop{\sum\nolimits^{*}}_{\chi\bmod q}\Bigl|\sum_na_n\chi(n)\Bigr|^2\le\sum_{\chi\bmod q}\Bigl|\mathop{\sum\nolimits^{*}}_{b}\bar\chi(b)S\Bigl(\frac bq\Bigr)\Bigr|^2=\varphi(q)\ \mathop{\sum\nolimits^{*}}_{b\bmod q}\Bigl|S\Bigl(\frac bq\Bigr)\Bigr|^2.$$</p>
+<p><i>Step 3. Conclusion.</i> Divide by $\varphi(q)$, sum over $q\le Q$, and apply <a href="#c-farey">Corollary 8.3</a>. <span class="qed">∎</span></p></div></details></div>
+
+<p>For a single modulus, the orthogonality of characters gives an exact identity, which is the subject of Exercise 1. The strength of <a href="#t-mls">Theorem 8.4</a> lies in the simultaneous control of about $Q^2$ primitive characters, of all moduli up to $Q$, by the same quantity $\pi N+Q^2$. When $Q\le\sqrt N$, it says that on average over these characters $|\sum a_n\chi(n)|^2$ is about $\|a\|^2\cdot N/Q^2$, which is the size of a sum of $N$ random terms divided by the number of characters, the best one could hope for.</p>
+
+<div class="box rem" id="ex-8-2-1"><div class="bar"><span class="hd"><b>Example</b> (Characters of small conductor)</span></div><div class="bd"><p>For $Q=4$ the primitive characters are the trivial one ($q=1$), $\chi_{-3}$ and $\chi_{-4}$. With $a_n=1$ for $n\le20$, the sums are $20$, $0$ and $0$, since both characters sum to zero over the full periods and over the remainders $\{19,20\}$ and $\{17,\dots,20\}$. The left side of <a href="#t-mls">Theorem 8.4</a> is $400$, against the bound $(20\pi+16)\cdot20=1576.6$.</p></div></div>
+<div class="box rem" id="ex-8-2-2"><div class="bar"><span class="hd"><b>Example</b> (The weight $q/\varphi(q)$)</span></div><div class="bd"><p>The weight in <a href="#t-mls">Theorem 8.4</a> is $1$ at $q=1$, $\frac32$ at $q=3$, $2$ at $q=4$ and $\frac{30}{8}=3.75$ at $q=30$. It always exceeds $1$, and it averages to a constant, so the bound also holds with the weight removed.</p></div></div>
+<div class="box exr" id="sx-8-2-1"><div class="bar"><span class="hd"><b>Exercise 8.2.1</b></span></div><div class="bd"><p>Use the Gauss sum identity $\chi(n)\tau(\bar\chi)=\sum_b\bar\chi(b)e(bn/q)$ to explain why only $q\le Q$ and primitive $\chi$ appear.</p></div>
+<details><summary>Solution</summary><div><p>For primitive $\chi$, $|\tau(\bar\chi)|^2=q$ by <a href="module-05.html#t-gauss">Theorem 5.10</a>, so a character sum becomes a combination of $S(b/q)$ with $(b,q)=1$, at the Farey points of <a href="#c-farey">Corollary 8.3</a>. For imprimitive characters the identity fails at $n$ not coprime to $q$.</p></div></details></div>
+<div class="box exr" id="sx-8-2-2"><div class="bar"><span class="hd"><b>Exercise 8.2.2</b></span></div><div class="bd"><p>Deduce from <a href="#t-mls">Theorem 8.4</a> that for $Q^2\le N$, $\sum_{q\le Q}\sum^*_\chi|\sum_{n\le N}a_n\chi(n)|^2\ll N\|a\|^2$.</p></div>
+<details><summary>Solution</summary><div><p>The weight $q/\varphi(q)\ge1$ can be dropped, and $\pi N+Q^2\le(\pi+1)N$.</p></div></details></div>
+<div class="box exr" id="sx-8-2-3"><div class="bar"><span class="hd"><b>Exercise 8.2.3</b></span></div><div class="bd"><p>How many primitive characters are there with conductor $q\le5$?</p></div>
+<details><summary>Solution</summary><div><p>By Exercise 5.2.1, $\varphi^*(q)=\sum_{d\mid q}\mu(q/d)\varphi(d)$, so $\varphi^*(1),\dots,\varphi^*(5)=1,0,1,1,3$, a total of $6$.</p></div></details></div>
+</section>
+
+<!-- 8.3 ARITHMETIC LARGE SIEVE -->
+<section class="sec" id="arls" data-t="The arithmetic large sieve">
+<h2><span class="num">8.3</span>The arithmetic large sieve</h2>
+
+<p>The name of the large sieve comes from its sieve-theoretic form. Suppose that a set $\mathcal N$ of integers in $(M,M+N]$ avoids $\omega(p)$ residue classes modulo $p$ for each prime $p$. Classical sieves, treated in Part IV, handle the case where $\omega(p)$ is bounded. The large sieve allows $\omega(p)$ to be as large as a positive proportion of $p$, which is why Linnik, who invented it in 1941, called it large. Throughout, we put
+$$h(p)=\frac{\omega(p)}{p-\omega(p)},\qquad h(q)=\mu^2(q)\prod_{p\mid q}h(p),$$
+with the convention that $h(q)=0$ unless $q$ is square-free, and we assume $\omega(p)\lt p$.</p>
+
+<div class="box lem" id="l-montgomery"><div class="bar"><span class="hd"><b>Lemma 8.5</b> (Montgomery's lemma)</span><span class="src"><a class="cite" href="#b-mon68">[Mon68]</a><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a></span></div><div class="bd">
+<p>Let $\mathcal N\subset(M,M+N]$ avoid $\omega(p)$ residue classes modulo $p$ for each prime $p$. Let $a_n$ be complex numbers supported on $\mathcal N$, and put $Z=\sum_na_n=S(0)$. Then, for every square-free $q$,
+$$\mathop{\sum\nolimits^{*}}_{b\bmod q}\Bigl|S\Bigl(\frac bq\Bigr)\Bigr|^2\ge h(q)\,|Z|^2.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. A prime modulus.</i> Let $q=p$ be prime, and for each residue $u$ modulo $p$ put $Z(u)=\sum_{n\equiv u\ (\mathrm{mod}\ p)}a_n$. Expanding the square and summing the geometric series in $b$, we get the identity
+$$\sum_{b=0}^{p-1}\Bigl|S\Bigl(\frac bp\Bigr)\Bigr|^2=p\sum_{u\bmod p}|Z(u)|^2.$$
+The term $b=0$ is $|Z|^2$. On the other hand, $Z(u)=0$ for the $\omega(p)$ avoided classes, so the Cauchy–Schwarz inequality gives
+$$|Z|^2=\Bigl|\sum_uZ(u)\Bigr|^2\le\bigl(p-\omega(p)\bigr)\sum_u|Z(u)|^2.$$
+Therefore
+$$\sum_{b=1}^{p-1}\Bigl|S\Bigl(\frac bp\Bigr)\Bigr|^2=p\sum_u|Z(u)|^2-|Z|^2\ge\Bigl(\frac{p}{p-\omega(p)}-1\Bigr)|Z|^2=h(p)|Z|^2.$$</p>
+<p><i>Step 2. Multiplicativity.</i> We argue by induction on the number of prime factors of $q$. The case $q=1$ is trivial, since $h(1)=1$. Let $q=q_1q_2$ with $(q_1,q_2)=1$, $q_2$ prime, and suppose the claim holds for $q_1$ and, by Step 1, for $q_2$. By the Chinese remainder theorem, as $b_1$ runs over reduced residues modulo $q_1$ and $b_2$ over reduced residues modulo $q_2$, the fractions $\frac{b_1}{q_1}+\frac{b_2}{q_2}=\frac{b_1q_2+b_2q_1}{q}$ run over the reduced fractions $\frac bq$ modulo $1$, each exactly once. Hence
+$$\mathop{\sum\nolimits^{*}}_{b\bmod q}\Bigl|S\Bigl(\frac bq\Bigr)\Bigr|^2=\mathop{\sum\nolimits^{*}}_{b_1\bmod q_1}\ \mathop{\sum\nolimits^{*}}_{b_2\bmod q_2}\Bigl|S\Bigl(\frac{b_1}{q_1}+\frac{b_2}{q_2}\Bigr)\Bigr|^2.$$
+For fixed $b_1$, apply Step 1 with modulus $q_2$ to the sequence $a_n'=a_ne(nb_1/q_1)$, which is also supported on $\mathcal N$. Its exponential sum is $S(\alpha+\frac{b_1}{q_1})$, and its total is $Z'=S(\frac{b_1}{q_1})$. So the inner sum is at least $h(q_2)|S(\frac{b_1}{q_1})|^2$. Summing over $b_1$ and applying the induction hypothesis for $q_1$ gives the lower bound $h(q_2)h(q_1)|Z|^2=h(q)|Z|^2$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-arls"><div class="bar"><span class="hd"><b>Theorem 8.6</b> (The arithmetic large sieve, Montgomery, 1968)</span><span class="src"><a class="cite" href="#b-mon68">[Mon68]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 27]</a><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a></span></div><div class="bd">
+<p>Let $\mathcal N\subset(M,M+N]$ avoid $\omega(p)$ residue classes modulo $p$ for each prime $p$, with $\omega(p)\lt p$. Then, for every $Q\ge1$,
+$$|\mathcal N|\le\frac{\pi N+Q^2}{H},\qquad H=\sum_{q\le Q}h(q)=\sum_{q\le Q}\mu^2(q)\prod_{p\mid q}\frac{\omega(p)}{p-\omega(p)}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Take $a_n=1$ for $n\in\mathcal N$ and $a_n=0$ otherwise, so that $Z=|\mathcal N|=\|a\|^2$. Summing <a href="#l-montgomery">Lemma 8.5</a> over square-free $q\le Q$ and applying <a href="#c-farey">Corollary 8.3</a>, we get
+$$H\,|\mathcal N|^2\le\sum_{q\le Q}\ \mathop{\sum\nolimits^{*}}_{b\bmod q}\Bigl|S\Bigl(\frac bq\Bigr)\Bigr|^2\le(\pi N+Q^2)\,|\mathcal N|.$$
+Dividing by $H|\mathcal N|$ gives the claim, and the claim is trivial if $\mathcal N$ is empty. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-8-3-1"><div class="bar"><span class="hd"><b>Example</b> (Montgomery's lemma with equality)</span></div><div class="bd"><p>Let $\mathcal N=\{1,4,7,\dots,28\}$, which avoids $\omega(3)=2$ classes modulo $3$, so $h(3)=\frac2{3-2}=2$. For $a_n=1$ on $\mathcal N$, every $n$ is $\equiv1$, so $S(\frac b3)=e(\frac b3)Z$ with $Z=10$. Then $\sum^*_{b}|S(\frac b3)|^2=2|Z|^2=200$, which is equality in <a href="#l-montgomery">Lemma 8.5</a>.</p></div></div>
+<div class="box rem" id="ex-8-3-2"><div class="bar"><span class="hd"><b>Example</b> (The size of $H$ for the primes)</span></div><div class="bd"><p>When $\mathcal N$ avoids the class $0$ modulo each $p\le Q$, we have $\omega(p)=1$ and $h(q)=\mu^2(q)/\varphi(q)$. For $Q=10$ this gives $H=1+1+\frac12+\frac14+\frac12+\frac16+\frac14=\frac{11}3$, larger than $\log10=2.30$.</p></div></div>
+<div class="box exr" id="sx-8-3-1"><div class="bar"><span class="hd"><b>Exercise 8.3.1</b></span></div><div class="bd"><p>Compute $h(p)$ when $\mathcal N$ avoids exactly half of the non-zero classes modulo $p$ together with $0$.</p></div>
+<details><summary>Solution</summary><div><p>Then $\omega(p)=\frac{p+1}2$ and $p-\omega(p)=\frac{p-1}2$, so $h(p)=\frac{p+1}{p-1}$, slightly more than $1$.</p></div></details></div>
+<div class="box exr" id="sx-8-3-2"><div class="bar"><span class="hd"><b>Exercise 8.3.2</b></span></div><div class="bd"><p>Apply <a href="#t-arls">Theorem 8.6</a> with $Q=1$ and explain what it says.</p></div>
+<details><summary>Solution</summary><div><p>$H=h(1)=1$, so $|\mathcal N|\le\pi N+1$. This is trivial, as $|\mathcal N|\le N$. The sieve only becomes useful once $H$ grows beyond the constant $\pi$.</p></div></details></div>
+<div class="box exr" id="sx-8-3-3"><div class="bar"><span class="hd"><b>Exercise 8.3.3</b></span></div><div class="bd"><p>Show that <a href="#l-montgomery">Lemma 8.5</a> for $q=p$ is equivalent to $p\sum_u|Z(u)|^2\ge(1+h(p))|Z|^2$, where $Z(u)$ sums $a_n$ over $n\equiv u\pmod p$.</p></div>
+<details><summary>Solution</summary><div><p>Expanding the square gives $\sum_{b=0}^{p-1}|S(b/p)|^2=p\sum_u|Z(u)|^2$, and the term $b=0$ is $|Z|^2$. Moving it to the right gives the stated form. Cauchy–Schwarz over the $p-\omega(p)$ allowed classes gives $|Z|^2\le(p-\omega(p))\sum_u|Z(u)|^2$, which is exactly this inequality.</p></div></details></div>
+</section>
+
+<!-- 8.4 APPLICATIONS -->
+<section class="sec" id="apps" data-t="Applications">
+<h2><span class="num">8.4</span>Applications</h2>
+
+<div class="box lem" id="l-sumphi"><div class="bar"><span class="hd"><b>Lemma 8.7</b> (A lower bound for a sum over square-free numbers)</span><span class="src"><a class="cite" href="#b-mv07">[MV07, Ch. 3]</a></span></div><div class="bd">
+<p>For $Q\ge1$,
+$$\sum_{q\le Q}\frac{\mu^2(q)}{\varphi(q)}\ge\log Q.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>For square-free $q$, expanding each factor of $\frac{q}{\varphi(q)}=\prod_{p\mid q}(1-\frac1p)^{-1}$ as a geometric series gives
+$$\frac{1}{\varphi(q)}=\frac1q\prod_{p\mid q}\Bigl(1+\frac1p+\frac1{p^2}+\cdots\Bigr)=\sum_{m\in\mathcal M(q)}\frac{1}{qm},$$
+where $\mathcal M(q)$ is the set of positive integers all of whose prime factors divide $q$. Every positive integer $n$ can be written in exactly one way as $n=qm$ with $q$ square-free and $m\in\mathcal M(q)$, namely with $q$ the product of the distinct primes dividing $n$. If $n\le Q$ then $q\le Q$. Hence the sum in the lemma is at least $\sum_{n\le Q}\frac1n\ge\int_1^{\lfloor Q\rfloor+1}\frac{dt}t\ge\log Q$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-bt"><div class="bar"><span class="hd"><b>Theorem 8.8</b> (Primes in short intervals, Brun–Titchmarsh type)</span><span class="src"><a class="cite" href="#b-mv73">[MV73]</a><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a></span></div><div class="bd">
+<p>For all $M\ge0$ and $N\ge2$,
+$$\pi(M+N)-\pi(M)\le\frac{2\pi N}{\log N}\Bigl(1+O\Bigl(\frac{\log\log N}{\log N}\Bigr)\Bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $Q\ge2$, and let $\mathcal N$ be the set of primes in $(M,M+N]$ that exceed $Q$. Each element of $\mathcal N$ avoids the class $0$ modulo every prime $p\le Q$, so we may take $\omega(p)=1$ for $p\le Q$ and $\omega(p)=0$ for $p>Q$. Then $h(q)=\mu^2(q)/\varphi(q)$ for every $q\le Q$, and by <a href="#l-sumphi">Lemma 8.7</a>, $H\ge\log Q$. <a href="#t-arls">Theorem 8.6</a> gives
+$$\pi(M+N)-\pi(M)\le|\mathcal N|+\pi(Q)\le\frac{\pi N+Q^2}{\log Q}+Q.$$
+Choose $Q=\sqrt N/\log N$. Then $Q^2+Q\log Q\ll N/\log^2N$, and
+$$\log Q=\tfrac12\log N-\log\log N=\tfrac12\log N\Bigl(1-\frac{2\log\log N}{\log N}\Bigr).$$
+Hence the bound is $\frac{2\pi N}{\log N}\bigl(1+O(\frac{\log\log N}{\log N})\bigr)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>With the sharp constant of the Remark in Section 8.1, the same argument gives $\pi(M+N)-\pi(M)\le\frac{2N}{\log N}(1+o(1))$, and Montgomery and Vaughan (1973) removed the error term entirely, proving $\pi(M+N)-\pi(M)\le\frac{2N}{\log N}$ for all $N\ge2$. The prime number theorem suggests that the truth is $\frac{N}{\log M}$ for $N$ not too small. Improving the factor $2$ to $2-\varepsilon$ for all short intervals would rule out Siegel zeros, which is one way of seeing that the parity problem of sieve theory and the exceptional zero of Chapter 7 are related.</p>
+
+<figure class="viz" data-title="Primes in windows of fixed length">
+<canvas id="btCv" height="300" aria-label="Counts of primes in sliding windows against the large sieve bound"></canvas>
+<div class="ctl">$N=$ <select id="btN"><option>100</option><option selected>1000</option><option>10000</option></select><button class="pri" id="btPlay">Animate</button><span class="out" id="btOut"></span></div>
+<figcaption><b>Figure 2.</b> The number of primes in the window $(M,M+N]$ as $M$ runs from $0$ to $10^6$, together with the prediction $N/\log M$ (dashed) and the large sieve bound of <a href="#t-arls">Theorem 8.6</a> with $\omega(p)=1$ for $p\le Q$, optimised over $Q$ (solid line at the top), and Montgomery and Vaughan's bound $2N/\log N$ (dotted). Both bounds are uniform in $M$, so they must allow for the window near $M=0$, where the primes are densest. For windows this short the constant $\pi$ and the lower-order terms in <a href="#t-bt">Theorem 8.8</a> still dominate. The readout gives the largest count observed and the bound.</figcaption>
+</figure>
+
+<div class="box thm" id="c-squares"><div class="bar"><span class="hd"><b>Corollary 8.9</b> (Sets that look like the squares)</span><span class="src"><a class="cite" href="#b-mon78">[Mon78]</a><a class="cite" href="#b-ik04">[IK04, Ch. 7]</a></span></div><div class="bd">
+<p>Let $\mathcal A\subset[1,N]$ be a set of integers that lies in at most $\frac{p+1}2$ residue classes modulo $p$ for every odd prime $p\le\sqrt N$. Then $|\mathcal A|\ll\sqrt N\log N$. This applies, in particular, to the set of perfect squares.</p></div>
+<details><summary>Proof</summary><div>
+<p>Here $\omega(p)\ge\frac{p-1}{2}$ for odd primes $p\le\sqrt N$, so $h(p)\ge\frac{p-1}{p+1}\ge\frac12$. Take $Q=\sqrt N$ and keep only the terms $q=p$ prime in $H$. Then $H\ge\frac12(\pi(\sqrt N)-1)\gg\sqrt N/\log N$, by Chebyshev's bound, <a href="module-01.html#t-cheb">Theorem 1.15</a>. <a href="#t-arls">Theorem 8.6</a> gives $|\mathcal A|\le\frac{(\pi+1)N}{H}\ll\sqrt N\log N$. The squares lie in the $\frac{p+1}2$ classes of $0$ and the non-zero quadratic residues. <span class="qed">∎</span></p></div></details></div>
+
+<p>A classical sieve, which can only exclude a bounded number of classes modulo each prime, would give nothing of this strength. Gallagher's <i>larger sieve</i> (1971) improves the bound to $|\mathcal A|\ll\sqrt N$, which is sharp, since the squares themselves have $\sqrt N$ elements.</p>
+
+<div class="box fr" id="fr-inverse"><div class="bar"><span class="hd"><b>Open problem</b> (The inverse large sieve problem)</span><span class="tag2">Open problem</span></div><div class="bd">
+<p>Suppose that $\mathcal A\subset[1,N]$ lies in at most $\frac{p+1}2$ residue classes modulo every prime $p$, and that $|\mathcal A|\ge cN^{1/2}$. Must $\mathcal A$ consist largely of the values of a quadratic polynomial? This inverse question was raised by Helfgott and Venkatesh (2009) and studied by Walsh (2012) and by Green and Harper (2014), who obtained partial results. A positive answer would show that the large sieve detects exactly the algebraic structure of the squares, and no other.</p></div></div>
+
+<div class="box hist"><div class="bar"><span class="hd"><b>Historical note</b> (From Linnik to Montgomery and Vaughan)</span></div><div class="bd"><p>Yuri Linnik introduced the large sieve in a two-page note of 1941, to show that the least quadratic non-residue modulo $p$ is less than $p^\varepsilon$ for all but $O_\varepsilon(\log\log x)$ primes $p\le x$. Rényi developed the method in the 1950s and used it to prove that every even number is the sum of a prime and an integer with a bounded number of prime factors. Roth (1965) and Bombieri (1965) recast it as an inequality for exponential sums, Davenport and Halberstam (1966) gave the analytic form of <a href="#t-als">Theorem 8.2</a>, and Gallagher (1967) found the short proof given here. Montgomery's thesis (1968) introduced <a href="#l-montgomery">Lemma 8.5</a> and the arithmetic form of <a href="#t-arls">Theorem 8.6</a>. The sharp constant is due to Selberg and to Montgomery and Vaughan (1973). Montgomery's survey <i>The analytic principle of the large sieve</i> (1978) remains the standard account.</p></div></div>
+
+<div class="box rem" id="ex-8-4-1"><div class="bar"><span class="hd"><b>Example</b> (A short interval near a million)</span></div><div class="bd"><p>The interval $(10^6,10^6+10^4]$ contains $753$ primes, while $N/\log M=723.8$. The bound $2\pi N/\log N=6821.9$ of <a href="#t-bt">Theorem 8.8</a> is far from sharp at this size, but its form shows that the count is at most a constant times the expected number, uniformly in $M$.</p></div></div>
+<div class="box rem" id="ex-8-4-2"><div class="bar"><span class="hd"><b>Example</b> (Lemma 8.7 at $Q=100$)</span></div><div class="bd"><p>Summing $\mu^2(q)/\varphi(q)$ over $q\le100$ gives $5.9105$, compared with $\log100=4.6052$. The sum is asymptotic to $\log Q+1.3326$, so <a href="#l-sumphi">Lemma 8.7</a> loses only a bounded amount.</p></div></div>
+<div class="box exr" id="sx-8-4-1"><div class="bar"><span class="hd"><b>Exercise 8.4.1</b></span></div><div class="bd"><p>Find the value of $Q$ that <a href="#t-bt">Theorem 8.8</a> uses for $N=10^4$, and the resulting explicit bound.</p></div>
+<details><summary>Solution</summary><div><p>$Q=\sqrt N/\log N=10.86$, and $\frac{\pi N+Q^2}{\log Q}+Q=13233$, larger than $N$ itself. The asymptotic bound is useful only once $\log N$ is large, since the correction $O(\log\log N/\log N)$ is not small for $N=10^4$.</p></div></details></div>
+<div class="box exr" id="sx-8-4-2"><div class="bar"><span class="hd"><b>Exercise 8.4.2</b></span></div><div class="bd"><p>Apply <a href="#c-squares">Corollary 8.9</a> to the squares up to $N=10^4$, using all $24$ odd primes $p\le100$.</p></div>
+<details><summary>Solution</summary><div><p>$H\ge1+\sum_{3\le p\le100}\frac{p-1}{p+1}=22.72$, so $|\mathcal A|\le(\pi+1)\cdot10^4/22.72=1823$. The true count is $100$, and the bound $\sqrt N\log N=921$ shows the shape of the corollary.</p></div></details></div>
+<div class="box exr" id="sx-8-4-3"><div class="bar"><span class="hd"><b>Exercise 8.4.3</b></span></div><div class="bd"><p>Explain why the constant $2\pi$ in <a href="#t-bt">Theorem 8.8</a> becomes $2$ with the sharp large sieve.</p></div>
+<details><summary>Solution</summary><div><p>With $N-1+Q^2$ in place of $\pi N+Q^2$, the proof gives $\frac{N+Q^2}{\log Q}+Q$, and with $\log Q\sim\frac12\log N$ this is $\frac{2N}{\log N}(1+o(1))$. This is the Montgomery–Vaughan form of the Brun–Titchmarsh inequality.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2><span class="num">8.5</span>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Let $q\ge1$ and let $a_n$ be complex numbers. Show that
+$$\sum_{\chi\bmod q}\Bigl|\sum_{M\lt n\le M+N}a_n\chi(n)\Bigr|^2=\varphi(q)\mathop{\sum\nolimits^{*}}_{u\bmod q}\Bigl|\sum_{n\equiv u\ (\mathrm{mod}\ q)}a_n\Bigr|^2,$$
+and deduce that the left-hand side is at most $\varphi(q)\bigl(\frac Nq+1\bigr)\|a\|^2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Expand the square and sum over $\chi$ first. By <a href="module-05.html#t-orth">Theorem 5.3</a>, $\sum_\chi\chi(n)\bar\chi(n')$ equals $\varphi(q)$ if $(nn',q)=1$ and $n\equiv n'\pmod q$, and $0$ otherwise. So the left-hand side is $\varphi(q)\sum a_n\bar a_{n'}$ over pairs $n\equiv n'$ coprime to $q$, which is the right-hand side. Each class $u$ contains at most $\frac Nq+1$ integers of $(M,M+N]$, so by the Cauchy–Schwarz inequality $|\sum_{n\equiv u}a_n|^2\le(\frac Nq+1)\sum_{n\equiv u}|a_n|^2$. Summing over $u$ gives the bound.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that the constant $\Delta(N,\delta)$ in an inequality $\sum_r|S(\alpha_r)|^2\le\Delta(N,\delta)\|a\|^2$, valid for all $\delta$-spaced points and all $a_n$, must satisfy $\Delta(N,\delta)\ge N$ and $\Delta(N,\delta)\ge\lfloor\delta^{-1}\rfloor$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For the first bound, take $R=1$, $\alpha_1=0$, and $a_n=1$ for all $n$. Then $|S(0)|^2=N^2$ and $\|a\|^2=N$. For the second, take $N=1$ with a single coefficient $a_n=1$, so that $|S(\alpha)|=1$ for all $\alpha$, and take the $\lfloor\delta^{-1}\rfloor$ points $\alpha_r=r\delta$, which are $\delta$-spaced modulo $1$. Then the left-hand side is $\lfloor\delta^{-1}\rfloor$ and $\|a\|^2=1$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Let $\mathcal P$ be a set of primes. Show that the number of integers $n\le N$ that have no prime factor in $\mathcal P\cap[1,\sqrt N]$ is at most
+$$(\pi+1)N\Bigl(\sum_{\substack{q\le\sqrt N\\ p\mid q\Rightarrow p\in\mathcal P}}\frac{\mu^2(q)}{\varphi(q)}\Bigr)^{-1}.$$
+For $\mathcal P$ the set of all primes, compare the result with the prime number theorem.</p></div>
+<details><summary>Solution</summary><div>
+<p>The integers in question avoid the class $0$ modulo each $p\in\mathcal P$ with $p\le\sqrt N$. Take $\omega(p)=1$ for these primes and $\omega(p)=0$ otherwise, so that $h(q)=\mu^2(q)/\varphi(q)$ when all prime factors of $q$ lie in $\mathcal P$ and $h(q)=0$ otherwise. Apply <a href="#t-arls">Theorem 8.6</a> with $Q=\sqrt N$. For $\mathcal P$ the set of all primes, <a href="#l-sumphi">Lemma 8.7</a> gives the bound $(\pi+1)N/\log\sqrt N=\frac{2(\pi+1)N}{\log N}$ for the number of $n\le N$ with no prime factor up to $\sqrt N$. Those are $1$ and the primes in $(\sqrt N,N]$, about $\frac{N}{\log N}$ in number, so the bound is correct up to the constant factor $2(\pi+1)$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Show that the Farey fractions $\frac bq$ with $q\le Q$ and $(b,q)=1$, $0\le b\lt q$, are $\delta$-spaced modulo $1$ with $\delta=Q^{-2}$, so that <a href="#c-farey">Corollary 8.3</a> follows from <a href="#t-als">Theorem 8.2</a>. How many points are there for $Q=10$?</p></div>
+<details><summary>Solution</summary><div>
+<p>For distinct fractions $\frac bq\ne\frac{b'}{q'}$ we have $\bigl\|\frac bq-\frac{b'}{q'}\bigr\|=\frac{|bq'-b'q+mqq'|}{qq'}$ for a suitable integer $m$, and the numerator is a nonzero integer, so the distance is at least $\frac1{qq'}\ge\frac1{Q^2}$. <a href="#t-als">Theorem 8.2</a> with $\delta^{-1}=Q^2$ gives exactly <a href="#c-farey">Corollary 8.3</a>. The number of points is $\sum_{q\le Q}\varphi(q)$, which for $Q=10$ is $1+1+2+2+4+2+6+4+6+4=32$, and in general $\sim\frac3{\pi^2}Q^2$. So with $Q\approx\sqrt N$ about $0.3N$ points are used, while the bound remains of size $N\|a\|^2$.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Check <a href="#l-montgomery">Lemma 8.5</a> for $p=3$ and $\mathcal N=\{1,2,4,5\}\subset(0,6]$ with $a_n=1$, and show that equality holds.</p></div>
+<details><summary>Solution</summary><div>
+<p>The set avoids the class $0\bmod3$, so $\omega(3)=1$ and $h(3)=\frac{\omega(3)}{3-\omega(3)}=\frac12$. Here $Z=4$. Writing $\zeta=e(\frac13)$, we have $S(\frac13)=\zeta+\zeta^2+\zeta^4+\zeta^5=2(\zeta+\zeta^2)=-2$, and $S(\frac23)=\overline{S(\frac13)}=-2$. Hence
+$$\sum_{b=1}^2\Bigl|S\Bigl(\frac b3\Bigr)\Bigr|^2=8=\frac12\cdot4^2=h(3)Z^2.$$
+Equality holds because $\mathcal N$ is equidistributed among the allowed classes $1$ and $2$, with two elements in each. In the proof of <a href="#l-montgomery">Lemma 8.5</a> equality in Cauchy–Schwarz requires exactly this.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Check <a href="#l-sumphi">Lemma 8.7</a> for $Q=10,100,1000$, and explain why it is the key input for <a href="#t-bt">Theorem 8.8</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>The sums $\sum_{q\le Q}\mu^2(q)/\varphi(q)$ are approximately $3.667$, $5.911$ and $8.240$, against $\log Q\approx2.303$, $4.605$ and $6.908$. The difference tends to a constant near $1.33$, since the sum is $\log Q+1.33\ldots+o(1)$. For primes in $(M,M+N]$ we take $\omega(p)=1$ for $p\le Q$ (the class $0$), and then $h(q)=\mu^2(q)\prod_{p\mid q}\frac1{p-1}=\frac{\mu^2(q)}{\varphi(q)}$. <a href="#t-arls">Theorem 8.6</a> gives $\pi(M+N)-\pi(M)\le\frac{\pi N+Q^2}{\log Q}+Q$, the last term accounting for primes $p\le Q$ themselves. Taking $Q=\sqrt{N}/\log N$ gives $\frac{\pi N}{\frac12\log N}(1+o(1))=\frac{2\pi N}{\log N}(1+o(1))$, which is <a href="#t-bt">Theorem 8.8</a>.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Use <a href="#t-arls">Theorem 8.6</a> to show that the number of primes $p\le N$ with $p+2$ also prime is $\ll N/(\log N)^2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Let $\mathcal N$ be the set of $n\le N$ with $n$ and $n+2$ prime and $n\gt\sqrt N$. For each odd prime $p\le\sqrt N$, $\mathcal N$ avoids the classes $0$ and $-2$ modulo $p$, so $\omega(p)=2$, while for $p=2$ it avoids the class $0$, so $\omega(2)=1$. For odd squarefree $q$, since $\frac2{p-2}\ge\frac2{p-1}$,
+$$h(q)=\prod_{p\mid q}\frac2{p-2}\ge\prod_{p\mid q}\frac2{p-1}=\frac{2^{\omega(q)}}{\varphi(q)}.$$
+Since $\sum_{q\le Q,\,q\text{ odd}}\mu^2(q)\frac{2^{\omega(q)}}{\varphi(q)}\gg(\log Q)^2$, by comparison with the coefficients of $\zeta(s)^2$ near $s=1$, <a href="#t-arls">Theorem 8.6</a> with $Q=\sqrt N$ gives $|\mathcal N|\ll\frac{N}{(\log N)^2}$. The omitted $n\le\sqrt N$ number at most $\sqrt N$. This is Brun's theorem in quantitative form, and summing by parts shows that $\sum1/p$ over twin primes converges.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Check the hypothesis of <a href="#c-squares">Corollary 8.9</a> for the squares. Then show that using all odd squarefree $q\le\sqrt N$ in <a href="#t-arls">Theorem 8.6</a>, rather than only primes, improves the bound to $|\mathcal A|\ll\sqrt N$, which is sharp for the squares.</p></div>
+<details><summary>Solution</summary><div>
+<p>For an odd prime $p$, the squares modulo $p$ are $0$ and the $\frac{p-1}2$ nonzero quadratic residues, so they lie in exactly $\frac{p+1}2$ classes. In general $\mathcal A$ avoids $\omega(p)\ge\frac{p-1}2$ classes, and since $\frac{\omega}{p-\omega}$ increases with $\omega$, we get $h(p)\ge\frac{(p-1)/2}{(p+1)/2}=\frac{p-1}{p+1}$ for odd $p\le Q$. Let $f$ be the multiplicative function supported on odd squarefree integers with $f(p)=\frac{p-1}{p+1}$. Then $H\ge\sum_{q\le Q}f(q)$ when $Q\le\sqrt N$. Since $|f(p)-1|=\frac2{p+1}$, the series in Theorem 22.3 converges, so $f$ has a mean value $c=\prod_p(1-\frac1p)(1+\frac{f(p)}p)$, which is positive because every factor is positive (the factor at $2$ is $\frac12$). Hence $H\ge(c+o(1))Q$, and <a href="#t-arls">Theorem 8.6</a> with $Q=\sqrt N$ gives $|\mathcal A|\le\frac{(\pi+1)N}{(c+o(1))\sqrt N}\ll\sqrt N$. The squares up to $N$ number $\lfloor\sqrt N\rfloor$, so this is best possible up to the constant. The inverse large sieve problem asks whether sets attaining this bound must be essentially the values of a quadratic polynomial.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Compare <a href="#t-bt">Theorem 8.8</a> with the largest number of primes in an interval of length $N=1000$ starting at $M\le2\cdot10^6$, and with the Montgomery–Vaughan constant.</p></div>
+<details><summary>Solution</summary><div>
+<p>A direct count over all $M\le2\cdot10^6$ shows that the maximum of $\pi(M+1000)-\pi(M)$ is $168$, attained at $M=0$. <a href="#t-bt">Theorem 8.8</a> gives about $\frac{2\pi N}{\log N}\approx909.6$, ignoring the lower order factor. With the sharp constant $N-1+\delta^{-1}$ of the remark after <a href="#t-als">Theorem 8.2</a>, the same argument gives the Montgomery–Vaughan form $\pi(M+N)-\pi(M)\le\frac{2N}{\log N}$, here $289.5$, which is still far above $168$. The prime number theorem suggests about $\frac N{\log N}\approx145$ primes near the start. The factor $2$ in $\frac{2N}{\log N}$ is the parity barrier of sieve methods and has never been lowered to $2-\varepsilon$ for all $M$.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., rev. H. L. Montgomery, Springer GTM 74, 2000. <a href="https://doi.org/10.1007/978-1-4757-5927-3">doi:10.1007/978-1-4757-5927-3</a>.</li>
+<li id="b-gal67">[Gal67] P. X. Gallagher, The large sieve, <i>Mathematika</i> 14 (1967), 14–20.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, AMS Colloquium Publications 53, 2004. <a href="https://doi.org/10.1090/coll/053">doi:10.1090/coll/053</a>.</li>
+<li id="b-mon68">[Mon68] H. L. Montgomery, A note on the large sieve, <i>J. London Math. Soc.</i> 43 (1968), 93–98.</li>
+<li id="b-mon78">[Mon78] H. L. Montgomery, The analytic principle of the large sieve, <i>Bull. Amer. Math. Soc.</i> 84 (1978), 547–567. <a href="https://doi.org/10.1090/S0002-9904-1978-14497-8">doi:10.1090/S0002-9904-1978-14497-8</a>.</li>
+<li id="b-mv07">[MV07] H. L. Montgomery, R. C. Vaughan, <i>Multiplicative Number Theory I. Classical Theory</i>, Cambridge University Press, 2007. <a href="https://doi.org/10.1017/CBO9780511618314">doi:10.1017/CBO9780511618314</a>.</li>
+<li id="b-mv73">[MV73] H. L. Montgomery, R. C. Vaughan, The large sieve, <i>Mathematika</i> 20 (1973), 119–134.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+const NMAX=1012000;const SV=new Uint8Array(NMAX+1);SV[0]=SV[1]=1;for(let i=2;i*i<=NMAX;i++)if(!SV[i])for(let j=i*i;j<=NMAX;j+=i)SV[j]=1;
+const PI=new Int32Array(NMAX+1);for(let i=1;i<=NMAX;i++)PI[i]=PI[i-1]+(SV[i]?0:1);
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+/* ---------- 1. large sieve at Farey fractions ---------- */
+{
+  const get=canvas('lsCv');const N=400;const P=[];for(let n=2;n<=N;n++)if(!SV[n])P.push(n);const A2=P.length;
+  const Sabs=a=>{let re=0,im=0;for(const p of P){re+=Math.cos(2*Math.PI*p*a);im+=Math.sin(2*Math.PI*p*a)}return Math.hypot(re,im)};
+  const G=1600,GV=[];for(let k=0;k<=G;k++)GV.push(Sabs(k/G)/Math.sqrt(A2));
+  const fare=Q=>{const F=[];for(let q=1;q<=Q;q++)for(let b=1;b<=q;b++)if(gcd(b,q)===1)F.push([b/q,Sabs(b/q)]);return F};
+  const w=widget('lsCv',t=>{const Q=Math.max(1,Math.round(+$('lsQ').value*t));const [x,W,H]=get();const L=40,R=W-12,T=12,B=H-26;
+    const top=Math.sqrt(A2)*1.05;const PX=xmap(L,R,0,1),PY=xmap(B,T,0,top);
+    axes(x,L,R,T,B,[0,0.25,0.5,0.75,1].map(v=>[PX(v),String(v)]),[0,2,4,6,8].map(v=>[PY(v),String(v)]));
+    line(x,GV.map((v,k)=>[PX(k/G),PY(v)]),C.thm,1.3);
+    const F=fare(Q);let tot=0;x.fillStyle=C.def;for(const [a,s] of F){tot+=s*s;x.beginPath();x.arc(PX(a),PY(s/Math.sqrt(A2)),3,0,7);x.fill()}
+    $('lsOut').textContent=`Q = ${Q}: ${F.length} fractions; Σ|S(b/q)|²/‖a‖² = ${(tot/A2).toFixed(0)}; πN+Q² = ${(Math.PI*N+Q*Q).toFixed(0)}; N−1+Q² = ${N-1+Q*Q}`;
+  });
+  const play=()=>anim('ls',4000,t=>{w.t=t;w.draw(t)});$('lsPlay').onclick=play;$('lsQ').addEventListener('input',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. primes in windows ---------- */
+{
+  const get=canvas('btCv');const QM=400;const mu=new Int8Array(QM+1).fill(1),ph=new Int32Array(QM+1);
+  for(let i=0;i<=QM;i++)ph[i]=i;for(let p=2;p<=QM;p++)if(!SV[p]){for(let j=p;j<=QM;j+=p){mu[j]=-mu[j];ph[j]=ph[j]/p*(p-1)}for(let j=p*p;j<=QM;j+=p*p)mu[j]=0}
+  const bound=N=>{let H=0,best=1e18,bq=1;for(let Q=1;Q<=QM;Q++){if(mu[Q])H+=1/ph[Q];const b=(Math.PI*N+Q*Q)/H+PI[Q];if(Q>1&&b<best){best=b;bq=Q}}return[best,bq]};
+  const w=widget('btCv',t=>{const N=+$('btN').value;const [x,W,H]=get();const L=50,R=W-12,T=12,B=H-26;const MX=1e6;
+    const [bd,bq]=bound(N);const top=bd*1.08;const PX=xmap(L,R,0,MX),PY=xmap(B,T,0,top);
+    axes(x,L,R,T,B,[0,250000,500000,750000,1000000].map(v=>[PX(v),v.toLocaleString('en-US')]),[0,Math.round(bd/2),Math.round(bd)].map(v=>[PY(v),String(v)]));
+    line(x,[[L,PY(bd)],[R,PY(bd)]],C.def,2);const mv=2*N/Math.log(N);line(x,[[L,PY(mv)],[R,PY(mv)]],C.mute,1.5,[2,4]);
+    const dpts=[];for(let M=Math.max(3*N,100);M<=MX;M+=MX/400)dpts.push([PX(M),PY(N/Math.log(M))]);line(x,dpts,C.ink,1.2,[6,5]);
+    const K=Math.round(t*MX);const step=Math.max(1,Math.floor(N/4));let mx=0,mxM=0;const cols=new Map();
+    for(let M=0;M<=K;M+=step){const c=PI[M+N]-PI[M];if(c>mx){mx=c;mxM=M}const px=Math.round(PX(M));const e=cols.get(px);if(!e)cols.set(px,[c,c]);else{if(c<e[0])e[0]=c;if(c>e[1])e[1]=c}}
+    x.strokeStyle=C.thm;x.lineWidth=1.4;x.beginPath();for(const [c,[a,z]] of cols){x.moveTo(c,PY(a));x.lineTo(c,PY(z)+0.5)}x.stroke();
+    $('btOut').textContent=`largest count ${mx} (window at ${mxM.toLocaleString('en-US')}); bound ${bd.toFixed(1)} with Q = ${bq}; 2N/log N = ${(2*N/Math.log(N)).toFixed(1)}`;
+  });
+  const play=()=>anim('bt',5000,t=>{w.t=t;w.draw(t)});$('btPlay').onclick=play;$('btN').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

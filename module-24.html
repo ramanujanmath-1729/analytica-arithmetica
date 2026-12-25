@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 24</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 24: probabilistic number theory, additive functions, the Turán-Kubilius inequality, the Hardy-Ramanujan theorem, the Erdős-Kac theorem and the Erdős-Wintner theorem, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md on"><a href="module-24.html#start"><b>24</b>Probabilistic number theory</a><ol id="toc"></ol></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md"><a href="module-32.html"><b>32</b>Higher rank</a></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 24</p>
+<h1>Probabilistic Number Theory</h1>
+
+</div>
+<p class="lede">For a randomly chosen integer $n\le x$, the events "$p$ divides $n$" for different primes $p$ are nearly independent, each with probability about $1/p$. Probabilistic number theory makes this heuristic precise. The number of prime factors $\omega(n)$ then behaves like a sum of independent Bernoulli variables, with mean and variance $\log\log x$, and after normalisation it follows the Gaussian law, which is the Erdős–Kac theorem.</p>
+<p>The key inequality is that of Turán and Kubilius, a variance bound for additive functions that we prove in full. It yields the Hardy–Ramanujan theorem at once. We then prove the Erdős–Kac theorem by the method of moments and the Erdős–Wintner criterion for an additive function to have a limiting distribution, and extend the Gaussian law to all strongly additive functions with bounded values at primes. The chapter closes with large deviation bounds for $\omega(n)$, obtained by Rankin's trick, and with Elliott's dual form of the Turán–Kubilius inequality.</p>
+<p><i>Prerequisites.</i> Mertens' theorems (<a href="module-01.html#t-mertens">Theorem 1.16</a>), and elementary probability, the method of moments in particular.</p>
+</section>
+
+<!-- 24.1 -->
+<section class="sec" id="tk" data-t="The Turán–Kubilius inequality">
+<h2><span class="num">24.1</span>The Turán–Kubilius inequality</h2>
+
+<div class="box def" id="d-add"><div class="bar"><span class="hd"><b>Definition 24.1</b> (Additive functions)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.3]</a><a class="cite" href="#b-ell79">[Ell79, Ch. 4]</a></span></div><div class="bd">
+<p>A function $f\colon\mathbb N\to\mathbb C$ is <b>additive</b> if $f(mn)=f(m)+f(n)$ whenever $\gcd(m,n)=1$, and <b>strongly additive</b> if moreover $f(p^k)=f(p)$ for every prime power, so that $f(n)=\sum_{p\mid n}f(p)$. The function $\omega(n)$, the number of distinct prime factors of $n$, is strongly additive, and $\Omega(n)$, the number of prime factors counted with multiplicity, and $\log n$ are additive.</p></div></div>
+
+<p>For a strongly additive $f$ and $x\ge2$, define the expected value and the variance proxy
+$$A_f(x)=\sum_{p\le x}\frac{f(p)}p,\qquad B_f(x)^2=\sum_{p\le x}\frac{|f(p)|^2}p.$$
+If the events $p\mid n$ were exactly independent with probability $1/p$, then $f(n)$ would have mean $A_f(x)$ and variance $\sum_p|f(p)|^2\frac1p(1-\frac1p)\le B_f(x)^2$.</p>
+
+<div class="box thm" id="t-tk"><div class="bar"><span class="hd"><b>Theorem 24.2</b> (The Turán–Kubilius inequality, 1934, 1956)</span><span class="src"><a class="cite" href="#b-tur34">[Tur34]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.3]</a><a class="cite" href="#b-ell79">[Ell79, Ch. 4]</a></span></div><div class="bd">
+<p>There is an absolute constant $C$ such that, for every strongly additive function $f$ and every $x\ge2$,
+$$\sum_{n\le x}\bigl|f(n)-A_f(x)\bigr|^2\le C\,x\,B_f(x)^2.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Only the values $f(p)$ with $p\le x$ matter for $n\le x$, so we may assume that $f(p)=0$ for $p\gt x$. Split $f=f_1+f_2$, where $f_1(p)=f(p)$ for $p\le\sqrt x$ and $f_1(p)=0$ otherwise, and $f_2=f-f_1$. Then $A_f=A_{f_1}+A_{f_2}$, and by $|a+b|^2\le2|a|^2+2|b|^2$ it suffices to prove the inequality for $f_1$ and $f_2$ separately, with $B_{f_j}\le B_f$.</p>
+<p><i>Step 1. Small primes as a bilinear form.</i> For $p\le\sqrt x$ put $c_p(n)=\mathbf 1_{p\mid n}-\frac1p$. Then $f_1(n)-A_{f_1}(x)=\sum_{p\le\sqrt x}f(p)c_p(n)$, and
+$$\sum_{n\le x}|f_1(n)-A_{f_1}(x)|^2=\sum_{p,q\le\sqrt x}f(p)\overline{f(q)}M(p,q),\qquad M(p,q)=\sum_{n\le x}c_p(n)c_q(n).$$</p>
+<p><i>Step 2. The entries.</i> Write $\lfloor y\rfloor=y-\{y\}$. For $p=q$,
+$$M(p,p)=\Bigl\lfloor\frac xp\Bigr\rfloor\Bigl(1-\frac2p\Bigr)+\frac{\lfloor x\rfloor}{p^2}\le\frac xp.$$
+For $p\ne q$, the number of $n\le x$ divisible by both is $\lfloor x/pq\rfloor$, so
+$$M(p,q)=\Bigl\lfloor\frac x{pq}\Bigr\rfloor-\frac1q\Bigl\lfloor\frac xp\Bigr\rfloor-\frac1p\Bigl\lfloor\frac xq\Bigr\rfloor+\frac{\lfloor x\rfloor}{pq}.$$
+Replacing each $\lfloor y\rfloor$ by $y$ changes the right side by at most $1+\frac1q+\frac1p+\frac1{pq}\le3$, and after the replacement it equals $\frac x{pq}-\frac x{pq}-\frac x{pq}+\frac x{pq}=0$. Hence $|M(p,q)|\le3$.</p>
+<p><i>Step 3. Summing.</i> Therefore, by the Cauchy–Schwarz inequality,
+$$\begin{aligned}\sum_{n\le x}|f_1(n)-A_{f_1}(x)|^2&\le x\sum_{p\le\sqrt x}\frac{|f(p)|^2}p+3\Bigl(\sum_{p\le\sqrt x}|f(p)|\Bigr)^2\\&\le xB_f(x)^2+3\sum_{p\le\sqrt x}\frac{|f(p)|^2}p\cdot\sum_{p\le\sqrt x}p\le4xB_f(x)^2,\end{aligned}$$
+since $\sum_{p\le\sqrt x}p\le(\sqrt x)^2=x$.</p>
+<p><i>Step 4. Large primes.</i> An integer $n\le x$ has at most one prime factor $p\gt\sqrt x$, so $f_2(n)=f(p)$ if there is such a $p$, and $f_2(n)=0$ otherwise. Hence
+$$\sum_{n\le x}|f_2(n)|^2=\sum_{\sqrt x\lt p\le x}|f(p)|^2\Bigl\lfloor\frac xp\Bigr\rfloor\le xB_f(x)^2.$$
+By the Cauchy–Schwarz inequality and Mertens' theorem, $|A_{f_2}(x)|^2\le B_f(x)^2\sum_{\sqrt x\lt p\le x}\frac1p\le c_0B_f(x)^2$, with an absolute constant $c_0$, because $\sum_{\sqrt x\lt p\le x}\frac1p=\log2+O(1/\log x)$. So
+$$\sum_{n\le x}|f_2(n)-A_{f_2}(x)|^2\le2\sum_{n\le x}|f_2(n)|^2+2x|A_{f_2}(x)|^2\le(2+2c_0)xB_f(x)^2.$$</p>
+<p><i>Step 5. Conclusion.</i> Combining Steps 3 and 4 with the opening remark gives the theorem with $C=2(4+2+2c_0)$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="c-hr"><div class="bar"><span class="hd"><b>Corollary 24.3</b> (Hardy and Ramanujan, 1917)</span><span class="src"><a class="cite" href="#b-hr17">[HR17]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.3]</a><a class="cite" href="#b-hw08">[HW08, §22.11]</a></span></div><div class="bd">
+<p>For $x\ge3$ and $\xi\gt0$,
+$$\#\bigl\{n\le x\colon|\omega(n)-\log\log x|\gt\xi\sqrt{\log\log x}\bigr\}\ll\frac x{\xi^2}.$$
+In particular $\omega(n)=(1+o(1))\log\log n$ for all $n$ outside a set of density zero, so that $\omega$ has <b>normal order</b> $\log\log n$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Apply <a href="#t-tk">Theorem 24.2</a> to $f=\omega$, for which $f(p)=1$. Then $A_f(x)=B_f(x)^2=\sum_{p\le x}\frac1p=\log\log x+O(1)$ by Mertens' theorem, so
+$$\sum_{n\le x}(\omega(n)-\log\log x)^2\le2\sum_{n\le x}(\omega(n)-A_f(x))^2+O(x)\ll x\log\log x.$$
+Each $n$ in the set contributes more than $\xi^2\log\log x$ to the left side, which gives the bound. For the second statement, take $\xi=(\log\log x)^{1/4}$, and note that $\log\log n=\log\log x+O(1)$ for $\sqrt x\lt n\le x$. <span class="qed">∎</span></p></div></details></div>
+
+<p>A typical integer near $10^{100}$ thus has about $\log\log10^{100}\approx5.4$ distinct prime factors, a number that surprises most people on first encounter.</p>
+
+<div class="box rem" id="ex-24-1-1"><div class="bar"><span class="hd"><b>Example</b> (Mean and variance of omega)</span></div><div class="bd"><p>For $f=\omega$ we have $A_\omega(x)=B_\omega(x)^2=\sum_{p\le x}\frac1p$. At $x=10^6$ this is $2.887$, while the actual mean of $\omega(n)$ over $n\le10^6$ is $2.854$ and the variance is $0.981$. The ratio $\frac1{xB^2}\sum_{n\le x}(\omega(n)-A)^2$ equals $0.340$, so <a href="#t-tk">Theorem 24.2</a> holds here with plenty of room.</p></div></div>
+<div class="box rem" id="ex-24-1-2"><div class="bar"><span class="hd"><b>Example</b> (The same at ten million)</span></div><div class="bd"><p>At $x=10^7$, $\sum_{p\le x}\frac1p\approx3.041$, the mean of $\omega$ is $3.013$, and the variance is $1.103$, compared with $\log\log x\approx2.780$. The variance is much smaller than $\log\log x$ at this height because $\sum_p\frac1{p^2}$ and other constants matter when $\log\log x$ is so small.</p></div></div>
+<div class="box exr" id="sx-24-1-1"><div class="bar"><span class="hd"><b>Exercise 24.1.1</b></span></div><div class="bd"><p>Show that $\sum_{n\le x}\omega(n)=xA_\omega(x)+O(x/\log x)$.</p></div>
+<details><summary>Solution</summary><div><p>Exchanging sums, $\sum_{n\le x}\omega(n)=\sum_{p\le x}\lfloor x/p\rfloor=x\sum_{p\le x}\frac1p+O(\pi(x))$, and $\pi(x)\ll x/\log x$.</p></div></details></div>
+<div class="box exr" id="sx-24-1-2"><div class="bar"><span class="hd"><b>Exercise 24.1.2</b></span></div><div class="bd"><p>Deduce <a href="#c-hr">Corollary 24.3</a> from <a href="#t-tk">Theorem 24.2</a>.</p></div>
+<details><summary>Solution</summary><div><p>With $f=\omega$, $A_\omega(x)=\log\log x+O(1)$ and $B_\omega(x)^2=\log\log x+O(1)$. If $|\omega(n)-\log\log x|\gt\xi\sqrt{\log\log x}$, then $|\omega(n)-A_\omega(x)|\gt\frac\xi2\sqrt{\log\log x}$ for $\xi$ larger than a constant, and Chebyshev's inequality with <a href="#t-tk">Theorem 24.2</a> bounds the number of such $n$ by $\frac{4Cx\log\log x}{\xi^2\log\log x}\ll\frac x{\xi^2}$. For small $\xi$ the bound $x$ is trivial.</p></div></details></div>
+<div class="box exr" id="sx-24-1-3"><div class="bar"><span class="hd"><b>Exercise 24.1.3</b></span></div><div class="bd"><p>Apply <a href="#t-tk">Theorem 24.2</a> to $f(n)=\log\operatorname{rad}(n)=\sum_{p\mid n}\log p$. What does it say?</p></div>
+<details><summary>Solution</summary><div><p>Here $A_f(x)=\sum_{p\le x}\frac{\log p}p=\log x+O(1)$ and $B_f(x)^2=\sum_{p\le x}\frac{\log^2p}p\sim\frac12\log^2x$. So $\log\operatorname{rad}(n)=\log x+O(\xi\log x)$ outside $O(x/\xi^2)$ exceptions. This only says that $\operatorname{rad}(n)$ is usually not much smaller than a power of $x$, since a few large primes dominate $f$.</p></div></details></div>
+</section>
+
+<!-- 24.2 -->
+<section class="sec" id="ek" data-t="The Erdős–Kac theorem">
+<h2><span class="num">24.2</span>The Erdős–Kac theorem</h2>
+
+<p>The Hardy–Ramanujan theorem says that $\omega(n)-\log\log n$ is usually of size at most a large multiple of $\sqrt{\log\log n}$. Erdős and Kac found the exact distribution at this scale, the Gaussian law predicted by the central limit theorem for the model in which $p\mid n$ are independent events.</p>
+
+<div class="box thm" id="t-ek"><div class="bar"><span class="hd"><b>Theorem 24.4</b> (Erdős and Kac, 1939)</span><span class="src"><a class="cite" href="#b-ek40">[EK40]</a><a class="cite" href="#b-gs07">[GS07]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a></span></div><div class="bd">
+<p>For every real $u$,
+$$\lim_{x\to\infty}\frac1x\#\Bigl\{n\le x\colon\frac{\omega(n)-\log\log x}{\sqrt{\log\log x}}\le u\Bigr\}=\frac1{\sqrt{2\pi}}\int_{-\infty}^ue^{-v^2/2}\,dv.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $L=\log\log x$, and let $z=x^{1/\log L}$, so that $\log x/\log z=\log L$.</p>
+<p><i>Step 1. Truncation.</i> Let $\omega_z(n)$ count the distinct primes $p\le z$ dividing $n$. An integer $n\le x$ has at most $\log x/\log z=\log L$ prime factors larger than $z$, so $0\le\omega(n)-\omega_z(n)\le\log L=o(\sqrt L)$. Moreover, $\mu_z=\sum_{p\le z}\frac1p=\log\log z+O(1)=L-\log\log L+O(1)$ by Mertens' theorem, and similarly $\sigma_z^2=\sum_{p\le z}\frac1p(1-\frac1p)=L+O(\log\log L)$. Hence it suffices to prove that $(\omega_z(n)-\mu_z)/\sigma_z$ is asymptotically Gaussian, since the differences between the two normalisations are $o(1)$ uniformly in $n\le x$.</p>
+<p><i>Step 2. The probabilistic model.</i> Let $(X_p)_{p\le z}$ be independent random variables with $\mathbb P(X_p=1)=\frac1p$ and $\mathbb P(X_p=0)=1-\frac1p$, and let $S=\sum_{p\le z}X_p$, which has mean $\mu_z$ and variance $\sigma_z^2\to\infty$. Since the summands $X_p-\frac1p$ are bounded by $1$, all cumulants of $(S-\mu_z)/\sigma_z$ of order $k\ge3$ are at most $\sigma_z^2/\sigma_z^k\to0$ in absolute value, because the $k$-th cumulant of a sum of independent variables is the sum of their $k$-th cumulants, each bounded by a constant $c_k$ times the variance of a Bernoulli variable. Hence every moment $\mathbb E\bigl((S-\mu_z)/\sigma_z\bigr)^k$ tends to the Gaussian moment $m_k$, which is $0$ for odd $k$ and $(k-1)(k-3)\cdots1$ for even $k$.</p>
+<p><i>Step 3. Comparing moments.</i> Fix $k\ge1$. Writing $c_p(n)=\mathbf 1_{p\mid n}-\frac1p$, we have
+$$\frac1x\sum_{n\le x}(\omega_z(n)-\mu_z)^k=\sum_{p_1,\ldots,p_k\le z}\frac1x\sum_{n\le x}\prod_{i=1}^kc_{p_i}(n).$$
+Expanding the product gives at most $2^k$ terms, each of the form $\pm\beta\,\mathbf 1_{d\mid n}$, where $d$ is the product of the distinct primes in a subset of $\{p_1,\ldots,p_k\}$ and $0\lt\beta\le1$. Since $\frac1x\#\{n\le x\colon d\mid n\}=\frac1d+O(\frac1x)$ and $\mathbb P(\prod_{p\mid d}X_p=1)=\frac1d$, the inner average equals $\mathbb E\prod_ic'_{p_i}$ with $c'_p=X_p-\frac1p$, up to an error of at most $2^k/x$. Summing over the at most $z^k$ tuples,
+$$\frac1x\sum_{n\le x}(\omega_z(n)-\mu_z)^k=\mathbb E(S-\mu_z)^k+O\Bigl(\frac{2^kz^k}x\Bigr),$$
+and $z^k/x=x^{k/\log L-1}\to0$.</p>
+<p><i>Step 4. Conclusion.</i> Dividing by $\sigma_z^k$ and using Step 2, the $k$-th moment of $(\omega_z(n)-\mu_z)/\sigma_z$, for $n$ uniform in $[1,x]$, tends to $m_k$ for every $k$. The Gaussian distribution is determined by its moments, so by the method of moments the distributions converge to it, and Step 1 transfers the conclusion to $\omega$. <span class="qed">∎</span></p></div></details></div>
+
+<figure class="viz" data-title="The Gaussian law of prime factors">
+<canvas id="ekCv" height="320" aria-label="Histogram of the number of prime factors compared with Gaussian and Poisson laws"></canvas>
+<div class="ctl">law <select id="ekM"><option value="g" selected>Gaussian</option><option value="p">1 + Poisson</option></select><button class="pri" id="ekPlay">Grow N</button><span class="out" id="ekOut"></span></div>
+<figcaption><b>Figure 1.</b> The proportion of $n\le N$ with $\omega(n)=k$ (bars), as $N$ grows from $10^3$ to $2\cdot10^6$, compared with the Gaussian density of mean and variance $\log\log N$ (curve) or with the Poisson law of the same mean. The convergence in <a href="#t-ek">Theorem 24.4</a> is very slow, with error of order $1/\sqrt{\log\log N}$ by a theorem of Rényi and Turán, and at these heights $\log\log N$ is below $3$. The law of $1+P$, where $P$ is Poisson with parameter $\log\log N+B-1$ and $B\approx0.2615$ is Mertens' constant, has the right mean and the shape suggested by the Sathe–Selberg formula of the remark below. It fits noticeably better, and the readout gives the total variation distance of each law from the data.</figcaption>
+</figure>
+
+<div class="box thm" id="r-rt"><div class="bar"><span class="hd"><b>Remark</b> (Rate of convergence and finer laws)</span><span class="src"><a class="cite" href="#b-rt58">[RT58]</a><a class="cite" href="#b-ten15">[Ten15, Ch. II.6]</a></span></div><div class="bd">
+<p>Rényi and Turán proved in 1958 that the error in <a href="#t-ek">Theorem 24.4</a> is $O(1/\sqrt{\log\log x})$ uniformly in $u$, and that this is the true order. The Sathe–Selberg formula gives, uniformly for $1\le k\le(2-\varepsilon)\log\log x$, the asymptotic
+$$\#\{n\le x\colon\omega(n)=k\}\sim G\Bigl(\frac{k-1}{\log\log x}\Bigr)\frac x{\log x}\frac{(\log\log x)^{k-1}}{(k-1)!},$$
+where $G(z)=\frac1{\Gamma(z+1)}\prod_p\bigl(1+\frac z{p-1}\bigr)\bigl(1-\frac1p\bigr)^z$. For $k=1$ this is the Prime Number Theorem counting prime powers, and for $k$ near $\log\log x$ it is a Poisson law with a correction factor.</p></div></div>
+
+<div class="box rem" id="ex-24-2-1"><div class="bar"><span class="hd"><b>Example</b> (Slow convergence)</span></div><div class="bd"><p>At $x=10^7$, $\log\log x\approx2.78$, and the proportion of $n\le x$ with $\omega(n)\le\log\log x$, that is $\omega(n)\le2$, is $0.320$, while the Gaussian limit of <a href="#t-ek">Theorem 24.4</a> at $u=0$ is $\frac12$. The Rényi–Turán rate $1/\sqrt{\log\log x}\approx0.6$ explains the discrepancy. The integer valued $\omega$ also jumps by $1$, a full $0.6$ standard deviations.</p></div></div>
+<div class="box rem" id="ex-24-2-2"><div class="bar"><span class="hd"><b>Example</b> (An astronomically large x)</span></div><div class="bd"><p>For $x=10^{100}$, $\log\log x=\log230.26\approx5.44$, so <a href="#t-ek">Theorem 24.4</a> says a typical $n$ has $5.4\pm2.3$ prime factors. Numbers with $\omega(n)\ge10$ lie about $u=(10-5.44)/2.33\approx1.95$ standard deviations out, which the Gaussian puts at about $2.5\%$.</p></div></div>
+<div class="box exr" id="sx-24-2-1"><div class="bar"><span class="hd"><b>Exercise 24.2.1</b></span></div><div class="bd"><p>Explain the Kac heuristic, that $\omega(n)$ behaves like a sum of independent Bernoulli variables, and compute its mean and variance.</p></div>
+<details><summary>Solution</summary><div><p>Write $\omega(n)=\sum_{p\le x}\mathbf 1_{p\mid n}$. For $n$ uniform in $[1,x]$, $\mathbf 1_{p\mid n}$ has mean $\approx\frac1p$, and for distinct primes the events are nearly independent by the Chinese remainder theorem. The model sum has mean $\sum\frac1p$ and variance $\sum\frac1p(1-\frac1p)$, both $\log\log x+O(1)$, and the central limit theorem suggests <a href="#t-ek">Theorem 24.4</a>.</p></div></details></div>
+<div class="box exr" id="sx-24-2-2"><div class="bar"><span class="hd"><b>Exercise 24.2.2</b></span></div><div class="bd"><p>Show that in <a href="#t-ek">Theorem 24.4</a> one may replace $\log\log x$ by $\log\log n$.</p></div>
+<details><summary>Solution</summary><div><p>For $x/\log x\lt n\le x$, $0\le\log\log x-\log\log n\le-\log\bigl(1-\frac{\log\log x}{\log x}\bigr)\to0$. The $n\le x/\log x$ form a set of density $0$. So the two normalizations differ by $o(1)$ for almost all $n$, which does not change the limit.</p></div></details></div>
+<div class="box exr" id="sx-24-2-3"><div class="bar"><span class="hd"><b>Exercise 24.2.3</b></span></div><div class="bd"><p>Show that $\#\{n\le x\colon\omega(n)\gt2\log\log x\}=o(x)$ in two ways.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#c-hr">Corollary 24.3</a> with $\xi=\sqrt{\log\log x}$ the count is $O(x/\log\log x)$. By <a href="#t-ek">Theorem 24.4</a> the proportion is the Gaussian tail beyond $u=\sqrt{\log\log x}\to\infty$, which tends to $0$.</p></div></details></div>
+</section>
+
+<!-- 24.3 -->
+<section class="sec" id="ew" data-t="Limiting distributions">
+<h2><span class="num">24.3</span>Limiting distributions</h2>
+
+<p>The function $\omega$ needs a normalisation that grows with $x$. Other additive functions, such as $\log(\varphi(n)/n)$, have a distribution without any normalisation. A real additive function $f$ has a <b>limiting distribution</b> if there is a distribution function $F$ such that $\frac1x\#\{n\le x\colon f(n)\le u\}\to F(u)$ at every continuity point $u$ of $F$.</p>
+
+<div class="box thm" id="t-ew"><div class="bar"><span class="hd"><b>Theorem 24.5</b> (Erdős and Wintner, 1939)</span><span class="src"><a class="cite" href="#b-ew39">[EW39]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a><a class="cite" href="#b-ell79">[Ell79, Ch. 5]</a></span></div><div class="bd">
+<p>A real additive function $f$ has a limiting distribution if and only if the three series
+$$\sum_{|f(p)|\gt1}\frac1p,\qquad\sum_{|f(p)|\le1}\frac{f(p)}p,\qquad\sum_{|f(p)|\le1}\frac{f(p)^2}p$$
+converge. In that case the limiting distribution is the law of the almost surely convergent random series $\sum_pY_p$, where the $Y_p$ are independent with $\mathbb P(Y_p=f(p^k))=\frac1{p^k}(1-\frac1p)$ for $k\ge0$, and it is continuous if and only if $\sum_{f(p)\ne0}\frac1p=\infty$.</p></div>
+<details><summary>Proof of sufficiency, and of one half of the continuity criterion</summary><div>
+<p>We prove that the three series imply the limiting distribution, with the stated limit law, and that the limit has an atom when $\sum_{f(p)\ne0}\frac1p\lt\infty$. Two results are taken from the literature. Kolmogorov's three series theorem [Bil95, §22] gives the almost sure convergence of $\sum_pY_p$. The necessity of the three series, which rests on a lower bound of Turán–Kubilius type and an analysis of characteristic functions, and the converse half of the continuity criterion, which is Lévy's theorem on the atoms of a convergent series of independent discrete random variables, are proved in [Ell79, Ch. 5] and [Ten15, Ch. III.4]. Write $\tau_1(y)=\sum_{p\gt y,\,|f(p)|\gt1}\frac1p$, $\tau_3(y)=\sum_{p\gt y,\,|f(p)|\le1}\frac{f(p)^2}p$, and $\tau_2(y)=\sup_{z\gt y}\bigl|\sum_{y\lt p\le z,\,|f(p)|\le1}\frac{f(p)}p\bigr|$. All three tend to $0$ as $y\to\infty$, by the convergence of the three series.</p>
+<p><i>Step 1. The random series.</i> We check Kolmogorov's three series for the variables $Y_p$, truncated at $1$. First, $\mathbb P(|Y_p|\gt1)\le\mathbf 1_{|f(p)|\gt1}\frac1p+\sum_{k\ge2}p^{-k}$, and $\sum_{k\ge2}p^{-k}\le\frac2{p^2}$, so $\sum_p\mathbb P(|Y_p|\gt1)$ converges. Next, $\mathbb E\bigl(Y_p\mathbf 1_{|Y_p|\le1}\bigr)=\mathbf 1_{|f(p)|\le1}\frac{f(p)}p\bigl(1-\frac1p\bigr)+O(p^{-2})$, whose sum over $p$ converges by the second series. Finally $\mathbb E\bigl(Y_p^2\mathbf 1_{|Y_p|\le1}\bigr)\le\mathbf 1_{|f(p)|\le1}\frac{f(p)^2}p+\frac2{p^2}$, whose sum converges by the third series. Hence $S=\sum_pY_p$ converges almost surely, and so $S_y=\sum_{p\le y}Y_p$ converges to $S$ in distribution as $y\to\infty$. Let $F$ be the distribution function of $S$.</p>
+<p><i>Step 2. Small primes.</i> Fix $y$, let $f_y(n)=\sum_{p^k\parallel n,\,p\le y}f(p^k)$, and let $P_y=\prod_{p\le y}p$. For a $y$-smooth integer $a$, the integers $n$ whose $y$-smooth part equals $a$ are the $n=am$ with $(m,P_y)=1$, and their number up to $x$ is $\frac xa\prod_{p\le y}(1-\frac1p)+O(2^{\pi(y)})$, by inclusion and exclusion over the divisors of $P_y$. Call this density $d(a)=\frac1a\prod_{p\le y}(1-\frac1p)$. Realise the model as $Y_p=f(p^{K_p})$, where the $K_p$ are independent with $\mathbb P(K_p=k)=p^{-k}(1-\frac1p)$ for $k\ge0$, and $f(1)=0$. Then $d(a)$ is exactly the probability that $K_p=k_p$ for each $p\le y$, where $a=\prod p^{k_p}$, and in that event $S_y=f(a)$. Since $\sum_{a}d(a)=1$, the $y$-smooth $a\gt A$ have total density $\sum_{a\gt A}d(a)$, which tends to $0$ as $A\to\infty$, and the set of $n\le x$ whose $y$-smooth part exceeds $A$ has at most $x\sum_{a\gt A}\frac1a$ elements. Since $f_y(n)=f(a)$ when $a$ is the $y$-smooth part of $n$, letting first $x\to\infty$ and then $A\to\infty$ shows that
+$$\lim_{x\to\infty}\frac1x\#\{n\le x\colon f_y(n)\le u\}=\mathbb P(S_y\le u)\qquad\text{for every real }u.$$</p>
+<p><i>Step 3. Large primes.</i> Let $r_y(n)=f(n)-f_y(n)$ and fix $\eta\gt0$. For $n\le x$, outside the integers divisible by $p^2$ for some $p\gt y$, of which there are at most $x\sum_{p\gt y}p^{-2}\le x/y$, and outside those divisible by some $p\gt y$ with $|f(p)|\gt1$, of which there are at most $x\tau_1(y)$, we have $r_y(n)=g(n)$, where $g$ is the strongly additive function with $g(p)=f(p)$ if $y\lt p\le x$ and $|f(p)|\le1$, and $g(p)=0$ otherwise. Here $|A_g(x)|\le\tau_2(y)$ and $B_g(x)^2\le\tau_3(y)$. If $y$ is so large that $\tau_2(y)\le\eta/2$, the Turán–Kubilius inequality (<a href="#t-tk">Theorem 24.2</a>) gives
+$$\#\{n\le x\colon|g(n)|\gt\eta\}\le\#\Bigl\{n\le x\colon|g(n)-A_g(x)|\gt\frac\eta2\Bigr\}\le\frac{4Cx\,\tau_3(y)}{\eta^2}.$$
+Hence $\delta(y,\eta)=\limsup_{x\to\infty}\frac1x\#\{n\le x\colon|r_y(n)|\gt\eta\}$ satisfies $\delta(y,\eta)\le\frac1y+\tau_1(y)+\frac{4C\tau_3(y)}{\eta^2}$, which tends to $0$ as $y\to\infty$.</p>
+<p><i>Step 4. Conclusion.</i> Let $u$ be a continuity point of $F$, and let $\eta\gt0$ be such that $u\pm\eta$ are also continuity points, which excludes only countably many $\eta$. Since $f(n)\le u$ implies $f_y(n)\le u+\eta$ or $|r_y(n)|\gt\eta$, Step 2 gives
+$$\limsup_{x\to\infty}\frac1x\#\{n\le x\colon f(n)\le u\}\le\mathbb P(S_y\le u+\eta)+\delta(y,\eta),$$
+and similarly the $\liminf$ is at least $\mathbb P(S_y\le u-\eta)-\delta(y,\eta)$. Letting $y\to\infty$, Steps 1 and 3 show that the $\limsup$ is at most $F(u+\eta)$ and the $\liminf$ at least $F(u-\eta)$. Letting $\eta\to0$ and using the continuity of $F$ at $u$ proves that $f$ has the limiting distribution $F$.</p>
+<p><i>Step 5. Atoms.</i> Suppose that $\sum_{f(p)\ne0}\frac1p\lt\infty$. Then $\mathbb P(Y_p\ne0)\le\frac1p$ when $f(p)\ne0$ and $\mathbb P(Y_p\ne0)\le\frac2{p^2}$ when $f(p)=0$, so $\sum_p\mathbb P(Y_p\ne0)\lt\infty$, and each $\mathbb P(Y_p\ne0)\le\frac12$. By independence, $\mathbb P(S=0)\ge\prod_p\bigl(1-\mathbb P(Y_p\ne0)\bigr)\gt0$, so $F$ has a jump at $0$ and is not continuous. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $f(n)=\log(\varphi(n)/n)=\sum_{p\mid n}\log(1-\frac1p)$ one has $|f(p)|\le1$ for all $p$, $f(p)=-\frac1p+O(p^{-2})$, so all three series converge, and $\sum_{f(p)\ne0}\frac1p=\infty$. Hence $\varphi(n)/n$ has a continuous limiting distribution, a theorem of Schoenberg (1928), shown in Figure 2.</p>
+
+<figure class="viz" data-title="The distribution of φ(n)/n">
+<canvas id="phCv" height="300" aria-label="Distribution function of phi of n over n"></canvas>
+<div class="ctl">function <select id="phF"><option value="phi" selected>φ(n)/n</option><option value="sig">n/σ(n)</option></select><button class="pri" id="phPlay">Grow N</button><span class="out" id="phOut"></span></div>
+<figcaption><b>Figure 2.</b> The empirical distribution function $u\mapsto\frac1N\#\{n\le N\colon\varphi(n)/n\le u\}$, as $N$ grows from $10^2$ to $10^6$, with earlier curves lighter. The curves converge to the continuous distribution function of <a href="#t-ew">Theorem 24.5</a>. The steep rises at $\frac13$, $\frac12$ and $\frac23$ come from integers whose small prime factors are only $2$ or $3$, for which $\varphi(n)/n$ lies just below $\frac13$, $\frac12$ or $\frac23$. They are not jumps, since the limit is continuous, but the limit function is very steep there, and the mean of the limit law is $\frac6{\pi^2}\approx0.608$ by <a href="module-22.html#t-wintner">Theorem 22.3</a>. The option $n/\sigma(n)$ shows the analogous distribution for the sum of divisors function $\sigma$.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-24-3-1"><div class="bar"><span class="hd"><b>Example</b> (The distribution of phi of n over n)</span></div><div class="bd"><p>The function $f(n)=\log(\varphi(n)/n)$ is strongly additive with $f(p)=\log(1-\frac1p)\approx-\frac1p$, and all three series of <a href="#t-ew">Theorem 24.5</a> converge. So $\varphi(n)/n$ has a limiting distribution. Over $n\le10^6$, the proportion with $\varphi(n)/n\le\frac12$ is $0.5111$, the even numbers giving $\frac12$ and odd multiples of $105$ and similar contributing the rest, since $\frac23\cdot\frac45\cdot\frac67\approx0.457$.</p></div></div>
+<div class="box rem" id="ex-24-3-2"><div class="bar"><span class="hd"><b>Example</b> (Omega has no limiting distribution)</span></div><div class="bd"><p>For $f=\omega$, $f(p)=1$ and the second series $\sum_p\frac1p$ diverges. So $\omega$ has no limiting distribution, consistent with <a href="#t-ek">Theorem 24.4</a>, where $\omega$ must be centred by $\log\log x$ and scaled by $\sqrt{\log\log x}$ to obtain a limit.</p></div></div>
+<div class="box exr" id="sx-24-3-1"><div class="bar"><span class="hd"><b>Exercise 24.3.1</b></span></div><div class="bd"><p>Show that the mean of the limiting distribution of $\log(\varphi(n)/n)$ is $\sum_p\frac1p\log(1-\frac1p)$, and check it numerically.</p></div>
+<details><summary>Solution</summary><div><p>The limiting law is that of $\sum_pf(p)Z_p$ with $Z_p$ independent Bernoulli of parameter $\frac1p$, whose mean is $\sum_p\frac{f(p)}p$, absolutely convergent here. Numerically this is $\approx-0.580058$, and the average of $\log(\varphi(n)/n)$ over $n\le10^6$ is $-0.580058$.</p></div></details></div>
+<div class="box exr" id="sx-24-3-2"><div class="bar"><span class="hd"><b>Exercise 24.3.2</b></span></div><div class="bd"><p>Let $f(p)=1$ for $p\equiv1\pmod4$, $f(p)=-1$ for $p\equiv3\pmod4$, and $f(2)=0$. Does $f$ have a limiting distribution?</p></div>
+<details><summary>Solution</summary><div><p>The first series is empty. The second $\sum_p\frac{f(p)}p$ converges by the prime number theorem for arithmetic progressions. The third $\sum_p\frac{f(p)^2}p$ is $\sum_{p\gt2}\frac1p$, which diverges. So by <a href="#t-ew">Theorem 24.5</a> there is no limiting distribution, although the mean stays bounded.</p></div></details></div>
+<div class="box exr" id="sx-24-3-3"><div class="bar"><span class="hd"><b>Exercise 24.3.3</b></span></div><div class="bd"><p>Show that $\log(\sigma(n)/n)$ has a limiting distribution.</p></div>
+<details><summary>Solution</summary><div><p>It is additive, with $f(p^k)=\log(1+p^{-1}+\cdots+p^{-k})$, but not strongly additive. Its strongly additive part has $f(p)=\log(1+\frac1p)\in(0,\frac1p)$, so the three series converge. The difference from the strongly additive function is supported on $n$ with $p^2\mid n$ and is at most $\sum_{p^2\mid n}\frac1{p^2}$ in size, which tends to $0$ in density as the prime grows, so the limiting distribution exists.</p></div></details></div>
+</section>
+
+<!-- 24.4 -->
+<section class="sec" id="clt" data-t="Central limit theorems">
+<h2><span class="num">24.4</span>The central limit theorem for additive functions</h2>
+
+<p>The moment method of <a href="#t-ek">Theorem 24.4</a> is not special to $\omega$. Kubilius and Shapiro showed in the 1950s that every strongly additive function with bounded values at primes and unbounded variance satisfies the same Gaussian law. The only new ingredient is a bound for the cumulants of the model variables, which we isolate first. Recall that the cumulants $\kappa_k(Z)$ of a bounded random variable $Z$ are defined by $\log\mathbb Ee^{tZ}=\sum_{k\ge1}\kappa_k(Z)\frac{t^k}{k!}$ near $t=0$, that $\kappa_k(Z+W)=\kappa_k(Z)+\kappa_k(W)$ for independent $Z,W$, that $\kappa_k(cZ+b)=c^k\kappa_k(Z)$ for $k\ge2$, and that the $k$-th moment is a fixed polynomial in $\kappa_1,\ldots,\kappa_k$. The standard Gaussian law has $\kappa_2=1$ and all other cumulants zero.</p>
+
+<div class="box lem" id="l-cum"><div class="bar"><span class="hd"><b>Lemma 24.6</b> (Cumulants of a Bernoulli variable)</span><span class="src"><a class="cite" href="#b-gs07">[GS07]</a><a class="cite" href="#b-ell80">[Ell80]</a></span></div><div class="bd">
+<p>Let $Z$ take the value $1$ with probability $q\le\frac12$ and $0$ otherwise. Then $|\kappa_k(Z)|\le13\,k!\,q$ for every $k\ge1$.</p></div>
+<details><summary>Proof</summary><div>
+<p>The cumulant generating function is $K(t)=\log(1+w)$ with $w=q(e^t-1)$. For complex $|t|\le1$ we have $|e^t-1|\le\sum_{j\ge1}\frac1{j!}=e-1$, so $|w|\le\frac{e-1}2\lt0.86$. Hence $K$ is analytic in the closed unit disc, with
+$$|K(t)|\le\sum_{j\ge1}\frac{|w|^j}j\le\frac{|w|}{1-|w|}\le\frac{(e-1)q}{0.14}\le13q.$$
+Cauchy's estimate on the circle $|t|=1$ gives $|\kappa_k(Z)|=|K^{(k)}(0)|\le k!\max_{|t|=1}|K(t)|\le13\,k!\,q$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-ks"><div class="bar"><span class="hd"><b>Theorem 24.7</b> (Kubilius and Shapiro, 1956)</span><span class="src"><a class="cite" href="#b-kub64">[Kub64]</a><a class="cite" href="#b-ell80">[Ell80]</a><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a></span></div><div class="bd">
+<p>Let $f$ be a real strongly additive function with $|f(p)|\le1$ for every prime $p$, and suppose that $B_f(x)\to\infty$. Then for every real $u$,
+$$\lim_{x\to\infty}\frac1x\#\Bigl\{n\le x\colon\frac{f(n)-A_f(x)}{B_f(x)}\le u\Bigr\}=\frac1{\sqrt{2\pi}}\int_{-\infty}^ue^{-v^2/2}\,dv.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $A=A_f(x)$ and $B=B_f(x)$, and note that $B^2\le\sum_{p\le x}\frac1p\le\log\log x+1$ for large $x$.</p>
+<p><i>Step 1. Truncation.</i> Let $\varepsilon=B^{-1/2}$ and $z=x^\varepsilon$, so that $\log z\ge\log x/(\log\log x+1)^{1/4}\to\infty$. Let $f_z(n)=\sum_{p\mid n,\,p\le z}f(p)$, and let $A_z$ and $B_z$ be $A_f(z)$ and $B_f(z)$. An integer $n\le x$ has at most $\log x/\log z=\varepsilon^{-1}=B^{1/2}$ prime factors exceeding $z$, so $|f(n)-f_z(n)|\le B^{1/2}$. By Mertens' theorem $\sum_{z\lt p\le x}\frac1p=\log\frac1\varepsilon+O(1)=\frac12\log B+O(1)$, and hence
+$$|A-A_z|\le\tfrac12\log B+O(1),\qquad0\le B^2-B_z^2\le\tfrac12\log B+O(1).$$
+Both are $o(B)$, the second even $o(B^2)$. Let $\sigma^2=\sum_{p\le z}\frac{f(p)^2}p\bigl(1-\frac1p\bigr)=B_z^2+O(1)$, so that $\sigma\sim B$. Then $\frac{f(n)-A}B=\frac\sigma B\cdot\frac{f_z(n)-A_z}\sigma+o(1)$ uniformly for $n\le x$, and since the Gaussian distribution function is continuous it suffices to prove that $(f_z(n)-A_z)/\sigma$ is asymptotically Gaussian.</p>
+<p><i>Step 2. The model.</i> Let $(X_p)_{p\le z}$ be independent, with $\mathbb P(X_p=1)=\frac1p$ and $\mathbb P(X_p=0)=1-\frac1p$, and let $S=\sum_{p\le z}f(p)(X_p-\frac1p)$. Then $\kappa_1(S)=0$ and $\kappa_2(S)=\sigma^2$. For $k\ge3$, by additivity, homogeneity, <a href="#l-cum">Lemma 24.6</a>, and $|f(p)|^k\le f(p)^2$,
+$$|\kappa_k(S)|\le\sum_{p\le z}|f(p)|^k|\kappa_k(X_p)|\le13\,k!\sum_{p\le z}\frac{f(p)^2}p=13\,k!\,B_z^2.$$
+Hence $\kappa_k(S/\sigma)\ll_kB_z^2/\sigma^k\to0$ for each $k\ge3$, and since moments are polynomials in cumulants, $\mathbb E(S/\sigma)^k\to m_k$, the $k$-th Gaussian moment.</p>
+<p><i>Step 3. Comparing moments.</i> Exactly as in Step 3 of the proof of <a href="#t-ek">Theorem 24.4</a>, with the weights $f(p_1)\cdots f(p_k)$ of absolute value at most $1$ inserted,
+$$\frac1x\sum_{n\le x}\bigl(f_z(n)-A_z\bigr)^k=\mathbb ES^k+O\Bigl(\frac{(2z)^k}x\Bigr),$$
+and $(2z)^k/x=2^kx^{k\varepsilon-1}\to0$ for each fixed $k$, since $\varepsilon\to0$.</p>
+<p><i>Step 4. Conclusion.</i> Dividing by $\sigma^k$, Steps 2 and 3 show that every moment of $(f_z(n)-A_z)/\sigma$, for $n$ uniform in $[1,x]$, tends to the corresponding Gaussian moment. Since the Gaussian law is determined by its moments, the method of moments [Bil95, §30] gives convergence in distribution, and Step 1 completes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<p>For $f=\omega$, <a href="#t-ks">Theorem 24.7</a> is <a href="#t-ek">Theorem 24.4</a>. For $f(p)=\mathbf 1_{p\equiv1\bmod4}$, the number of prime factors $p\equiv1\pmod4$ of $n$ is asymptotically Gaussian with mean and variance $\frac12\log\log x$, by the Prime Number Theorem for arithmetic progressions. The theorem also extends to $\Omega$, which is additive but not strongly additive.</p>
+
+<div class="box cor" id="c-ekOmega"><div class="bar"><span class="hd"><b>Corollary 24.8</b> (The Erdős–Kac theorem for $\Omega$)</span><span class="src"><a class="cite" href="#b-ten15">[Ten15, Ch. III.4]</a><a class="cite" href="#b-ell80">[Ell80]</a></span></div><div class="bd">
+<p>For every real $u$,
+$$\lim_{x\to\infty}\frac1x\#\Bigl\{n\le x\colon\frac{\Omega(n)-\log\log x}{\sqrt{\log\log x}}\le u\Bigr\}=\frac1{\sqrt{2\pi}}\int_{-\infty}^ue^{-v^2/2}\,dv.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $L=\log\log x$. As in Exercise 1, $\sum_{n\le x}(\Omega(n)-\omega(n))\le x\sum_p\frac1{p(p-1)}\le x$, so by Markov's inequality the set $E$ of $n\le x$ with $\Omega(n)-\omega(n)\gt L^{1/4}$ has at most $xL^{-1/4}=o(x)$ elements. For $n\le x$ outside $E$,
+$$\frac{\omega(n)-L}{\sqrt L}\le\frac{\Omega(n)-L}{\sqrt L}\le\frac{\omega(n)-L}{\sqrt L}+L^{-1/4}.$$
+Fix $u$ and $\eta\gt0$. For large $x$ we have $L^{-1/4}\le\eta$, so the proportion of $n\le x$ with $(\Omega(n)-L)/\sqrt L\le u$ lies between the proportion with $(\omega(n)-L)/\sqrt L\le u-\eta$, minus $|E|/x$, and the proportion with $(\omega(n)-L)/\sqrt L\le u$, plus $|E|/x$. By <a href="#t-ek">Theorem 24.4</a> these tend to $\Phi(u-\eta)$ and $\Phi(u)$, where $\Phi$ is the Gaussian distribution function, and letting $\eta\to0$ proves the corollary. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box rem" id="ex-24-4-1"><div class="bar"><span class="hd"><b>Example</b> (Omega minus omega)</span></div><div class="bd"><p>On average $\Omega(n)-\omega(n)$ is bounded. Over $n\le10^6$ its mean is $0.77291$, while $\sum_p\frac1{p(p-1)}\approx0.77316$. This is why <a href="#c-ekOmega">Corollary 24.8</a> follows from <a href="#t-ek">Theorem 24.4</a>, the difference being negligible on the scale $\sqrt{\log\log x}$.</p></div></div>
+<div class="box rem" id="ex-24-4-2"><div class="bar"><span class="hd"><b>Example</b> (Cumulants of a fair coin)</span></div><div class="bd"><p>For $q=\frac12$ the Bernoulli cumulants are $\kappa_1=\frac12$, $\kappa_2=\frac14$, $\kappa_3=q(1-q)(1-2q)=0$, and $\kappa_4=q(1-q)(1-6q(1-q))=-\frac18$. <a href="#l-cum">Lemma 24.6</a> allows $|\kappa_4|\le13\cdot24\cdot\frac12=156$, very generous, but the point is the factor $q$, which makes $\sum_p|\kappa_k(Z_p)|$ comparable to $\sum_p\frac1p$.</p></div></div>
+<div class="box exr" id="sx-24-4-1"><div class="bar"><span class="hd"><b>Exercise 24.4.1</b></span></div><div class="bd"><p>Show that the Kubilius model variable $\sum_{p\le x}Z_p$, with $Z_p$ Bernoulli of parameter $\frac1p$, has variance $\sum_{p\le x}(\frac1p-\frac1{p^2})$.</p></div>
+<details><summary>Solution</summary><div><p>The $Z_p$ are independent and $\operatorname{Var}Z_p=\frac1p(1-\frac1p)$. Variances of independent variables add.</p></div></details></div>
+<div class="box exr" id="sx-24-4-2"><div class="bar"><span class="hd"><b>Exercise 24.4.2</b></span></div><div class="bd"><p>Let $\omega_1(n)$ count the prime factors $p\equiv1\pmod4$ of $n$. Show that $\omega_1$ satisfies a central limit theorem.</p></div>
+<details><summary>Solution</summary><div><p>It is strongly additive with $f(p)\in\{0,1\}$. By the prime number theorem in progressions $A_f(x)=\sum_{p\le x,\,p\equiv1(4)}\frac1p=\frac12\log\log x+O(1)$ and $B_f(x)^2$ is the same, which tends to infinity. <a href="#t-ks">Theorem 24.7</a> gives a Gaussian limit for $(\omega_1(n)-A_f(x))/B_f(x)$.</p></div></details></div>
+<div class="box exr" id="sx-24-4-3"><div class="bar"><span class="hd"><b>Exercise 24.4.3</b></span></div><div class="bd"><p>Deduce <a href="#c-ekOmega">Corollary 24.8</a> from <a href="#t-ek">Theorem 24.4</a>.</p></div>
+<details><summary>Solution</summary><div><p>We have $\sum_{n\le x}(\Omega(n)-\omega(n))=\sum_{p^k\le x,\,k\ge2}\lfloor x/p^k\rfloor\ll x$. So $\Omega(n)-\omega(n)\le\sqrt[4]{\log\log x}$ outside $O(x/\sqrt[4]{\log\log x})$ exceptions, and on the remaining $n$ the normalized values differ by $o(1)$, which does not affect the limiting distribution.</p></div></details></div>
+</section>
+
+<!-- 24.5 -->
+<section class="sec" id="ld" data-t="Large deviations">
+<h2><span class="num">24.5</span>Large deviations of $\omega(n)$</h2>
+
+<p>The Erdős–Kac theorem describes $\omega(n)$ at the scale $\sqrt{\log\log x}$ around its mean. How rare are integers with, say, $\omega(n)\ge\frac32\log\log n$? Chebyshev's inequality and <a href="#t-tk">Theorem 24.2</a> give only $O(x/\log\log x)$. Rankin's trick, applied to the generating function $\sum z^{\omega(n)}$, gives a power of $\log x$. The upper bound for sums of multiplicative functions that it needs is the following elementary inequality.</p>
+
+<div class="box lem" id="l-ht"><div class="bar"><span class="hd"><b>Lemma 24.9</b> (Sums of nonnegative multiplicative functions)</span><span class="src"><a class="cite" href="#b-ht88">[HT88, Ch. 0]</a></span></div><div class="bd">
+<p>Let $1\le A\lt2$, and let $g\ge0$ be multiplicative with $g(p^k)\le A^k$ for all primes $p$ and $k\ge1$. Then for $x\ge2$,
+$$\sum_{n\le x}g(n)\le C_A\frac x{\log x}\sum_{n\le x}\frac{g(n)}n,$$
+where $C_A$ depends only on $A$.</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Weighting by $\log n$.</i> Since $\log n=\sum_{p^k\parallel n}\log p^k$ and $g(p^km)=g(p^k)g(m)$ when $p\nmid m$,
+$$\sum_{n\le x}g(n)\log n=\sum_{\substack{p^km\le x\\p\nmid m}}g(p^k)g(m)\log p^k\le\sum_{m\le x}g(m)\sum_{p^k\le x/m}A^k\log p^k.$$</p>
+<p><i>Step 2. The prime power sum.</i> We claim that $\sum_{p^k\le y}A^k\log p^k\le c_Ay$ for $y\ge1$. The terms with $k=1$ contribute $A\vartheta(y)\le2A\,y\log 2$, by Chebyshev's bound. For $k\ge2$, let $K=\log y/\log2$ and $\beta=\log A/\log2\lt1$, so that only $k\le K$ occur, and the terms with a given $k$ contribute at most $kA^k\vartheta(y^{1/k})\le2kA^ky^{1/k}=2k\cdot2^{\beta k+K/k}$. The exponent $\beta k+K/k$ is a convex function of $k$, so on $2\le k\le K$ it is at most the larger of $2\beta+\frac K2$ and $\beta K+1$, which is at most $(1-\eta)K+2$ with $\eta=\min(\frac12,1-\beta)\gt0$. So these terms total at most $8K^2y^{1-\eta}\ll_Ay$, which proves the claim.</p>
+<p><i>Step 3. Removing the logarithm.</i> By Steps 1 and 2, $\sum_{n\le x}g(n)\log n\le c_Ax\sum_{m\le x}g(m)/m$. Since $\log(x/n)\le x/n$,
+$$\log x\sum_{n\le x}g(n)=\sum_{n\le x}g(n)\log n+\sum_{n\le x}g(n)\log\frac xn\le(c_A+1)\,x\sum_{n\le x}\frac{g(n)}n,$$
+which is the lemma with $C_A=c_A+1$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-zomega"><div class="bar"><span class="hd"><b>Theorem 24.10</b> (Moments of $z^{\omega(n)}$ and large deviations)</span><span class="src"><a class="cite" href="#b-ht88">[HT88, Ch. 0]</a><a class="cite" href="#b-ten15">[Ten15, Ch. II.6]</a></span></div><div class="bd">
+<p>There is an absolute constant $C$ such that $\sum_{n\le x}z^{\omega(n)}\le Cx(\log x)^{z-1}$ for $x\ge3$ and $0\lt z\le\frac32$. Consequently, with $L=\log\log x$ and $Q(\alpha)=\alpha\log\alpha-\alpha+1$,
+$$\#\{n\le x\colon\omega(n)\ge\alpha L\}\le Cx(\log x)^{-Q(\alpha)}\qquad\Bigl(1\le\alpha\le\frac32\Bigr),$$
+$$\#\{n\le x\colon\omega(n)\le\alpha L\}\le Cx(\log x)^{-Q(\alpha)}\qquad(0\lt\alpha\le1).$$</p></div>
+<details><summary>Proof</summary><div>
+<p>The function $g(n)=z^{\omega(n)}$ is multiplicative with $g(p^k)=z\le\frac32\le(\frac32)^k$, so <a href="#l-ht">Lemma 24.9</a> applies with $A=\frac32$. By the Euler product and Mertens' theorem, in the form $\sum_{p\le x}\frac1{p-1}\le\log\log x+c$ for $x\ge3$,
+$$\sum_{n\le x}\frac{z^{\omega(n)}}n\le\prod_{p\le x}\Bigl(1+\frac z{p-1}\Bigr)\le\exp\Bigl(z\sum_{p\le x}\frac1{p-1}\Bigr)\le e^{3c/2}(\log x)^z.$$
+<a href="#l-ht">Lemma 24.9</a> then gives the first claim. For the deviations take $z=\alpha$. In both cases $\alpha^{\omega(n)-\alpha L}\ge1$ on the set being counted, because $\alpha\ge1$ and $\omega(n)\ge\alpha L$ in the first case, and $\alpha\le1$ and $\omega(n)\le\alpha L$ in the second. Hence each count is at most
+$$\alpha^{-\alpha L}\sum_{n\le x}\alpha^{\omega(n)}\le Cx(\log x)^{\alpha-1}e^{-\alpha\log\alpha\cdot L}=Cx(\log x)^{-Q(\alpha)}.$$
+<span class="qed">∎</span></p></div></details></div>
+
+<p>The exponent $Q(\alpha)$ is the large deviation rate function of the Poisson law, which is natural because $\omega(n)$ behaves like a Poisson variable with parameter $\log\log x$. The Sathe–Selberg formula in the remark after <a href="#t-ek">Theorem 24.4</a> shows that the bounds are sharp up to a factor $O(\sqrt{\log\log x})$. For instance, since $Q(\frac32)\approx0.108$ and $Q(\frac12)\approx0.153$, the integers $n\le x$ with $\omega(n)\ge\frac32\log\log x$ number $O(x(\log x)^{-0.108})$, and those with $\omega(n)\le\frac12\log\log x$ number $O(x(\log x)^{-0.153})$.</p>
+
+
+<div class="box rem" id="ex-24-5-1"><div class="bar"><span class="hd"><b>Example</b> (The rate function)</span></div><div class="bd"><p>For $\alpha=1.5$, $Q(\alpha)=1.5\log1.5-0.5\approx0.1082$. At $x=10^{100}$, $(\log x)^{-Q}=230.26^{-0.1082}\approx0.555$. Large deviation bounds of <a href="#t-zomega">Theorem 24.10</a> are powerful asymptotically but weak at any practical height, as $\log x$ grows so slowly.</p></div></div>
+<div class="box rem" id="ex-24-5-2"><div class="bar"><span class="hd"><b>Example</b> (The half moment numerically)</span></div><div class="bd"><p>With $z=\frac12$ <a href="#t-zomega">Theorem 24.10</a> gives $\sum_{n\le x}2^{-\omega(n)}\le Cx(\log x)^{-1/2}$. Numerically the ratio $\sum_{n\le x}2^{-\omega(n)}\big/\bigl(x(\log x)^{-1/2}\bigr)$ is $0.644$ at $x=10^6$ and $0.640$ at $x=10^7$, consistent with an asymptotic constant.</p></div></div>
+<div class="box exr" id="sx-24-5-1"><div class="bar"><span class="hd"><b>Exercise 24.5.1</b></span></div><div class="bd"><p>Derive the bound for $\#\{n\le x\colon\omega(n)\ge\alpha L\}$ from the moment bound.</p></div>
+<details><summary>Solution</summary><div><p>For $1\le z\le\frac32$, each such $n$ has $z^{\omega(n)}\ge z^{\alpha L}$, so the count is at most $z^{-\alpha L}Cx(\log x)^{z-1}=Cx(\log x)^{z-1-\alpha\log z}$. The exponent is minimized at $z=\alpha$, where it equals $\alpha-1-\alpha\log\alpha=-Q(\alpha)$.</p></div></details></div>
+<div class="box exr" id="sx-24-5-2"><div class="bar"><span class="hd"><b>Exercise 24.5.2</b></span></div><div class="bd"><p>Show that $Q(\alpha)\gt0$ for $\alpha\ne1$ and $Q(\alpha)\approx\frac12(\alpha-1)^2$ near $1$.</p></div>
+<details><summary>Solution</summary><div><p>$Q(1)=0$, $Q'(\alpha)=\log\alpha$ vanishes only at $1$, and $Q''(\alpha)=\frac1\alpha\gt0$. So $1$ is the unique minimum, and Taylor's formula gives $Q(\alpha)=\frac12(\alpha-1)^2+O((\alpha-1)^3)$. This matches the Gaussian tail $e^{-u^2/2}$ with $u=(\alpha-1)\sqrt L$.</p></div></details></div>
+<div class="box exr" id="sx-24-5-3"><div class="bar"><span class="hd"><b>Exercise 24.5.3</b></span></div><div class="bd"><p>At $x=10^7$ the proportion of $n\le x$ with $\omega(n)\ge4$ is $0.316$. Compare with <a href="#t-zomega">Theorem 24.10</a>.</p></div>
+<details><summary>Solution</summary><div><p>Here $L=\log\log x\approx2.780$, so $\alpha=4/L\approx1.439$ and $Q(\alpha)=1.439\log1.439-0.439\approx0.085$. The bound is $C(\log x)^{-0.085}=C\cdot16.12^{-0.085}\approx0.79\,C$. The true proportion $0.316$ is consistent, but the saving is invisible at this height.</p></div></details></div>
+</section>
+
+<!-- 24.6 -->
+<section class="sec" id="dual" data-t="The dual Turán–Kubilius inequality">
+<h2><span class="num">24.6</span>The dual Turán–Kubilius inequality</h2>
+
+<p>The Turán–Kubilius inequality says that a certain matrix, indexed by integers $n\le x$ and primes $p\le x$, has operator norm $O(\sqrt x)$. A matrix and its transpose have the same norm, and Elliott observed that the transposed inequality says something new, that every reasonably large set of integers is divided by almost every prime in about the expected proportion.</p>
+
+<div class="box thm" id="t-dualtk"><div class="bar"><span class="hd"><b>Theorem 24.11</b> (The dual Turán–Kubilius inequality, Elliott)</span><span class="src"><a class="cite" href="#b-ell79">[Ell79, Ch. 4]</a></span></div><div class="bd">
+<p>Let $C$ be the constant of <a href="#t-tk">Theorem 24.2</a>. For every $x\ge2$ and all complex numbers $a_n$, $n\le x$,
+$$\sum_{p\le x}p\,\Bigl|\sum_{\substack{n\le x\\p\mid n}}a_n-\frac1p\sum_{n\le x}a_n\Bigr|^2\le Cx\sum_{n\le x}|a_n|^2.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Let $E$ be the matrix with rows indexed by $n\le x$ and columns by primes $p\le x$, with entries $e_{n,p}=\sqrt p\,\bigl(\mathbf 1_{p\mid n}-\frac1p\bigr)$. Given complex numbers $y_p$ for $p\le x$, let $f$ be the strongly additive function with $f(p)=\sqrt p\,y_p$ for $p\le x$ and $f(p)=0$ for $p\gt x$. For $n\le x$,
+$$f(n)-A_f(x)=\sum_{p\le x}f(p)\Bigl(\mathbf 1_{p\mid n}-\frac1p\Bigr)=\sum_{p\le x}e_{n,p}y_p,$$
+and $B_f(x)^2=\sum_{p\le x}|y_p|^2$. So <a href="#t-tk">Theorem 24.2</a> says that $\|Ey\|^2\le Cx\|y\|^2$ for every vector $y$, that is, the operator norm of $E$ is at most $\sqrt{Cx}$. The transpose $E^{\mathsf T}$, which equals the adjoint because $E$ is real, has the same operator norm. Applied to the vector $(a_n)$, this gives
+$$\sum_{p\le x}\Bigl|\sum_{n\le x}e_{n,p}a_n\Bigr|^2\le Cx\sum_{n\le x}|a_n|^2,$$
+and $\sum_ne_{n,p}a_n=\sqrt p\bigl(\sum_{p\mid n}a_n-\frac1p\sum_na_n\bigr)$, which is the theorem. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box cor" id="c-dualset"><div class="bar"><span class="hd"><b>Corollary 24.12</b> (Primes divide large sets regularly)</span><span class="src"><a class="cite" href="#b-ell79">[Ell79, Ch. 4]</a></span></div><div class="bd">
+<p>Let $\mathcal A$ be a set of positive integers not exceeding $x$, and let $\mathcal A_p$ be the number of its elements divisible by $p$. For every $\eta\gt0$,
+$$\sum_{\substack{p\le x\\|\mathcal A_p-|\mathcal A|/p|\gt\eta|\mathcal A|/p}}\frac1p\le\frac{Cx}{\eta^2|\mathcal A|}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p>Apply <a href="#t-dualtk">Theorem 24.11</a> to the indicator function of $\mathcal A$, for which $\sum_n|a_n|^2=|\mathcal A|$. Each prime in the range of summation contributes more than $p\cdot\eta^2|\mathcal A|^2/p^2=\eta^2|\mathcal A|^2/p$ to the left side, so $\eta^2|\mathcal A|^2\sum\frac1p\le Cx|\mathcal A|$. <span class="qed">∎</span></p></div></details></div>
+
+<p>If $|\mathcal A|\ge\delta x$, the exceptional primes in <a href="#c-dualset">Corollary 24.12</a> have $\sum\frac1p\le C/(\eta^2\delta)$, a bounded quantity, while $\sum_{p\le x}\frac1p\sim\log\log x$. So any set of positive density is divided by almost all primes, in the sense of logarithmic weight, with the same frequency as the set of all integers. For example, the squarefree integers $n\le x$ are divisible by $p$ with relative frequency $\frac1{p+1}$, so that $|\mathcal A_p-|\mathcal A|/p|=|\mathcal A|/(p(p+1))$, and this exceeds $\eta|\mathcal A|/p$ only for the finitely many $p$ with $p+1\lt1/\eta$.</p>
+<div class="box hist" id="h-prob"><div class="bar"><span class="hd"><b>Historical note</b> (The birth of probabilistic number theory)</span></div><div class="bd">
+<p>Hardy and Ramanujan proved in 1917 that $\omega(n)$ and $\Omega(n)$ have normal order $\log\log n$, by an intricate induction on the number of prime factors. Turán gave in 1934 the variance proof of <a href="#c-hr">Corollary 24.3</a>, which made the probabilistic content visible. Schoenberg proved in 1928 that $\varphi(n)/n$ has a limiting distribution, and Erdős and Wintner found the general criterion in 1939. In March 1939 Mark Kac lectured in Princeton on the independence of the events $p\mid n$, and Erdős, who was in the audience, saw how to supply the sieve estimate needed to make Kac's heuristic rigorous. Their joint paper appeared in 1940 and is often regarded as the founding document of probabilistic number theory. Kubilius developed the subject systematically in the 1950s in Vilnius, introducing the models now named after him, and the moment proof given here follows a 2007 article of Granville and Soundararajan.</p></div></div>
+
+<div class="box rem" id="ex-24-6-1"><div class="bar"><span class="hd"><b>Example</b> (Even numbers)</span></div><div class="bd"><p>Let $\mathcal A$ be the even numbers up to $x$. Then $\mathcal A_2=|\mathcal A|$, deviating from $|\mathcal A|/2$ by $100\%$, while for odd $p$ the counts are regular. The left side of <a href="#c-dualset">Corollary 24.12</a> is $\frac12$ for every $\eta\lt1$, and the right side is $\frac{Cx}{\eta^2x/2}=\frac{2C}{\eta^2}$, so a single small prime can misbehave.</p></div></div>
+<div class="box rem" id="ex-24-6-2"><div class="bar"><span class="hd"><b>Example</b> (The primes are irregular)</span></div><div class="bd"><p>Let $\mathcal A$ be the primes up to $x$. Then $\mathcal A_p=1$ for $p\le x$, while $|\mathcal A|/p=\pi(x)/p$ is large for $p\le\pi(x)/2$. So the left side of <a href="#c-dualset">Corollary 24.12</a> is about $\log\log x$, while the right side is $\frac{Cx}{\eta^2\pi(x)}\approx\frac{C\log x}{\eta^2}$. A sparse set may be highly irregular in its divisibility.</p></div></div>
+<div class="box exr" id="sx-24-6-1"><div class="bar"><span class="hd"><b>Exercise 24.6.1</b></span></div><div class="bd"><p>Deduce <a href="#c-dualset">Corollary 24.12</a> from <a href="#t-dualtk">Theorem 24.11</a>.</p></div>
+<details><summary>Solution</summary><div><p>Take $a_n=\mathbf 1_{\mathcal A}(n)$. The inner difference is $\mathcal A_p-|\mathcal A|/p$. For the $p$ in question it exceeds $\eta|\mathcal A|/p$ in absolute value, so $p|\cdot|^2\ge\eta^2|\mathcal A|^2/p$. <a href="#t-dualtk">Theorem 24.11</a> gives $\eta^2|\mathcal A|^2\sum\frac1p\le Cx|\mathcal A|$.</p></div></details></div>
+<div class="box exr" id="sx-24-6-2"><div class="bar"><span class="hd"><b>Exercise 24.6.2</b></span></div><div class="bd"><p>Check <a href="#t-dualtk">Theorem 24.11</a> when $a_n=1$ for all $n\le x$.</p></div>
+<details><summary>Solution</summary><div><p>Then $\sum_{p\mid n}a_n-\frac1p\sum a_n=\lfloor x/p\rfloor-x/p$, of absolute value at most $1$. The left side is at most $\sum_{p\le x}p\le x\pi(x)\ll x^2/\log x$, which is smaller than $Cx\cdot x$.</p></div></details></div>
+<div class="box exr" id="sx-24-6-3"><div class="bar"><span class="hd"><b>Exercise 24.6.3</b></span></div><div class="bd"><p>Explain why <a href="#t-dualtk">Theorem 24.11</a> follows from <a href="#t-tk">Theorem 24.2</a> by duality.</p></div>
+<details><summary>Solution</summary><div><p><a href="#t-tk">Theorem 24.2</a>, applied to $f(p)=\sqrt p\,c_p$ with arbitrary $c_p$, says that the matrix $M_{n,p}=p^{-1/2}(p\mathbf 1_{p\mid n}-1)$ has operator norm at most $\sqrt{Cx}$ from $\ell^2(p)$ to $\ell^2(n)$. A matrix and its transpose have the same norm, and the transpose inequality is exactly <a href="#t-dualtk">Theorem 24.11</a>.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\sum_{n\le x}(\Omega(n)-\omega(n))\ll x$, and deduce that $\Omega(n)$ also has normal order $\log\log n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\Omega(n)-\omega(n)=\sum_{p^k\mid n,\,k\ge2}1$, so $\sum_{n\le x}(\Omega(n)-\omega(n))\le\sum_p\sum_{k\ge2}\frac x{p^k}=x\sum_p\frac1{p(p-1)}\ll x$. By Markov's inequality, $\Omega(n)-\omega(n)\le(\log\log x)^{1/4}$ for all but $O(x(\log\log x)^{-1/4})$ integers $n\le x$, and <a href="#c-hr">Corollary 24.3</a> finishes the proof.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Show that $\sum_{n\le x}\omega(n)=x\log\log x+O(x)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>By counting multiples, $\sum_{n\le x}\omega(n)=\sum_{p\le x}\lfloor x/p\rfloor=x\sum_{p\le x}\frac1p+O(\pi(x))$, and Mertens' theorem with Chebyshev's bound gives $x\log\log x+O(x)$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Use <a href="#t-ek">Theorem 24.4</a> to show that the number of divisors satisfies $\tau(n)=(\log n)^{\log2+o(1)}$ for almost all $n$, even though its average is $\log n$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $2^{\omega(n)}\le\tau(n)\le2^{\Omega(n)}$, and both $\omega$ and $\Omega$ have normal order $\log\log n$ by <a href="#c-hr">Corollary 24.3</a> and Exercise 1, we get $\tau(n)=2^{(1+o(1))\log\log n}=(\log n)^{\log2+o(1)}$ for almost all $n$. Only the weaker <a href="#c-hr">Corollary 24.3</a> is needed. The average $\log n$ is dominated by the rare integers with many prime factors, since $\log2\lt1$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Let $\omega_1(n)$ be the number of distinct prime factors $p\equiv1\pmod4$ of $n$. Show that $(\omega_1(n)-\frac12\log\log x)/\sqrt{\frac12\log\log x}$ is asymptotically Gaussian for $n\le x$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Apply <a href="#t-ks">Theorem 24.7</a> to the strongly additive function with $f(p)=\mathbf 1_{p\equiv1\bmod4}$, so $|f(p)|\le1$. By the Prime Number Theorem for arithmetic progressions and partial summation, $\sum_{p\le x,\,p\equiv1\bmod4}\frac1p=\frac12\log\log x+O(1)$, so $A_f(x)=B_f(x)^2=\frac12\log\log x+O(1)\to\infty$. Replacing $A_f(x)$ and $B_f(x)$ by $\frac12\log\log x$ and its square root changes the normalised variable by $o(1)$ uniformly, which does not affect the limit law.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>Show that the function $Q(\alpha)=\alpha\log\alpha-\alpha+1$ of <a href="#t-zomega">Theorem 24.10</a> is positive for $\alpha\ne1$, and that $Q(1+v)=\frac{v^2}2+O(v^3)$. Explain how this matches the Gaussian law of <a href="#t-ek">Theorem 24.4</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $Q(1)=0$, $Q'(\alpha)=\log\alpha$ and $Q''(\alpha)=\frac1\alpha\gt0$, so $Q$ is strictly convex with its minimum $0$ at $\alpha=1$, and Taylor's formula gives $Q(1+v)=\frac{v^2}2+O(v^3)$. With $\alpha=1+\xi/\sqrt L$ and $L=\log\log x$, the bound of <a href="#t-zomega">Theorem 24.10</a> becomes $x\exp(-LQ(\alpha))=x\exp\bigl(-\frac{\xi^2}2+O(\xi^3/\sqrt L)\bigr)$, which is the Gaussian tail $e^{-\xi^2/2}$ for deviations of $\xi$ standard deviations, up to the missing factor $1/\xi$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Show that $f(n)=\log\frac{\varphi(n)}n$ has a continuous limiting distribution, by checking the three series of <a href="#t-ew">Theorem 24.5</a>. Show also that $\omega(n)$ has no limiting distribution, and explain the difference.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $f(p)=\log(1-\frac1p)$, so $|f(p)|\le\log2\lt1$ for all $p$ and the first series is empty. Since $|\log(1-\frac1p)|\le\frac2p$, the second and third series are dominated by $\sum2p^{-2}$ and $\sum4p^{-3}$, both convergent. Since $f(p)\ne0$ for every $p$ and $\sum\frac1p=\infty$, the limiting distribution is continuous. In other words $\varphi(n)/n$ has a continuous distribution function, a theorem of Schoenberg.</p><p>For $\omega$ we have $f(p)=1$, so the second series is $\sum\frac1p=\infty$ and <a href="#t-ew">Theorem 24.5</a> says there is no limiting distribution. Indeed $\omega(n)$ drifts to infinity like $\log\log n$, and only after centring and scaling does it have a limit law, the Gaussian of <a href="#t-ek">Theorem 24.4</a>. The Erdős–Wintner theorem concerns functions whose values at primes are small enough to need no normalisation.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>For the Bernoulli variable $Z$ of <a href="#l-cum">Lemma 24.6</a>, compute $\kappa_1,\kappa_2,\kappa_3$, and show that $\kappa_k(Z)=q+O_k(q^2)$ for each $k$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\log\mathbb Ee^{tZ}=\log\bigl(1+q(e^t-1)\bigr)$. The mean is $q$ and the variance $q(1-q)$, so $\kappa_1=q$ and $\kappa_2=q-q^2$. The third cumulant is the third central moment,
+$$\kappa_3=q(1-q)^3+(1-q)(-q)^3=q(1-q)\bigl((1-q)^2-q^2\bigr)=q(1-q)(1-2q).$$
+In general, expanding the logarithm,
+$$\log\bigl(1+q(e^t-1)\bigr)=q(e^t-1)-\frac{q^2(e^t-1)^2}2+\cdots,$$
+and since $e^t-1=\sum_{k\ge1}\frac{t^k}{k!}$, the coefficient of $\frac{t^k}{k!}$ in the first term is exactly $q$. The remaining terms are $O_k(q^2)$. This is why <a href="#l-cum">Lemma 24.6</a> holds with a bound proportional to $q$, which is what makes the cumulants of $\sum_pf(p)Z_p$ (with $q=\frac1p$) comparable to $\sum_p\frac1p$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Evaluate the exponents in <a href="#t-zomega">Theorem 24.10</a> for $\alpha=\frac32$ and $\alpha=\frac12$, and compare the resulting bounds with what <a href="#c-hr">Corollary 24.3</a> gives.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $Q(\frac32)=\frac32\log\frac32-\frac12\approx0.1082$ and $Q(\frac12)=\frac12\log\frac12+\frac12\approx0.1534$. So
+$$\#\{n\le x\colon\omega(n)\ge\tfrac32L\}\ll\frac x{(\log x)^{0.108}},\qquad\#\{n\le x\colon\omega(n)\le\tfrac12L\}\ll\frac x{(\log x)^{0.153}}.$$
+<a href="#c-hr">Corollary 24.3</a> with $\xi=\frac12\sqrt L$ gives only $\ll x/\xi^2=4x/\log\log x$. Thus the moment method of <a href="#t-zomega">Theorem 24.10</a> saves a power of $\log x$, while Chebyshev's inequality saves only a power of $\log\log x$. The bounds are of the right shape, since $(\log x)^{-Q(\alpha)}$ is the Poisson large deviation rate for a variable with mean $L$.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>For $n\le10^6$, the mean and variance of $\omega(n)$ are $2.854$ and $0.981$, while $L=\log\log10^6\approx2.626$. Explain the mean using Exercise 2 and Mertens' theorem, and explain why the variance is far from $L$.</p></div>
+<details><summary>Solution</summary><div>
+<p>We have $\sum_{n\le x}\omega(n)=\sum_{p\le x}\lfloor x/p\rfloor=x\sum_{p\le x}\frac1p+O(\pi(x))$, and Mertens' theorem gives $\sum_{p\le x}\frac1p=\log\log x+B_1+o(1)$ with $B_1\approx0.2615$. So the mean is $L+B_1+O(1/\log x)$, and indeed $2.854-2.626=0.228$, close to $B_1$ with a correction of size $1/\log x$. The variance is also $L+O(1)$ by the Turán–Kubilius computation, but the bounded term is negative and large here, about $0.981-2.626\approx-1.64$. It collects the correction $-\sum_p\frac1{p^2}\approx-0.452$ from the factors $1-\frac1p$ and the negative correlations between the events $p\mid n$ and $q\mid n$ for $pq$ close to $x$, which a model with independent events ignores. When $L\approx2.6$ these constants are comparable to $L$ itself. This shows how slowly the Erdős–Kac regime is reached, consistent with the error $O(1/\sqrt{\log\log x})$ in the remark after <a href="#t-ek">Theorem 24.4</a>.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Let $\mathcal A$ be the set of primes up to $x$. Show that <a href="#c-dualset">Corollary 24.12</a> gives no information for $\mathcal A$, and explain which sizes of $\mathcal A$ make it useful.</p></div>
+<details><summary>Solution</summary><div>
+<p>For primes, $|\mathcal A|=\pi(x)\sim x/\log x$, so the right side is $\frac{Cx}{\eta^2\pi(x)}\sim\frac{C\log x}{\eta^2}$. The left side is at most $\sum_{p\le x}\frac1p=\log\log x+O(1)$, which is smaller. Hence the inequality holds trivially and says nothing. This is as it should be, since $\mathcal A_p=1$ for every $p\le x$, far from $|\mathcal A|/p$ when $p$ is small. The corollary is nontrivial when $\frac{Cx}{\eta^2|\mathcal A|}$ is smaller than $\log\log x$, that is when $|\mathcal A|\gg x/\log\log x$. Dense sets are divisible by most primes in the expected proportion, while sparse sets like the primes are not.</p></div></details></div>
+
+<div class="box exr" id="e11"><div class="bar"><span class="hd"><b>Exercise 11</b></span></div><div class="bd"><p>Use <a href="#t-ks">Theorem 24.7</a> to show that $\omega_{(3)}(n)=\#\{p\mid n\colon p\equiv2\pmod3\}$ satisfies a central limit theorem, and identify the centring and scaling. Why is the hypothesis $B_f(x)\to\infty$ needed?</p></div>
+<details><summary>Solution</summary><div>
+<p>Take $f(p)=1$ for $p\equiv2\pmod3$ and $f(p)=0$ otherwise, a strongly additive function with $|f(p)|\le1$. By the Prime Number Theorem for arithmetic progressions, $A_f(x)=\sum_{p\le x,\,p\equiv2(3)}\frac1p=\frac12\log\log x+O(1)$, and $B_f(x)^2$ is the same sum. Since $B_f(x)\to\infty$, <a href="#t-ks">Theorem 24.7</a> shows that $(\omega_{(3)}(n)-\frac12\log\log x)/\sqrt{\frac12\log\log x}$ is asymptotically Gaussian, the bounded error in $A_f$ being negligible after division by $B_f$.</p><p>If $B_f(x)$ stays bounded, for instance $f(p)=1$ only for $p=2$, then $f(n)\in\{0,1\}$ and the normalised variable takes two values, so it cannot be Gaussian. More generally, bounded $B_f$ puts us in the setting of <a href="#t-ew">Theorem 24.5</a>, where the limit law is the law of $\sum_pY_p$, usually not Gaussian.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-bil95">[Bil95] P. Billingsley, <i>Probability and Measure</i>, 3rd ed., Wiley, 1995.</li>
+<li id="b-ek40">[EK40] P. Erdős, M. Kac, The Gaussian law of errors in the theory of additive number theoretic functions, <i>Amer. J. Math.</i> 62 (1940), 738–742.</li>
+<li id="b-ell79">[Ell79] P. D. T. A. Elliott, <i>Probabilistic Number Theory I. Mean-Value Theorems</i>, Grundlehren 239, Springer, 1979.</li>
+<li id="b-ell80">[Ell80] P. D. T. A. Elliott, <i>Probabilistic Number Theory II. Central Limit Theorems</i>, Grundlehren 240, Springer, 1980.</li>
+<li id="b-ew39">[EW39] P. Erdős, A. Wintner, Additive arithmetical functions and statistical independence, <i>Amer. J. Math.</i> 61 (1939), 713–721.</li>
+<li id="b-gs07">[GS07] A. Granville, K. Soundararajan, Sieving and the Erdős–Kac theorem, in <i>Equidistribution in Number Theory, An Introduction</i>, NATO Science Series II 237, Springer, 2007, 15–27.</li>
+<li id="b-hr17">[HR17] G. H. Hardy, S. Ramanujan, The normal number of prime factors of a number $n$, <i>Quart. J. Math.</i> 48 (1917), 76–92.</li>
+<li id="b-ht88">[HT88] R. R. Hall, G. Tenenbaum, <i>Divisors</i>, Cambridge Tracts in Mathematics 90, Cambridge University Press, 1988.</li>
+<li id="b-hw08">[HW08] G. H. Hardy, E. M. Wright, <i>An Introduction to the Theory of Numbers</i>, 6th ed., Oxford University Press, 2008.</li>
+<li id="b-kub64">[Kub64] J. Kubilius, <i>Probabilistic Methods in the Theory of Numbers</i>, Translations of Mathematical Monographs 11, American Mathematical Society, 1964.</li>
+<li id="b-rt58">[RT58] A. Rényi, P. Turán, On a theorem of Erdős–Kac, <i>Acta Arith.</i> 4 (1958), 71–84.</li>
+<li id="b-ten15">[Ten15] G. Tenenbaum, <i>Introduction to Analytic and Probabilistic Number Theory</i>, 3rd ed., Graduate Studies in Mathematics 163, American Mathematical Society, 2015.</li>
+<li id="b-tur34">[Tur34] P. Turán, On a theorem of Hardy and Ramanujan, <i>J. London Math. Soc.</i> 9 (1934), 274–276.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+
+const AR24=(()=>{let c=null;return()=>{if(c)return c;const X=2000000;const spf=new Int32Array(X+1),ps=[];for(let i=2;i<=X;i++){if(!spf[i]){spf[i]=i;ps.push(i)}for(const p of ps){if(p>spf[i]||i*p>X)break;spf[i*p]=p}}
+  const om=new Uint8Array(X+1),ph=new Float32Array(X+1),sg=new Float32Array(X+1);ph[1]=1;sg[1]=1;
+  for(let n=2;n<=X;n++){const p=spf[n];let m=n,k=0;while(m%p===0){m/=p;k++}om[n]=om[m]+1;ph[n]=ph[m]*(1-1/p);let s=0,q=1;for(let j=0;j<=k;j++){s+=q;q/=p}sg[n]=sg[m]/s}
+  return c={X,om,ph,sg}}})();
+
+/* ---------- 1. Erdős–Kac histogram ---------- */
+{
+  const get=canvas('ekCv');const NS=[1e3,3e3,1e4,3e4,1e5,3e5,1e6,2e6];
+  const w=widget('ekCv',t=>{const A=AR24();const mode=$('ekM').value;const j=Math.min(NS.length-1,Math.floor(t*NS.length));const N=NS[j];
+    const cnt=new Float64Array(12);for(let n=1;n<=N;n++)cnt[Math.min(11,A.om[n])]++;for(let k=0;k<12;k++)cnt[k]/=N;
+    const L=Math.log(Math.log(N));const g=k=>Math.exp(-((k-L)**2)/(2*L))/Math.sqrt(2*Math.PI*L);const lp=L+0.2615-1;const po=k=>{if(k<1)return 0;let v=Math.exp(-lp);for(let i=1;i<k;i++)v*=lp/i;return v};
+    const [x,W,H]=get();const Lf=40,R=W-12,Tp=12,B=H-28;const PX=xmap(Lf,R,-0.5,8.5),PY=xmap(B,Tp,0,0.5);
+    axes(x,Lf,R,Tp,B,[0,1,2,3,4,5,6,7,8].map(v=>[PX(v),String(v)]),[0,0.25,0.5].map(v=>[PY(v),String(v)]));
+    const bw=PX(1)-PX(0);for(let k=0;k<=8;k++){x.fillStyle=alpha(C.thm,0.7);x.fillRect(PX(k)-bw*0.38,PY(cnt[k]),bw*0.76,B-PY(cnt[k]))}
+    if(mode==='g'){const pts=[];for(let i=0;i<=300;i++){const u=-0.5+9*i/300;pts.push([PX(u),PY(g(u))])}line(x,pts,C.def,2.2)}
+    else{for(let k=0;k<=8;k++){x.fillStyle=C.lem;x.beginPath();x.arc(PX(k),PY(po(k)),5,0,7);x.fill()}line(x,[...Array(9).keys()].map(k=>[PX(k),PY(po(k))]),C.lem,1.2,[4,4])}
+    let tg=0,tp=0;for(let k=0;k<12;k++){tg+=Math.abs(cnt[k]-g(k));tp+=Math.abs(cnt[k]-po(k))}
+    $('ekOut').textContent=`N = ${N}, log log N = ${L.toFixed(3)}, distance to Gaussian ${(tg/2).toFixed(3)}, to 1 + Poisson ${(tp/2).toFixed(3)}`;
+  });
+  const play=()=>anim('ek',6000,t=>{w.t=t;w.draw(t)});$('ekPlay').onclick=play;$('ekM').addEventListener('change',()=>{w.t=1;w.draw(1)});w.autoplay=play;
+}
+/* ---------- 2. distribution of phi(n)/n ---------- */
+{
+  const get=canvas('phCv');const NS=[100,1000,1e4,1e5,1e6];const NB=400;const cache={};
+  const data=F=>{if(cache[F])return cache[F];const A=AR24();const arr=F==='phi'?A.ph:A.sg;return cache[F]=NS.map(N=>{const h=new Float64Array(NB+1);let s=0;for(let n=1;n<=N;n++){h[Math.min(NB,Math.floor(arr[n]*NB))]++;s+=arr[n]}for(let i=1;i<=NB;i++)h[i]+=h[i-1];for(let i=0;i<=NB;i++)h[i]/=N;return{h,mean:s/N,N}})};
+  const w=widget('phCv',t=>{const F=$('phF').value;const D=data(F);const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;const PX=xmap(L,R,0,1),PY=xmap(B,Tp,0,1);
+    axes(x,L,R,Tp,B,[0,0.25,0.5,0.75,1].map(v=>[PX(v),String(v)]),[0,0.5,1].map(v=>[PY(v),String(v)]));
+    const K=Math.max(1,Math.ceil(t*D.length));for(let k=0;k<K;k++){const d=D[k];const pts=[];for(let i=0;i<=NB;i++){pts.push([PX(i/NB),PY(i?d.h[i-1]:0)]);pts.push([PX((i+1)/NB),PY(d.h[i])])}line(x,pts,alpha(C.def,0.25+0.75*(k+1)/D.length),k===K-1?2.2:1)}
+    const d=D[K-1];$('phOut').textContent=`N = ${d.N}, mean ${d.mean.toFixed(4)}`+(F==='phi'?` against 6/π² = ${(6/Math.PI**2).toFixed(4)}`:'');
+  });
+  const play=()=>anim('ph',4000,t=>{w.t=t;w.draw(t)});$('phPlay').onclick=play;$('phF').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>

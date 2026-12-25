@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytica Arithmetica, Chapter 32</title>
+<meta name="claude:search" content="Lecture notes on analytic number theory, Module 32: automorphic forms of higher rank, standard and Rankin-Selberg L-functions on GL(n), the generalised Ramanujan conjecture, functoriality and symmetric powers, the Sato-Tate law and the Dedekind zeta function of a quadratic field, with interactive figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#1a1c22,#e6e7ec);--mute:light-dark(#5d6373,#a0a6b6);
+--line:light-dark(#e6e8ee,#262a36);--soft:light-dark(#f5f6f9,#171a23);
+--def:light-dark(#1f4fd6,#86a8ff);--thm:light-dark(#b8235f,#ff86b6);--lem:light-dark(#087565,#5fd9c5);
+--rem:light-dark(#b85400,#ffb066);--ex:light-dark(#6a35b8,#c8a2ff);--fr:light-dark(#be123c,#fb7185);--cite:light-dark(#be123c,#fda4af);--paper:light-dark(#fbfaf7,#0f1117);--sidebg:light-dark(#f4f2ec,#141821);--pf:light-dark(#4a5263,#b8bfce);--hist:light-dark(#8a5a12,#e3b766)}
+.box.hist{--c:var(--hist)}.hist .bd{font-style:normal}
+html:root[data-theme=light]{color-scheme:light!important;--bg:#ffffff;--ink:#1a1c22;--mute:#5d6373;--line:#e6e8ee;--soft:#f5f6f9;--def:#1f4fd6;--thm:#b8235f;--lem:#087565;--rem:#b85400;--ex:#6a35b8;--fr:#be123c;--cite:#be123c;--paper:#fbfaf7;--sidebg:#f4f2ec;--pf:#4a5263;--hist:#8a5a12}html:root[data-theme=dark]{color-scheme:dark!important;--bg:#0f1117;--ink:#e6e7ec;--mute:#a0a6b6;--line:#262a36;--soft:#171a23;--def:#86a8ff;--thm:#ff86b6;--lem:#5fd9c5;--rem:#ffb066;--ex:#c8a2ff;--fr:#fb7185;--cite:#fda4af;--paper:#0f1117;--sidebg:#141821;--pf:#b8bfce;--hist:#e3b766}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.68 "Source Serif 4",Georgia,serif;overflow-x:clip;text-rendering:optimizeLegibility}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--def);text-decoration-thickness:1px;text-underline-offset:2px}
+header{position:sticky;top:0;z-index:6;height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px Inter,system-ui,sans-serif}
+header b{font-weight:700;white-space:nowrap}
+header .sp{flex:1}.crumb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input[type=number]{font:600 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+input[type=number]{font-size:16px;width:96px;cursor:text}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--rem);outline-offset:2px}
+button.pri{background:var(--def);color:#fff;border-color:transparent}
+.prog{position:sticky;top:52px;z-index:6;height:3px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--def),var(--thm))}
+.wrap{display:grid;grid-template-columns:250px minmax(0,760px);gap:56px;justify-content:center;padding:0 20px}
+#side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:8px 0 24px;font:14px/1.4 Inter,system-ui,sans-serif}
+.sideh{font:700 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px 10px}
+#side ol{list-style:none;margin:0;padding:0}
+#side a{display:flex;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+#side a:hover{background:var(--soft);color:var(--ink)}
+#side a.cur{background:color-mix(in srgb,var(--thm) 10%,transparent);color:var(--thm);font-weight:600}
+#side a span{min-width:2.2em;font-variant-numeric:tabular-nums}
+#menu{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,760px)}#menu{display:inline-block}
+ #side{position:fixed;inset:55px auto 0 0;width:min(300px,86vw);max-height:none;background:var(--bg);border-right:1px solid var(--line);padding:16px 10px;z-index:7;transform:translateX(-105%);transition:transform .25s}
+ #side.on{transform:none}}
+main{padding:40px 0 120px}
+.sec{padding-top:12px;margin-bottom:56px}
+.series{font:600 14px Inter,sans-serif;color:var(--thm);margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.08;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:20px;color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,32px);line-height:1.15;margin:0 0 18px;padding-top:28px;border-top:1px solid var(--line)}
+h2 .num{color:var(--thm);margin-right:.45em;font-variant-numeric:tabular-nums}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{hyphens:auto}
+.box{--c:var(--thm);margin:24px 0;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.def{--c:var(--def)}.lem{--c:var(--lem)}.rem{--c:var(--rem)}.exr{--c:var(--ex)}.fr{--c:var(--fr)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 18px;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+.hd{font:700 15px Inter,system-ui,sans-serif;color:var(--c)}
+.bd{padding:6px 18px 4px}
+.bd>p:first-child{margin-top:10px}
+.src{display:inline-flex;gap:6px;flex-wrap:wrap;font:12px Inter,sans-serif}
+.src .cite,.tag2{padding:1px 9px;border-radius:99px;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);font:600 12px/1.7 Inter,sans-serif;color:var(--cite)}
+.tag2{color:var(--fr)}
+.cite{font:600 .78em Inter,sans-serif;text-decoration:none;white-space:nowrap;color:var(--cite);background:color-mix(in srgb,var(--cite) 9%,transparent);padding:1px 6px;border-radius:5px}
+details{margin:4px 18px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary span::before{content:"▸";display:inline-block;margin-right:8px;color:var(--c,var(--thm));transition:transform .2s}
+details[open] summary span::before{transform:rotate(90deg)}
+summary em{font-style:normal;font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
+details[open]>summary{border-bottom:1px solid var(--line)}
+details>div{padding:4px 18px 8px}
+details>div p{font-style:normal}
+.qed{float:right;color:var(--mute)}
+figure.viz,.viz{margin:30px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.viz canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+figcaption,.cap{font:14.5px/1.55 Inter,sans-serif;color:var(--mute);margin:10px 2px 0}
+figcaption b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font:14px Inter,sans-serif;color:var(--mute)}
+.ctl input[type=range]{flex:1 1 160px;accent-color:var(--thm);min-height:40px}
+.out{font:600 14px Inter,sans-serif;color:var(--ink)}
+table{border-collapse:collapse;font:14px Inter,sans-serif;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.rows{font:14px Inter,sans-serif;display:grid;gap:6px;margin:18px 0}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.rows .r i{display:block;height:14px;border-radius:4px;background:var(--thm)}
+.rows .r.c i{background:var(--lem)}
+.bib{padding-left:0;list-style:none}.bib li{margin:.6em 0;padding:4px 8px;border-radius:6px}
+.bib li:target{background:color-mix(in srgb,var(--rem) 18%,transparent)}
+.road-wrap{margin:4px 0 16px}
+.road-wrap .idea{margin:10px 0}
+table.road{margin:12px 0;table-layout:auto}
+table.road th,table.road td{white-space:normal;text-align:left;vertical-align:top;line-height:1.45}
+table.road td:first-child{font-weight:700;color:var(--thm);width:2.6em}
+.flow{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font:13.5px/1.4 Inter,sans-serif}
+.flow>span{position:relative;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.flow>span:not(:last-child)::after{content:"\2192";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.flow>span.goal{border-color:var(--thm);color:var(--thm);font-weight:700}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;font-style:normal}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}
+
+.brand{font:700 17px "Source Serif 4",serif;letter-spacing:.05em}.brandsub{font:600 12px Inter,sans-serif;color:var(--mute);letter-spacing:.06em}
+#theme{min-height:36px}
+.card{margin:6px 0 30px;padding:34px 28px 28px;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(15,23,42,.07);border-top:4px solid var(--thm)}
+.card h1{margin:6px 0 10px}.card .sub{font-style:italic;color:var(--mute);font-size:19px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{font:500 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+#side{background:var(--sidebg);border-radius:12px;padding:12px 8px 20px}
+#filter{width:100%;font:15px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+#side li.k a{padding:4px 10px 4px 28px;font-size:13px}
+#side li.k a span{min-width:0}
+#side li.f a{color:var(--rem)}
+#side li[hidden]{display:none}
+@media(max-width:600px){body{font-size:17px}.bar,.bd{padding-left:14px;padding-right:14px}details{margin-left:12px;margin-right:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+#side .ser{list-style:none;margin:0 0 14px;padding:0}
+#side .pt{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mute);margin:14px 10px 4px;text-transform:uppercase}
+#side .md>a,#side .md>span{display:flex;gap:8px;padding:6px 10px;border-radius:8px;font-size:13.5px;text-decoration:none}
+#side .md>span{color:color-mix(in srgb,var(--mute) 60%,transparent)}
+#side .md>a{color:var(--ink)}
+#side .md.on>a{background:color-mix(in srgb,var(--def) 10%,transparent);color:var(--def);font-weight:700}
+#side .md b{min-width:1.8em;font-weight:600}
+#side .md #toc{margin:4px 0 8px 8px;border-left:2px solid var(--line);padding-left:4px}
+#side .home{display:block;font:700 13px Inter,sans-serif;padding:6px 10px;color:var(--thm);text-decoration:none}
+a.brand{color:var(--ink);text-decoration:none}
+
+/* ---- AMS book style ---- */
+body{font:18px/1.55 KaTeX_Main,"Latin Modern Roman","CMU Serif","Computer Modern Serif",Georgia,serif;background:var(--bg)}
+.prog,.brandsub,.tag2{display:none!important}
+header{font-family:KaTeX_Main,Georgia,serif;background:var(--bg)}
+.brand{font:400 15px KaTeX_Main,Georgia,serif!important;letter-spacing:.14em;font-variant:small-caps}
+#side{font-family:KaTeX_Main,Georgia,serif!important;background:none!important;border-right:1px solid var(--line);border-radius:0}
+#side .pt{font:400 12px KaTeX_Main,serif!important;letter-spacing:.08em;font-variant:small-caps;text-transform:none!important}
+#side .md>a,#side .md>span,#side a{border-radius:0!important;font-family:KaTeX_Main,serif!important}
+#side .md>span,#side .md>a,#side a{color:var(--ink)!important;opacity:1!important}
+#side .md.on>a,#side a.cur{background:none!important;color:var(--ink)!important;font-weight:700}
+#side .home{font:400 13px KaTeX_Main,serif!important;color:var(--ink)!important}
+.card{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:56px 0 28px!important;margin:0 0 24px}
+.card .series{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.card h1{font:400 34px/1.2 KaTeX_Main,serif;margin:14px 0 6px}
+.card .sub{display:none}
+.lede{font-size:inherit}
+h2{font:700 21px/1.3 KaTeX_Main,serif!important;border-top:0!important;padding-top:16px!important;margin-bottom:10px}
+h2 .num{color:var(--ink)!important;margin-right:.5em}h2 .num::after{content:"."}
+h3{font:700 18px KaTeX_Main,serif}
+.box{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;margin:14px 0!important}
+.box .bar{float:left;display:inline!important;padding:0!important;margin:0 .45em 0 0;background:none!important;border:0!important}
+.box .hd{font:inherit!important;color:var(--ink)!important}
+.box .hd b{font-weight:700}
+.box .src{display:inline!important;font:inherit!important;margin-left:.3em}
+.box .src .cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)}
+.box .src .cite+.cite::before{content:"; ";color:var(--ink)}
+.box .src::after{content:".";color:var(--ink)}
+.box .bar:not(:has(.src)) .hd::after{content:"."}
+.box .bd{padding:0!important}
+.box .bd>p:first-child{margin-top:0!important}
+.katex-display{clear:both}
+.box.thm .bd,.box.lem .bd{font-style:italic}
+.box.thm .bd details,.box.lem .bd details{font-style:normal}
+.box.hist .bd,.box.fr .bd{font-size:16.5px}
+details{margin:6px 0 12px!important;border:0!important;background:none!important;border-radius:0!important;overflow:visible!important;font-style:normal}
+summary{display:block!important;min-height:0!important;padding:0!important;font:inherit!important;border:0!important;color:var(--ink)}
+summary i{font-style:italic}
+summary .tg{font-size:13px;color:var(--cite);margin-left:.4em;cursor:pointer}
+summary .tg::before{content:"[show]";transform:none!important;display:inline!important;margin:0!important;color:inherit!important}details[open]>summary .tg::before{content:"[hide]"}
+details>div{padding:0!important}
+details>div>p:first-child{display:inline}
+.qed{color:var(--ink)}
+figure.viz,.viz{border-radius:0;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+figcaption,.cap{font:15px/1.5 KaTeX_Main,serif!important;color:var(--ink)}
+.bib{font-size:16px}
+a.cite{background:none!important;border:0!important;padding:0!important;font:inherit!important;color:var(--cite)!important}
+.toc-book{list-style:none;padding:0;margin:0}
+#side{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:1000px){#side{background:var(--bg)!important;overflow-y:auto!important;align-self:stretch!important;height:calc(100vh - 55px);height:calc(100dvh - 55px);max-height:none!important}}
+header{user-select:none}
+#theme{min-width:5.5em}
+.toc-book .pt{margin:22px 0 6px;font-variant:small-caps;letter-spacing:.06em}
+.toc-book .ch{display:flex;gap:.6em;padding:2px 0 2px 1.5em}
+.toc-book .ch b{min-width:2.2em;font-weight:400}
+.toc-book .ch span{color:var(--ink)}
+.toc-book .ch a{color:var(--ink);text-decoration:none}.toc-book .ch a:hover{text-decoration:underline}
+.titlepage{text-align:center;padding:80px 0 60px}
+.titlepage .t1{font:400 40px/1.2 KaTeX_Main,serif;letter-spacing:.04em;margin:0}
+.titlepage .t2{font:400 21px KaTeX_Main,serif;font-style:italic;margin:18px 0 0}
+.titlepage .t3{font:400 15px KaTeX_Main,serif;letter-spacing:.2em;text-transform:uppercase;margin:60px 0 0;color:var(--mute)}
+/* ---- navigation, themes, cover ---- */
+html:root[data-theme=sepia]{color-scheme:light!important;--bg:#f4ecd8;--ink:#3b2f22;--mute:#7a6a55;--line:#e0d3b8;--soft:#ede3cb;--def:#2f5d8a;--thm:#9c2f4f;--lem:#2e6b4f;--rem:#a0521d;--ex:#6b4a9a;--fr:#a3283c;--cite:#9c2f4f;--paper:#f4ecd8;--sidebg:#ece0c4;--pf:#5a4a38;--hist:#7d5412}
+html:root[data-theme=midnight]{color-scheme:dark!important;--bg:#0b1426;--ink:#e3e8f4;--mute:#93a0bd;--line:#1f2c47;--soft:#111d35;--def:#7fb0ff;--thm:#ffb454;--lem:#6ee7c5;--rem:#ff9f6b;--ex:#c4a6ff;--fr:#ff7a93;--cite:#ffc078;--paper:#0b1426;--sidebg:#0f1a31;--pf:#b4c0da;--hist:#f0c36a}
+#thmenu{position:fixed;top:50px;right:12px;z-index:30;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18);font:14px Inter,system-ui,sans-serif}
+#thmenu[hidden]{display:none}
+#thmenu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:8px;color:var(--ink)}
+#thmenu button:hover,#thmenu button:focus-visible{background:var(--soft)}
+#thmenu button.on{font-weight:700}
+#thmenu i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+#side .stools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px 4px}
+#side .stools button{all:unset;cursor:pointer;font:600 11.5px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--bg)}
+#side .stools button:hover{color:var(--ink);border-color:var(--mute)}
+#side .md>a{align-items:baseline}
+#side .md>a .cv{margin-left:auto;font-style:normal;font-size:10px;color:var(--mute);transition:transform .15s;padding-left:6px}
+#side .md.ex>a .cv{transform:rotate(90deg)}
+#side .md>ol.sub{display:none;margin:2px 0 8px 10px!important;border-left:2px solid var(--line);padding-left:4px!important}
+#side .md.ex>ol.sub{display:block}
+#side .md:not(.ex)>#toc{display:none}
+#side ol.sub a{padding:4px 8px!important;font-size:13px!important}
+#side ol.sub a span{min-width:2.4em;color:var(--mute)}
+#side ol.sub li.op a{font-style:italic;color:var(--def)!important}
+#toc>li.k{display:none}
+#toc>li.k.vis:not([hidden]),#toc.q>li.k:not([hidden]){display:block}
+#side li[hidden],#side .pt[hidden]{display:none!important}
+#edge{display:none}
+@media(max-width:1000px){#edge{display:block;position:fixed;left:0;top:52px;bottom:0;width:14px;z-index:6}}
+.crumb{max-width:55vw}
+#theme{white-space:nowrap}
+@media(max-width:600px){#theme .tl{display:none}.crumb{display:none}}
+.cover{position:relative;overflow:hidden;border-radius:18px;min-height:560px;margin:8px 0 44px;background:radial-gradient(120% 95% at 27% 50%,#1d2d58 0%,#0c1430 52%,#05080f 100%);color:#f3ead7;box-shadow:0 24px 60px rgba(5,8,15,.35)}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:relative;margin-left:54%;padding:72px 40px 64px 0}
+.cv-k{font:400 12.5px KaTeX_Main,serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc45c;margin:0}
+.cv-t{font:400 56px/1.04 KaTeX_Main,serif!important;letter-spacing:.02em;margin:18px 0 8px!important;color:#fff!important}
+.cv-f{margin:0}.cv-f .katex-display{margin:16px 0;text-align:left}.cv-f .katex-display>.katex{text-align:left;color:#f3ead7}
+.cv-m{font:italic 17px/1.55 KaTeX_Main,serif;color:#cfd6e8;max-width:28em;margin:0}
+.cv-b{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cv-b a{font:600 14px Inter,system-ui,sans-serif;padding:10px 20px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,196,92,.65);color:#ffc45c}
+.cv-b a:first-child{background:#ffc45c;color:#0b1226;border-color:#ffc45c}
+.cv-b a:hover{filter:brightness(1.08)}
+.cv-cap{position:absolute;left:22px;bottom:14px;margin:0;font:12px Inter,system-ui,sans-serif;color:rgba(207,214,232,.55)}
+@media(max-width:760px){.cv-txt{margin:0;padding:330px 24px 56px}.cv-t{font-size:42px}.cover{min-height:680px}}
+table.parts{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:16px}
+table.parts th,table.parts td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+table.parts th{font-weight:700}
+table.parts td:first-child{white-space:nowrap;color:var(--thm)}
+.flowp{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;font:13.5px/1.4 Inter,system-ui,sans-serif}
+.flowp span{position:relative;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.flowp span:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mute)}
+#rdsum{margin:4px 6px 8px;font:12px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+#rdsum a{display:inline!important;padding:0!important;color:var(--def)!important;text-decoration:underline}
+.rd{font:700 11px Inter,system-ui,sans-serif;margin-left:6px;color:var(--mute);flex:none}
+.rd.r1{color:var(--mute)}.rd.r2{color:var(--lem)}
+#side .md>a .rd{margin-left:auto}#side .md>a .rd+.cv{margin-left:4px}
+#nxq{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif;margin:6px 0 10px}
+.nx-jump a{margin-right:.5em;color:var(--cite);text-decoration:none}
+h3.nx-l{margin:18px 0 4px;font-size:18px}
+ul.nx{list-style:none;padding:0;margin:0;columns:2 300px;column-gap:28px}
+ul.nx li{break-inside:avoid;padding:2px 0}
+ul.nx li a{color:var(--ink);text-decoration:none}ul.nx li a:hover{text-decoration:underline}
+ul.nx li span{color:var(--mute);font-size:14px}
+ul.nx[hidden],h3.nx-l[hidden],ul.nx li[hidden]{display:none}
+.dmap{position:relative;margin:16px 0 8px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dmap svg path{fill:none;stroke:var(--thm);stroke-width:1.6;opacity:.75}
+.dmr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.dmr>p{margin:0;font:700 12px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.dmr>p span{font-weight:400}
+.dmr>div{display:flex;flex-wrap:wrap;gap:6px}
+.dm{position:relative;z-index:1;display:inline-flex;gap:6px;align-items:baseline;max-width:15em;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font:13px/1.3 Inter,system-ui,sans-serif;transition:opacity .15s,background .15s}
+.dm b{color:var(--thm)}
+.dm.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dm.sel b{color:var(--bg)}
+.dm.anc{background:color-mix(in srgb,#e0a100 22%,var(--bg));border-color:#e0a100}
+.dm.des{background:color-mix(in srgb,var(--def) 16%,var(--bg));border-color:var(--def)}
+.dm.dim{opacity:.35}
+.dmp{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font:14px/1.6 Inter,system-ui,sans-serif}
+.dmp a{color:var(--def)}.dmp a.go{font-weight:700}
+@media(max-width:600px){.dmr{grid-template-columns:1fr}}
+@media print{
+  html:root,html:root[data-theme]{color-scheme:light!important;--bg:#fff;--ink:#000;--mute:#444;--line:#ccc;--soft:#f4f4f4;--paper:#fff;--sidebg:#fff;--cite:#7a0f2a;--def:#1f3f9a;--thm:#7a0f3a;--lem:#065a4d;--rem:#8a4000;--ex:#4a2490}
+  header,#side,#edge,#thmenu,.prog,.stools,#rdsum,.visits,.cv-b,figure.viz button,figure.viz select,figure.viz input,.ctrl,#nxq,.nx-jump{display:none!important}
+  .wrap{display:block!important;max-width:none!important;padding:0!important}
+  main{max-width:none!important}
+  body{font-size:11.5pt}
+  .box,figure,.katex-display,table{break-inside:avoid}
+  h2{break-after:avoid}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  summary .tg{display:none}
+  a{color:inherit!important;text-decoration:none!important}
+  .cover{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<button id="menu" aria-expanded="false" aria-controls="side">Contents</button>
+<a class="brand" href="index.html">ANALYTICA ARITHMETICA</a><span class="sp"></span><span class="crumb" id="crumb"></span><button id="theme" aria-label="Switch light or dark">Dark</button>
+</header>
+<div class="prog"><i id="bar"></i></div>
+<div class="wrap">
+<nav id="side" aria-label="Series and contents"><input type="search" id="filter" placeholder="Search this chapter" aria-label="Filter contents"><a class="home" href="index.html">Title page and contents</a><p class="pt">Part I · Foundations</p><ol class="ser"><li class="md"><a href="appendix-a.html"><b>App.</b>Complex and Fourier analysis from scratch</a></li><li class="md"><a href="module-01.html"><b>1</b>Arithmetic functions and the first counts of primes</a></li><li class="md"><a href="module-02.html"><b>2</b>The analyst&#x27;s toolkit</a></li><li class="md"><a href="module-03.html"><b>3</b>Dirichlet series and the Riemann zeta function</a></li><li class="md"><a href="module-04.html"><b>4</b>The explicit formula and the Prime Number Theorem</a></li></ol><p class="pt">Part II · Primes in arithmetic progressions</p><ol class="ser"><li class="md"><a href="module-05.html"><b>5</b>Characters and Gauss sums</a></li><li class="md"><a href="module-06.html"><b>6</b>Dirichlet L-functions</a></li><li class="md"><a href="module-07.html"><b>7</b>Zeros of L-functions and Siegel zeros</a></li><li class="md"><a href="module-08.html"><b>8</b>The large sieve and character sums</a></li><li class="md"><a href="module-09.html"><b>9</b>Bombieri–Vinogradov and beyond</a></li></ol><p class="pt">Part III · Zeta and L-functions in depth</p><ol class="ser"><li class="md"><a href="module-10.html"><b>10</b>Exponential sums</a></li><li class="md"><a href="module-11.html"><b>11</b>Mean values and zero density</a></li><li class="md"><a href="module-12.html"><b>12</b>Moments and the critical line</a></li><li class="md"><a href="module-13.html"><b>13</b>Random matrix theory</a></li><li class="md"><a href="module-14.html"><b>14</b>Value distribution</a></li><li class="md"><a href="module-15.html"><b>15</b>Lattice points</a></li></ol><p class="pt">Part IV · Sieves and additive problems</p><ol class="ser"><li class="md"><a href="module-16.html"><b>16</b>Classical sieves</a></li><li class="md"><a href="module-17.html"><b>17</b>The linear sieve and parity</a></li><li class="md"><a href="module-18.html"><b>18</b>Gaps between primes</a></li><li class="md"><a href="module-19.html"><b>19</b>The circle method</a></li><li class="md"><a href="module-20.html"><b>20</b>Additive combinatorics</a></li><li class="md"><a href="module-21.html"><b>21</b>Additive bases and sum-product</a></li></ol><p class="pt">Part V · Multiplicative functions and probability</p><ol class="ser"><li class="md"><a href="module-22.html"><b>22</b>Pretentious number theory</a></li><li class="md"><a href="module-23.html"><b>23</b>Multiplicative functions in short intervals</a></li><li class="md"><a href="module-24.html"><b>24</b>Probabilistic number theory</a></li><li class="md"><a href="module-25.html"><b>25</b>Smooth numbers</a></li><li class="md"><a href="module-26.html"><b>26</b>Uniform distribution</a></li></ol><p class="pt">Part VI · Automorphic forms</p><ol class="ser"><li class="md"><a href="module-27.html"><b>27</b>Modular forms on SL₂(ℤ)</a></li><li class="md"><a href="module-28.html"><b>28</b>Hecke theory</a></li><li class="md"><a href="module-29.html"><b>29</b>Maass forms and the trace formula</a></li><li class="md"><a href="module-30.html"><b>30</b>Kloosterman sums</a></li><li class="md"><a href="module-31.html"><b>31</b>Rankin–Selberg and subconvexity</a></li><li class="md on"><a href="module-32.html#start"><b>32</b>Higher rank</a><ol id="toc"></ol></li><li class="md"><a href="module-33.html"><b>33</b>Trace functions</a></li></ol><p class="pt">Part VII · Number fields and arithmetic statistics</p><ol class="ser"><li class="md"><a href="module-34.html"><b>34</b>Number fields</a></li><li class="md"><a href="module-35.html"><b>35</b>Adèles and p-adic L-functions</a></li><li class="md"><a href="module-36.html"><b>36</b>Counting fields and class groups</a></li><li class="md"><a href="module-37.html"><b>37</b>Elliptic curves</a></li><li class="md"><a href="module-38.html"><b>38</b>Function fields</a></li></ol><p class="pt">Part VIII · Diophantine questions</p><ol class="ser"><li class="md"><a href="module-39.html"><b>39</b>Diophantine approximation</a></li><li class="md"><a href="module-40.html"><b>40</b>Transcendence and heights</a></li><li class="md"><a href="module-41.html"><b>41</b>Rational points</a></li></ol><p class="pt">Part IX · Special sequences</p><ol class="ser"><li class="md"><a href="module-42.html"><b>42</b>Partitions</a></li><li class="md"><a href="module-43.html"><b>43</b>Primes in thin sets</a></li></ol><p class="pt">Part X · Computation, formalization and the frontier</p><ol class="ser"><li class="md"><a href="module-44.html"><b>44</b>Explicit and computational ANT</a></li><li class="md"><a href="module-45.html"><b>45</b>Formalized number theory and recent claims</a></li><li class="md"><a href="module-46.html"><b>46</b>Atlas of open problems</a></li></ol><p class="pt">Back matter</p><ol class="ser"><li class="md"><a href="bibliography.html"><b>B</b>Master bibliography and index</a></li></ol></nav>
+<main id="main">
+
+<section class="sec" id="start" data-t="Introduction">
+<div class="card">
+<p class="series">Chapter 32</p>
+<h1>Automorphic Forms of Higher Rank</h1>
+
+</div>
+<p class="lede">The modular forms of the preceding chapters are automorphic forms on $\mathrm{GL}_2$. For every $n$ there is a theory of automorphic representations of $\mathrm{GL}_n$ over a number field, each with an $L$-function of degree $n$ given by an Euler product whose local factors are determined by $n$ complex numbers at each prime. Langlands conjectured in 1967 that all reasonable $L$-functions in number theory, those of Galois representations, of varieties, and of automorphic forms on other groups, are products of these standard $L$-functions, and that natural operations on representations, such as symmetric powers and tensor products, correspond to operations on automorphic forms.</p>
+<p>This chapter is a guide to that landscape for the analytic number theorist. We state the main analytic properties of standard and Rankin–Selberg $L$-functions, give a complete proof that the functoriality of symmetric powers implies the Sato–Tate law, and prove the simplest instance of the correspondence, the factorisation of the Dedekind zeta function of a quadratic field.</p>
+<p><i>Prerequisites.</i> Chapters 27 to 31. Proofs of the structural theorems on $\mathrm{GL}_n$ require representation theory beyond this book, and we cite them.</p>
+</section>
+
+<!-- 32.1 -->
+<section class="sec" id="gln" data-t="L-functions on GL(n)">
+<h2><span class="num">32.1</span>$L$-functions on $\mathrm{GL}_n$</h2>
+
+<div class="box def" id="d-std"><div class="bar"><span class="hd"><b>Definition 32.1</b> (Standard $L$-functions)</span><span class="src"><a class="cite" href="#b-gol06">[Gol06, Ch. 6, Ch. 9]</a><a class="cite" href="#b-ik04">[IK04, Ch. 5]</a><a class="cite" href="#b-gj72">[GJ72]</a></span></div><div class="bd">
+<p>Let $\pi$ be a cuspidal automorphic representation of $\mathrm{GL}_n(\mathbb A_{\mathbb Q})$ with conductor $N$. For each prime $p\nmid N$ there are complex numbers $\alpha_{\pi,1}(p),\ldots,\alpha_{\pi,n}(p)$, the <b>Satake parameters</b>, such that the <b>standard $L$-function</b> is the Euler product
+$$L(s,\pi)=\prod_p\prod_{j=1}^n\bigl(1-\alpha_{\pi,j}(p)p^{-s}\bigr)^{-1}=\sum_{m\ge1}\lambda_\pi(m)m^{-s},$$
+with suitable factors at $p\mid N$. There are also archimedean parameters $\mu_{\pi,1},\ldots,\mu_{\pi,n}$, and the completed function $\Lambda(s,\pi)=N^{s/2}\prod_j\Gamma_{\mathbb R}(s+\mu_{\pi,j})L(s,\pi)$.</p></div></div>
+
+<p>For $n=1$ these are the Dirichlet $L$-functions, with $\alpha(p)=\chi(p)$. For a normalised holomorphic eigenform $f$ of weight $k$ on $\mathrm{GL}_2$, they are $\alpha_p,\beta_p$ with $\alpha_p+\beta_p=\lambda_f(p)$ and $\alpha_p\beta_p=1$ after the normalisation $\lambda_f(n)=a_f(n)n^{-(k-1)/2}$ of Chapter 31.</p>
+
+<div class="box thm" id="t-gj"><div class="bar"><span class="hd"><b>Theorem 32.2</b> (Godement and Jacquet, 1972)</span><span class="src"><a class="cite" href="#b-gj72">[GJ72]</a><a class="cite" href="#b-gol06">[Gol06, Ch. 6]</a></span></div><div class="bd">
+<p>For cuspidal $\pi$ on $\mathrm{GL}_n$ with $n\ge2$, $\Lambda(s,\pi)$ extends to an entire function of order one, bounded in vertical strips, and satisfies $\Lambda(s,\pi)=\varepsilon(\pi)\Lambda(1-s,\tilde\pi)$, where $\tilde\pi$ is the contragredient, with $\alpha_{\tilde\pi,j}(p)=\overline{\alpha_{\pi,j}(p)}$, and $|\varepsilon(\pi)|=1$.</p></div>
+<details><summary>Proof for $n=2$ in level one, and the general case step by step</summary><div><p><i>The case $n=2$.</i> For $\pi$ attached to a holomorphic eigenform of level one, $\Lambda(s,\pi)$ is the function $\Lambda(f,s)$ of Hecke's <a href="module-28.html#t-fe">Theorem 28.8</a> after the shift $s\mapsto s+\frac{k-1}2$, and that theorem, proved in full in Chapter 28, gives the continuation, boundedness in vertical strips and functional equation with $\varepsilon=i^k$. The analogue for Maass forms is proved in the same way, using the Fourier expansion of <a href="module-29.html#t-fourier">Theorem 29.2</a> and the parity of the form under $z\mapsto-\bar z$.</p>
+<p><i>The general case.</i></p><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> Tate's thesis for $n=1$ writes $L(s,\chi)$ as an integral of a Schwartz function on $\mathbb A$ against $\chi$, and Poisson summation gives the functional equation. Godement and Jacquet do the same on the space $M_n(\mathbb A)$ of $n\times n$ matrices, with a matrix coefficient of $\pi$ in place of $\chi$, and cuspidality removes the terms that would give poles.</p><div class="flow"><span>zeta integral on $M_n(\mathbb A)$</span><span>local computation</span><span>theta series on $M_n(\mathbb Q)$</span><span>Poisson summation</span><span>cuspidality kills singular terms</span><span class=goal>entire $\Lambda$, functional equation</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>For $\Phi$ a Schwartz function on $M_n(\mathbb A)$ and $f$ a matrix coefficient of $\pi$, the integral $Z(\Phi,f,s)=\int_{\mathrm{GL}_n(\mathbb A)}\Phi(g)f(g)|\det g|^{s+\frac{n-1}2}dg$ converges for $\operatorname{Re}s$ large and is a product of local integrals</td><td>factorisation of $\pi$ and $\Phi$ into local data</td></tr><tr><td>2</td><td>At an unramified $p$, with $\Phi_p$ the indicator of $M_n(\mathbb Z_p)$ and $f_p$ spherical, the local integral equals $L(s,\pi_p)=\prod_j(1-\alpha_{\pi,j}(p)p^{-s})^{-1}$. At the other places suitable data give $L(s,\pi_v)$ and a local functional equation with an $\varepsilon$-factor</td><td>Satake isomorphism, local theory of [GJ72]</td></tr><tr><td>3</td><td>Writing $f$ as an integral of $\varphi(hg)\overline{\varphi'(h)}$ over $\mathrm{GL}_n(\mathbb Q)\backslash\mathrm{GL}_n(\mathbb A)^1$ turns $Z$ into an integral of $\varphi\,\overline{\varphi'}$ against the theta series $\sum_{\xi\in M_n(\mathbb Q)}\Phi(h^{-1}\xi g)$, restricted to invertible $\xi$</td><td>unfolding</td></tr><tr><td>4</td><td>Split the integral at $|\det g|=1$. The part with $|\det g|\ge1$ is entire in $s$, and Poisson summation on $M_n(\mathbb A)/M_n(\mathbb Q)$ turns the part with $|\det g|\le1$ into the same expression for $\hat\Phi$, $\tilde\pi$ and $1-s$</td><td>Poisson summation, <a href="module-02.html#t-poisson">Theorem 2.10</a>, as in Tate's thesis, Theorem 35.7</td></tr><tr><td>5</td><td>The leftover terms come from singular matrices $\xi$ of rank $r\lt n$. They are integrals of $\varphi$ over unipotent radicals of parabolic subgroups, so they vanish</td><td>cuspidality of $\varphi$</td></tr><tr><td>6</td><td>Hence $Z(\Phi,f,s)=Z(\hat\Phi,\check f,1-s)$, both sides entire and bounded in vertical strips. Dividing by the local factors gives the continuation of $\Lambda(s,\pi)$, its functional equation, $|\varepsilon(\pi)|=1$, and order one</td><td>Phragmén–Lindelöf, <a href="module-02.html#t-pl">Theorem 2.16</a></td></tr></table><p class="idea"><b>Full proof.</b> [GJ72] is the original. [Jac79] is a short and readable account of the global argument, and [Gol06, Ch. 6] treats $\mathrm{SL}_n(\mathbb Z)$ by a different integral representation. <span class="qed">∎</span></p></div></div></details></div>
+
+<div class="box thm" id="t-jpss"><div class="bar"><span class="hd"><b>Theorem 32.3</b> (Rankin–Selberg $L$-functions, Jacquet, Piatetski-Shapiro, Shalika, 1983)</span><span class="src"><a class="cite" href="#b-jpss83">[JPSS83]</a><a class="cite" href="#b-gol06">[Gol06, Ch. 12]</a></span></div><div class="bd">
+<p>For cuspidal $\pi$ on $\mathrm{GL}_n$ and $\pi'$ on $\mathrm{GL}_m$, the Euler product
+$$L(s,\pi\times\pi')=\prod_p\prod_{j=1}^n\prod_{l=1}^m\bigl(1-\alpha_{\pi,j}(p)\alpha_{\pi',l}(p)p^{-s}\bigr)^{-1},$$
+with suitable factors at ramified primes, converges for $\operatorname{Re}s\gt1$, continues meromorphically with a functional equation under $s\mapsto1-s$, and is entire unless $\pi'\cong\tilde\pi\otimes|\det|^{it}$, in which case it has a simple pole at $s=1-it$. Moreover $L(s,\pi\times\tilde\pi)$ does not vanish on $\operatorname{Re}s=1$.</p></div>
+<details><summary>Proof for $\mathrm{GL}_2\times\mathrm{GL}_2$ in level one, and the general case step by step</summary><div><p><i>The case of level one.</i> For $\pi,\pi'$ attached to holomorphic Hecke eigenforms $f,g$ of level one and equal weight, the continuation, the functional equation and the location of the poles are <a href="#t-rsgl2">Theorem 32.11</a>, proved in full in §32.5 from the unfolding identity and the Euler product computation of <a href="#l-rsloc">Lemma 32.10</a>.</p>
+<p><i>The general case.</i></p><div class="road-wrap"><p class="idea"><b>The idea in one sentence.</b> For $m=n$, integrate $\varphi\overline{\varphi'}$ against an Eisenstein series on $\mathrm{GL}_n$, exactly as Rankin and Selberg did for $n=2$. Unfolding with the Whittaker expansion produces an Euler product, and the continuation, functional equation and poles are inherited from the Eisenstein series.</p><div class="flow"><span>Whittaker expansion</span><span>$\int\varphi\overline{\varphi'}E(\cdot,\Phi,s)$</span><span>unfold</span><span>local factors $=L(s,\pi_p\times\pi'_p)$</span><span>poles of $E$</span><span class=goal>$L(s,\pi\times\pi')$</span></div><table class="road"><tr><th>Step</th><th>What is shown</th><th>Main tool</th></tr><tr><td>1</td><td>A cusp form on $\mathrm{GL}_n$ is a sum of its Whittaker function $W_\varphi$ over $N_{n-1}(\mathbb Q)\backslash\mathrm{GL}_{n-1}(\mathbb Q)$</td><td>Piatetski-Shapiro and Shalika, generalising <a href="module-29.html#t-fourier">Theorem 29.2</a></td></tr><tr><td>2</td><td>The Eisenstein series $E(g,\Phi,s)$, which is $|\det g|^s$ times the integral over $t\in\mathbb A^\times/\mathbb Q^\times$ of $\sum_{\xi\in\mathbb Q^n\setminus\{0\}}\Phi(t\xi g)|t|^{ns}$, continues meromorphically, satisfies $s\leftrightarrow1-s$ with $\Phi\leftrightarrow\hat\Phi$, and has simple poles at $s=0,1$ with constant residues</td><td>Poisson summation on $\mathbb A^n$, as in Tate's thesis, Theorem 35.7</td></tr><tr><td>3</td><td>$\int\varphi\overline{\varphi'}E(\cdot,\Phi,s)$ unfolds to the integral of $W_\varphi\overline{W_{\varphi'}}\,\Phi(e_ng)|\det g|^s$ over $N\backslash\mathrm{GL}_n(\mathbb A)$, a product of local integrals</td><td>unfolding, as in <a href="module-31.html#t-unfold">Theorem 31.1</a></td></tr><tr><td>4</td><td>At unramified $p$ the local integral is $L(s,\pi_p\times\overline{\pi'_p})$</td><td>Shintani's formula for spherical Whittaker functions and Cauchy's identity for Schur polynomials, <a href="#l-rsloc">Lemma 32.10</a> for $n=2$</td></tr><tr><td>5</td><td>The residue at $s=1$ is a multiple of $\langle\varphi,\varphi'\rangle$, which vanishes unless $\pi'\cong\pi$. Replacing $\pi'$ by a twist moves this to the pole at $s=1-it$ in the statement. For $m\lt n$, integrate $\varphi$, projected to the mirabolic subgroup, against $\varphi'$ on $\mathrm{GL}_m$, and the rapid decay of cusp forms gives an entire function</td><td>Petersson inner product, rapid decay</td></tr><tr><td>6</td><td>If $L(1+it,\pi\times\tilde\pi)$ vanished, the constant term of the Eisenstein series on $\mathrm{GL}_{2n}$ induced from $\pi\otimes\tilde\pi$, which contains the quotient $L(s,\pi\times\tilde\pi)/L(1+s,\pi\times\tilde\pi)$, would have a pole on the unitary axis $\operatorname{Re}s=0$, which spectral theory forbids</td><td>Langlands–Shahidi method [Sha81], the analogue of <a href="module-29.html#c-zeta1">Corollary 29.14</a></td></tr></table><p class="idea"><b>Full proof.</b> [JPSS83] for the general case, [JS81] for the Euler product, and [Sha81] for $\operatorname{Re}s=1$. [Cog04] is an exposition, and [Gol06, Ch. 12] treats $\mathrm{SL}_n(\mathbb Z)$. <span class="qed">∎</span></p></div></div></details></div>
+
+<p>Taking $\pi'=\tilde\pi$, the simple pole at $s=1$ and the nonvanishing on $\operatorname{Re}s=1$ give, by the method of Chapter 4, the Prime Number Theorem $\sum_{p\le x}|\lambda_\pi(p)|^2\log p\sim x$, so that the Satake parameters have size $1$ on average over primes.</p>
+
+<div class="box def" id="c-ram"><div class="bar"><span class="hd"><b>Conjecture 32.4</b> (The generalised Ramanujan conjecture)</span><span class="src"><a class="cite" href="#b-sar05">[Sar05]</a><a class="cite" href="#b-lrs99">[LRS99]</a></span></div><div class="bd">
+<p>For cuspidal $\pi$ on $\mathrm{GL}_n$ and $p\nmid N$, $|\alpha_{\pi,j}(p)|=1$ for all $j$, and the archimedean parameters satisfy $\operatorname{Re}\mu_{\pi,j}=0$.</p></div></div>
+
+<p>For holomorphic forms on $\mathrm{GL}_2$ this is Deligne's theorem. In general the best bound is $|\alpha_{\pi,j}(p)|\le p^{\theta_n}$ with $\theta_n=\frac12-\frac1{n^2+1}$, due to Luo, Rudnick and Sarnak in 1999, improved for small $n$ through functoriality, as in the Kim–Sarnak bound $\theta_2=\frac7{64}$ quoted in Chapter 29.</p>
+
+<div class="box rem" id="ex-32-1-1"><div class="bar"><span class="hd"><b>Example</b> (Satake parameters of Delta at two)</span></div><div class="bd"><p>For $\Delta$ the normalized coefficient is $\lambda(2)=-24\cdot2^{-11/2}\approx-0.53033$, and $\alpha_2+\beta_2=\lambda(2)$, $\alpha_2\beta_2=1$. The discriminant $\lambda(2)^2-4\lt0$, so $\alpha_2=e^{i\theta_2}$, $\beta_2=e^{-i\theta_2}$ with $\cos\theta_2=\lambda(2)/2$, that is $\theta_2\approx1.83917$. In particular $|\alpha_2|=|\beta_2|=1$, as Conjecture 32.4 (here Deligne's theorem) predicts.</p></div></div>
+<div class="box rem" id="ex-32-1-2"><div class="bar"><span class="hd"><b>Example</b> (Degree one)</span></div><div class="bd"><p>For $n=1$ a cuspidal $\pi$ is a primitive Dirichlet character $\chi$ (up to a twist by $|\cdot|^{it}$), with $\alpha_{\pi,1}(p)=\chi(p)$ and $L(s,\pi)=L(s,\chi)$. <a href="#t-jpss">Theorem 32.3</a> then gives $L(s,\chi\times\chi')=L(s,\chi\chi')$ up to ramified factors, which has a pole exactly when $\chi'=\bar\chi$, the contragredient.</p></div></div>
+<div class="box exr" id="sx-32-1-1"><div class="bar"><span class="hd"><b>Exercise 32.1.1</b></span></div><div class="bd"><p>Show that for $\pi$ on $\mathrm{GL}_2$ with $\alpha\beta=1$ at $p$ one has $\lambda_\pi(p^2)=\lambda_\pi(p)^2-1$, and check it for $\Delta$ at $p=2$.</p></div>
+<details><summary>Solution</summary><div><p>From the Euler factor, $\lambda_\pi(p^2)=\alpha^2+\alpha\beta+\beta^2=(\alpha+\beta)^2-\alpha\beta=\lambda_\pi(p)^2-1$. For $\Delta$, $\lambda(4)=\tau(4)/2^{11}=-1472/2048=-0.71875$ and $\lambda(2)^2-1=0.28125-1=-0.71875$.</p></div></details></div>
+<div class="box exr" id="sx-32-1-2"><div class="bar"><span class="hd"><b>Exercise 32.1.2</b></span></div><div class="bd"><p>Assuming Conjecture 32.4, show $|\lambda_\pi(m)|\le d_n(m)$ for $\gcd(m,N)=1$, where $d_n$ is the $n$-fold divisor function.</p></div>
+<details><summary>Solution</summary><div><p>Expanding the Euler factor, $\lambda_\pi(p^r)=\sum_{r_1+\cdots+r_n=r}\alpha_1^{r_1}\cdots\alpha_n^{r_n}$, a sum of $\binom{r+n-1}{n-1}=d_n(p^r)$ terms, each of modulus $1$. Multiplicativity of both sides finishes the proof.</p></div></details></div>
+<div class="box exr" id="sx-32-1-3"><div class="bar"><span class="hd"><b>Exercise 32.1.3</b></span></div><div class="bd"><p>Using <a href="#t-jpss">Theorem 32.3</a> with $\pi'=\tilde\pi$, show that $L(s,\pi\times\tilde\pi)$ has nonnegative Dirichlet coefficients at unramified primes when $n=1$.</p></div>
+<details><summary>Solution</summary><div><p>For $n=1$, $\alpha_{\pi}(p)\alpha_{\tilde\pi}(p)=|\chi(p)|^2=1$ for $p\nmid N$, so the Euler factor is $(1-p^{-s})^{-1}$ and $L(s,\pi\times\tilde\pi)$ agrees with $\zeta(s)$ up to finitely many factors. Its coefficients are $1$ or $0$, and it has the pole at $s=1$ predicted by <a href="#t-jpss">Theorem 32.3</a>.</p></div></details></div>
+</section>
+
+<!-- 32.2 -->
+<section class="sec" id="functoriality" data-t="Functoriality and Sato–Tate">
+<h2><span class="num">32.2</span>Functoriality and the Sato–Tate law</h2>
+
+<p>For a normalised holomorphic eigenform $f$ on $\mathrm{GL}_2$ with Satake parameters $\alpha_p,\beta_p=\alpha_p^{-1}$ of absolute value $1$, write $\lambda_f(p)=2\cos\theta_p$ with $\theta_p\in[0,\pi]$, so that $\{\alpha_p,\beta_p\}=\{e^{i\theta_p},e^{-i\theta_p}\}$. The <b>$n$-th symmetric power $L$-function</b> is
+$$L(s,\operatorname{sym}^nf)=\prod_{p\nmid N}\prod_{j=0}^n\bigl(1-\alpha_p^{n-j}\beta_p^jp^{-s}\bigr)^{-1},$$
+with suitable factors at $p\mid N$. Its coefficient at $p$ is $\sum_{j=0}^ne^{i(n-2j)\theta_p}=\frac{\sin(n+1)\theta_p}{\sin\theta_p}=U_n(\cos\theta_p)$, where $U_n$ is the Chebyshev polynomial of the second kind.</p>
+
+<p>Langlands functoriality predicts that $\operatorname{sym}^nf$ is a cuspidal automorphic representation of $\mathrm{GL}_{n+1}$. This was proved for $n=2$ by Gelbart and Jacquet in 1978, for $n=3$ by Kim and Shahidi in 2002, for $n=4$ by Kim in 2003, and for all $n$, for holomorphic forms without complex multiplication, by Newton and Thorne in 2021. Serre had observed that this implies the Sato–Tate law.</p>
+
+<div class="box thm" id="t-serre"><div class="bar"><span class="hd"><b>Theorem 32.5</b> (Symmetric powers imply Sato–Tate, Serre, 1968)</span><span class="src"><a class="cite" href="#b-ser68">[Ser68, Ch. I, Appendix]</a><a class="cite" href="#b-nt21">[NT21]</a></span></div><div class="bd">
+<p>Suppose that, for every $n\ge1$, $L(s,\operatorname{sym}^nf)$ continues holomorphically to an open set containing $\operatorname{Re}s\ge1$ and has no zeros on $\operatorname{Re}s=1$. Then the angles $\theta_p$ are equidistributed on $[0,\pi]$ with respect to the Sato–Tate measure $\mu_{ST}=\frac2\pi\sin^2\theta\,d\theta$, that is, for every continuous $\phi$ on $[0,\pi]$,
+$$\frac1{\pi(x)}\sum_{p\le x}\phi(\theta_p)\to\int_0^\pi\phi\,d\mu_{ST}.$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Orthonormality.</i> With $U_n(\cos\theta)=\frac{\sin(n+1)\theta}{\sin\theta}$,
+$$\int_0^\pi U_n(\cos\theta)U_m(\cos\theta)\,d\mu_{ST}=\frac2\pi\int_0^\pi\sin(n+1)\theta\,\sin(m+1)\theta\,d\theta=\delta_{n,m},$$
+so $\int U_n\,d\mu_{ST}=\delta_{n,0}$, taking $m=0$, since $U_0=1$.</p>
+<p><i>Step 2. A prime number theorem for each $n\ge1$.</i> Let $L_n(s)=L(s,\operatorname{sym}^nf)$. By the hypothesis, $-\frac{L_n'}{L_n}(s)$ is holomorphic on a neighbourhood of $\operatorname{Re}s\ge1$. Its Dirichlet coefficients are supported on prime powers, equal to $U_n(\cos\theta_p)\log p$ at $p\nmid N$, and bounded by $(n+1)\log p^r$ at $p^r$. Newman's Tauberian argument from the proof of the Prime Number Theorem (Lemmas 4.1 and 4.2), which needs only bounded coefficients and holomorphy on $\operatorname{Re}s\ge1$, gives $\sum_{p\le x}U_n(\cos\theta_p)\log p=o(x)$, the prime powers contributing $O(\sqrt x\log x)$. Partial summation and $\pi(x)\sim x/\log x$ then give
+$$\frac1{\pi(x)}\sum_{p\le x}U_n(\cos\theta_p)\to0=\int U_n\,d\mu_{ST}\qquad(n\ge1).$$</p>
+<p><i>Step 3. Approximation.</i> The claim also holds for $U_0=1$, and so, by linearity, for every polynomial in $\cos\theta$, since $U_0,\ldots,U_n$ span the polynomials of degree at most $n$ in $\cos\theta$. Every continuous function on $[0,\pi]$ is a uniform limit of polynomials in $\cos\theta$, by Weierstrass's theorem applied to $\phi(\arccos t)$ on $[-1,1]$, and the usual $2\varepsilon$ argument, as in <a href="module-26.html#t-weyl">Theorem 26.2</a>, completes the proof. <span class="qed">∎</span></p></div></details></div>
+
+<p>Barnet-Lamb, Geraghty, Harris and Taylor proved in 2011 the Sato–Tate law for all holomorphic newforms of weight at least $2$ without complex multiplication, using potential automorphy, which gives the meromorphic continuation and nonvanishing on $\operatorname{Re}s=1$ of all $L(s,\operatorname{sym}^nf)$ without the full strength of functoriality. Newton and Thorne's theorem makes the hypothesis of <a href="#t-serre">Theorem 32.5</a> true as stated.</p>
+
+<figure class="viz" data-title="Chebyshev moments of τ">
+<canvas id="chCv" height="300" aria-label="Averages of Chebyshev polynomials at the Sato–Tate angles of Ramanujan's tau function"></canvas>
+<div class="ctl">primes up to <select id="chN"><option value="800">800</option><option value="2500" selected>2500</option></select><button class="pri" id="chPlay">Grow x</button><span class="out" id="chOut"></span></div>
+<figcaption><b>Figure 1.</b> The averages $\frac1{\pi(x)}\sum_{p\le x}U_n(\cos\theta_p)$ for $n=0,1,\ldots,8$, where $\tau(p)=2p^{11/2}\cos\theta_p$, as $x$ grows. By Step 2 of the proof of <a href="#t-serre">Theorem 32.5</a>, which the work of Newton and Thorne makes unconditional for $\Delta$, every bar except $n=0$ tends to $0$. The convergence is slow, of order $\frac{n}{\sqrt x}$ under the Riemann Hypothesis for $L(s,\operatorname{sym}^n\Delta)$, so the higher bars lag behind. The values $\tau(p)$ are computed exactly from the product formula.</figcaption>
+</figure>
+
+<div class="box rem" id="ex-32-2-1"><div class="bar"><span class="hd"><b>Example</b> (Testing Sato–Tate on Ramanujan's function)</span></div><div class="bd"><p>For the $1229$ primes $p\le10^4$, the normalized $\lambda(p)=2\cos\theta_p$ of $\Delta$ give
+$$\frac1{1229}\sum\lambda(p)^2\approx0.983,\qquad\frac1{1229}\sum\lambda(p)^4\approx1.938,$$
+against the Sato–Tate moments $1$ and $2$. The proportion of $\theta_p\lt\frac\pi4$ is $0.0911$, compared with $\mu_{ST}[0,\frac\pi4]=\frac14-\frac1{2\pi}\approx0.0908$. <a href="#t-serre">Theorem 32.5</a> is now unconditional for $\Delta$ by work of Barnet-Lamb, Geraghty, Harris and Taylor.</p></div></div>
+<div class="box rem" id="ex-32-2-2"><div class="bar"><span class="hd"><b>Example</b> (Catalan numbers as moments)</span></div><div class="bd"><p>Under $\mu_{ST}$ the variable $2\cos\theta$ has moments
+$$\int_0^\pi(2\cos\theta)^{2m}\,d\mu_{ST}=\frac1{m+1}\binom{2m}m=1,2,5,14,\dots,$$
+the Catalan numbers, and odd moments vanish. These count the multiplicity of the trivial representation in $(\mathrm{std})^{\otimes2m}$ of $\mathrm{SU}(2)$.</p></div></div>
+<div class="box exr" id="sx-32-2-1"><div class="bar"><span class="hd"><b>Exercise 32.2.1</b></span></div><div class="bd"><p>Show that $\mu_{ST}$ is a probability measure and that $\int(2\cos\theta)^2\,d\mu_{ST}=1$.</p></div>
+<details><summary>Solution</summary><div><p>Since $\sin^2\theta=\frac{1-\cos2\theta}2$, $\frac2\pi\int_0^\pi\sin^2\theta\,d\theta=\frac2\pi\cdot\frac\pi2=1$. Next, $4\cos^2\theta\sin^2\theta=\sin^22\theta$, so the second moment is $\frac2\pi\int_0^\pi\sin^22\theta\,d\theta=\frac2\pi\cdot\frac\pi2=1$.</p></div></details></div>
+<div class="box exr" id="sx-32-2-2"><div class="bar"><span class="hd"><b>Exercise 32.2.2</b></span></div><div class="bd"><p>Show that $\lambda(p^n)=\frac{\sin((n+1)\theta_p)}{\sin\theta_p}$ for a level one eigenform.</p></div>
+<details><summary>Solution</summary><div><p>With $\alpha=e^{i\theta}$, $\beta=e^{-i\theta}$, $\lambda(p^n)=\sum_{j=0}^n\alpha^{n-j}\beta^j=\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta}=\frac{2i\sin((n+1)\theta)}{2i\sin\theta}$. These are the Chebyshev polynomials $U_n(\cos\theta)$, orthonormal for $\mu_{ST}$, which is why <a href="#t-serre">Theorem 32.5</a> reduces to the symmetric power $L$-functions.</p></div></details></div>
+<div class="box exr" id="sx-32-2-3"><div class="bar"><span class="hd"><b>Exercise 32.2.3</b></span></div><div class="bd"><p>Compute $\mu_{ST}\{\theta\in[\frac\pi3,\frac{2\pi}3]\}$, the probability that $|\lambda(p)|\le1$.</p></div>
+<details><summary>Solution</summary><div><p>An antiderivative of $\frac2\pi\sin^2\theta$ is $\frac1\pi(\theta-\frac12\sin2\theta)$. Between $\frac\pi3$ and $\frac{2\pi}3$ this gives $\frac1\pi\bigl(\frac\pi3+\frac{\sqrt3}2\bigr)=\frac13+\frac{\sqrt3}{2\pi}\approx0.609$.</p></div></details></div>
+</section>
+
+<!-- 32.3 -->
+<section class="sec" id="dedekind" data-t="A first case of the correspondence">
+<h2><span class="num">32.3</span>A first case of the correspondence</h2>
+
+<p>The simplest instance of Langlands's philosophy is that the Dedekind zeta function of a quadratic field, an object of algebraic number theory of degree two, is a product of two automorphic $L$-functions of degree one. We use the splitting of primes in quadratic fields, proved in Chapter 34.</p>
+
+<div class="box thm" id="t-dede"><div class="bar"><span class="hd"><b>Theorem 32.6</b> (The Dedekind zeta function of a quadratic field)</span><span class="src"><a class="cite" href="#b-neu99">[Neu99, Ch. VII]</a><a class="cite" href="#b-dav00">[Dav00, Ch. 6]</a></span></div><div class="bd">
+<p>Let $K$ be a quadratic field of discriminant $D$ and $\chi_D$ the Kronecker symbol. Then $\zeta_K(s)=\zeta(s)L(s,\chi_D)$. Consequently the number $a_K(n)$ of ideals of norm $n$ is $\sum_{d\mid n}\chi_D(d)$, and
+$$\sum_{n\le x}a_K(n)=L(1,\chi_D)\,x+O\bigl(|D|\sqrt x\bigr).$$</p></div>
+<details><summary>Proof</summary><div>
+<p><i>Step 1. Euler factors.</i> By the splitting law, a prime $p\nmid D$ with $\chi_D(p)=1$ splits into two prime ideals of norm $p$, a prime with $\chi_D(p)=-1$ stays prime with norm $p^2$, and a prime $p\mid D$ ramifies into one prime ideal of norm $p$, where $\chi_D(p)=0$. The local factors of $\zeta_K(s)=\prod_{\mathfrak p}(1-N\mathfrak p^{-s})^{-1}$ at $p$ are therefore $(1-p^{-s})^{-2}$, $(1-p^{-2s})^{-1}$ and $(1-p^{-s})^{-1}$, and in each case this equals $(1-p^{-s})^{-1}(1-\chi_D(p)p^{-s})^{-1}$. Multiplying over $p$ gives the factorisation, and comparing coefficients gives $a_K=\mathbf 1*\chi_D$.</p>
+<p><i>Step 2. The hyperbola method.</i> Let $S(t)=\sum_{d\le t}\chi_D(d)$, so that $|S(t)|\le|D|$ since $\chi_D$ is a nonprincipal character of period $|D|$ with sum $0$ over a period. With $y=\sqrt x$,
+$$\sum_{n\le x}a_K(n)=\sum_{dm\le x}\chi_D(d)=\sum_{d\le y}\chi_D(d)\Bigl\lfloor\frac xd\Bigr\rfloor+\sum_{m\le x/y}S\Bigl(\frac xm\Bigr)-\Bigl\lfloor\frac xy\Bigr\rfloor S(y).$$
+The last two terms are $O(|D|\sqrt x)$. The first is $x\sum_{d\le y}\frac{\chi_D(d)}d+O(\sqrt x)$, and $\sum_{d\gt y}\frac{\chi_D(d)}d\ll\frac{|D|}y$ by partial summation, so the first term is $xL(1,\chi_D)+O(|D|\sqrt x)$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Combined with Dirichlet's class number formula (Chapter 34), $L(1,\chi_D)=\frac{2\pi h(D)}{w\sqrt{|D|}}$ for $D\lt0$, where $w$ is the number of roots of unity, the theorem counts ideals through class numbers. For general Galois extensions, Artin's conjecture that the Artin $L$-functions of nontrivial irreducible representations are entire is a case of functoriality, known for two dimensional representations with solvable image by the theorems of Langlands and Tunnell, which were the starting point of Wiles's proof of the modularity of elliptic curves.</p>
+
+<figure class="viz" data-title="Counting ideals">
+<canvas id="idCv" height="300" aria-label="The number of ideals of bounded norm in quadratic fields divided by x"></canvas>
+<div class="ctl">field <select id="idK"><option value="-4" selected>ℚ(i)</option><option value="-20">ℚ(√−5)</option><option value="-23">ℚ(√−23)</option><option value="5">ℚ(√5)</option></select><button class="pri" id="idPlay">Count</button><span class="out" id="idOut"></span></div>
+<figcaption><b>Figure 2.</b> The ratio $\frac1x\sum_{n\le x}a_K(n)$ for $x\le10^5$, on a logarithmic scale in $x$, where $a_K(n)=\sum_{d\mid n}\chi_D(d)$ counts the ideals of norm $n$, against the limit $L(1,\chi_D)$ (dashed), evaluated by the class number formula. For $\mathbb Q(i)$ the limit is $\frac\pi4$, the Leibniz series, and this is Gauss's circle problem in disguise, since $4a_K(n)=r_2(n)$. For $\mathbb Q(\sqrt{-5})$ and $\mathbb Q(\sqrt{-23})$ the class numbers are $2$ and $3$, and for $\mathbb Q(\sqrt5)$ the limit is $\frac{2\log\varepsilon}{\sqrt5}$ with $\varepsilon=\frac{1+\sqrt5}2$.</figcaption>
+</figure>
+
+<div class="box hist" id="h-langlands"><div class="bar"><span class="hd"><b>Historical note</b> (Langlands's letter to Weil)</span></div><div class="bd">
+<p>In January 1967 Robert Langlands, then at Princeton, wrote a seventeen page letter to André Weil proposing that Artin $L$-functions, and the $L$-functions attached to automorphic forms on arbitrary reductive groups, are all products of standard $L$-functions of automorphic representations of $\mathrm{GL}_n$. The letter contained the functoriality principle, the definition of the $L$-group, and the observation that the Artin conjecture would follow. Godement and Jacquet constructed the standard $L$-functions in 1972, and Jacquet, Piatetski-Shapiro and Shalika the Rankin–Selberg $L$-functions in 1983. Serre's 1968 book on $\ell$-adic representations showed how symmetric powers would give the Sato–Tate law, which was proved by Taylor and his collaborators in 2008 to 2011, and functoriality for all symmetric powers of holomorphic modular forms was established by Newton and Thorne in 2021.</p></div></div>
+
+<div class="box rem" id="ex-32-3-1"><div class="bar"><span class="hd"><b>Example</b> (Ideals of the Gaussian integers)</span></div><div class="bd"><p>For $K=\mathbb Q(i)$, $D=-4$, <a href="#t-dede">Theorem 32.6</a> gives $a_K(25)=\chi_{-4}(1)+\chi_{-4}(5)+\chi_{-4}(25)=3$. The three ideals of norm $25$ are $(5)$, $(2+i)^2$ and $(2-i)^2$. Summing, $\sum_{n\le10^4}a_K(n)=7854$, while $L(1,\chi_{-4})x=\frac\pi4\cdot10^4\approx7853.98$.</p></div></div>
+<div class="box rem" id="ex-32-3-2"><div class="bar"><span class="hd"><b>Example</b> (A real quadratic field)</span></div><div class="bd"><p>For $K=\mathbb Q(\sqrt5)$, $D=5$, the class number formula gives $L(1,\chi_5)=\frac{2\log\frac{1+\sqrt5}2}{\sqrt5}\approx0.430409$. A count of ideals gives $\sum_{n\le10^5}a_K(n)=43041$ against $0.430409\cdot10^5\approx43040.9$.</p></div></div>
+<div class="box exr" id="sx-32-3-1"><div class="bar"><span class="hd"><b>Exercise 32.3.1</b></span></div><div class="bd"><p>Show that $a_K(p)$ equals $2$, $0$ or $1$ according as $p$ splits, is inert or ramifies in $K$.</p></div>
+<details><summary>Solution</summary><div><p>By <a href="#t-dede">Theorem 32.6</a>, $a_K(p)=1+\chi_D(p)$. The prime $p$ splits, is inert or ramifies according as $\chi_D(p)=1,-1,0$, giving $2,0,1$ ideals of norm $p$.</p></div></details></div>
+<div class="box exr" id="sx-32-3-2"><div class="bar"><span class="hd"><b>Exercise 32.3.2</b></span></div><div class="bd"><p>For an inert prime $p$, compute $a_K(p^r)$ and interpret it.</p></div>
+<details><summary>Solution</summary><div><p>Here $\chi_D(p)=-1$, so $a_K(p^r)=\sum_{j=0}^r(-1)^j$, which is $1$ for even $r$ and $0$ for odd $r$. The only ideal of norm $p^{2m}$ is $(p)^m$, and no ideal has norm an odd power of $p$.</p></div></details></div>
+<div class="box exr" id="sx-32-3-3"><div class="bar"><span class="hd"><b>Exercise 32.3.3</b></span></div><div class="bd"><p>Why is the error term in <a href="#t-dede">Theorem 32.6</a> of size $|D|\sqrt x$ rather than $\sqrt x$?</p></div>
+<details><summary>Solution</summary><div><p>Write $\sum_{n\le x}a_K(n)=\sum_{d\le x}\chi_D(d)\lfloor x/d\rfloor$ and split at $d=\sqrt x$ by the hyperbola method. The tail of $\sum\chi_D(d)/d$ beyond $\sqrt x$ is bounded by $|D|/\sqrt x$, since partial sums of $\chi_D$ are at most $|D|$. Multiplying by $x$ gives $|D|\sqrt x$. Pólya–Vinogradov would improve $|D|$ to $\sqrt{|D|}\log|D|$.</p></div></details></div>
+</section>
+
+<!-- 32.4 -->
+<section class="sec" id="ramanujan-bounds" data-t="Bounds towards Ramanujan">
+<h2><span class="num">32.4</span>Bounds towards the Ramanujan conjecture</h2>
+
+<p>The analytic properties of Rankin–Selberg $L$-functions already bound the Satake parameters, and functoriality improves the bounds. This section proves the basic bound $|\alpha_{\pi,j}(p)|\le p^{1/2}$ from the convergence of $L(s,\pi\times\tilde\pi)$, and then shows, following Langlands, how symmetric power lifts convert any such bound on $\mathrm{GL}_{k+1}$ into a bound $k$ times stronger on $\mathrm{GL}_2$.</p>
+
+<div class="box thm" id="t-js"><div class="bar"><span class="hd"><b>Theorem 32.7</b> (The Rankin–Selberg bound for Satake parameters)</span><span class="src"><a class="cite" href="#b-js81">[JS81]</a><a class="cite" href="#b-sar05">[Sar05]</a></span></div><div class="bd">
+<p>Let $\pi$ be a unitary cuspidal automorphic representation of $\mathrm{GL}_n(\mathbb A_{\mathbb Q})$ and $p\nmid N$. Then $|\alpha_{\pi,j}(p)|\le p^{1/2}$ for $1\le j\le n$.</p></div>
+<details><summary>Proof</summary><div>
+<p>We use as input the theorem of Jacquet and Shalika [JS81] that the Dirichlet series of $L(s,\pi\times\tilde\pi)$ converges absolutely for $\operatorname{Re}s\gt1$, and the fact, recorded in <a href="#t-gj">Theorem 32.2</a>, that the Satake parameters of $\tilde\pi$ at $p$ are the $\overline{\alpha_{\pi,j}(p)}$. Write $\alpha_j=\alpha_{\pi,j}(p)$ and let $a(m)$ be the Dirichlet coefficients of $L(s,\pi\times\tilde\pi)$, which are multiplicative. By <a href="#t-jpss">Theorem 32.3</a>, with $X=p^{-s}$,
+$$\sum_{k\ge0}a(p^k)X^k=\prod_{i,j=1}^n\bigl(1-\alpha_i\bar\alpha_jX\bigr)^{-1}$$
+as formal power series. Absolute convergence of $\sum_ma(m)m^{-s}$ for $\operatorname{Re}s\gt1$ implies, by restriction to the powers of $p$, that this power series converges absolutely for $|X|\lt p^{-1}$. On the other hand, the right side is the reciprocal of a polynomial, so its Taylor series at $0$ has radius of convergence equal to the smallest modulus of a zero of the polynomial, namely $\min_{i,j}|\alpha_i\bar\alpha_j|^{-1}$, there being no numerator to cancel a pole. Hence $|\alpha_i||\alpha_j|\le p$ for all $i,j$, and taking $i=j$ gives $|\alpha_j|^2\le p$. <span class="qed">∎</span></p></div></details></div>
+
+<p>Jacquet and Shalika refined this argument in 1981 to the strict inequality $|\alpha_{\pi,j}(p)|\lt p^{1/2}$, and Luo, Rudnick and Sarnak used twists of $L(s,\pi\times\tilde\pi)$ by Dirichlet characters, together with a construction of characters for which $L(\frac12,\pi\times\tilde\pi\otimes\chi)$ is nonzero, to reach $|\alpha_{\pi,j}(p)|\le p^{\theta_n}$ with $\theta_n=\frac12-\frac1{n^2+1}$ [LRS99]. We now specialise to $n=2$. For a unitary cuspidal $\pi$ on $\mathrm{GL}_2$ with trivial central character and $p\nmid N$, the parameters satisfy $\alpha_p\beta_p=1$, and we order them so that $|\alpha_p|=p^{\vartheta_p}$ with $\vartheta_p\ge0$. The Ramanujan conjecture asserts $\vartheta_p=0$.</p>
+
+<div class="box thm" id="t-symbd"><div class="bar"><span class="hd"><b>Theorem 32.8</b> (Bounds from symmetric power lifts)</span><span class="src"><a class="cite" href="#b-gj78">[GJ78]</a><a class="cite" href="#b-kim03">[Kim03]</a><a class="cite" href="#b-sar05">[Sar05]</a></span></div><div class="bd">
+<p>Let $\pi$ be as above, $k\ge1$, and suppose that $\operatorname{sym}^k\pi$ is automorphic, in the sense that there is an isobaric sum $\Pi=\pi_1\boxplus\cdots\boxplus\pi_r$ of unitary cuspidal representations $\pi_i$ of $\mathrm{GL}_{n_i}$, with $n_1+\cdots+n_r=k+1$, each unramified at $p$, whose Satake parameters at $p$ are, together, the $k+1$ numbers $\alpha_p^{k-j}\beta_p^j$, $0\le j\le k$. Then
+$$\vartheta_p\le\frac1{2k}.$$
+If moreover each $\pi_i$ satisfies the Luo–Rudnick–Sarnak bound at $p$, then $\vartheta_p\le\frac1k\bigl(\frac12-\frac1{(k+1)^2+1}\bigr)$.</p></div>
+<details><summary>Proof</summary><div>
+<p>The parameter $\alpha_p^k$ of $\operatorname{sym}^k\pi$ at $p$ is a Satake parameter of one of the $\pi_i$ at $p$. By <a href="#t-js">Theorem 32.7</a> applied to $\pi_i$, $|\alpha_p|^k\le p^{1/2}$, that is $k\vartheta_p\le\frac12$. Under the Luo–Rudnick–Sarnak bound, $|\alpha_p|^k\le p^{\theta_{n_i}}$, and since $n_i\le k+1$ and $\theta_n$ increases with $n$, we get $k\vartheta_p\le\theta_{k+1}$. <span class="qed">∎</span></p></div></details></div>
+
+<p>The hypothesis holds for $k=2$ by Gelbart and Jacquet [GJ78], for $k=3$ by Kim and Shahidi, and for $k=4$ by Kim [Kim03], for every cuspidal $\pi$ on $\mathrm{GL}_2$ over $\mathbb Q$. With $k=2$, <a href="#t-symbd">Theorem 32.8</a> gives $\vartheta_p\le\frac14$, and $\frac15$ with the bound of Luo, Rudnick and Sarnak for $\mathrm{GL}_3$. With $k=4$ it gives $\vartheta_p\le\frac18$, and $\frac1{4}\bigl(\frac12-\frac1{26}\bigr)=\frac3{26}\approx0.1154$ with that bound. Kim and Sarnak obtained $\frac7{64}\approx0.1094$ by applying the Luo–Rudnick–Sarnak method to the Rankin–Selberg $L$-functions $L(s,\operatorname{sym}^4\pi\times\operatorname{sym}^4\tilde\pi\otimes\chi)$ and their exterior square variants, which is the bound quoted in Chapter 29.</p>
+
+<div class="box cor" id="c-langlands"><div class="bar"><span class="hd"><b>Corollary 32.9</b> (Langlands's observation)</span><span class="src"><a class="cite" href="#b-sar05">[Sar05]</a></span></div><div class="bd">
+<p>If $\operatorname{sym}^k\pi$ is automorphic in the sense of <a href="#t-symbd">Theorem 32.8</a> for infinitely many $k$, then $|\alpha_p|=|\beta_p|=1$ for every $p\nmid N$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="#t-symbd">Theorem 32.8</a>, $0\le\vartheta_p\le\frac1{2k}$ for infinitely many $k$, so $\vartheta_p=0$, and $|\beta_p|=|\alpha_p|^{-1}=1$. <span class="qed">∎</span></p></div></details></div>
+
+<p>This is the automorphic counterpart of Deligne's argument, in which the Riemann Hypothesis for varieties over finite fields is proved by bounding the eigenvalues of Frobenius on all tensor powers of a cohomology group. For holomorphic forms the result of Newton and Thorne makes the hypothesis true for all $k$, while for Maass forms the Ramanujan and Selberg conjectures remain open.</p>
+
+<div class="box rem" id="ex-32-4-1"><div class="bar"><span class="hd"><b>Example</b> (Exponents from symmetric powers)</span></div><div class="bd"><p>Write $|\alpha_p|=p^{\vartheta_p}$. With the Luo–Rudnick–Sarnak exponent, <a href="#t-symbd">Theorem 32.8</a> gives
+$$\vartheta_p\le\frac1k\Bigl(\frac12-\frac1{(k+1)^2+1}\Bigr)=\frac3{10},\ \frac15,\ \frac5{34},\ \frac3{26}$$
+for $k=1,2,3,4$, that is $0.3$, $0.2$, $0.147$, $0.115$. The case $k=4$ is Kim's symmetric fourth power, and a refinement using $\operatorname{sym}^4$ more carefully gives the Kim–Sarnak exponent $\frac7{64}\approx0.109$.</p></div></div>
+<div class="box rem" id="ex-32-4-2"><div class="bar"><span class="hd"><b>Example</b> (The trivial bound for Delta)</span></div><div class="bd"><p><a href="#t-js">Theorem 32.7</a> gives $|\alpha_p|\le\sqrt p$, so $|\lambda(p)|\le2\sqrt p$. At $p=2$ this allows $|\lambda(2)|\le2.83$, while $|\lambda(2)|\approx0.530$ and Deligne's bound is $2$.</p></div></div>
+<div class="box exr" id="sx-32-4-1"><div class="bar"><span class="hd"><b>Exercise 32.4.1</b></span></div><div class="bd"><p>Prove <a href="#c-langlands">Corollary 32.9</a> from the first bound of <a href="#t-symbd">Theorem 32.8</a>.</p></div>
+<details><summary>Solution</summary><div><p>If $\operatorname{sym}^k\pi$ is automorphic for infinitely many $k$, then $\vartheta_p\le\frac1{2k}$ for arbitrarily large $k$, so $\vartheta_p=0$ and $|\alpha_p|\le1$. The same applies to $\beta_p$, and $|\alpha_p\beta_p|=1$ for unitary $\pi$ with trivial central character, so $|\alpha_p|=|\beta_p|=1$.</p></div></details></div>
+<div class="box exr" id="sx-32-4-2"><div class="bar"><span class="hd"><b>Exercise 32.4.2</b></span></div><div class="bd"><p>Show that <a href="#t-js">Theorem 32.7</a> for $n=2$ and $\alpha_p\beta_p=1$ is equivalent to $|\lambda(p)|\le p^{1/2}+p^{-1/2}$ when $\lambda(p)$ is real.</p></div>
+<details><summary>Solution</summary><div><p>If $|\lambda(p)|\gt2$ then $\alpha_p,\beta_p$ are real with $\alpha_p=\pm p^{\vartheta}$, $\beta_p=\pm p^{-\vartheta}$, and $|\lambda(p)|=p^\vartheta+p^{-\vartheta}$. Since $t\mapsto t+1/t$ increases for $t\ge1$, $\vartheta\le\frac12$ is equivalent to $|\lambda(p)|\le p^{1/2}+p^{-1/2}$.</p></div></details></div>
+<div class="box exr" id="sx-32-4-3"><div class="bar"><span class="hd"><b>Exercise 32.4.3</b></span></div><div class="bd"><p>Why does the bound $\vartheta_p\le\frac1{2k}$ require the symmetric power to be a sum of unitary cuspidal pieces?</p></div>
+<details><summary>Solution</summary><div><p>The proof applies <a href="#t-js">Theorem 32.7</a> to each $\pi_i$, which bounds every Satake parameter of $\operatorname{sym}^k\pi$ by $p^{1/2}$. The parameter $\alpha_p^k$ then gives $|\alpha_p|^k\le p^{1/2}$. Without unitarity of the $\pi_i$, <a href="#t-js">Theorem 32.7</a> does not apply, and no bound on $\alpha_p^k$ follows.</p></div></details></div>
+</section>
+
+<!-- 32.5 -->
+<section class="sec" id="rs-gl2" data-t="Rankin–Selberg on GL(2)×GL(2)">
+<h2><span class="num">32.5</span>Rankin–Selberg on $\mathrm{GL}_2\times\mathrm{GL}_2$ and strong multiplicity one</h2>
+
+<p>We now prove <a href="#t-jpss">Theorem 32.3</a> completely in the first nontrivial case, two holomorphic eigenforms of level one, and deduce the strong multiplicity one theorem in that setting. Throughout, $f,g\in S_k$ are normalised Hecke eigenforms for $\mathrm{SL}_2(\mathbb Z)$, $\lambda_f(n)=a_f(n)n^{-(k-1)/2}$, and $\{\alpha_p,\beta_p\}$, $\{\gamma_p,\delta_p\}$ are the Satake parameters of $f$ and $g$, so that $\alpha_p+\beta_p=\lambda_f(p)$ and $\alpha_p\beta_p=1$. The $\lambda_f(n)$ are real, because the Hecke operators are self-adjoint (<a href="module-28.html#t-adj">Theorem 28.5</a>).</p>
+
+<div class="box lem" id="l-rsloc"><div class="bar"><span class="hd"><b>Lemma 32.10</b> (The unramified Rankin–Selberg computation)</span><span class="src"><a class="cite" href="#b-iwa97">[Iwa97, Ch. 13]</a><a class="cite" href="#b-gol06">[Gol06, Ch. 12]</a></span></div><div class="bd">
+<p>For every prime $p$, as formal power series in $X$,
+$$\sum_{r\ge0}\lambda_f(p^r)\lambda_g(p^r)X^r=\frac{1-X^2}{(1-\alpha_p\gamma_pX)(1-\alpha_p\delta_pX)(1-\beta_p\gamma_pX)(1-\beta_p\delta_pX)}.$$
+Consequently, for $\operatorname{Re}s\gt1$,
+$$\sum_{n\ge1}\frac{\lambda_f(n)\lambda_g(n)}{n^s}=\frac{L(s,f\times g)}{\zeta(2s)},\qquad L(s,f\times g)=\prod_p\prod_{i,j}\bigl(1-\alpha_{i}\gamma_{j}p^{-s}\bigr)^{-1},$$
+where $\alpha_1=\alpha_p$, $\alpha_2=\beta_p$, $\gamma_1=\gamma_p$, $\gamma_2=\delta_p$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Write $\alpha,\beta,\gamma,\delta$ for the parameters at $p$. By <a href="module-28.html#t-euler">Theorem 28.7</a>, $\sum_r\lambda_f(p^r)Y^r=((1-\alpha Y)(1-\beta Y))^{-1}$, so $\lambda_f(p^r)=\frac{\alpha^{r+1}-\beta^{r+1}}{\alpha-\beta}$ when $\alpha\ne\beta$, and similarly for $g$. Both sides of the identity are polynomials in $\alpha,\beta,\gamma,\delta$ coefficient by coefficient, so it suffices to treat $\alpha\ne\beta$, $\gamma\ne\delta$. Summing geometric series,
+$$(\alpha-\beta)(\gamma-\delta)\sum_r\lambda_f(p^r)\lambda_g(p^r)X^r=\frac{\alpha\gamma}{1-\alpha\gamma X}-\frac{\beta\gamma}{1-\beta\gamma X}-\frac{\alpha\delta}{1-\alpha\delta X}+\frac{\beta\delta}{1-\beta\delta X}.$$
+The first two terms combine to $\frac{\gamma(\alpha-\beta)}{(1-\alpha\gamma X)(1-\beta\gamma X)}$ and the last two to $-\frac{\delta(\alpha-\beta)}{(1-\alpha\delta X)(1-\beta\delta X)}$. Over the common denominator $D=\prod_{i,j}(1-\alpha_i\gamma_jX)$ the numerator is $(\alpha-\beta)$ times
+$$\gamma(1-\alpha\delta X)(1-\beta\delta X)-\delta(1-\alpha\gamma X)(1-\beta\gamma X)=(\gamma-\delta)\bigl(1-\alpha\beta\gamma\delta X^2\bigr),$$
+since the terms in $X$ cancel. With $\alpha\beta=\gamma\delta=1$, this gives the identity. The Dirichlet series converges absolutely for $\operatorname{Re}s\gt1$ by <a href="module-31.html#c-rs">Corollary 31.2</a> and the Cauchy–Schwarz inequality, $\lambda_f\lambda_g$ is multiplicative, and the Euler factor at $p$ is the identity with $X=p^{-s}$, the factor $1-p^{-2s}$ being the Euler factor of $\zeta(2s)^{-1}$. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-rsgl2"><div class="bar"><span class="hd"><b>Theorem 32.11</b> (Rankin–Selberg $L$-functions of level one)</span><span class="src"><a class="cite" href="#b-iwa97">[Iwa97, Ch. 13]</a><a class="cite" href="#b-ik04">[IK04, §5.12]</a></span></div><div class="bd">
+<p>The function
+$$\Lambda(s,f\times g)=\pi^{-s}\,\Gamma(s)\,\Gamma(s+k-1)\,(4\pi)^{-s}L(s,f\times g)$$
+continues meromorphically to $\mathbb C$, satisfies $\Lambda(s,f\times g)=\Lambda(1-s,f\times g)$, and is holomorphic except for at most simple poles at $s=0$ and $s=1$. These poles occur if and only if $f=g$, and then the residue at $s=1$ is $\frac{(4\pi)^{k-1}}{2}\langle f,f\rangle$.</p></div>
+<details><summary>Proof</summary><div>
+<p>By <a href="module-31.html#t-unfold">Theorem 31.1</a>, applied with $a(n)\overline{b(n)}n^{-(s+k-1)}=\lambda_f(n)\lambda_g(n)n^{-s}$, and by <a href="#l-rsloc">Lemma 32.10</a>, for $\operatorname{Re}s\gt1$,
+$$\int_{\mathcal F}f\bar g\,y^kE(z,s)\,d\mu=\frac{\Gamma(s+k-1)}{(4\pi)^{s+k-1}}\cdot\frac{L(s,f\times g)}{\zeta(2s)}.$$
+Multiplying by $\xi(2s)=\pi^{-s}\Gamma(s)\zeta(2s)$ gives
+$$I(s)=\int_{\mathcal F}f\bar g\,y^kE^*(z,s)\,d\mu=(4\pi)^{1-k}\Lambda(s,f\times g).$$
+The integral $I(s)$ converges for every $s\ne0,1$, uniformly on compact sets, because $f\bar gy^k$ decays exponentially at the cusp while, by <a href="module-29.html#t-eis">Theorem 29.3</a>, $E^*(z,s)$ grows at most like $y^{|\operatorname{Re}s|+1}$. So $I$ is meromorphic on $\mathbb C$, and $I(s)=I(1-s)$ because $E^*(z,s)=E^*(z,1-s)$. The poles of $E^*$ are simple, at $s=1$ with the constant residue $\frac12$ and at $s=0$ with residue $-\frac12$, so $I$ has at most simple poles there, with residues $\pm\frac12\langle f,g\rangle$. If $f\ne g$, the two normalised eigenforms differ in some eigenvalue, hence are orthogonal by <a href="module-28.html#t-adj">Theorem 28.5</a>, and $I$ is entire. If $f=g$, the residue at $s=1$ is $\frac12\langle f,f\rangle\ne0$, and multiplying by $(4\pi)^{k-1}$ gives the stated value. <span class="qed">∎</span></p></div></details></div>
+
+<div class="box thm" id="t-smo"><div class="bar"><span class="hd"><b>Theorem 32.12</b> (Strong multiplicity one in level one)</span><span class="src"><a class="cite" href="#b-js81">[JS81]</a><a class="cite" href="#b-iwa97">[Iwa97, Ch. 13]</a></span></div><div class="bd">
+<p>Let $f,g\in S_k$ be normalised Hecke eigenforms with $\lambda_f(p)=\lambda_g(p)$ for all primes $p$ outside a finite set $S$. Then $f=g$.</p></div>
+<details><summary>Proof</summary><div>
+<p>Suppose $f\ne g$. By <a href="#t-rsgl2">Theorem 32.11</a>, $L(s,f\times g)$ is holomorphic at $s=1$, while $L(s,f\times f)$ has a pole there, since $\Gamma(1)\Gamma(k)(4\pi^2)^{-1}\ne0$. For $p\notin S$ the Satake parameters of $f$ and $g$ at $p$ coincide, being the roots of the same polynomial $X^2-\lambda_f(p)X+1$, so the Euler factors of $L(s,f\times g)$ and $L(s,f\times f)$ at $p$ agree. Hence, for $\operatorname{Re}s\gt1$,
+$$L(s,f\times g)=L(s,f\times f)\prod_{p\in S}\frac{\prod_{i,j}(1-\alpha_i\alpha_jp^{-s})}{\prod_{i,j}(1-\alpha_i\gamma_jp^{-s})},$$
+and by analytic continuation this holds on $\mathbb C$. By Deligne's theorem (Chapter 27) all parameters have absolute value $1$, so every factor $1-\alpha_i\gamma_jp^{-s}$ and $1-\alpha_i\alpha_jp^{-s}$ is nonzero for $\operatorname{Re}s\gt0$, and the finite product is holomorphic and nonzero at $s=1$. Then $L(s,f\times g)$ has a pole at $s=1$, a contradiction. <span class="qed">∎</span></p></div></details></div>
+
+<p>For forms of level one, ordinary multiplicity one is elementary, since the eigenvalues of all $T_n$ determine the coefficients by <a href="module-28.html#c-eigen">Corollary 28.6</a>. Strong multiplicity one, where finitely many eigenvalues are unknown, is genuinely analytic, and the proof above, with $L(s,\pi\times\tilde\pi')$ in place of $L(s,f\times g)$, is the proof of Jacquet and Shalika for cuspidal representations of $\mathrm{GL}_n$. Their version also allows $S$ to contain the ramified primes and needs only the bound of <a href="#t-js">Theorem 32.7</a>, through a more careful treatment of the finitely many local factors.</p>
+
+<div class="box rem" id="ex-32-5-1"><div class="bar"><span class="hd"><b>Example</b> (Lemma 32.10 at p equals two for Delta)</span></div><div class="bd"><p>For $f=g=\Delta$ at $p=2$, the left side of <a href="#l-rsloc">Lemma 32.10</a> has coefficients $\lambda(2^r)^2=1,\ 0.28125,\ 0.51660,\ 0.83084,\ 0.05539$ for $r=0,\dots,4$. Expanding the right side with $\alpha=\gamma=e^{i\theta_2}$, $\beta=\delta=e^{-i\theta_2}$, $\theta_2\approx1.83917$, gives the same five numbers.</p></div></div>
+<div class="box rem" id="ex-32-5-2"><div class="bar"><span class="hd"><b>Example</b> (Two eigenforms of weight twenty-four)</span></div><div class="bd"><p>The space $S_{24}$ has dimension $2$, spanned by $\Delta E_4^3=q+696q^2+\cdots$ and $\Delta^2=q^2-48q^3+\cdots$. The matrix of $T_2$ in this basis has eigenvalues $540\pm12\sqrt{144169}$, roughly $5096.35$ and $-4016.35$. So the two normalized eigenforms already differ at $p=2$, as <a href="#t-smo">Theorem 32.12</a> says they must differ somewhere outside any finite set. Their normalized values $1.760$ and $-1.387$ lie within $[-2,2]$.</p></div></div>
+<div class="box exr" id="sx-32-5-1"><div class="bar"><span class="hd"><b>Exercise 32.5.1</b></span></div><div class="bd"><p>Check the coefficient of $X$ in <a href="#l-rsloc">Lemma 32.10</a>.</p></div>
+<details><summary>Solution</summary><div><p>On the left it is $\lambda_f(p)\lambda_g(p)=(\alpha+\beta)(\gamma+\delta)$. On the right the numerator $1-X^2$ does not contribute, and the denominator gives $\alpha\gamma+\alpha\delta+\beta\gamma+\beta\delta$, which is the same.</p></div></details></div>
+<div class="box exr" id="sx-32-5-2"><div class="bar"><span class="hd"><b>Exercise 32.5.2</b></span></div><div class="bd"><p>Show that if $\lambda_f(p)=\lambda_g(p)$ for every prime $p$, then $f=g$, without using $L$-functions.</p></div>
+<details><summary>Solution</summary><div><p>The Hecke relations $\lambda(p^{r+1})=\lambda(p)\lambda(p^r)-\lambda(p^{r-1})$ and multiplicativity determine all $\lambda(n)$ from the $\lambda(p)$. So $f$ and $g$ have the same $q$-expansion. <a href="#t-smo">Theorem 32.12</a> is stronger because it allows a finite exceptional set $S$, which requires the pole of $L(s,f\times g)$.</p></div></details></div>
+<div class="box exr" id="sx-32-5-3"><div class="bar"><span class="hd"><b>Exercise 32.5.3</b></span></div><div class="bd"><p>Sketch why $f\ne g$ forces $\sum_{p\le x}\lambda_f(p)\lambda_g(p)\log p=o(x)$, and why this implies <a href="#t-smo">Theorem 32.12</a>.</p></div>
+<details><summary>Solution</summary><div><p>For $f\ne g$, <a href="#t-rsgl2">Theorem 32.11</a> says $L(s,f\times g)$ has no pole at $s=1$, and with nonvanishing on $\operatorname{Re}s=1$ the prime number theorem argument gives the $o(x)$. For $f=g$ the pole gives $\sum_{p\le x}\lambda_f(p)^2\log p\sim x$. If $\lambda_f(p)=\lambda_g(p)$ outside a finite set, the two sums differ by $O(1)$, which is impossible.</p></div></details></div>
+</section>
+
+<section class="sec" id="exercises" data-t="Exercises">
+<h2>Exercises</h2>
+
+<div class="box exr" id="e1"><div class="bar"><span class="hd"><b>Exercise 1</b></span></div><div class="bd"><p>Show that $\int_0^\pi(2\cos\theta)^{2m}\,d\mu_{ST}$ is the Catalan number $\frac1{m+1}\binom{2m}m$, so that under the Sato–Tate law the even moments of $\lambda_f(p)$ are $1,1,2,5,14,\ldots$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $(2\cos\theta)^{2m}=(e^{i\theta}+e^{-i\theta})^{2m}$ and expand in the basis $U_n(\cos\theta)=\sum_{j=0}^ne^{i(n-2j)\theta}$. By Step 1 of <a href="#t-serre">Theorem 32.5</a> the integral is the coefficient of $U_0$, which is the number of lattice paths of $2m$ steps $\pm1$ from $0$ to $0$ that never go below $0$, minus none, namely the multiplicity of the trivial representation in $V^{\otimes2m}$ for the standard representation $V$ of $\mathrm{SU}_2$. This is the Catalan number, by the reflection principle, $\binom{2m}m-\binom{2m}{m+1}=\frac1{m+1}\binom{2m}m$.</p></div></details></div>
+
+<div class="box exr" id="e2"><div class="bar"><span class="hd"><b>Exercise 2</b></span></div><div class="bd"><p>Verify that $L(s,f\times f)=L(s,\operatorname{sym}^2f)\zeta(s)$ for a normalised eigenform $f$ of level $1$, comparing Euler factors.</p></div>
+<details><summary>Solution</summary><div>
+<p>The parameters of $f\times f$ at $p$ are the four products $\alpha^2,\alpha\beta,\beta\alpha,\beta^2$, which are $\alpha^2,1,1,\beta^2$ since $\alpha\beta=1$. Those of $\operatorname{sym}^2f$ are $\alpha^2,1,\beta^2$, and the remaining parameter $1$ is that of $\zeta$.</p></div></details></div>
+
+<div class="box exr" id="e3"><div class="bar"><span class="hd"><b>Exercise 3</b></span></div><div class="bd"><p>Use <a href="#t-dede">Theorem 32.6</a> with $K=\mathbb Q(i)$ to show that $\sum_{n\le x}r_2(n)=\pi x+O(\sqrt x)$.</p></div>
+<details><summary>Solution</summary><div>
+<p>For $\mathbb Q(i)$, $D=-4$, $\chi_{-4}$ is the nonprincipal character modulo $4$, and $r_2(n)=4a_K(n)$ because each ideal $(a+bi)$ has four generators. So $\sum_{n\le x}r_2(n)=4L(1,\chi_{-4})x+O(\sqrt x)=\pi x+O(\sqrt x)$, using Leibniz's $L(1,\chi_{-4})=\frac\pi4$. The term $n=0$ is excluded here, which changes the count by $1$.</p></div></details></div>
+
+<div class="box exr" id="e4"><div class="bar"><span class="hd"><b>Exercise 4</b></span></div><div class="bd"><p>Let $K=\mathbb Q(\sqrt{-5})$, of discriminant $D=-20$. Use <a href="#t-dede">Theorem 32.6</a> to list $a_K(n)$ for $n\le20$, explain the zeros, and check the asymptotic $\sum_{n\le x}a_K(n)\sim L(1,\chi_{-20})x$ numerically, given that $h(-20)=2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Here $\chi_{-20}(p)=1$ for $p=3,7$ and $\chi_{-20}(p)=-1$ for $p=11,13,17,19$, while $\chi_{-20}(2)=\chi_{-20}(5)=0$. Summing $\chi_{-20}$ over divisors gives, for $n=1,\ldots,20$,
+$$1,1,2,1,1,2,2,1,3,1,0,2,0,2,2,1,0,3,0,1.$$
+The zeros at $11,13,17,19$ are the inert primes, which have no ideal of norm $p$. The ramified primes $2,5$ give $a_K=1$, and the split primes $3,7$ give $a_K=2$, for instance $(3)=\mathfrak p\bar{\mathfrak p}$ with $\mathfrak p=(3,1+\sqrt{-5})$. For $n=9$ the three ideals are $\mathfrak p^2$, $\mathfrak p\bar{\mathfrak p}=(3)$ and $\bar{\mathfrak p}^2$.</p><p>By the class number formula $L(1,\chi_D)=\frac{2\pi h(D)}{w\sqrt{|D|}}$ with $w=2$, we get $L(1,\chi_{-20})=\frac{\pi}{\sqrt5}\approx1.404963$. Writing $\sum_{n\le x}a_K(n)=\sum_{d\le x}\chi_{-20}(d)\lfloor x/d\rfloor$, one finds the averages $1.403$, $1.4047$, $1.40492$ at $x=10^3,10^4,10^5$, in line with the error term $O(|D|\sqrt x)$ of <a href="#t-dede">Theorem 32.6</a>.</p></div></details></div>
+
+<div class="box exr" id="e5"><div class="bar"><span class="hd"><b>Exercise 5</b></span></div><div class="bd"><p>For $f=\Delta$ and $p=2$, compute the Satake parameters $\alpha_2,\beta_2$ from $\tau(2)=-24$ and check that they satisfy the Ramanujan conjecture, while <a href="#t-js">Theorem 32.7</a> only gives $|\alpha_2|\le\sqrt2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>The normalised eigenvalue is $\lambda(2)=\tau(2)/2^{11/2}=-24/2^{5.5}\approx-0.53033$. The parameters are the roots of $X^2-\lambda(2)X+1$, whose discriminant is $\lambda(2)^2-4=\frac{576}{2048}-4=-3.71875\lt0$. Hence the roots are complex conjugate with product $1$, so
+$$\alpha_2=e^{i\theta_2},\quad\beta_2=e^{-i\theta_2},\qquad\theta_2=\arccos\bigl(\tfrac{\lambda(2)}2\bigr)\approx1.8392.$$
+So $|\alpha_2|=|\beta_2|=1$, as Conjecture 32.4 (Deligne's theorem in this case) predicts. In general $|\alpha_p|=1$ is equivalent to $|\lambda(p)|\le2$, that is $|\tau(p)|\le2p^{11/2}$, and <a href="#t-js">Theorem 32.7</a> allows $|\alpha_p|$ up to $p^{1/2}$, which corresponds to $|\lambda(p)|\le p^{1/2}+p^{-1/2}$.</p></div></details></div>
+
+<div class="box exr" id="e6"><div class="bar"><span class="hd"><b>Exercise 6</b></span></div><div class="bd"><p>Tabulate the bounds for $\vartheta_p$ in <a href="#t-symbd">Theorem 32.8</a> for $k=1,2,3,4$, with and without the Luo–Rudnick–Sarnak refinement, and explain how <a href="#c-langlands">Corollary 32.9</a> follows.</p></div>
+<details><summary>Solution</summary><div>
+<p>Without the refinement the bound is $\frac1{2k}$, giving $\frac12,\frac14,\frac16,\frac18$. With it the bound is $\frac1k\bigl(\frac12-\frac1{(k+1)^2+1}\bigr)$, giving
+$$k=1\colon\ \tfrac3{10}=0.3,\quad k=2\colon\ \tfrac15=0.2,\quad k=3\colon\ \tfrac5{34}\approx0.147,\quad k=4\colon\ \tfrac3{26}\approx0.115.$$
+The case $k=4$ is close to the Kim–Sarnak exponent $\frac7{64}\approx0.109$, which uses $\operatorname{sym}^4$ together with further input. If $\operatorname{sym}^k\pi$ is automorphic for infinitely many $k$, then $\vartheta_p\le\frac1{2k}$ for arbitrarily large $k$, so $\vartheta_p=0$, which means $|\alpha_p|=|\beta_p|=1$.</p></div></details></div>
+
+<div class="box exr" id="e7"><div class="bar"><span class="hd"><b>Exercise 7</b></span></div><div class="bd"><p>Verify <a href="#l-rsloc">Lemma 32.10</a> directly in the coefficients of $X$ and $X^2$, using $\alpha_p\beta_p=\gamma_p\delta_p=1$ and $\lambda_f(p^2)=\alpha_p^2+1+\beta_p^2$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Write $\alpha,\beta,\gamma,\delta$ for the parameters and $P=\{\alpha\gamma,\alpha\delta,\beta\gamma,\beta\delta\}$. The coefficient of $X^r$ in $\prod_{u\in P}(1-uX)^{-1}$ is the complete symmetric polynomial $h_r(P)$, so the right side has coefficients $h_1(P)$ and $h_2(P)-1$. First $h_1(P)=(\alpha+\beta)(\gamma+\delta)=\lambda_f(p)\lambda_g(p)$. Next, $h_2(P)$ is the sum of the four squares and the six products of distinct elements, and using $\alpha\beta=\gamma\delta=1$,
+$$\begin{aligned}h_2(P)&=(\alpha^2+\beta^2)(\gamma^2+\delta^2)+\bigl(\alpha^2+\gamma^2+1+1+\delta^2+\beta^2\bigr),\\h_2(P)-1&=(\alpha^2+\beta^2+1)(\gamma^2+\delta^2+1)=\lambda_f(p^2)\lambda_g(p^2).\end{aligned}$$
+The six products are $\alpha\gamma\cdot\alpha\delta=\alpha^2$, $\alpha\gamma\cdot\beta\gamma=\gamma^2$, $\alpha\gamma\cdot\beta\delta=1$, $\alpha\delta\cdot\beta\gamma=1$, $\alpha\delta\cdot\beta\delta=\delta^2$, $\beta\gamma\cdot\beta\delta=\beta^2$. The factor $1-X^2$ is exactly what removes the extra $1$.</p></div></details></div>
+
+<div class="box exr" id="e8"><div class="bar"><span class="hd"><b>Exercise 8</b></span></div><div class="bd"><p>Assuming the Sato–Tate law of <a href="#t-serre">Theorem 32.5</a>, compute the proportion of primes $p$ with $|\lambda_f(p)|\le1$, and compare with the primes up to $2\cdot10^4$ for $f=\Delta$.</p></div>
+<details><summary>Solution</summary><div>
+<p>Since $\lambda_f(p)=2\cos\theta_p$, the condition is $|\cos\theta_p|\le\frac12$, that is $\theta_p\in[\frac\pi3,\frac{2\pi}3]$. Its Sato–Tate measure is
+$$\frac2\pi\int_{\pi/3}^{2\pi/3}\sin^2\theta\,d\theta=\frac2\pi\Bigl[\frac\theta2-\frac{\sin2\theta}4\Bigr]_{\pi/3}^{2\pi/3}=\frac2\pi\Bigl(\frac\pi6+\frac{\sqrt3}4\Bigr)=\frac13+\frac{\sqrt3}{2\pi}\approx0.6090.$$
+For $\Delta$, among the $2262$ primes below $2\cdot10^4$, exactly $1399$ satisfy $|\tau(p)|\le p^{11/2}$, a proportion of $0.6185$. The proportion with $\tau(p)\gt0$ is $0.5035$, close to the predicted $\frac12$. The agreement is reasonable for primes of this size, since the convergence in Sato–Tate is slow.</p></div></details></div>
+
+<div class="box exr" id="e9"><div class="bar"><span class="hd"><b>Exercise 9</b></span></div><div class="bd"><p>Explain why <a href="#t-gj">Theorem 32.2</a> is stated for $n\ge2$, by looking at the simplest cuspidal representation of $\mathrm{GL}_1$.</p></div>
+<details><summary>Solution</summary><div>
+<p>On $\mathrm{GL}_1$ every automorphic representation is a Hecke character, and all of them count as cuspidal. The trivial character gives $L(s,\pi)=\zeta(s)$ and $\Lambda(s,\pi)=\pi^{-s/2}\Gamma(\frac s2)\zeta(s)$, which has simple poles at $s=0$ and $s=1$. So $\Lambda(s,\pi)$ need not be entire for $n=1$, and the same happens for $|\cdot|^{it}$, with poles at $s=-it$ and $1-it$. For $n=1$ Tate's thesis gives meromorphic continuation and the functional equation, with poles exactly for the characters $|\cdot|^{it}$. For $n\ge2$ the cuspidal condition rules out such poles, which is the content of the theorem.</p></div></details></div>
+
+<div class="box exr" id="e10"><div class="bar"><span class="hd"><b>Exercise 10</b></span></div><div class="bd"><p>Combine <a href="#l-rsloc">Lemma 32.10</a> and <a href="#t-rsgl2">Theorem 32.11</a> to compute the residue at $s=1$ of $\sum_{n\ge1}\lambda_f(n)^2n^{-s}$ for a normalised eigenform $f\in S_k$, and check that it agrees with <a href="module-31.html#c-rs">Corollary 31.2</a>.</p></div>
+<details><summary>Solution</summary><div>
+<p>By <a href="#l-rsloc">Lemma 32.10</a> the series equals $L(s,f\times f)/\zeta(2s)$. At $s=1$ the gamma factor of <a href="#t-rsgl2">Theorem 32.11</a> is $\pi^{-1}\Gamma(1)\Gamma(k)(4\pi)^{-1}$, so
+$$\operatorname*{Res}_{s=1}L(s,f\times f)=\frac{(4\pi)^{k-1}}2\langle f,f\rangle\cdot\frac{4\pi^2}{\Gamma(k)}=\frac{\pi(4\pi)^k}{2\Gamma(k)}\langle f,f\rangle.$$
+Dividing by $\zeta(2)=\frac{\pi^2}6$ gives the residue
+$$\frac{6}{\pi^2}\cdot\frac{\pi(4\pi)^k}{2\Gamma(k)}\langle f,f\rangle=\frac{3(4\pi)^k}{\pi\Gamma(k)}\langle f,f\rangle,$$
+which is exactly the constant $c_f$ of <a href="module-31.html#c-rs">Corollary 31.2</a>. The two chapters reach it by different routes, one by unfolding against $E(z,s)$ and the other through the Euler product.</p></div></details></div>
+</section>
+
+<section class="sec" id="bib" data-t="Bibliography">
+<h2>Bibliography</h2>
+<p class="cap">Each tag beside a theorem names the source whose statement it follows. The proofs here are rewritten in our own words.</p>
+<ol class="bib">
+<li id="b-cog04">[Cog04] J. W. Cogdell, Lectures on $L$-functions, converse theorems, and functoriality for $\mathrm{GL}_n$, in <i>Lectures on Automorphic $L$-functions</i>, Fields Institute Monographs 20, Amer. Math. Soc., 2004, 1–96.</li>
+<li id="b-dav00">[Dav00] H. Davenport, <i>Multiplicative Number Theory</i>, 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.</li>
+<li id="b-gj72">[GJ72] R. Godement, H. Jacquet, <i>Zeta Functions of Simple Algebras</i>, Lecture Notes in Mathematics 260, Springer, 1972.</li>
+<li id="b-gj78">[GJ78] S. Gelbart, H. Jacquet, A relation between automorphic representations of GL(2) and GL(3), <i>Ann. Sci. École Norm. Sup.</i> (4) 11 (1978), 471–542.</li>
+<li id="b-gol06">[Gol06] D. Goldfeld, <i>Automorphic Forms and L-Functions for the Group GL(n,R)</i>, Cambridge Studies in Advanced Mathematics 99, Cambridge University Press, 2006.</li>
+<li id="b-ik04">[IK04] H. Iwaniec, E. Kowalski, <i>Analytic Number Theory</i>, Colloquium Publications 53, American Mathematical Society, 2004.</li>
+<li id="b-iwa97">[Iwa97] H. Iwaniec, <i>Topics in Classical Automorphic Forms</i>, Graduate Studies in Mathematics 17, American Mathematical Society, 1997.</li>
+<li id="b-jac79">[Jac79] H. Jacquet, Principal $L$-functions of the linear group, in <i>Automorphic Forms, Representations and $L$-Functions</i>, Proc. Sympos. Pure Math. 33, Part 2, Amer. Math. Soc., 1979, 63–86.</li>
+<li id="b-jpss83">[JPSS83] H. Jacquet, I. I. Piatetski-Shapiro, J. A. Shalika, Rankin–Selberg convolutions, <i>Amer. J. Math.</i> 105 (1983), 367–464.</li>
+<li id="b-js81">[JS81] H. Jacquet, J. A. Shalika, On Euler products and the classification of automorphic representations I, <i>Amer. J. Math.</i> 103 (1981), 499–558.</li>
+<li id="b-kim03">[Kim03] H. H. Kim, Functoriality for the exterior square of GL₄ and the symmetric fourth of GL₂, with appendices by D. Ramakrishnan and by H. H. Kim and P. Sarnak, <i>J. Amer. Math. Soc.</i> 16 (2003), 139–183.</li>
+<li id="b-lrs99">[LRS99] W. Luo, Z. Rudnick, P. Sarnak, On the generalized Ramanujan conjecture for GL(n), <i>Proc. Sympos. Pure Math.</i> 66, Part 2 (1999), 301–310.</li>
+<li id="b-neu99">[Neu99] J. Neukirch, <i>Algebraic Number Theory</i>, Grundlehren 322, Springer, 1999.</li>
+<li id="b-nt21">[NT21] J. Newton, J. A. Thorne, Symmetric power functoriality for holomorphic modular forms, <i>Publ. Math. IHÉS</i> 134 (2021), 1–116.</li>
+<li id="b-sar05">[Sar05] P. Sarnak, Notes on the generalized Ramanujan conjectures, in <i>Harmonic Analysis, the Trace Formula, and Shimura Varieties</i>, Clay Math. Proc. 4, American Mathematical Society, 2005, 659–685.</li>
+<li id="b-ser68">[Ser68] J.-P. Serre, <i>Abelian ℓ-adic Representations and Elliptic Curves</i>, Benjamin, 1968.</li>
+<li id="b-sha81">[Sha81] F. Shahidi, On certain $L$-functions, <i>Amer. J. Math.</i> 103 (1981), 297–355.</li>
+</ol>
+</section>
+</main>
+</div>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=$('probe');
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};
+const readColors=()=>{C={ink:col('--ink'),mute:col('--mute'),line:col('--line'),bg:col('--bg'),soft:col('--soft'),def:col('--def'),thm:col('--thm'),lem:col('--lem'),rem:col('--rem'),ex:col('--ex')}};
+readColors();
+const alpha=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+
+/* ---------- canvas + animation helpers ---------- */
+const W=[];
+function canvas(id){
+  const c=$(id),h=+c.getAttribute('height');c.style.height=h+'px';
+  return ()=>{const dpr=devicePixelRatio||1,w=c.clientWidth||600;
+    if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.font='13px Inter,system-ui,sans-serif';x.lineJoin='round';return [x,w,h]};
+}
+const running={};
+function anim(key,dur,frame,done){
+  cancelAnimationFrame(running[key]);
+  if(RM){frame(1);done&&done();return}
+  const t0=performance.now();
+  const step=now=>{const t=Math.max(0,Math.min(1,(now-t0)/dur));frame(t);if(t<1)running[key]=requestAnimationFrame(step);else done&&done()};
+  running[key]=requestAnimationFrame(step);
+}
+const LZ=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const o=W.find(o=>o.cid===e.target.id);if(o&&!o.vis){o.vis=true;LZ.unobserve(e.target);o.draw(o.t)}})},{rootMargin:'900px 0px'}):null;
+function widget(id,draw){const o={t:1,cid:id,vis:!LZ};o.draw=function(...a){if(!o.vis)return;return draw.apply(o,a)};const ro=new ResizeObserver(()=>o.draw(o.t));ro.observe($(id));if(LZ)LZ.observe($(id));W.push(o);return o}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- shared plot helper ---------- */
+function axes(x,L,R,T,B,xt,yt){x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,B);x.lineTo(R,B);x.stroke();
+  x.fillStyle=C.mute;xt.forEach(([v,s],i)=>{x.textAlign=i===xt.length-1?'right':'center';x.fillText(s,v,B+16)});x.textAlign='right';yt.forEach(([v,s])=>x.fillText(s,L-6,v+4))}
+
+
+/* ---------- shared numerics ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaR(x){if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*gammaR(1-x));x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return Math.sqrt(2*Math.PI)*t**(x+0.5)*Math.exp(-t)*a}
+const xmap=(L,R,a,b)=>v=>L+(v-a)/(b-a)*(R-L);
+function line(x,pts,c,w,dash){x.strokeStyle=c;x.lineWidth=w||2;x.setLineDash(dash||[]);x.beginPath();let up=false;for(const p of pts){if(!p||!isFinite(p[1])){up=false;continue}up?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);up=true}x.stroke();x.setLineDash([])}
+
+
+/* ---------- 1. Chebyshev moments of Sato-Tate angles ---------- */
+{
+  const get=canvas('chCv');const N=2500;let T=null;
+  const comp=()=>{if(T)return T;const J=new Array(N).fill(0n);for(let k=0;;k++){const e=k*(k+1)/2;if(e>=N)break;J[e]=BigInt((k%2?-1:1)*(2*k+1))}
+    const sq=A=>{const B=new Array(N).fill(0n);for(let i=0;i<N;i++){if(A[i]===0n)continue;const a=A[i];for(let j=0;i+j<N;j++)if(A[j]!==0n)B[i+j]+=a*A[j]}return B};
+    const P=sq(sq(sq(J)));const sv=new Uint8Array(N+1);const ps=[],th=[];for(let n=2;n<=N;n++){if(sv[n])continue;for(let m=n*n;m<=N;m+=n)sv[m]=1;ps.push(n);const xp=Number(P[n-1])/(2*Math.pow(n,5.5));th.push(Math.acos(Math.max(-1,Math.min(1,xp))))}
+    return T={ps,th}};
+  const U=(n,t)=>{const s=Math.sin(t);return Math.abs(s)<1e-9?(n+1)*(Math.cos(t)>0?1:((n%2)?-1:1)):Math.sin((n+1)*t)/s};
+  const w=widget('chCv',t=>{const D=comp();const X=+$('chN').value;const [x,W,H]=get();const L=40,R=W-12,Tp=12,B=H-28;
+    const tot=D.ps.filter(p=>p<=X).length;const K=Math.max(1,Math.round(t*tot));const m=[];for(let n=0;n<=8;n++){let s=0;for(let i=0;i<K;i++)s+=U(n,D.th[i]);m.push(s/K)}
+    const PX=xmap(L,R,-0.5,8.5),PY=xmap(B,Tp,-0.6,1.2);axes(x,L,R,Tp,B,[0,2,4,6,8].map(v=>[PX(v),'n = '+v]),[-0.5,0,0.5,1].map(v=>[PY(v),String(v)]));
+    line(x,[[L,PY(0)],[R,PY(0)]],C.mute,1,[4,4]);line(x,[[L,PY(1)],[R,PY(1)]],C.line,1,[2,4]);
+    for(let n=0;n<=8;n++){const v=Math.max(-0.6,Math.min(1.2,m[n]));x.fillStyle=alpha(n===0?C.lem:C.thm,0.8);const y0=PY(0),y1=PY(v);x.fillRect(PX(n)-12,Math.min(y0,y1),24,Math.abs(y1-y0))}
+    $('chOut').textContent=`${K} primes up to ${D.ps[K-1]}, averages for n = 1, …, 8 are `+m.slice(1).map(v=>v.toFixed(3)).join(', ');
+  });
+  const play=()=>anim('ch',6000,t=>{w.t=t;w.draw(t)});$('chPlay').onclick=play;$('chN').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- 2. ideals of a quadratic field ---------- */
+{
+  const get=canvas('idCv');const N=100000;const cache={};
+  const Lval={'-4':Math.PI/4,'-20':2*Math.PI*2/(2*Math.sqrt(20)),'-23':2*Math.PI*3/(2*Math.sqrt(23)),'5':2*Math.log((1+Math.sqrt(5))/2)/Math.sqrt(5)};
+  const pw=(b,e,m)=>{let r=1;b%=m;while(e>0){if(e&1)r=r*b%m;b=b*b%m;e>>=1}return r};
+  const chiP=(D,p)=>{if(D%p===0)return 0;if(p===2){const r=((D%8)+8)%8;return (r===1||r===7)?1:-1}const v=pw(((D%p)+p)%p,(p-1)/2,p);return v===1?1:-1};
+  const data=D=>{if(cache[D])return cache[D];const M=Math.abs(D);const chi=new Int8Array(M+1);chi[1]=1;
+    for(let n=2;n<=M;n++){let q=2;while(n%q)q++;chi[n]=chiP(D,q)*chi[n/q]}
+    const a=new Float64Array(N+1);for(let d=1;d<=N;d++){const c=chi[d%M];if(!c)continue;for(let n=d;n<=N;n+=d)a[n]+=c}
+    const pts=[];let s=0,nx=1;for(let n=1;n<=N;n++){s+=a[n];if(n>=nx||n===N){pts.push([n,s/n]);nx=Math.ceil(n*1.02)}}return cache[D]={pts,Lv:Lval[String(D)]}};
+  const w=widget('idCv',t=>{const D=+$('idK').value;const Q=data(D);const [x,W,H]=get();const L=48,R=W-12,Tp=12,B=H-28;
+    const lo=Q.Lv*0.4,hi=Q.Lv*1.6;const lx=xmap(L,R,0,5),PX=n=>lx(Math.log10(n)),PY=xmap(B,Tp,lo,hi);axes(x,L,R,Tp,B,[1,10,100,1000,10000,100000].map(v=>[PX(v),String(v)]),[lo,Q.Lv,hi].map(v=>[PY(v),v.toFixed(3)]));
+    line(x,[[L,PY(Q.Lv)],[R,PY(Q.Lv)]],C.ink,1.2,[6,5]);const K=Math.max(1,Math.round(t*Q.pts.length));line(x,Q.pts.slice(0,K).map(([n,v])=>[PX(n),PY(Math.max(lo,Math.min(hi,v)))]),C.def,1.8);
+    const [n,v]=Q.pts[K-1];$('idOut').textContent=`x = ${n}, average number of ideals of norm at most x is ${v.toFixed(4)}, limit L(1, χ_D) = ${Q.Lv.toFixed(4)}`;
+  });
+  const play=()=>anim('id',6000,t=>{w.t=t;w.draw(t)});$('idPlay').onclick=play;$('idK').addEventListener('change',play);w.autoplay=play;
+}
+/* ---------- page navigation ---------- */
+const secs=[...document.querySelectorAll('.sec')];
+let auto=0;
+document.querySelectorAll('figure.viz').forEach((f,i)=>{if(!f.id)f.id='fig-'+(i+1)});
+document.querySelectorAll('.box').forEach(b=>{if(!b.id)b.id='env-'+(++auto)});
+document.querySelectorAll('main details').forEach(d=>{const sm=d.querySelector('summary'),t=sm.textContent.trim(),box=d.closest('.box');
+  let lab=box?box.querySelector('.hd').textContent.split(' — ')[0]:'';
+  let txt=/^Solution/.test(t)?`Solution to ${lab}`:(t==='Proof'?`Proof of ${lab}`:(lab&&!/Exercise/.test(lab)?`${t} · ${lab}`:t));
+  sm.innerHTML=`<i>${t}.</i><span class="tg"></span>`;
+  });
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const buildToc=()=>{$('toc').innerHTML=secs.map(s=>{const n=s.querySelector('h2 .num');
+  const kids=[...s.querySelectorAll('.box[id] .hd, figure.viz figcaption b')].map(h=>{const host=h.closest('.box,figure');const fig=host.tagName==='FIGURE';
+    const cap=fig?(host.dataset.title||''):'';
+    const label=fig?`${h.textContent.replace('.','')}: ${cap}`:plain(h);
+    return `<li class="k${fig?' f':''}"><a href="#${host.id}">${esc(label.length>64?label.slice(0,62)+'…':label)}</a></li>`}).join('');
+  return `<li class="s"><a href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span>${esc(s.dataset.t)}</a></li>${kids}`}).join('')};
+buildToc();
+$('filter').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let lastS=null,any=false;
+  [...$('toc').children].forEach(li=>{if(li.classList.contains('s')){lastS=li;li.hidden=!!q;return}const m=!q||li.textContent.toLowerCase().includes(q);li.hidden=!m;if(m&&q&&lastS)lastS.hidden=false});
+  if(!q)[...$('toc').children].forEach(li=>li.hidden=false)});
+const tb=$('theme');const setT=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('aa-theme',t)}catch(e){}};
+tb.onclick=()=>setT((document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark');
+try{const t=localStorage.getItem('aa-theme');if(t)setT(t);else tb.textContent=matchMedia('(prefers-color-scheme: dark)').matches?'Light':'Dark'}catch(e){}
+const setCur=id=>{document.querySelectorAll('#toc li.s a').forEach(a=>a.classList.toggle('cur',a.dataset.id===id));const s=$(id);$('crumb').textContent=s?s.dataset.t:''};
+const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(e.target.id)})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>so.observe(s));
+addEventListener('scroll',()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const played=new Set();
+const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;if(played.has(id))return;played.add(id);
+  if(e.target.classList.contains('grow')){e.target.querySelectorAll('i[data-w]').forEach(x=>x.style.width=x.dataset.w+'%');return}
+  const o=W.find(o=>o.cid===id);o&&o.autoplay&&o.autoplay()})},{threshold:.45});
+W.forEach(o=>o.cid&&vo.observe($(o.cid)));document.querySelectorAll('.grow').forEach(e=>vo.observe(e));
+$('menu').onclick=()=>{const on=$('side').classList.toggle('on');$('menu').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=$(a.getAttribute('href').slice(1));if(!el)return;
+  $('side').classList.remove('on');let p=el.closest('details');if(p)p.open=true;
+  if(el.tagName==='LI'||el.classList.contains('box')){setTimeout(()=>!RM&&el.animate&&el.animate([{boxShadow:`0 0 0 4px ${C.rem}`},{boxShadow:'0 0 0 0 transparent'}],{duration:1600}),350)}});
+new MutationObserver(()=>{readColors();W.forEach(o=>o.draw(o.t))}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();W.forEach(o=>o.draw(o.t))});
+
+addEventListener('load',()=>{
+  if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','canvas']});
+  W.forEach(o=>o.draw(o.t));
+  buildToc();
+});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="toc.js"></script>
+<script>
+(()=>{const D=document,side=D.getElementById('side'),hdr=D.querySelector('header'),LS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}};
+const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches,NARROW=()=>innerWidth<=1000;
+if(hdr)hdr.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a'))return;scrollTo({top:0,behavior:'smooth'});if(side)side.scrollTop=0});
+const fit=()=>{if(!side)return;if(!NARROW()){const vh=Math.min(innerHeight,screen.height||innerHeight);side.style.maxHeight=(vh-96)+'px'}else side.style.maxHeight=''};fit();addEventListener('resize',fit);
+/* ---------- themes ---------- */
+const TH=[['light','Light','#ffffff','#1a1c22'],['dark','Dark','#0f1117','#e6e7ec'],['sepia','Sepia','#f4ecd8','#7a3b1f'],['midnight','Midnight','#0b1426','#ffb454']];
+const old=D.getElementById('theme');
+if(old){const tb=old.cloneNode(false);old.replaceWith(tb);const menu=D.createElement('div');menu.id='thmenu';menu.hidden=true;
+  menu.innerHTML=TH.map(([k,l,b,f])=>`<button data-t="${k}"><i style="background:${b};box-shadow:inset 0 0 0 4px ${b},inset 0 0 0 9px ${f}"></i>${l}</button>`).join('');D.body.appendChild(menu);
+  const cur=()=>D.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const c=cur();tb.innerHTML='<span class="tl">Theme: </span>'+(TH.find(x=>x[0]===c)||TH[0])[1];tb.title='Choose a colour theme';menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===c))};
+  tb.addEventListener('click',e=>{e.stopPropagation();menu.hidden=!menu.hidden});
+  menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D.documentElement.dataset.theme=b.dataset.t;try{localStorage.setItem('aa-theme',b.dataset.t)}catch(e){}lab();menu.hidden=true});
+  D.addEventListener('click',e=>{if(!e.target.closest('#thmenu'))menu.hidden=true});lab();}
+/* ---------- header crumb: chapter and section ---------- */
+const cr=D.getElementById('crumb'),ser=D.querySelector('.card .series'),h1=D.querySelector('.card h1');
+const plain=el=>{const c=el.cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+if(cr){const fix=()=>{const t=cr.textContent.trim();if(cr.dataset.v===t)return;const s=[...D.querySelectorAll('.sec')].find(s=>s.dataset.t===t);const n=s&&s.querySelector('h2 .num');
+  let v=t;if(n)v=(ser?ser.textContent.trim()+' \u00B7 ':'')+n.textContent+' '+t;else if(ser&&h1)v=ser.textContent.trim()+' \u00B7 '+plain(h1);
+  cr.dataset.v=v;cr.textContent=v};new MutationObserver(fix).observe(cr,{childList:true,characterData:true,subtree:true});addEventListener('load',()=>setTimeout(fix,50));fix()}
+if(!side)return;
+/* ---------- sidebar tools ---------- */
+const T=window.AA_TOC||{},esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filter=D.getElementById('filter');
+const tools=D.createElement('div');tools.className='stools';tools.innerHTML='<button data-a="col" title="Roll back every open chapter">Collapse all</button><button data-a="cur" title="Scroll to this chapter">This chapter</button><button data-a="top" title="Scroll the list to the top">\u2191 Top</button>';
+if(filter)filter.after(tools);else side.prepend(tools);
+let st={};try{st=JSON.parse(LS('aa-ex')||'{}')}catch(e){}
+const mods=[...side.querySelectorAll('li.md')].map(li=>{const a=li.querySelector(':scope>a');if(!a)return null;const href=a.getAttribute('href').split('#')[0];const on=li.classList.contains('on');
+  let sub=on?li.querySelector('#toc'):null;
+  if(!on){sub=D.createElement('ol');sub.className='sub';sub.innerHTML=`<li class="op"><a href="${href}#start">Open this chapter \u2192</a></li>`+(T[href]||[]).map(([id,n,t])=>`<li><a href="${href}#${id}"><span>${esc(n)}</span>${esc(t)}</a></li>`).join('');li.appendChild(sub)}
+  const cv=D.createElement('i');cv.className='cv';cv.textContent='\u25B8';a.appendChild(cv);
+  const m={li,a,href,on,sub,hov:false};
+  m.set=(o,pin)=>{li.classList.toggle('ex',o);a.setAttribute('aria-expanded',o);if(pin!==undefined){st[href]=o;LS('aa-ex',JSON.stringify(st))}};
+  m.set(href in st?st[href]:on);return m}).filter(Boolean);
+const collapseHover=keep=>mods.forEach(m=>{if(m!==keep&&m.hov){m.hov=false;m.set(m.href in st?st[m.href]:m.on)}});
+mods.forEach(m=>{
+  m.a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=!(m.li.classList.contains('ex')&&!m.hov);m.hov=false;m.set(o,true);if(!o)m.li.scrollIntoView({block:'nearest'})});
+  if(HOV){let tm;m.li.addEventListener('mouseenter',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(m.li.classList.contains('ex'))return;collapseHover(m);m.hov=true;m.set(true)},180)});
+    m.li.addEventListener('mouseleave',()=>clearTimeout(tm))}});
+tools.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='col'){mods.forEach(m=>{m.hov=false;m.set(false,true)})}
+  if(a==='top')side.scrollTo({top:0,behavior:'smooth'});
+  if(a==='cur'){const m=mods.find(m=>m.on);if(m){m.set(true,true);m.li.scrollIntoView({block:'start',behavior:'smooth'})}}});
+/* current chapter: show the results of the current section only */
+const toc=D.getElementById('toc');
+const mark=()=>{if(!toc)return;let on=false;for(const li of toc.children){if(li.classList.contains('s'))on=!!li.querySelector('a.cur');else if(li.classList.contains('vis')!==on)li.classList.toggle('vis',on)}};
+if(toc){new MutationObserver(rs=>{if(rs.some(r=>r.type==='childList'||r.target.tagName==='A'))mark()}).observe(toc,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});mark()}
+/* search also finds sections of other chapters */
+if(filter)filter.addEventListener('input',()=>{const q=filter.value.trim().toLowerCase();if(toc)toc.classList.toggle('q',!!q);
+  mods.forEach(m=>{if(m.on)return;if(!q){m.li.hidden=false;m.sub.querySelectorAll('li').forEach(l=>l.hidden=false);m.set(m.href in st?st[m.href]:m.on);return}
+    const tit=m.a.textContent.toLowerCase().includes(q);let any=false;m.sub.querySelectorAll('li:not(.op)').forEach(l=>{const k=l.textContent.toLowerCase().includes(q);l.hidden=!k&&!tit;any=any||k});
+    m.li.hidden=!tit&&!any;m.li.classList.toggle('ex',any)});
+  side.querySelectorAll('.pt').forEach(p=>{const ol=p.nextElementSibling;if(ol&&ol.classList.contains('ser'))p.hidden=!!q&&![...ol.children].some(li=>!li.hidden)})});
+/* drawer: opens on hover at the left edge, stays open while reading the list */
+const menu=D.getElementById('menu');const open=o=>{side.classList.toggle('on',o);if(menu)menu.setAttribute('aria-expanded',o)};
+const edge=D.createElement('div');edge.id='edge';edge.title='Contents';D.body.appendChild(edge);
+if(HOV){let tc;const enter=()=>{clearTimeout(tc);if(NARROW())open(true)};const leave=()=>{clearTimeout(tc);if(NARROW()&&!side.dataset.pin)tc=setTimeout(()=>open(false),450)};
+  edge.addEventListener('mouseenter',enter);side.addEventListener('mouseenter',enter);side.addEventListener('mouseleave',leave);if(menu){menu.addEventListener('mouseenter',enter);menu.addEventListener('mouseleave',leave)}}
+if(menu)menu.addEventListener('click',()=>{setTimeout(()=>{if(side.classList.contains('on'))side.dataset.pin='1';else delete side.dataset.pin},0)});
+D.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);delete side.dataset.pin}});
+D.getElementById('main')&&D.getElementById('main').addEventListener('click',()=>{if(NARROW()&&side.classList.contains('on')){open(false);delete side.dataset.pin}});
+side.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('#')){const was=side.classList.contains('on');if(was)setTimeout(()=>open(true),0)}
+  else{LS('aa-keep',side.classList.contains('on')?'1':'0');LS('aa-y',String(side.scrollTop))}});
+addEventListener('pagehide',()=>LS('aa-y',String(side.scrollTop)));
+const y=+LS('aa-y');if(LS('aa-keep')==='1'&&NARROW()){open(true);side.dataset.pin='1'}LS('aa-keep','0');
+if(y)requestAnimationFrame(()=>{side.scrollTop=y});
+new MutationObserver(()=>{const a=side.querySelector('#toc a.cur');if(!a||side.matches(':hover'))return;const r=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(r.top<sr.top+30||r.bottom>sr.bottom-30)side.scrollTop+=r.top-sr.top-sr.height/3}).observe(side,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+(()=>{const D=document,side=D.getElementById('side');
+/* named index search */
+const q=D.getElementById('nxq');if(q)q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();D.querySelectorAll('ul.nx').forEach(ul=>{let any=false;ul.querySelectorAll('li').forEach(li=>{const k=!v||li.textContent.toLowerCase().includes(v);li.hidden=!k;any=any||k});ul.hidden=!any;const h=ul.previousElementSibling;if(h)h.hidden=!any})});
+/* no reading record is kept; clear any earlier one */
+try{localStorage.removeItem('aa-read')}catch(e){}
+const here=location.pathname.split('/').pop()||'index.html',isCh=/^(module-\d+|appendix-a)\.html$/.test(here);
+/* print, with every proof and solution open */
+let opened=[];
+addEventListener('beforeprint',()=>{opened=[...D.querySelectorAll('details:not([open])')];opened.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>{opened.forEach(d=>d.open=false);opened=[]});
+const tools=side&&side.querySelector('.stools');if(tools&&isCh){const b=D.createElement('button');b.textContent='Print / PDF';b.title='Print this chapter or save it as a PDF, with all proofs open';b.onclick=()=>print();tools.appendChild(b)}
+})();
+</script>
+
+</body>
+</html>
